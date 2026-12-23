@@ -1,227 +1,101 @@
-<div align="center">
+<p align="center"><img src="assets/banner.svg" alt="vietnamese-drill: Viết tiếng Việt như người Việt" width="100%"></p>
 
-<img src="assets/logo.png" alt="vietnamese-drill: chữ vietnamese skill, cụm sk bị gạch và viết đè thành dr" width="820">
-
-# vietnamese-drill
-
-**Cài một lần. Agent của bạn viết tiếng Việt như người làm sản phẩm thật.**
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff4fd8?style=flat-square)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-1%20skill-3df5ff?style=flat-square)](skills/vietnamese)
-[![21 ngành](https://img.shields.io/badge/21%20ng%C3%A0nh-7.800%2B%20thu%E1%BA%ADt%20ng%E1%BB%AF-ffe14d?style=flat-square)](#-21-ngành)
-[![vi-VN](https://img.shields.io/badge/locale-vi--VN-ff7a3c?style=flat-square)](#)
-
-**[Xem demo](#-trước-và-sau) · [Kết quả](#-kết-quả) · [21 ngành](#-21-ngành) · [Cài đặt](#-cài-1-lệnh) · [Nhờ agent](#-nhờ-agent-thế-nào)**
-
-</div>
-
----
-
-## 🎬 Trước và sau
-
-<p align="center"><img src="assets/demo-ui.gif" alt="Năm cảnh trước/sau: nút hộp thoại, nút cố định độ rộng, thông báo đẩy, lỗi dưới ô nhập, thuật ngữ đúng ngành" width="840"></p>
-
-Cùng một câu tiếng Anh, drill viết khác nhau tùy chỗ hiển thị: nút trong hộp thoại thì gọn, thông báo đẩy thì đủ ý, chữ trên nút luôn vừa khung. Thuật ngữ thì đúng giọng người trong ngành.
-
----
-
-## 🏆 Kết quả
-
-<p align="center"><img src="assets/results.gif" alt="Thuật ngữ ngành đúng 78,3% lên 94%; lỗi hiển thị UI 12 xuống 0; chữ gọn hơn 18%; độ tự nhiên giữ nguyên; nhận đúng ngành 21/21" width="840"></p>
-
-- **Thuật ngữ chuyên ngành đúng: 78,3% → 94,0%** trên 188 chuỗi thuộc 21 ngành.
-- **Lỗi hiển thị trên UI: 12 → 0**: hết tràn khung, hết sai dấu câu, thông báo lỗi luôn có bước tiếp theo.
-- **Gọn hơn 18%** mà vẫn đủ ý; **độ tự nhiên giữ nguyên** khi chấm mù (56 : 56).
-
-| Câu gốc | ❌ Không có drill | ✅ Có drill |
-|---|---|---|
-| Delete this card *(nút trong hộp thoại "Xóa thẻ này?")* | Xóa thẻ này | Xóa |
-| Top up your wallet now… *(nút tối đa 18 ký tự)* | Nạp tiền vào ví ngay để tiếp tục thanh toán hóa đơn tự động | Nạp tiền ngay |
-| Payment failed *(thông báo đẩy)* | Thanh toán thất bại | Không thanh toán được 250.000 ₫ cho EVN Hà Nội do số dư không đủ. Nạp thêm tiền để thử lại. |
-| Changes saved *(sau khi bấm Lưu)* | Thao tác lưu đã được thực hiện thành công! | Đã lưu |
-| Send money *(ví điện tử)* | Gửi tiền | Chuyển tiền |
-| Submit homework *(giáo dục)* | Gửi bài tập về nhà | Nộp bài tập về nhà |
-| Commit your changes *(tài liệu dev)* | Cam kết các thay đổi | Commit các thay đổi |
-| Failed to save image | Lưu hình ảnh thất bại. | Không lưu được hình ảnh. |
-| Select All | Chọn Tất Cả | Chọn tất cả |
-
----
-
-## ⌨️ Một câu nhờ, cả file chuẩn
-
-<p align="center"><img src="assets/terminal.gif" alt="Agent dịch locales/en.json sang vi.json: 11 chuỗi, 0 lỗi, 1 cảnh báo SMS" width="860"></p>
-
-Kết quả thật từ một lần chạy: agent tự đọc giới hạn trong README dự án, giữ nguyên `{amount}`, `{biller}`, `{code}`, nút vừa 15/18 ký tự, mô tả cửa hàng đúng 80/80. Chỗ không thể vừa thì nó nói thẳng: mã OTP cần 2 tin SMS.
-
----
-
-## 🏭 21 ngành
-
-<p align="center"><img src="assets/industries.png" alt="21 ngành: fintech, thương mại điện tử, y tế, giáo dục, logistics, nhân sự, kế toán, bảo hiểm, pháp lý, bất động sản, du lịch, F&B, viễn thông, SaaS, dev, game, di chuyển, ERP, mạng xã hội, dịch vụ công, bảo mật" width="900"></p>
-
-Agent tự nhận app của bạn thuộc ngành nào. Dự án có bảng thuật ngữ riêng thì bảng đó luôn được ưu tiên.
-
----
-
-## ⚡ Cài 1 lệnh
-
-<p align="center"><img src="assets/agents.png" alt="Chạy trên Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Antigravity, Windsurf, oh-my-pi, OpenCode, Cline, Roo Code, Kilo Code, Kiro, Trae, Zed, Amp, Goose, Junie, Qwen Code, Kimi Code, Warp, Droid, Augment, Continue, Crush, OpenHands, Devin và hơn 40 agent khác" width="900"></p>
+**vietnamese-drill** là một skill cho Claude Code, Codex, Cursor và hơn 70 AI agent khác. Agent viết và dịch tiếng Việt đúng chỗ, đúng cỡ, đúng người đọc: từ cái nút 4 chữ tới công văn, hợp đồng, bài blog vài nghìn chữ.
 
 ```bash
 npx skills add zt-hky/vietnamese-drill
 ```
 
-Lệnh này tự tìm các agent đang có trên máy và hỏi bạn muốn cài vào đâu. Cần Node.js 18 trở lên. Không cần API key riêng: drill dùng chính model agent đang chạy.
+Cần Node.js 18 trở lên, không cần API key. [Cách cài cho từng agent](docs/cai-dat.md) · [Xem phim 31 giây](assets/film.mp4)
 
-| Muốn | Lệnh |
-|---|---|
-| Cài cho tất cả agent mà CLI hỗ trợ, không hỏi (kể cả agent chưa cài) | `npx skills add zt-hky/vietnamese-drill -g --all` |
-| Cài cho một agent | `npx skills add zt-hky/vietnamese-drill -g -a <mã agent>` |
-| Cài riêng cho một dự án | bỏ `-g`, chạy trong thư mục dự án |
-| Cập nhật · gỡ | `npx skills update` · `npx skills remove vietnamese` |
+## Dịch đúng từ, chưa chắc đúng chỗ
 
-### Bản đầy đủ: thêm subagent review và công cụ MCP
+<p align="center"><img src="assets/fix.webp" alt="Ba lỗi được sửa: Send money từ Gửi tiền thành Chuyển tiền; Commit changes từ Cam kết các thay đổi thành Commit các thay đổi; Payment failed từ Thanh toán thất bại thành Không thanh toán được, tiền chưa bị trừ, thử lại nhé" width="100%"></p>
+
+| Câu gốc | Ở đâu | Không có drill | Có drill |
+|---|---|---|---|
+| Send money | Ví điện tử | Gửi tiền | Chuyển tiền |
+| Submit homework | App học tập | Gửi bài tập về nhà | Nộp bài tập về nhà |
+| Delete this card | Nút trong hộp thoại "Xóa thẻ này?" | Xóa thẻ này | Xóa |
+| Changes saved | Hiện sau khi bấm Lưu | Thao tác lưu đã được thực hiện thành công! | Đã lưu |
+| Commit your changes | Tài liệu cho lập trình viên | Cam kết các thay đổi | Commit các thay đổi |
+
+## Từ một cái nhãn tới một văn bản
+
+<p align="center"><img src="assets/sizes.webp" alt="Cùng một tin bảo trì viết ở bốn cỡ: nhãn 4 chữ, thông báo đẩy 24 chữ, email 67 chữ, văn bản thông báo 143 chữ" width="100%"></p>
+
+Bản 3.0 thêm **68 loại văn bản**: email, landing page, blog, bài mạng xã hội, kịch bản video, tài liệu sản phẩm, báo cáo, hợp đồng, công văn, tờ trình… Mỗi loại có tới 5 cỡ, từ `xs` đến `xl`. Bạn cũng có thể nói thẳng số chữ:
+
+```text
+Viết email báo sự cố cho chủ shop dùng ví của mình, khoảng 150 chữ.
+Viết công văn đề nghị gia hạn hợp đồng, đúng thể thức.
+Rút bài blog này còn 400 chữ, giữ nguyên số liệu.
+```
+
+Agent viết nháp trước. Bộ kiểm tra chạy trên máy bạn sẽ đếm chữ, soi câu quá dài, xưng hô lẫn lộn, câu sáo; agent sửa đúng những chỗ bị báo.
+
+## Nói với ai, nói kiểu đó
+
+<p align="center"><img src="assets/voices.webp" alt="Cùng một tin bảo trì viết cho Gen Z, cho cô chú trên 60 tuổi và cho kế toán doanh nghiệp" width="100%"></p>
+
+Giọng văn ghép từ ba phía: **28 loại sản phẩm**, **21 ngành** và **31 nhóm người đọc**. Khi chúng kéo về hai hướng, bên chặt hơn thắng: ví điện tử cho Gen Z vẫn gọn và trẻ, nhưng không đùa trong thông báo trừ tiền. Hợp đồng và văn bản hành chính giữ nguyên giọng trang trọng, dù người đọc là ai.
+
+```bash
+node skills/vietnamese/scripts/vi.mjs brief --format email_incident --size s --industry fintech --audience small_shop_owners
+```
+
+Dự án của bạn có hướng dẫn văn phong hoặc bảng thuật ngữ riêng thì bản riêng đó được ưu tiên.
+
+## 21 ngành, 11.446 thuật ngữ
+
+<p align="center"><img src="assets/industries.svg" alt="21 ngành: fintech, bán hàng, y tế, giáo dục, giao vận, nhân sự, kế toán, bảo hiểm, pháp lý, nhà đất, du lịch, ăn uống, viễn thông, SaaS, lập trình, game, gọi xe, ERP, mạng xã hội, dịch vụ công, bảo mật" width="100%"></p>
+
+Agent tự nhận ra app của bạn thuộc ngành nào và chỉ đọc những dòng cần dùng, không nạp cả từ điển.
+
+## Đo được gì
+
+So cùng một model (Claude Sonnet 5.5), có và không có drill:
+
+| | Không có | Có drill |
+|---|---|---|
+| Thuật ngữ ngành đúng, 188 chuỗi giao diện | 80,4% | **94,6%** |
+| Văn bản đúng độ dài yêu cầu, 35 bài | 17 | **29** |
+| Lỗi bộ kiểm tra tìm thấy, 35 bài | 70 | **12** |
+| Giám khảo Claude Opus 5.5 chọn để đăng, 9 bài hòa | 7 | **19** |
+| Cùng giám khảo, tiêu chí đọc tự nhiên hơn, 16 bài hòa | **16** | 3 |
+
+Dòng cuối là điểm yếu: ép văn bản vào đúng độ dài và đúng khuôn làm mất một phần độ mượt. Giám khảo là model chứ không phải người, và mẫu còn nhỏ. Cách đo, các lần thử hỏng và 35 bài đã chấm: [`evals/`](evals/).
+
+## Bộ dữ liệu mở
+
+[`data/`](data/) có **99.724 cặp câu Anh–Việt** và **964 văn bản tiếng Việt** (1,19 triệu chữ), gom từ 70 nguồn mở, lọc trùng và chia sẵn train, dev, test. Trong đó có chuỗi giao diện của Firefox, Android, Godot, Mattermost, Open edX; tài liệu Kubernetes và React; văn bản luật trên Wikisource.
+
+```bash
+node data/sft.mjs    # xuất file dạng chat để bạn tự fine-tune
+```
+
+Mỗi dòng ghi rõ nguồn và giấy phép. Dữ liệu không thuộc giấy phép MIT của repo: xem [`data/LICENSE.md`](data/LICENSE.md). Repo này chưa huấn luyện model nào.
+
+## Cài đầy đủ
+
+Lệnh ở đầu trang là đủ để dùng. Bản đầy đủ có thêm subagent review và ba công cụ MCP `vi_lookup`, `vi_brief`, `vi_check`:
 
 | Agent | Lệnh |
 |---|---|
-| **Claude Code** | `claude plugin marketplace add zt-hky/vietnamese-drill` rồi `claude plugin install vietnamese-drill@vietnamese-drill`. Có skill, subagent và 2 công cụ MCP (`vi_lookup`, `vi_check`) |
-| **oh-my-pi** | `omp plugin install github:zt-hky/vietnamese-drill`. Có skill, rule, subagent và 2 công cụ MCP |
-| **Codex** | cài skill như bảng dưới, copy [`codex/vietnamese_reviewer.toml`](codex/vietnamese_reviewer.toml) vào `~/.codex/agents/`, rồi thêm MCP bên dưới |
+| Claude Code | `claude plugin marketplace add zt-hky/vietnamese-drill`<br>`claude plugin install vietnamese-drill@vietnamese-drill` |
+| oh-my-pi | `omp plugin install github:zt-hky/vietnamese-drill` |
+| Codex | `codex mcp add vietnamese_drill -- npx -y github:zt-hky/vietnamese-drill` |
 
-### Công cụ MCP cho agent khác
+Cursor, Windsurf, Gemini CLI, Zed và các agent khác: [docs/cai-dat.md](docs/cai-dat.md).
 
-Hai công cụ `vi_lookup` (tra từ điển, chỉ trả những dòng cần) và `vi_check` (kiểm tra độ dài, dấu câu, thuật ngữ) chạy offline qua một server MCP nhỏ, không cần cài thêm gói nào. Không có MCP skill vẫn chạy, chỉ là agent gọi `node` thay vì gọi công cụ.
+## Dữ liệu của bạn
 
-```bash
-# Claude Code, không dùng plugin
-claude mcp add --scope user vietnamese-drill -- npx -y github:zt-hky/vietnamese-drill
+Tra từ điển và kiểm tra chạy hoàn toàn trên máy, không gọi mạng. Nội dung chỉ đi tới model mà agent của bạn đang dùng.
 
-# Codex
-codex mcp add vietnamese_drill -- npx -y github:zt-hky/vietnamese-drill
-```
+## Góp sức
 
-Codex chờ server khởi động 10 giây, còn lần chạy `npx` đầu tiên mất khoảng 20 giây vì phải tải repo. Thêm dòng này vào `~/.codex/config.toml` sau khi chạy lệnh trên:
-
-```toml
-[mcp_servers.vietnamese_drill]
-startup_timeout_sec = 60
-```
-
-Agent khác (Cursor, Windsurf, Cline, Roo, Gemini CLI, Zed…): thêm khối chuẩn `mcpServers` này vào file cấu hình MCP của agent đó (Cursor: `~/.cursor/mcp.json`).
-
-```json
-{ "mcpServers": { "vietnamese-drill": { "command": "npx", "args": ["-y", "github:zt-hky/vietnamese-drill"] } } }
-```
-
-Agent không dùng subagent riêng thì skill tự làm đủ các bước.
-
-### Mã agent và thư mục cài tay
-
-Không chạy được `npx`? Copy thư mục [`skills/vietnamese`](skills/vietnamese) vào thư mục bên dưới (`~` là thư mục home; cài riêng cho dự án thì dùng cột cuối, tính từ gốc repo).
-
-**Agent dạng CLI**
-
-| Agent | Mã `-a` | Cài cho mọi dự án | Cài cho một dự án |
-|---|---|---|---|
-| Claude Code | `claude-code` | `~/.claude/skills/` | `.claude/skills/` |
-| Codex (OpenAI) | `codex` | `~/.agents/skills/` | `.agents/skills/` |
-| Gemini CLI | `gemini-cli` | `~/.gemini/skills/` | `.agents/skills/` |
-| Antigravity | `antigravity` | `~/.gemini/antigravity/skills/` | `.agents/skills/` |
-| GitHub Copilot (CLI, VS Code) | `github-copilot` | `~/.copilot/skills/` | `.agents/skills/` |
-| OpenCode | `opencode` | `~/.config/opencode/skills/` | `.agents/skills/` |
-| Amp | `amp` | `~/.config/agents/skills/` | `.agents/skills/` |
-| Goose | `goose` | `~/.config/goose/skills/` | `.goose/skills/` |
-| Crush | `crush` | `~/.config/crush/skills/` | `.crush/skills/` |
-| Droid (Factory) | `droid` | `~/.factory/skills/` | `.agents/skills/` |
-| Warp | `warp` | `~/.agents/skills/` | `.agents/skills/` |
-| Qwen Code | `qwen-code` | `~/.qwen/skills/` | `.qwen/skills/` |
-| Kimi Code CLI | `kimi-code-cli` | `~/.agents/skills/` | `.agents/skills/` |
-| Kiro CLI | `kiro-cli` | `~/.kiro/skills/` | `.kiro/skills/` |
-| Devin for Terminal | `devin` | `~/.config/devin/skills/` | `.devin/skills/` |
-| OpenHands | `openhands` | `~/.openhands/skills/` | `.openhands/skills/` |
-| Mistral Vibe | `mistral-vibe` | `~/.vibe/skills/` | `.vibe/skills/` |
-| Grok Build | `grok` | `~/.grok/skills/` | `.grok/skills/` |
-| Rovo Dev (Atlassian) | `rovodev` | `~/.rovodev/skills/` | `.rovodev/skills/` |
-| Tabnine CLI | `tabnine-cli` | `~/.tabnine/agent/skills/` | `.tabnine/agent/skills/` |
-| oh-my-pi · Pi | `pi` | `~/.agents/skills/` | `.agents/skills/` |
-
-**Agent trong IDE / editor**
-
-| Agent | Mã `-a` | Cài cho mọi dự án | Cài cho một dự án |
-|---|---|---|---|
-| Cursor | `cursor` | `~/.cursor/skills/` | `.agents/skills/` |
-| Windsurf | `windsurf` | `~/.codeium/windsurf/skills/` | `.windsurf/skills/` |
-| Cline | `cline` | `~/.agents/skills/` | `.agents/skills/` |
-| Roo Code | `roo` | `~/.roo/skills/` | `.roo/skills/` |
-| Kilo Code | `kilo` | `~/.kilo/skills/` | `.agents/skills/` |
-| Zed | `zed` | `~/.agents/skills/` | `.agents/skills/` |
-| Trae · Trae CN | `trae` · `trae-cn` | `~/.trae/skills/` · `~/.trae-cn/skills/` | `.trae/skills/` |
-| Junie (JetBrains) | `junie` | `~/.junie/skills/` | `.junie/skills/` |
-| Augment | `augment` | `~/.augment/skills/` | `.augment/skills/` |
-| Continue | `continue` | `~/.continue/skills/` | `.continue/skills/` |
-| Qoder | `qoder` | `~/.qoder/skills/` | `.qoder/skills/` |
-| Lingma (Alibaba) | `lingma` | `~/.lingma/skills/` | `.lingma/skills/` |
-| CodeBuddy (Tencent) | `codebuddy` | `~/.codebuddy/skills/` | `.codebuddy/skills/` |
-| Firebender (Android Studio) | `firebender` | `~/.firebender/skills/` | `.agents/skills/` |
-| Zencoder | `zencoder` | `~/.zencoder/skills/` | `.zencoder/skills/` |
-| Replit Agent | `replit` | `~/.config/agents/skills/` | `.agents/skills/` |
-
-Danh sách đầy đủ hơn 70 agent: `npx skills add zt-hky/vietnamese-drill --list`, hoặc gõ `npx skills add zt-hky/vietnamese-drill` để chọn.
-
-<details>
-<summary>Agent không có trong danh sách</summary>
-
-- Hỗ trợ chuẩn [Agent Skills](https://agentskills.io): copy thư mục `skills/vietnamese` vào thư mục skills của agent đó.
-- Chưa hỗ trợ skill: dán nội dung `skills/vietnamese/SKILL.md` và `skills/vietnamese/modes/ui.md` vào file hướng dẫn của agent (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`…), và sửa đường dẫn `$SKILL_DIR` thành nơi bạn để thư mục skill.
-</details>
-
-<details>
-<summary>Đang dùng bản 1.x?</summary>
-
-Hai skill cũ đã gộp thành một. Gỡ bản cũ: `npx skills remove vietnamese-product vietnamese-replies`, rồi cài lại như trên.
-</details>
+Thấy từ chưa đúng, hay thiếu ngành của bạn? [Mở issue](https://github.com/zt-hky/vietnamese-drill/issues) kèm câu gốc, câu agent viết và câu bạn thấy đúng. Muốn sửa thẳng thì các bảng nằm trong [`skills/vietnamese/glossary/`](skills/vietnamese/glossary/).
 
 ---
 
-## 💬 Nhờ agent thế nào
-
-Cứ nói tự nhiên, drill tự bật khi cần:
-
-```text
-Dịch locales/en.json sang locales/vi.json cho app này.
-Rà lại tiếng Việt trong màn hình thanh toán, nút tối đa 16 ký tự.
-Viết thông báo đẩy khi đơn hàng giao thất bại.
-Review file vi.json, app của mình là app bảo hiểm.
-```
-
----
-
-## 🛡️ Dữ liệu của bạn
-
-Phần kiểm tra chạy hoàn toàn trên máy. Chỉ khi agent nhờ subagent review, các chuỗi mới đi tới model agent đang dùng; trước khi gửi, drill dặn bỏ secret và dữ liệu khách hàng.
-
----
-
-## 🤝 Góp sức
-
-Thấy thuật ngữ chưa đúng, hay ngành bạn chưa có? [Mở issue](https://github.com/zt-hky/vietnamese-drill/issues) kèm câu gốc, câu agent viết và câu bạn thấy đúng.
-
----
-
-<details>
-<summary>📼 Liner notes</summary>
-
-Tham khảo và nguồn dữ liệu (kèm giấy phép): [`skills/vietnamese/references/sources.md`](skills/vietnamese/references/sources.md). Số liệu đo: [`evals/`](evals/).
-
-Logo dùng font [Pricedown](https://typodermicfonts.com/pricedown/) (Typodermic, bản free cho thiết kế tĩnh), [Mr Dafoe](https://fonts.google.com/specimen/Mr+Dafoe) và [Be Vietnam Pro](https://fonts.google.com/specimen/Be+Vietnam+Pro) (SIL OFL). Không liên quan tới Rockstar Games hay GTA. License: [MIT](LICENSE).
-</details>
-
-<div align="center">
-
-### 🎙️ Outro
-
-*README này 100% do AI agent viết bằng chính skill `vietnamese`.*
-
-**Peace out. Viết tiếng Việt cho có flow. ✌️**
-
-</div>
+Mã nguồn theo giấy phép [MIT](LICENSE). Nguồn tham khảo: [sources.md](skills/vietnamese/references/sources.md). Phim dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), chữ [Mona Sans](https://github.com/github/mona-sans) và [Tinos](https://fonts.google.com/specimen/Tinos); mã nguồn phim ở [`design/film/`](design/film/).

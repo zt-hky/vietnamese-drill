@@ -1,0 +1,23 @@
+{
+  "fintech": ["Fintech","hạn mức, sao kê"],
+  "ecommerce": ["Bán hàng","đổi trả, mã giảm giá"],
+  "healthcare": ["Y tế","đặt lịch khám"],
+  "education": ["Giáo dục","nộp bài, điểm danh"],
+  "logistics": ["Giao vận","vận đơn, thu hộ"],
+  "hr": ["Nhân sự","bảng lương, nghỉ phép"],
+  "accounting": ["Kế toán","công nợ, bút toán"],
+  "insurance": ["Bảo hiểm","bồi thường, phí bảo hiểm"],
+  "legal": ["Pháp lý","điều khoản, đồng ý"],
+  "realestate": ["Nhà đất","sổ hồng, đặt cọc"],
+  "travel": ["Du lịch","đặt phòng, hành lý"],
+  "food": ["Ăn uống","gọi món, giao hàng"],
+  "telecom": ["Viễn thông","gói cước, chuyển vùng"],
+  "saas": ["SaaS","dùng thử, gia hạn"],
+  "dev": ["Lập trình","commit, deploy"],
+  "gaming": ["Game","nhiệm vụ, xếp hạng"],
+  "transport": ["Gọi xe","điểm đón, cước phí"],
+  "erp": ["ERP","đơn mua hàng, tồn kho"],
+  "media": ["Mạng xã hội","bài viết, theo dõi"],
+  "gov": ["Dịch vụ công","căn cước, hồ sơ"],
+  "security": ["Bảo mật","xác thực hai yếu tố"]
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Dấu</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; src: url("assets/MonaSans.woff2") format("woff2"); }
+      @font-face { font-family: "Tinos"; font-weight: 400; src: url("assets/Tinos-Regular.woff2") format("woff2"); }
+      @font-face { font-family: "Tinos"; font-weight: 700; src: url("assets/Tinos-Bold.woff2") format("woff2"); }
+      :root { --cobalt: #2b3ff2; --pink: #ff7aa8; --mist: #eef0fb; --ink: #12103a; --leaf: #0b7a5e; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--cobalt); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Mona Sans"; color: var(--ink); font-variant-ligatures: none; }
+      .scene { position: absolute; inset: 0; --r: 0px; --cx: 960px; --cy: 540px; clip-path: circle(var(--r) at var(--cx) var(--cy)); overflow: hidden; }
+      .abs { position: absolute; }
+      .ln { display: block; }
+      .ln .b { fill: currentColor; }
+      .ln .m { fill: var(--mark, currentColor); transform-box: fill-box; transform-origin: 50% 50%; }
+      .ln .ch { transform-box: fill-box; transform-origin: 50% 100%; }
+
+      #a { --r: 2400px; background: var(--cobalt); color: #fff; --mark: var(--pink); }
+      #b, #c { background: var(--mist); }
+
+      .en { font-size: 72px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+      .where { margin-top: 12px; font-size: 36px; font-weight: 450; color: #55527e; white-space: nowrap; }
+      .swap { position: relative; overflow: visible; }
+      .swap > * { position: absolute; left: 0; top: 0; }
+
+      .pill { background: var(--cobalt); color: #fff; border-radius: 999px; box-shadow: 0 30px 50px -22px rgba(43, 63, 242, .55); --mark: #fff; }
+      .git { background: #fff; border-radius: 22px; box-shadow: 0 34px 60px -30px rgba(18, 16, 58, .35); }
+      .toast { background: var(--ink); color: #fff; border-radius: 30px; box-shadow: 0 34px 60px -26px rgba(18, 16, 58, .6); --mark: #fff; }
+
+      #card { background: #fff; box-shadow: 0 50px 90px -40px rgba(18, 16, 58, .42); overflow: hidden; }
+      #card > div { position: absolute; left: 0; top: 0; }
+      #card p { margin-bottom: .66em; }
+      .doc { font-family: "Tinos"; color: #111; }
+      .n { font-variant-numeric: tabular-nums; }
+
+      .say { left: 120px; }
+      .who { left: 126px; top: 104px; font-size: 52px; font-weight: 600; letter-spacing: -.015em; }
+      #d1 { background: var(--pink); }
+      #d2 { background: var(--leaf); color: #fff; }
+      #d3 { background: #fff; }
+      #e { background: var(--cobalt); color: #fff; --mark: var(--pink); }
+      #cmd { left: 120px; top: 780px; height: 148px; border-radius: 74px; background: #fff; color: var(--ink); font-size: 60px; font-weight: 600; letter-spacing: -.02em; line-height: 148px; padding: 0 66px; white-space: nowrap; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31" data-width="1920" data-height="1080">
+      <div class="clip abs" data-start="0" data-duration="31" data-track-index="0" data-layout-allow-overflow style="inset: 0">
+        <!-- A. Letters wait, marks land -->
+        <div id="a" class="scene">
+          <div class="abs" style="left: 112px; top: 158px">{{T|228|106|800|drop|Viết tiếng Việt}}</div>
+          <div class="abs" style="left: 112px; top: 446px">{{T|228|106|800|drop|như người Việt}}</div>
+          <div id="a-sub" class="abs" style="left: 126px; top: 890px; font-size: 52px; font-weight: 500; letter-spacing: -.015em">Skill cho Claude, Codex và mọi AI agent</div>
+        </div>
+
+        <!-- B. Three real corrections, in the component they live in -->
+        <div id="b" class="scene">
+          <div class="abs" style="left: 120px; top: 124px"><div class="en">Send money</div><div class="where">Nút trong ví điện tử</div></div>
+          <div id="b1" class="abs pill" style="left: 780px; top: 92px; width: 560px; height: 208px"><div class="swap" style="left: 88px; top: 36px">{{T|98|100|700|old|Gửi tiền}}{{T|98|100|700|new|Chuyển tiền}}</div></div>
+
+          <div class="abs" style="left: 120px; top: 452px"><div class="en">Commit changes</div><div class="where">Công cụ cho lập trình viên</div></div>
+          <div id="b2" class="abs git" style="left: 780px; top: 376px; width: 1020px; height: 306px">
+            <div class="abs" style="left: 44px; top: 30px; font-size: 32px; font-weight: 500; color: #55527e">Nhánh main, 3 tệp đã sửa</div>
+            <div class="abs" style="left: 32px; right: 32px; top: 104px; height: 170px; border-radius: 16px; background: var(--leaf); color: #fff; --mark: #fff"><div class="swap" style="left: 40px; top: 29px">{{T|82|100|700|old|Cam kết các thay đổi}}{{T|82|100|700|new|Commit các thay đổi}}</div></div>
+          </div>
+
+          <div class="abs" style="left: 120px; top: 810px"><div class="en">Payment failed</div><div class="where">Thông báo lỗi</div></div>
+          <div id="b3" class="abs toast" style="left: 780px; top: 762px; width: 1020px; height: 226px">
+            <div class="abs" style="left: 48px; top: 69px; width: 88px; height: 88px; border-radius: 50%; background: var(--pink)"><div class="abs" style="left: 39px; top: 18px; width: 10px; height: 32px; border-radius: 5px; background: var(--ink)"></div><div class="abs" style="left: 38px; top: 58px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink)"></div></div>
+            <div class="swap" style="left: 182px; top: 0">
+              <div class="old" style="position: absolute; left: 0; top: 58px">{{T|80|100|700||Thanh toán thất bại}}</div>
+              <div class="new" style="position: absolute; left: 0; top: 28px">{{T|68|100|700||Không thanh toán được}}<div class="new2" style="font-size: 44px; font-weight: 500; white-space: nowrap; margin-top: -2px">Tiền chưa bị trừ. Thử lại nhé.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. One message in one box that keeps growing -->
+        <div id="c" class="scene">
+          <div id="num" class="abs" style="left: 104px; top: 170px; height: 560px">
+            <div class="cnt" style="position: absolute">{{T|420|75|700||4}}</div>
+            <div class="cnt" style="position: absolute">{{T|420|85|750||24}}</div>
+            <div class="cnt" style="position: absolute">{{T|420|100|800||67}}</div>
+            <div class="cnt" style="position: absolute">{{T|420|100|900||143}}</div>
+          </div>
+          <div class="abs" style="left: 126px; top: 726px; font-size: 72px; font-weight: 600; letter-spacing: -.02em">chữ</div>
+          <div class="abs" style="left: 126px; top: 824px; height: 60px; font-size: 44px; font-weight: 450; color: #55527e; white-space: nowrap">
+            <div class="kind abs">Nhãn trạng thái</div><div class="kind abs">Thông báo đẩy</div><div class="kind abs">Email</div><div class="kind abs">Văn bản thông báo</div>
+          </div>
+          <div id="card" class="abs" style="left: 1040px; top: 474px; width: 620px; height: 132px; border-radius: 66px">
+            <div class="s" style="width: 620px; height: 132px; line-height: 132px; text-align: center; font-size: 50px; font-weight: 650; letter-spacing: -.015em; white-space: nowrap">Bảo trì 23:00–01:00</div>
+            <div class="s" style="width: 960px; padding: 48px 54px; font-size: 44px; line-height: 1.36">
+              <p style="font-weight: 700; letter-spacing: -.015em; margin-bottom: 14px">Ví bảo trì đêm nay, 23:00–01:00</p>
+              <p style="margin: 0; font-weight: 450">Trong 2 giờ này ví tạm ngừng thanh toán. Bạn chuyển hoặc nạp tiền trước 23:00 nhé.</p>
+            </div>
+            <div class="s" style="width: 900px; padding: 56px 60px; font-size: 33px; line-height: 1.45; font-weight: 450">
+              <p style="font-weight: 700; font-size: 46px; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance">Đêm nay ví bảo trì từ 23:00 đến 01:00</p>
+              <p>Chào bạn,</p>
+              <p>Đêm nay chúng tôi nâng cấp hệ thống. Từ 23:00 đến 01:00, bạn chưa thể chuyển tiền, nạp tiền hay thanh toán hóa đơn.</p>
+              <p>Số dư của bạn không thay đổi. Hóa đơn hẹn giờ trong khung này sẽ tự chạy lại sau 01:00.</p>
+              <p>Cần chuyển tiền gấp? Bạn làm trước 23:00 nhé.</p>
+              <div style="display: inline-block; margin-top: 12px; background: var(--cobalt); color: #fff; font-weight: 650; border-radius: 999px; padding: 18px 38px">Chuyển tiền ngay</div>
+            </div>
+            <div class="s doc" style="width: 880px; padding: 52px 62px; font-size: 28.5px; line-height: 1.32">
+              <div style="display: flex; justify-content: space-between; text-align: center; font-size: 24px; margin-bottom: 26px">
+                <div><b>CÔNG TY CỔ PHẦN MYPAY</b><br />Số: 12/TB-MP</div>
+                <div><i>Hà Nội, ngày 23 tháng 12<br />năm 2026</i></div>
+              </div>
+              <p style="text-align: center; font-size: 32px"><b>THÔNG BÁO</b><br /><b style="font-size: 28px">Về việc bảo trì hệ thống ví điện tử</b></p>
+              <p>Kính gửi: Quý khách hàng và đối tác</p>
+              <p>Công ty Cổ phần MyPay thông báo kế hoạch bảo trì hệ thống như sau:</p>
+              <p><b>1. Thời gian:</b> từ 23 giờ 00 ngày 23/12/2026 đến 01 giờ 00 ngày 24/12/2026.</p>
+              <p><b>2. Phạm vi:</b> tạm ngừng toàn bộ giao dịch chuyển tiền, nạp tiền, rút tiền và thanh toán hóa đơn.</p>
+              <p><b>3. Khuyến nghị:</b> Quý khách hoàn tất giao dịch cần thiết trước 23 giờ 00. Giao dịch hẹn giờ trong thời gian bảo trì được xử lý sau khi hệ thống hoạt động trở lại.</p>
+              <p>Mọi thắc mắc, đề nghị liên hệ Trung tâm Chăm sóc khách hàng.</p>
+              <p>Trân trọng thông báo./.</p>
+              <div style="text-align: center; margin-left: 50%"><b>GIÁM ĐỐC</b><br /><i>(Ký, ghi rõ họ tên)</i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Same message, the type itself changes voice -->
+        <div id="d1" class="scene">
+          <div class="abs who">Gen Z</div>
+          <div class="abs say" style="top: 246px">{{T|172|112|850||Ví bảo trì 23:00}}</div>
+          <div class="abs say" style="top: 446px">{{T|172|112|850||đến 01:00. Cần}}</div>
+          <div class="abs say" style="top: 646px">{{T|172|112|850||chuyển thì lẹ nha}}</div>
+        </div>
+        <div id="d2" class="scene">
+          <div class="abs who">Cô chú trên 60 tuổi</div>
+          <div class="abs say" style="top: 230px">{{T|130|100|600||Đêm nay, từ 23 giờ đến}}</div>
+          <div class="abs say" style="top: 394px">{{T|130|100|600||1 giờ sáng, ví tạm nghỉ.}}</div>
+          <div class="abs say" style="top: 622px">{{T|130|100|600||Cô/chú cần chuyển tiền}}</div>
+          <div class="abs say" style="top: 786px">{{T|130|100|600||thì làm trước 23 giờ ạ.}}</div>
+        </div>
+        <div id="d3" class="scene">
+          <div class="abs who">Kế toán doanh nghiệp</div>
+          <div class="abs say" style="top: 320px">{{T|112|84|500||Hệ thống bảo trì 23:00–01:00 ngày 23/12.}}</div>
+          <div class="abs say" style="top: 474px">{{T|112|84|500||Anh/chị vui lòng duyệt lệnh chi}}</div>
+          <div class="abs say" style="top: 628px">{{T|112|84|500||trước 23:00.}}</div>
+        </div>
+
+        <!-- E -->
+        <div id="e" class="scene">
+          <div class="abs" style="left: 112px; top: 150px">{{T|212|106|800|drop|Cài một lệnh,}}</div>
+          <div class="abs" style="left: 112px; top: 404px">{{T|212|106|800|drop|viết đúng giọng}}</div>
+          <div id="cmd" class="abs">npx skills add zt-hky/vietnamese-drill</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const $ = s => gsap.utils.toArray(s);
+      const tl = gsap.timeline({ paused: true });
+      // Tiny seeded generator: every render is identical.
+      let seed = 7; const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
+
+      // Marks fall, the letter underneath takes the hit.
+      const land = (root, at, { from = -520, step = 0.1, d = 0.5 } = {}) => {
+        $(`${root} .m`).forEach((m, i) => {
+          const t = at + i * step, below = m.getBBox().y > m.parentNode.querySelector(".b").getBBox().y + m.parentNode.querySelector(".b").getBBox().height * 0.8;
+          tl.fromTo(m, { y: below ? -from : from, rotation: rnd(-70, 70), opacity: 0 }, { y: 0, rotation: 0, duration: d, ease: "power3.in" }, t);
+          tl.to(m, { opacity: 1, duration: 0.06, ease: "none" }, t + d * 0.28);
+          tl.to(m.parentNode, { scaleY: below ? 1.05 : 0.93, duration: 0.07, ease: "power2.out" }, t + d);
+          tl.to(m.parentNode, { scaleY: 1, duration: 0.42, ease: "elastic.out(1, .45)" }, t + d + 0.07);
+        });
+      };
+      // The wrong wording loses its marks first, then the letters go.
+      const swap = (row, at) => {
+        $(`${row} .old .m, ${row} .old.ln .m`).forEach((m, i) => tl.to(m, { y: rnd(260, 420), x: rnd(-50, 50), rotation: rnd(-160, 160), opacity: 0, duration: 0.5, ease: "power2.in" }, at + i * 0.03));
+        tl.to(`${row} .old .b`, { opacity: 0, y: -26, duration: 0.18, stagger: 0.008, ease: "power2.in" }, at + 0.22);
+        tl.fromTo(`${row} .new .b`, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.014, ease: "power3.out" }, at + 0.46);
+        land(`${row} .new`, at + 0.62, { from: -170, step: 0.05, d: 0.3 });
+      };
+      // A heavy dot (dấu nặng) opens into the next scene.
+      const dot = (scene, x, y, at) => {
+        tl.set(scene, { "--cx": `${x}px`, "--cy": `${y}px` }, at);
+        tl.fromTo(scene, { "--r": "0px" }, { "--r": "2300px", duration: 0.85, ease: "power3.inOut" }, at);
+      };
+      const center = el => { const r = el.getBoundingClientRect(), o = document.getElementById("root").getBoundingClientRect(); return [r.x + r.width / 2 - o.x, r.y + r.height / 2 - o.y]; };
+
+      const marks = $("#a .m"), heavy = center(marks[marks.length - 2]);
+
+      // A
+      land("#a", 0.45, { step: 0.12 });
+      tl.fromTo("#a-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.5);
+
+      // B
+      dot("#b", heavy[0], heavy[1], 4.1);
+      tl.to("#b1", { width: 756, duration: 0.45, ease: "power3.inOut" }, 5.85);
+      swap("#b1", 5.6);
+      swap("#b2", 7.4);
+      swap("#b3", 9.2);
+      tl.fromTo("#b3 .new2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.2);
+
+      // C
+      dot("#c", 1200, 540, 11.7);
+      const box = [[1040, 474, 620, 132, 66], [860, 364, 960, 352, 44], [890, 146, 900, 788, 34], [900, 32, 880, 1016, 4]];
+      const at = [12.0, 13.7, 15.4, 17.4];
+      gsap.set([$("#card .s").slice(1), $("#num .cnt").slice(1), $("#c .kind").slice(1)], { opacity: 0 });
+      box.forEach(([left, top, width, height, borderRadius], i) => {
+        if (!i) return;
+        const t = at[i];
+        tl.to("#card", { left, top, width, height, borderRadius, duration: 0.6, ease: "expo.inOut" }, t);
+        [$("#card .s"), $("#num .cnt"), $("#c .kind")].forEach(g => {
+          tl.to(g[i - 1], { opacity: 0, duration: 0.14, ease: "none" }, t + 0.14);
+          tl.to(g[i], { opacity: 1, duration: 0.2, ease: "none" }, t + 0.36);
+        });
+      });
+
+      // D
+      dot("#d1", 960, 1080, 19.6);
+      land("#d1", 19.95, { from: -300, step: 0.035, d: 0.34 });
+      dot("#d2", 1700, 900, 22.4);
+      dot("#d3", 1500, 860, 25.4);
+
+      // E
+      dot("#e", 960, 540, 28.0);
+      land("#e", 28.35, { from: -420, step: 0.08, d: 0.4 });
+      const w = document.getElementById("cmd").offsetWidth;
+      tl.fromTo("#cmd", { width: 148, color: "rgba(18,16,58,0)" }, { width: w, duration: 0.7, ease: "expo.inOut" }, 28.9);
+      tl.to("#cmd", { color: "rgba(18,16,58,1)", duration: 0.25 }, 29.45);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
