@@ -1,0 +1,12 @@
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; src: url("fonts/MonaSans.woff2") format("woff2"); }
+@font-face { font-family: "Tinos"; font-weight: 400; src: url("fonts/Tinos-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Tinos"; font-weight: 700; src: url("fonts/Tinos-Bold.woff2") format("woff2"); }
+:root { --cobalt: #2b3ff2; --pink: #ff7aa8; --mist: #eef0fb; --ink: #12103a; --leaf: #0b7a5e; --red: #d6263c; --mute: #5b587f; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #2b3ff2; }
+body { font-family: "Mona Sans"; color: var(--ink); font-variant-ligatures: none; -webkit-font-smoothing: antialiased; }
+.k-fill { position: absolute; inset: 0; }
+.k-h { position: absolute; font-weight: 700; font-stretch: 100%; letter-spacing: -.035em; line-height: 1.12; white-space: nowrap; }
+.k-ask { position: absolute; left: 120px; top: 92px; display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 600; letter-spacing: -.02em; line-height: 60px; white-space: nowrap; }
+.k-ask i { width: 26px; height: 26px; border-radius: 50%; background: var(--pink); }
+.k-ask b { font-weight: inherit; }

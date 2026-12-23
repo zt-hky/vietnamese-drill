@@ -1,0 +1,705 @@
+<template>
+  <style>
+    #c1-skill-root { position: absolute; inset: 0; overflow: hidden; background: #0d0e3e; font-family: "Mona Sans"; }
+    #c1-bg { position: absolute; inset: 0; background: radial-gradient(75% 85% at 50% 42%, #3d50ff 0%, #2635d2 36%, #161b82 68%, #0d0e3e 100%); }
+    #c1-fields { position: absolute; inset: 0; overflow: hidden; }
+    #c1-fields i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; transform-origin: 0 0; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 18%, transparent) 72%, transparent 100%); }
+    #c1-mist { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 80% at 30% 18%, #ffffff 0%, rgba(255, 255, 255, 0) 60%), radial-gradient(60% 70% at 86% 92%, #dfe2fb 0%, rgba(223, 226, 251, 0) 70%), #eef0fb; }
+    .c1-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c1-pins { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+    #c1-gl2 { pointer-events: none; z-index: 3; }
+    #c1-pins > div { will-change: transform; }
+    #c1-win { width: 884px; height: 524px; }
+    #c1-ui { position: absolute; inset: 0; }
+    #c1-hl { position: absolute; inset: 0; pointer-events: none; }
+    .c1-hl { position: absolute; border-radius: 4px; background: rgba(255, 122, 168, .30); box-shadow: inset 0 0 0 1.5px #ff7aa8, 0 0 14px rgba(255, 122, 168, .5); opacity: 0; transform-origin: 0 50%; }
+    .c1-mask { position: absolute; background: #1e1e1e; height: 20px; }
+    .c1-plate { position: absolute; left: 0; top: 0; }
+    .c1-dark { border-radius: 16px; background: linear-gradient(160deg, #2a2a30, #1b1b1f); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .16), inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -30px 50px -34px rgba(43, 63, 242, .55); overflow: hidden; }
+    .c1-dark .claude-root { position: absolute; left: 0; top: 0; }
+    .c1-dark .claude-term { position: absolute; right: auto; bottom: auto; }
+    .c1-mk { position: absolute; border-radius: 4px; background: rgba(255, 122, 168, .34); box-shadow: inset 0 0 0 1.5px #ff7aa8, 0 0 16px rgba(255, 122, 168, .55); opacity: 0; transform-origin: 0 50%; }
+    .c1-white { background: linear-gradient(160deg, rgba(255, 255, 255, .97), rgba(240, 243, 255, .93)); color: #12103a;
+      box-shadow: inset 0 2px 0 #fff, inset 0 0 0 1.5px rgba(255, 255, 255, .95), inset 0 -22px 44px -26px rgba(43, 63, 242, .28), inset 18px 0 40px -30px rgba(255, 122, 168, .3); }
+    .c1-pill { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 760; letter-spacing: -.03em; line-height: 1.16; }
+    .c1-draft { padding: 44px 56px; font-size: 46px; line-height: 1.34; font-weight: 640; letter-spacing: -.02em; }
+    .c1-draft p { margin: 0; position: relative; }
+    .c1-draft p + p { margin-top: 22px; }
+    .c1-draft .w { position: relative; display: inline-block; white-space: pre; }
+    .c1-draft .w i { position: absolute; left: -2px; right: -2px; bottom: 2px; height: 7px; border-radius: 4px; background: #ff7aa8; opacity: 0; transform-origin: 0 50%; }
+    .c1-draft .w i.m { bottom: -2px; top: 4px; height: auto; background: rgba(255, 122, 168, .42); box-shadow: inset 0 0 0 2px #ff7aa8; }
+    .c1-chip { display: flex; align-items: center; gap: 14px; padding: 0 30px 0 20px; font-size: 38px; font-weight: 640; letter-spacing: -.015em; white-space: nowrap; }
+    .c1-chip b { width: 36px; height: 36px; border-radius: 50%; background: #0b7a5e; flex: none; position: relative; }
+    .c1-chip b::after { content: ""; position: absolute; left: 11px; top: 7px; width: 9px; height: 17px; border-right: 4px solid #fff; border-bottom: 4px solid #fff; transform: rotate(40deg); border-radius: 1px; }
+    .c1-stat { display: flex; align-items: center; justify-content: center; font: 700 38px/1 "claude-mono", monospace; letter-spacing: 0; white-space: pre; }
+    .c1-stat .in { white-space: pre; }
+    .c1-tab { display: flex; align-items: center; gap: 16px; padding: 0 34px 0 28px; font: 700 44px/1 "claude-mono", monospace; color: #fff; white-space: nowrap; }
+    .c1-tab b { width: 20px; height: 20px; border-radius: 50%; background: #3ddc97; flex: none; }
+    #c1-tabs { position: absolute; left: 80px; top: 884px; z-index: 8; pointer-events: none; }
+    #c1-tabs .c1-tabo { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 16px; padding: 0 30px 0 26px; height: 76px; border-radius: 20px; font: 700 40px/1 "claude-mono", monospace; color: #fff; white-space: nowrap; background: linear-gradient(160deg, rgba(42,42,48,.94), rgba(27,27,31,.94)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), 0 18px 40px -18px rgba(6,8,70,.6); opacity: 0; }
+    #c1-tabs .c1-tabo b { width: 20px; height: 20px; border-radius: 50%; background: #3ddc97; flex: none; }
+    .c1-stat .v { color: #0b7a5e; }
+    .c1-stat .k { color: #5b587f; }
+    .c1-note { padding: 28px 34px; box-shadow: inset 0 2px 0 #fff, inset 0 0 0 1.5px rgba(255, 255, 255, .95), 0 60px 110px -36px rgba(18, 16, 58, .26), 0 18px 44px -10px rgba(18, 16, 58, .10); }
+    .c1-num { display: flex; align-items: baseline; justify-content: center; gap: 24px; padding: 20px 40px 40px; font-family: "Mona Sans", sans-serif; font-weight: 800; color: #fff; white-space: nowrap; line-height: 1.05; text-shadow: 0 10px 44px rgba(6, 8, 70, .5), 0 2px 0 rgba(6, 8, 70, .22); }
+    .c1-num .n { font-size: 252px; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .c1-num .l { font-size: 100px; letter-spacing: -.03em; }
+    .c1-num i { width: 56px; height: 56px; border-radius: 50%; background: #ff7aa8; flex: none; margin-left: 4px; box-shadow: 0 6px 24px rgba(255, 122, 168, .6); }
+    .c1-note .hd { display: flex; align-items: center; gap: 16px; height: 64px; }
+    .c1-note .hd .ic { width: 58px; height: 58px; border-radius: 17px; background: linear-gradient(180deg, #e6f7ef, #bfe8d5); display: flex; align-items: center; justify-content: center; flex: none; }
+    .c1-note .hd .ic img { width: 42px; height: 42px; }
+    .c1-note .hd b { font-size: 29px; font-weight: 720; letter-spacing: -.02em; flex: 1; }
+    .c1-note .hd span { font-size: 24px; color: #5b587f; font-weight: 560; }
+    .c1-note .hd u { display: block; width: 18px; height: 18px; border-radius: 50%; background: #ff7aa8; margin-left: 6px; box-shadow: 0 0 0 4px rgba(255, 122, 168, .25); }
+    .c1-note p { margin: 0; font-size: 34px; line-height: 1.3; font-weight: 560; letter-spacing: -.015em; }
+    .c1-note p:first-of-type { margin-top: 14px; }
+    .c1-note p + p { margin-top: 10px; }
+    .c1-cap { position: absolute; left: 0; width: 1920px; top: 876px; text-align: center; font-weight: 760; letter-spacing: -.035em; line-height: 1.3; color: #fff; white-space: nowrap; z-index: 8; opacity: 0;
+      text-shadow: 0 4px 30px rgba(6, 8, 70, .6), 0 2px 6px rgba(6, 8, 70, .45); }
+    .c1-cap b { display: inline-block; font-weight: inherit; }
+    #c1-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 9; pointer-events: none; }
+  </style>
+  <div id="c1-skill-root" data-composition-id="c1-skill" data-width="1920" data-height="1080" data-motion-blur="on">
+    <div id="c1-bg"></div>
+    <div id="c1-fields"></div>
+    <div id="c1-mist"></div>
+    <canvas id="c1-gl" class="c1-gl" width="1920" height="1080"></canvas>
+    <div id="c1-pins" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c1-win" class="c1-plate"><div id="c1-ui"></div><div id="c1-hl"></div></div>
+    </div>
+    <canvas id="c1-gl2" class="c1-gl" width="1920" height="1080"></canvas>
+    <div id="c1-caps"></div>
+    <div id="c1-flash"></div>
+    <div id="c1-src" style="position:absolute;left:-12000px;top:0"></div>
+  </div>
+  <script>
+(() => {
+  const ID = "c1-skill", START = (window.FILM_START || {})[ID] ?? 38;
+  let built; ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["c1-build"] = new Promise((r) => (built = r));
+  const $ = (s) => document.querySelector(s);
+  const E = (n) => gsap.parseEase(n);
+  const { clamp, mix, spring, track } = KIT;
+  const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+  const TAN14 = Math.tan((14 * Math.PI) / 180), F21 = 540 / (100 * TAN14); // dist = F21 / scale
+  const PX = 0.01, BEV = 0.02;
+  const load = (tag, attrs) => new Promise((ok) => { const e = document.createElement(tag); Object.assign(e, attrs); e.onload = ok; document.head.appendChild(e); });
+  let WH = 524; // window height in css px (OPEN.ROWS rows), set from the mounted window
+  const win = (x, y) => [(x - 442) / 100, (WH / 2 - y) / 100]; // window css px -> world on the window plane
+
+  (async () => {
+    const THREE = window.THREE;
+    await load("link", { rel: "stylesheet", href: "ui/claude/claude.css" });
+    for (const s of ["ui/claude/data/with.js", "ui/claude/data/without.js", "ui/claude/claude.js", "ui/claude/open-shot.js"]) await load("script", { src: s });
+    await Promise.all(["760 60px 'Mona Sans'", "640 40px 'Mona Sans'", "820 100px 'Mona Sans'", "700 30px 'Mona Sans'", "15px claude-mono", "700 15px claude-mono", "500 13px claude-ui", "15px claude-sym", "15px claude-sym2"].map((f) => document.fonts.load(f, "Claude Code Vẫn câu đó ệ ● ⎿ ✻ 0123")));
+    await document.fonts.ready;
+    const OPEN = window.OPEN;
+
+    // ------------------------------------------------------------------ the real window (right/main)
+    const G = UI.claude.mount($("#c1-ui"), { session: "with", rows: OPEN.ROWS });
+    G.type(0);
+    WH = G.height;
+    // reference rows measured on a detached copy of the same window, at the session times this scene holds
+    const REF = (() => {
+      const P = UI.claude.mount(document.createElement("div"), { session: "with", rows: OPEN.ROWS }), r = {};
+      P.seek(14.4); r.call = P.rect("tool:vi_brief");
+      P.seek(15.95); r.called = P.rect("tool:vi_brief");
+      P.seek(16.218); r.ans = P.rect("answer");
+      return r;
+    })();
+    const hlHost = $("#c1-hl");
+    const mkHL = (x, y, w, h) => { const e = document.createElement("i"); e.className = "c1-hl"; Object.assign(e.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); hlHost.appendChild(e); return e; };
+    const hlSkill = mkHL(24, 16, 164, 20), hlCall = mkHL(24, REF.call.y, 228, 20);
+    // the two phrases of the answer that the facts matched: "Từ ngày 01/08" and "chậm nhất 2 tiếng"
+    const hlA1 = mkHL(26, REF.ans.y, 121, 20), hlA2 = mkHL(141, REF.ans.y + 20, 161, 20);
+    // answer streaming: the recorded frame shows both lines at once; two masks reveal it character by character
+    const ANS = [{ y: REF.ans.y, n: 65 }, { y: REF.ans.y + 20, n: 53 }];
+    const masks = ANS.map((a) => { const m = document.createElement("div"); m.className = "c1-mask"; m.style.top = a.y + "px"; m.style.display = "none"; hlHost.appendChild(m); return m; });
+
+    // ------------------------------------------------------------------ the source of plates: the ctrl+o transcript, row for row
+    const srcW = UI.claude.mount($("#c1-src"), { session: "with" });
+    srcW.seek(19.29); srcW.tall(true);
+    const srcRows = [...$("#c1-src").querySelectorAll(".claude-rows > .claude-row")], srcText = srcW.text();
+
+    const camP = {};
+    const canvasA = $("#c1-gl"), canvasB = $("#c1-gl2");
+    // stage objects ---------------------------------------------------------
+    const A = KIT.stage(canvasA, { start: START, end: START + 24, fov: 28, env: { ground: "#c9d0ff", floor: "#15154a" }, exposure: 1.0, render: renderA });
+    const B = KIT.stage(canvasB, { start: START, end: START + 24, fov: 28, env: {}, shadows: false, render: renderB });
+    const scene = A.scene;
+    scene.add(new THREE.HemisphereLight("#ffffff", "#6b74d8", 0.9));
+    const rimC = new THREE.DirectionalLight("#8f9cff", 1.5); rimC.position.set(-8, -3, -6); scene.add(rimC);
+    const rimP = new THREE.DirectionalLight("#ff8fb6", 1.2); rimP.position.set(8, 4, -6); scene.add(rimP);
+    A.renderer.shadowMap.type = THREE.VSMShadowMap;
+    const key = KIT.key({ pos: [-2.5, 3.5, 16], intensity: 1.6, size: 14, soft: 40 }); key.shadow.blurSamples = 25; scene.add(key, key.target);
+    const wall = KIT.shadowPlane(160, 0.34); wall.material.color.set("#050640"); wall.position.set(0, 0, -2.6); scene.add(wall);
+    B.scene.add(new THREE.HemisphereLight("#ffffff", "#8b93c9", 0.5));
+    const kb = KIT.key({ pos: [1.5, 2.6, 10], intensity: 1.6, size: 6, soft: 8 }); B.scene.add(kb, kb.target); kb.castShadow = false;
+
+    const pinsHost = $("#c1-pins");
+    const ITEMS = [];
+    const capMat = () => new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+    function slabGeo(w, h, r, depth) { return KIT.card(w - 2 * BEV, h - 2 * BEV, { r: Math.max(0.005, r - BEV), depth, bevel: BEV, segments: 24 }); }
+    // A pinned face (HTML) + a thick glass slab behind it. w, h css px; u world units per css px.
+    function item(el, w, h, u, { r = 16, depth = 0.12, edge = "#e6ebff", slab = true, cull = true, parent = scene } = {}) {
+      el.style.width = w + "px"; el.style.height = h + "px";
+      if (!el.style.borderRadius) { el.style.borderRadius = r + "px"; el.style.overflow = "hidden"; }
+      if (!el.parentNode) pinsHost.appendChild(el);
+      const obj = new THREE.Group(); parent.add(obj);
+      const it = { el, obj, w, h, u, show: false, op: 1, blur: 1, nearFade: true };
+      if (slab) {
+        const side = new THREE.MeshPhysicalMaterial({ color: edge, roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.9, iridescence: 0.3, iridescenceIOR: 1.3, transparent: true });
+        it.mesh = new THREE.Mesh(slabGeo(w * u, h * u, r * u, depth), [capMat(), side]); it.side = side; obj.add(it.mesh);
+      }
+      A.pin(el, obj, w * u, h * u, { offset: [0, 0, 0.004], cull });
+      ITEMS.push(it); return it;
+    }
+
+    // ------------------------------------------------------------------ main window item
+    const Wn = item($("#c1-win"), 884, WH, PX, { r: 10, depth: 0.34, edge: "#dfe5ff" });
+    Wn.mesh.castShadow = true; Wn.nearFade = false;
+    { // oversampled raster: the window's DOM is laid out at 3x and the pinned element scaled back
+      const ZK = 4, wnEl = $("#c1-win"); // same 4x oversampling as a-shared.js / b2-install
+      G.root.style.zoom = ZK; G.root.style.left = G.root.style.top = "0";
+      hlHost.style.cssText = `position:absolute;left:0;top:0;width:884px;height:${WH}px;zoom:${ZK};pointer-events:none`;
+      wnEl.style.width = 884 * ZK + "px"; wnEl.style.height = WH * ZK + "px"; wnEl.style.borderRadius = 10 * ZK + "px";
+      const pn = A.pins.find((q) => q.el === wnEl); pn.w = 884 * ZK; pn.h = WH * ZK;
+    }
+
+    // ------------------------------------------------------------------ Claude Code name, standing in the world behind the window
+    const nameTex = (() => {
+      const text = "Claude Code", K = 2, fpx = 400, g0 = document.createElement("canvas").getContext("2d");
+      const font = `820 ${fpx * K}px "Mona Sans"`; g0.font = font; g0.letterSpacing = `${-0.04 * fpx * K}px`;
+      const tw = Math.ceil(g0.measureText(text).width), pad = Math.round(fpx * K * 0.3), W = tw + 2 * pad, H = Math.round(fpx * K * 1.5);
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+      g.font = font; g.letterSpacing = `${-0.04 * fpx * K}px`; g.textBaseline = "alphabetic";
+      const base = Math.round(H * 0.74);
+      g.shadowColor = "rgba(6,8,70,.45)"; g.shadowBlur = fpx * K * 0.1; g.shadowOffsetY = fpx * K * 0.04;
+      const gr = g.createLinearGradient(0, base - fpx * K * 0.72, 0, base); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#c9d3ff");
+      g.fillStyle = gr; g.fillText(text, pad, base);
+      const tex = KIT.texture(c, { color: true }); tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+      return { tex, W, H, base, K, fpx };
+    })();
+    const NAME_F = 1.32, nameU = NAME_F / nameTex.fpx / nameTex.K; // world units per canvas px
+    const nameMesh = new THREE.Mesh(new THREE.PlaneGeometry(nameTex.W * nameU, nameTex.H * nameU), new THREE.MeshBasicMaterial({ map: nameTex.tex, transparent: true, toneMapped: false, depthWrite: false }));
+    nameMesh.position.z = -1.2; scene.add(nameMesh);
+    const nameBaseY = 2.98 - (nameTex.H / 2 - nameTex.base) * nameU; // baseline just inside the window's top edge
+
+    // ------------------------------------------------------------------ plates from the transcript
+    const plain = (i) => srcText[i].replace(/\s+$/, "");
+    function monoPlate(a, b, { u = PX, padX = 18, padY = 14, depth = 0.12 } = {}) {
+      let maxc = 0; for (let i = a; i <= b; i++) maxc = Math.max(maxc, plain(i).length);
+      const W = maxc * 9 + 2 * padX, H = (b - a + 1) * 20 + 2 * padY;
+      const el = document.createElement("div"); el.className = "c1-plate c1-dark";
+      const root = document.createElement("div"); root.className = "claude-root"; root.style.cssText = `width:${W}px;height:${H}px`;
+      const term = document.createElement("div"); term.className = "claude-term"; term.style.cssText = `left:${padX}px;top:${padY}px;width:${maxc * 9}px;height:${(b - a + 1) * 20}px`;
+      for (let i = a; i <= b; i++) term.appendChild(srcRows[i].cloneNode(true));
+      root.appendChild(term); el.appendChild(root);
+      const it = item(el, W, H, u, { r: 16, depth, edge: "#cfd8ff" });
+      it.a = a; it.padX = padX; it.padY = padY; it.mk = [];
+      it.phrase = (re) => { // marker over a phrase of the plate's text, {x,y,w,h,cx,cy} in plate css px
+        for (let i = a; i <= b; i++) { const s = plain(i), k = typeof re === "string" ? s.indexOf(re) : s.search(re); if (k >= 0) {
+          const len = typeof re === "string" ? re.length : s.match(re)[0].length;
+          const r = { x: padX + k * 9 - 4, y: padY + (i - a) * 20 + 1, w: len * 9 + 8, h: 18 };
+          const m = document.createElement("i"); m.className = "c1-mk"; Object.assign(m.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" }); el.appendChild(m);
+          r.cx = r.x + r.w / 2; r.cy = r.y + r.h / 2; r.el = m; return r; } }
+        throw new Error("phrase not found " + re);
+      };
+      return it;
+    }
+    // transcript layout of a plate (window plane, scroll 0): text of row i sits at css y = 36 + i*20, x = 10
+    const layoutPos = (it) => { const [x, y] = win(10 + (it.w - 2 * it.padX) / 2, REF.call.y + (it.a - 12) * 20 + (it.h - 2 * it.padY) / 2); return [x, y, -0.03]; };
+    // [name, rows, final pos, yaw, delay]
+    const PL = {
+      head: monoPlate(12, 14), p1: monoPlate(15, 17), p2: monoPlate(18, 18), p3: monoPlate(19, 20), p4: monoPlate(21, 24), p5: monoPlate(25, 29), p6: monoPlate(30, 31), p7: monoPlate(32, 37),
+    };
+    const FINAL = {
+      head: [[1.4, 2.4, -1.4], -10], p1: [[-0.6, 0.4, -2.6], 5], p2: [[1.7, -0.9, -5.0], -9], p3: [[-1.9, 0.3, -6.5], 10], p4: [[0.5, -0.2, -8.0], -6],
+      p5: [[-1.6, -1.0, -9.6], 9], p6: [[2.1, 0.8, -10.8], -10], p7: [[-0.4, 1.0, -12.0], 4],
+    };
+    const ORDER = ["head", "p1", "p2", "p3", "p4", "p5", "p6", "p7"];
+    PL.p2.minBlur = 4; // the length line stays a small, blurred plate in the corridor
+    const MK = { p1: PL.p1.phrase("Bệnh nhân và người chăm sóc"), p3: PL.p3.phrase("Dòng đầu đủ hay để dừng lại đọc"), p4: PL.p4.phrase('Thường gọi người đọc là "anh chị", thống nhất cả bài') };
+
+    // pills: the three facts, big, in film type
+    function pill(text, font, { u = 0.006, padX = 44, padY = 28, maxW = 1100, forceWrap = false } = {}) {
+      const el = document.createElement("div"); el.className = "c1-plate c1-white c1-pill"; el.style.cssText = `font-size:${font}px;padding:${padY}px ${padX}px;white-space:nowrap`;
+      el.textContent = text; pinsHost.appendChild(el);
+      let w = el.offsetWidth; if (forceWrap || w > maxW) { el.style.whiteSpace = "normal"; el.style.width = maxW + "px"; el.style.textWrap = "balance"; w = maxW; }
+      const h = el.offsetHeight; el.style.boxSizing = "border-box";
+      const it = item(el, w, h, u, { r: Math.min(h / 2, 46), depth: 0.2, edge: "#ffffff" }); return it;
+    }
+    const PILL = [pill("Bệnh nhân và người chăm sóc", 60, { maxW: 700, forceWrap: true, u: 0.0054 }), pill("Dòng đầu đủ hay để dừng lại đọc", 60, { maxW: 700, forceWrap: true, u: 0.0054 }), pill('Thường gọi người đọc là "anh chị", thống nhất cả bài', 48, { maxW: 760, forceWrap: true, u: 0.0049 })];
+    // ------------------------------------------------------------------ vi_check chamber
+    const CH = [14, 0.3, -16]; // draft plate centre
+    const draft = (() => {
+      const el = document.createElement("div"); el.className = "c1-plate c1-white c1-draft";
+      const S1 = "Từ ngày 01/08, anh chị có thể tự đổi giờ khám ngay trên ứng dụng.", S2 = "Vui lòng đổi chậm nhất 2 tiếng trước giờ khám đã hẹn.";
+      const words = (s) => s.split(" ").map((w, i, a) => `<span class="w">${w}<i></i></span>${i < a.length - 1 ? " " : ""}`).join("");
+      el.innerHTML = `<p>${words(S1)}</p><p>${words(S2)}</p>`;
+      el.style.width = "1260px"; pinsHost.appendChild(el);
+      const h = el.offsetHeight; el.style.boxSizing = "border-box";
+      const it = item(el, 1260, h, 0.0066, { r: 34, depth: 0.22, edge: "#ffffff" });
+      const ws = [...el.querySelectorAll(".w")], box = el.getBoundingClientRect();
+      it.words = ws.map((w) => { const r = w.getBoundingClientRect(); return { el: w, line: Math.round(r.top / 10), x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height, cx: r.left - box.left + r.width / 2, ul: w.querySelector("i") }; });
+      // fact words: "01/08" in sentence 1, "chậm nhất 2 tiếng" in sentence 2
+      const find = (s) => { const a = it.words.findIndex((x) => x.el.textContent.startsWith(s)); return a; };
+      it.f1 = [find("01/08,")]; const c = find("chậm"); it.f2 = [c, c + 1, c + 2, c + 3];
+      it.f1 = [find("Từ"), find("ngày"), find("01/08,")];
+      return it;
+    })();
+    const rectOf = (ids) => { const ws = ids.map((i) => draft.words[i]); const x0 = Math.min(...ws.map((w) => w.x)), x1 = Math.max(...ws.map((w) => w.x + w.w)), y0 = Math.min(...ws.map((w) => w.y)), y1 = Math.max(...ws.map((w) => w.y + w.h)); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; };
+    for (const f of [draft.f1, draft.f2]) { const r = rectOf(f); const m = document.createElement("i"); m.className = "c1-mk"; Object.assign(m.style, { left: r.x - 8 + "px", top: r.y + 2 + "px", width: r.w + 16 + "px", height: r.h - 2 + "px", borderRadius: "10px" }); draft.el.appendChild(m); f.mk = m; f.r = r; }
+    const chipEl = (text) => { const el = document.createElement("div"); el.className = "c1-plate c1-white c1-chip"; el.innerHTML = `<b></b><span>${text}</span>`; pinsHost.appendChild(el); const w = el.offsetWidth; const it = item(el, w, 64, 0.0058, { r: 32, depth: 0.14, edge: "#ffffff" }); return it; };
+    const CHIP = [chipEl("từ 01/08"), chipEl("chậm nhất 2 tiếng")];
+    const statEl = (k, v, vv) => { const el = document.createElement("div"); el.className = "c1-plate c1-white c1-stat"; el.innerHTML = `<div class="in"><span class="k">"${k}":</span> <span class="v">${v}</span></div>`; el.style.padding = "0 36px"; pinsHost.appendChild(el); const w = el.offsetWidth + 6; el.style.width = w + "px"; el.style.height = "88px"; el.style.boxSizing = "border-box"; const it = item(el, w, 88, 0.0034, { r: 44, depth: 0.16, edge: "#ffffff" }); it.v = el.querySelector(".v"); return it; };
+    const STAT = [statEl("status", '"clean"'), statEl("words", "27"), statEl("sentences", "2")];
+    // the tool's name on the draft card: a mono tab
+    const tabEl = (text, u = 0.0066) => { const el = document.createElement("div"); el.className = "c1-plate c1-dark c1-tab"; el.innerHTML = `<b></b><span>${text}</span>`; pinsHost.appendChild(el); const w = el.offsetWidth; return item(el, w, 84, u, { r: 22, depth: 0.14, edge: "#cfd8ff" }); };
+    const TABC = tabEl("vi_check");
+    const TABB = [0, 1, 2].map(() => tabEl("vi_brief", 0.003));
+    // the real vi_check call, as a plate at the lower left of the chamber (context)
+    const CALL = monoPlate(39, 45, { u: 0.006 });
+
+    // ------------------------------------------------------------------ the old page: the "without" window, cut into 8 folding strips
+    const SEG = 8, SEGH = 118;
+    const pageHost = document.createElement("div");
+    const segs = [];
+    {
+      const probe = UI.claude.mount(document.createElement("div"), { session: "without" }); probe.seek(15.5); probe.tall(true);
+      const PH = probe.height; if (PH !== SEG * SEGH) { /* keep in sync with the recording */ }
+      var PAGE_H = PH;
+    }
+    const SEGHH = PAGE_H / SEG;
+    const pageRoot = new THREE.Group(); scene.add(pageRoot);
+    let hingeParent = pageRoot;
+    for (let k = 0; k < SEG; k++) {
+      const el = document.createElement("div"); el.className = "c1-plate"; el.style.overflow = "hidden";
+      const inner = document.createElement("div"); inner.style.cssText = `position:absolute;left:0;top:${-k * SEGHH}px;width:884px;height:${PAGE_H}px`;
+      el.appendChild(inner);
+      const pw = UI.claude.mount(inner, { session: "without" }); pw.seek(15.5); pw.tall(true);
+      pinsHost.appendChild(el);
+      const hinge = new THREE.Group(); hinge.position.set(0, k === 0 ? (PAGE_H * PX) / 2 : -SEGHH * PX, 0); hingeParent.add(hinge);
+      const it = item(el, 884, SEGHH, PX, { r: 3, depth: 0.1, edge: "#dfe5ff", parent: hinge });
+      it.obj.position.y = -(SEGHH * PX) / 2; it.nearFade = false;
+      segs.push({ hinge, it }); hingeParent = hinge;
+    }
+
+    // ------------------------------------------------------------------ the notification: dark plate (the terminal's two lines) flips to the clinic's glass card
+    const ansW = 680, ansH = 260, NU = 0.01;
+    const ansFront = (() => {
+      const el = document.createElement("div"); el.className = "c1-plate c1-dark"; el.style.width = ansW + "px"; el.style.height = ansH + "px";
+      const root = document.createElement("div"); root.className = "claude-root"; root.style.cssText = `width:${ansW}px;height:${ansH}px`;
+      const term = document.createElement("div"); term.className = "claude-term"; term.style.cssText = `left:${(ansW - 66 * 9) / 2}px;top:${(ansH - 40) / 2}px;width:${66 * 9}px;height:40px`;
+      for (const i of [75, 76]) term.appendChild(srcRows[i].cloneNode(true));
+      root.appendChild(term); el.appendChild(root);
+      return item(el, ansW, ansH, NU, { r: 20, depth: 0.16, edge: "#cfd8ff" });
+    })();
+    const noteEl = document.createElement("div"); noteEl.className = "c1-plate c1-white c1-note";
+    noteEl.innerHTML = `<div class="hd"><div class="ic"><img src="assets/img/emoji/stethoscope.png"></div><b>Phòng khám An Bình</b><span>bây giờ</span><u></u></div><p>Từ ngày 01/08, anh chị có thể tự đổi giờ khám ngay trên ứng dụng.</p><p>Vui lòng đổi chậm nhất 2 tiếng trước giờ khám đã hẹn.</p>`;
+    noteEl.style.width = "760px"; pinsHost.appendChild(noteEl);
+    const noteH = noteEl.offsetHeight; noteEl.style.boxSizing = "border-box";
+    const noteBack = item(noteEl, 760, noteH, NU, { r: 40, depth: 0.16, edge: "#ffffff", slab: false, parent: ansFront.obj });
+    noteBack.obj.rotation.y = Math.PI; noteBack.obj.position.z = -0.01;
+    // keep a single slab: the front's size equals the card's
+    ansFront.mesh.geometry.dispose(); ansFront.mesh.geometry = slabGeo(760 * NU, noteH * NU, 40 * NU, 0.16);
+    ansFront.el.style.width = "760px"; ansFront.el.style.height = noteH + "px";
+    ansFront.el.querySelector(".claude-root").style.cssText = `width:760px;height:${noteH}px`;
+    ansFront.el.querySelector(".claude-term").style.left = (760 - 66 * 9) / 2 + "px"; ansFront.el.querySelector(".claude-term").style.top = (noteH - 40) / 2 + "px";
+    ansFront.el.style.borderRadius = "0"; ansFront.w = 760; ansFront.h = noteH;
+    // the dark face is a tight plate around the two lines; it grows to the card's size as the plate lifts and flips
+    { // the lit phrases travel with the lifted lines
+      const dx = 83 - 28, dy = (noteH - 40) / 2 - REF.ans.y;
+      for (const [x, y, w] of [[26, REF.ans.y, 121], [141, REF.ans.y + 20, 161]]) { const h = document.createElement("i"); h.className = "c1-hl"; Object.assign(h.style, { left: x + dx + "px", top: y + dy + "px", width: w + "px", height: "20px", opacity: "1" }); ansFront.el.appendChild(h); }
+    }
+    const ansBg = document.createElement("div"); ansBg.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(160deg,#2a2a30,#1b1b1f)";
+    ansFront.el.insertBefore(ansBg, ansFront.el.firstChild); ansFront.el.style.background = "none"; ansFront.el.style.boxShadow = "none";
+    { const p = A.pins.find((q) => q.el === ansFront.el); p.W = 760 * NU; p.H = noteH * NU; p.w = 760; p.h = noteH; const q = A.pins.find((q2) => q2.el === noteEl); q.W = 760 * NU; q.H = noteH * NU; }
+
+    // streaks for the closing whip: blank mist slabs in the world to the right
+    const STREAK = [[36, 1.9, 1.2, 5.2, 1.3], [39, -1.6, -0.8, 8.4, 2.6], [43, 0.7, 1.8, 3.6, 1.3], [46, -0.4, -1.4, 6.8, 3.0], [49, 2.6, 0.6, 4.4, 1.2], [52, -1.2, 1.0, 5.4, 1.6]].map(([x, y, z, w, h]) => {
+      const m = new THREE.Mesh(KIT.card(w, h, { r: Math.min(h / 2, 0.42), depth: 0.14, bevel: 0.02 }), new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.1 }));
+      m.position.set(x, y, z); m.visible = false; scene.add(m); return m;
+    });
+
+    // colour fields, far behind (parallax)
+    const FIELDS = [[-15, 6, -30, 14, "rgba(255,122,168,.46)"], [17, 2, -34, 15, "rgba(43,63,242,.7)"], [-4, -9, -28, 11, "rgba(43,63,242,.6)"], [10, 12, -30, 11, "rgba(255,122,168,.38)"], [-14, 20, -32, 13, "rgba(11,122,94,.34)"], [30, -4, -34, 14, "rgba(255,122,168,.4)"], [40, 8, -30, 13, "rgba(43,63,242,.7)"], [-30, -6, -34, 14, "rgba(11,122,94,.3)"]];
+    const fieldEls = (() => { const h = $("#c1-fields"); h.innerHTML = FIELDS.map((f) => `<i style="--c:${f[4]}"></i>`).join(""); return [...h.children]; })();
+
+    // the dot (pink bead), on its own stage above the pins
+    const bead = KIT.dot(0.085, { flat: 1 }); B.scene.add(bead);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 64), new THREE.MeshBasicMaterial({ color: "#ff7aa8", transparent: true, opacity: 0, depthWrite: false })); B.scene.add(ring);
+
+    // ------------------------------------------------------------------ captions
+    const CAPS = [
+      ["Vẫn câu đó, giờ có skill", 1.4, 3.0], ["Skill dạy cách viết, MCP lo tra và kiểm", 4.2, 5.9], ["Hiểu người đọc trước khi viết", 6.5, 11.6],
+      ["Tự kiểm trước khi giao", 12.4, 17.6],       ["221 chữ còn 27. Đủ hai ý.", 20.9, 22.3],
+    ].map(([text, a, b]) => {
+      const el = document.createElement("div"); el.className = "c1-cap";
+      el.innerHTML = text.split(" ").map((w) => `<b>${w}</b>`).join(" "); $("#c1-caps").appendChild(el);
+      if (a === 1.4) el.style.top = "901px";
+      const fs = 92; el.style.fontSize = fs + "px"; const w = el.offsetWidth; el.style.fontSize = Math.min(fs, (fs * 1728) / el.firstElementChild.parentNode.scrollWidth) + "px";
+      let tw = 0; el.style.display = "inline-block"; el.style.left = "0"; tw = el.getBoundingClientRect().width; el.style.display = ""; el.style.fontSize = Math.min(fs, (fs * 1728) / tw) + "px";
+      return { el, words: [...el.children], a, b };
+    });
+    const setCaps = (t) => {
+      for (const c of CAPS) {
+        const co = clamp((t - (c.b - 0.25)) / 0.25), vis = t >= c.a && t <= c.b + 0.01;
+        c.el.style.opacity = vis ? 1 : 0;
+        if (!vis) continue;
+        c.words.forEach((w, i) => { const p = clamp((t - c.a - i * 0.06) / 0.18), q = p * (1 - co); w.style.opacity = q.toFixed(3); w.style.filter = p < 1 || co > 0 ? `blur(${((1 - p) * 10 + co * 8).toFixed(2)}px)` : "none"; w.style.transform = `translateY(${((1 - p) * 14 - co * 10).toFixed(2)}px)`; });
+      }
+    };
+
+    // ------------------------------------------------------------------ time maps (scene seconds; film = +38)
+    const T = { enter: 3.0, skill: 3.5, call: 4.0 };
+    const sMap = track([[3.0, 10.06], [3.5, 11.413, "none"], [4.0, 13.07, "none"], [6.0, 14.4, "none"]]);
+    const aim = (cx, cy, k, sx = 960, sy = 540) => { const p = win(cx, cy); return [p[0] - (sx - 960) / (100 * k), p[1] + (sy - 540) / (100 * k)]; };
+    const K_H = 1.25, lk = Math.log;
+    const heroT = [0, -0.36];
+    const diveA = aim(135, REF.call.y + 12, 6.0, 960, 470);
+    // live camera on the real rows while the terminal types (hero -> Skill -> Calling -> dive): follows the content
+    const kLive = track([[2.6, lk(K_H)], [3.0, lk(K_H), "none"], [3.95, lk(4.5), "power3.inOut"], [5.4, lk(4.3), "sine.inOut"], [6.2, lk(6.0), "power3.inOut"]]);
+    function liveCam(t) {
+      const rs = G.rect("tool:Skill") || { y: 16 }, rc = G.rect("tool:vi_brief") || { y: REF.call.y };
+      const yS = rs.y + 30, yD = rc.y + 12, yB = (yS + yD) / 2 + 0;
+      const a = E("power3.inOut")(clamp((t - 3.0) / 0.95)), b = E("sine.inOut")(clamp((t - 3.95) / 1.45)), c = E("power3.inOut")(clamp((t - 5.4) / 0.8));
+      const kk = Math.exp(kLive(t));
+      const sy = t < 3.95 ? mix(540, 420, a) : t < 5.4 ? mix(420, 510, b) : mix(510, 470, c);
+      const cx = t < 3.95 ? mix(165, 165, a) : t < 5.4 ? mix(165, 190, b) : mix(190, 135, c);
+      const cy = t < 3.95 ? yS : t < 5.4 ? mix(yS, yB, b) : mix(yB, yD, c);
+      const p = aim(cx, cy, kk, 960, sy);
+      if (t < 3.95) { const w = 1 - a; return [mix(p[0], heroT[0], w), mix(p[1], heroT[1], w), 0, 0, 0, lk(kk), 0]; }
+      return [p[0], p[1], 0, 0, 0, lk(kk), 0];
+    }
+    const poseP = (p, kk, dy = 0) => [FINAL[p][0][0], FINAL[p][0][1] + dy, FINAL[p][0][2], 0, 0, lk(kk), 0];
+    const P1c = poseP("p1", 2.25), P2c = poseP("p3", 2.25, 0.6), P4c = poseP("p4", 2.25);
+    P2c[0] -= 0.6; // the p3 line starts at the plate's left edge: keep it, and its marker, inside the frame; plate sits low so the pill clears it
+    const chamberC = [CH[0], CH[1] - 1.072, CH[2], 0, 0, lk(F21 / 10.8), 0];
+    // a point at screen (sx, sy), d units in front of the chamber camera
+    const chScr = (sx, sy, d) => [chamberC[0] + ((sx - 960) * d) / 2166, chamberC[1] - ((sy - 540) * d) / 2166, CH[2] + 10.8 - d];
+    const retA = [...aim(135, REF.called.y + 14, 5.0, 960, 470), 0, 0, 0, lk(5.0), 0];
+    const ansA = [...aim(300, REF.ans.y + 10, 2.8, 960, 370), 0, 0, 0, lk(2.8), 0];
+    const cmpC = [-4.63, -0.053, 0, 0, 0, lk(1.04), 0];
+    const cmpZ = [-0.9, -0.15, 0, -4, 0, lk(1.05), 0];
+    const ansB = [...aim(300, REF.ans.y + 10, 2.5, 960, 370), 0, 0, 0, lk(2.5), 0];
+    const WHIP0 = 23.4, WHIP_A = 25.6, WHIP_D = 0.6;
+    const camT = track([
+      [6.2, [diveA[0], diveA[1], 0, 0, 0, lk(6.0), 0]],
+      [7.0, [...P1c], "power3.out"],
+      [8.2, [...P1c], "none"],
+      [8.75, [...P2c], "power3.inOut"],
+      [9.7, [...P2c], "none"],
+      [10.25, [...P4c], "power3.inOut"],
+      [11.8, [P4c[0], P4c[1], P4c[2], 0, 0, P4c[5] + 0.02, 0], "sine.inOut"],
+      [13.0, [...chamberC], "power3.inOut"],
+      [17.0, [chamberC[0] + 0.15, chamberC[1], chamberC[2], 0, 0, chamberC[5] + 0.03, 0], "sine.inOut"],
+      [17.8, [...retA], "power3.inOut"],
+      [18.3, [...retA], "none"],
+      [18.75, [...ansA], "power2.inOut"],
+      [19.0, [...ansA], "none"],
+      [19.9, [...cmpC], "power3.inOut"],
+      [20.9, [...cmpC], "none"],
+      [21.8, [...ansB], "power3.inOut"],
+    ]);
+    function typingCam(t) {
+      const kk = Math.exp(track([[0, lk(10)], [0.2, lk(10), "none"], [2.6, lk(K_H), "power3.inOut"]])(t));
+      const b = E("power2.inOut")(clamp((t - 0.35) / 1.4));
+      const cr = G.rect("caret"), cw = win(cr.x, cr.y + cr.h / 2); // caret's left edge, as OPEN.shot
+      const ax = cw[0] + (960 - OPEN.CARET_X) / (100 * kk), ay = cw[1];
+      return [mix(ax, heroT[0], b), mix(ay, heroT[1], b), 0, 0, 0, Math.log(kk), 0];
+    }
+    const NOTE_C = [0, 0.25, 1.6];
+    let NOTE_K = 1.65;
+    function cam(t) {
+      if (t < 2.6) return typingCam(t);
+      if (t < 6.2) return liveCam(t);
+      if (t < 22.4) {
+        const c = camT(t), d = t - 20.62; // the old page lands folded: a short weight-kick on the camera
+        if (d > 0 && d < 0.9) c[1] += -0.13 * Math.exp(-d / 0.09) * Math.cos(d * 17);
+        return c;
+      }
+      // notification framing, then the whip
+      const base = [0.0, NOTE_C[1] - 0.05, NOTE_C[2], 0, 0, lk(NOTE_K), 0];
+      const a = camT(21.9); // end of the push on the answer
+      const u = E("power3.inOut")(clamp((t - 22.2) / 0.7));
+      const c = a.map((v, i) => mix(v, base[i], u));
+      if (t < WHIP0) return c;
+      const w = clamp((t - WHIP0) / WHIP_D), kz = E("power2.out")(clamp((t - WHIP0) / 0.38));
+      const k = Math.exp(mix(lk(NOTE_K), lk(0.7), kz));
+      return [base[0] + WHIP_A * w * w * w, base[1], base[2] - (NOTE_C[2] - 0) * 0, 0, 0, Math.log(k), 0];
+    }
+
+    // ------------------------------------------------------------------ plates: bursts, hops, fades
+    const plateU = (t, i) => { // 0 = flush on the transcript, 1 = floating in the space
+      const kk = ORDER.indexOf(i), tin = 6.28 + 0.045 * kk, tout = 17.0 + 0.04 * (ORDER.length - 1 - kk);
+      return spring(t - tin, { zeta: 0.84, freq: 1.5 }) * (1 - spring(t - tout, { zeta: 1, freq: 1.7 }));
+    };
+    const DIS = { head: 6.9, p1: 8.45, p2: 9.95, p3: 9.95, p4: 12.3, p5: 12.5, p6: 12.6, p7: 12.7 };
+    const POP = [7.0, 8.5, 10.0], PEND = [8.5, 10.0, 11.8], PILL_DY = [0.42, 0.42, 0.5];
+    const PILLP = [["p1", 1], ["p3", 1], ["p4", 1]];
+    const ZP = [-2.6, -6.5, -8.0];
+    const camAtT = (t) => cam(t);
+    function placePlates(t) {
+      for (const n of ORDER) {
+        const it = PL[n], u = plateU(t, n), L = layoutPos(it), [fp, yaw] = FINAL[n];
+        it.obj.position.set(mix(L[0], fp[0], u), mix(L[1], fp[1], u), mix(L[2], fp[2], u));
+        it.obj.rotation.set(0, (yaw * Math.PI / 180) * u, 0);
+        const dd = sstep(DIS[n], DIS[n] + 0.5, t) * (1 - sstep(16.9, 17.3, t));
+        it.obj.position.y += 3.6 * dd * dd; it.obj.position.z += 1.5 * dd; it.obj.rotation.x = -0.25 * dd;
+        const ddf = clamp(dd * 2.2);
+        it.obj.scale.setScalar(1);
+        it.show = t > 6.15 && t < 18.2; it.op = sstep(6.18, 6.3, t) * (1 - sstep(17.7, 18.0, t)) * (1 - ddf);
+      }
+      CALL.show = false;
+    }
+    // markers on the plates' phrases, lit when the dot lands
+    const LAND = { p1: 7.0, p3: 8.5, p4: 10.0 };
+    function placeMarks(t) {
+      for (const k in MK) { const u = sstep(LAND[k] + 0.0, LAND[k] + 0.16, t) * (1 - sstep(PEND[PILLP.findIndex((x) => x[0] === k)] + 0.9, PEND[PILLP.findIndex((x) => x[0] === k)] + 1.4, t)); MK[k].el.style.opacity = (k === "p1" || k === "p3" || k === "p4") ? Math.min(1, u * 1.2).toFixed(3) : 0; MK[k].el.style.transform = `scale(${(0.8 + 0.2 * u).toFixed(3)})`; }
+    }
+    const phraseWorld = (it, r, out) => { it.obj.updateMatrixWorld(true); return out.set((r.cx - it.w / 2) * it.u, (it.h / 2 - r.cy) * it.u, 0.1).applyMatrix4(it.obj.matrixWorld); };
+    const tmpV = new THREE.Vector3(), tmpW = new THREE.Vector3();
+    function placePills(t) {
+      PILL.forEach((p, i) => {
+        const tp = POP[i], te = PEND[i] - [0.5, 0.3, 0.02][i]; // pills 1-2 leave before the camera hop reaches them
+        const c = i === 0 ? P1c : i === 1 ? P2c : P4c; // camera pose of that fact
+        const fin = [c[0], c[1] + PILL_DY[i], ZP[i] + 4.4];
+        const sp = spring(t - tp, { zeta: 0.62, freq: 2.2 }), out = sstep(te, te + 0.22, t);
+        const pl = PL[PILLP[i][0]];
+        pl.obj.updateMatrixWorld(true);
+        phraseWorld(pl, MK[PILLP[i][0]], tmpV);
+        p.obj.position.set(mix(tmpV.x, fin[0], Math.min(1, sp * 1.0)), mix(tmpV.y, fin[1], Math.min(1, sp)) + 0.7 * out, mix(tmpV.z, fin[2], Math.min(1, sp)) - 1.2 * out);
+        p.obj.scale.setScalar(mix(0.2, 1, sp) * (1 - 0.12 * out));
+        p.obj.rotation.set(0, (1 - sp) * 0.5, 0);
+        p.show = t >= tp && t < te + 0.24; p.op = clamp((t - tp) / 0.08) * (1 - out); p.nearFade = false; p.sharp = true;
+        { // the tool's name rides on the pill's top-left corner
+          const tb = TABB[i], s = p.obj.scale.x, pu = p.u * s, tu = tb.u * s;
+          tb.show = p.show; tb.op = clamp((t - tp - 0.1) / 0.12) * (1 - out); tb.nearFade = false; tb.sharp = true;
+          tb.obj.position.set(p.obj.position.x - (p.w * pu) / 2 + (tb.w * tu) / 2 + 40 * pu, p.obj.position.y + (p.h * pu) / 2 + (42 - 16) * tu, p.obj.position.z + 0.05);
+          tb.obj.scale.setScalar(s); tb.obj.rotation.copy(p.obj.rotation); }
+      });
+    }
+    // ------------------------------------------------------------------ vi_check chamber timeline
+    const CK = { in: 12.55, s1: 12.95, s2: 14.25, st: 15.6 };
+    // dot reading order: word index and time it passes over the word's centre
+    const wordTimes = (() => {
+      const out = []; const W = draft.words, n1 = W.filter((w) => w.y < W[0].y + 400).length;
+      // sentence boundaries by word text ending with "."
+      let s = 0; const sentEnd = []; W.forEach((w, i) => { if (/[.]$/.test(w.el.textContent)) sentEnd.push(i); });
+      const seg = [[0, sentEnd[0], 12.95, 14.2], [sentEnd[0] + 1, sentEnd[1], 14.3, 15.55]];
+      for (const [a, b, ta, tb] of seg) { const total = W.slice(a, b + 1).reduce((q, w) => q + w.w, 0); let acc = 0; for (let i = a; i <= b; i++) { out[i] = ta + ((acc + W[i].w / 2) / total) * (tb - ta); acc += W[i].w; } }
+      return out;
+    })();
+    // chips and stats sit on one grid: each row centred, 64 px gaps
+    const rowX = (items, gap) => { const w = items.map((it) => it.w * it.u * (2166 / 6.5)); let x = 960 - (w.reduce((a, b) => a + b, 0) + gap * (items.length - 1)) / 2; return w.map((wi) => { const c = x + wi / 2; x += wi + gap; return c; }); };
+    const CHIPX = rowX(CHIP, 64), STATX = rowX(STAT, 64);
+    function placeChamber(t) {
+      const sp = spring(t - 12.3, { zeta: 0.85, freq: 1.4 }), on = t > 11.9 && t < 18.0;
+      { const s = mix(0.8, 1, sp), u = draft.u; TABC.show = on; TABC.sharp = true; TABC.nearFade = false; TABC.op = sstep(12.45, 12.75, t) * (1 - sstep(17.6, 17.9, t));
+        TABC.obj.position.set(CH[0] - (draft.w * u) / 2 * s + (TABC.w * u) / 2 * s + 40 * u * s, CH[1] + (draft.h * u) / 2 * s + (84 / 2 - 16) * u * s, CH[2] - 3 * (1 - sp) + 0.05); TABC.obj.scale.setScalar(s); TABC.obj.rotation.set(0, 0, 0); }
+      draft.show = on; draft.sharp = true; draft.op = sstep(12.0, 12.35, t) * (1 - sstep(17.6, 17.9, t));
+      draft.obj.position.set(CH[0], CH[1], CH[2] - 3 * (1 - sp)); draft.obj.scale.setScalar(mix(0.8, 1, sp)); draft.obj.rotation.set(0, 0, 0);
+      for (const w of draft.words) { const u = sstep(wordTimes[draft.words.indexOf(w)] - 0.05, wordTimes[draft.words.indexOf(w)] + 0.12, t); w.ul.style.opacity = (u * 0.95).toFixed(3); w.ul.style.transform = `scaleX(${u.toFixed(3)})`; }
+      const fz = [[draft.f1, CHIP[0], 13.55], [draft.f2, CHIP[1], 14.95]];
+      fz.forEach(([f, chip, tc], i) => {
+        const u = sstep(tc, tc + 0.18, t); f.mk.style.opacity = u.toFixed(3); f.mk.style.transform = `scale(${(0.85 + 0.15 * u).toFixed(3)})`;
+        const s = spring(t - tc - 0.1, { zeta: 0.7, freq: 2 });
+        // chips hang below the plate, in front of it, under the words they confirm
+        const base = chScr(CHIPX[i], 620, 6.5);
+        chip.obj.position.set(base[0], base[1] - 0.5 * (1 - s), base[2]); chip.obj.scale.setScalar(mix(0.6, 1, s));
+        chip.show = on && t >= tc + 0.1 && t < 17.8; chip.op = clamp((t - tc - 0.1) / 0.1) * (1 - sstep(17.4, 17.8, t)); chip.nearFade = false; chip.sharp = true;
+      });
+      const st = [15.7, 16.15, 16.6];
+      STAT.forEach((s, i) => {
+        const sp2 = spring(t - st[i], { zeta: 0.72, freq: 2 });
+        const sb = chScr(STATX[i], 762, 6.5);
+        s.obj.position.set(sb[0], sb[1] - 0.4 * (1 - sp2), sb[2]); s.obj.scale.setScalar(mix(0.6, 1, sp2));
+        s.show = on && t >= st[i] && t < 17.8; s.op = clamp((t - st[i]) / 0.1) * (1 - sstep(17.4, 17.8, t)); s.nearFade = false; s.sharp = true;
+      });
+      // counting: real numbers 27 and 2 counted up
+      const nW = Math.round(27 * E("power2.out")(clamp((t - 16.15) / 0.9))), nS = Math.round(2 * clamp((t - 16.6) / 0.5) + 0.0001);
+      STAT[1].v.textContent = String(nW); STAT[2].v.textContent = String(Math.min(2, Math.ceil(clamp((t - 16.6) / 0.4) * 2)));
+    }
+    // ------------------------------------------------------------------ compare, fold, notification
+    const PAGE_X = -9.26;
+    const foldAng = (t) => 64 * (Math.PI / 180) * spring(t - 20.6, { zeta: 0.5, freq: 3.2 });
+    // the big numerals of the comparison
+    const numEl = (final, label, accent) => {
+      const el = document.createElement("div"); el.className = "c1-plate c1-num"; el.innerHTML = `<span class="n">${final}</span><span class="l">${label}</span>${accent ? "<i></i>" : ""}`; pinsHost.appendChild(el);
+      const w = el.offsetWidth, h = el.offsetHeight, it = item(el, w, h, 0.01, { slab: false }); it.n = el.querySelector(".n"); it.nearFade = false; it.sharp = true; it.el.style.borderRadius = "0"; it.el.style.overflow = "visible"; return it;
+    };
+    const NUM_OLD = numEl("221", "chữ", false), NUM_NEW = numEl("27", "chữ", true);
+    function placeNums(t) {
+      const cn = E("power2.out")(clamp((t - 19.0) / 0.9)), sp = spring(t - 19.0, { zeta: 0.7, freq: 2 });
+      NUM_OLD.n.textContent = String(Math.round(221 * cn)); NUM_NEW.n.textContent = String(Math.round(27 * cn));
+      const y = 3.5;
+      NUM_OLD.show = t > 18.95 && t < 21.0; NUM_OLD.op = clamp((t - 19.0) / 0.12) * (1 - sstep(20.62, 20.9, t));
+      NUM_OLD.obj.position.set(pageRoot.position.x, y - 1.6 * sstep(20.62, 20.9, t), 0.4); NUM_OLD.obj.scale.set(mix(0.8, 1, sp), mix(0.8, 1, sp) * (1 - 0.8 * sstep(20.62, 20.9, t)), 1);
+      NUM_NEW.show = t > 18.95 && t < 21.45; NUM_NEW.op = clamp((t - 19.0) / 0.12) * (1 - sstep(21.0, 21.35, t));
+      NUM_NEW.obj.position.set(0, y + 0.8 * sstep(21.0, 21.35, t), 0.4); NUM_NEW.obj.scale.setScalar(mix(0.8, 1, sp));
+    }
+    function placePage(t) {
+      const sl = spring(t - 18.95, { zeta: 0.9, freq: 1.25 }), on = t > 18.9 && t < 21.7;
+      pageRoot.position.set(mix(PAGE_X - 13, PAGE_X, sl) - 16 * E("power3.in")(clamp((t - 20.95) / 0.5)), 2.62 - (PAGE_H * PX) / 2, 0); // top edge level with the window's
+      pageRoot.rotation.y = mix(0.45, 0, sl);
+      const f = foldAng(t);
+      segs.forEach((s, k) => { s.hinge.rotation.x = k === 0 ? 0 : (k === 1 ? f : (k % 2 ? 2 * f : -2 * f)); s.it.show = on; s.it.op = (1 - sstep(21.5, 21.6, t)); });
+      // pageRoot top is the page's top edge; centre it vertically on the window
+    }
+    function placeNote(t) {
+      const t0 = 22.4, rise = spring(t - t0, { zeta: 0.8, freq: 1.7 }), flip = spring(t - (t0 + 0.12), { zeta: 0.74, freq: 1.5 });
+      const [ax, ay] = win(10 + 66 * 9 / 2 + 18, REF.ans.y + 20); // centre of the window's two answer lines
+      ansFront.obj.position.set(mix(ax, NOTE_C[0], rise), mix(ay, NOTE_C[1], rise), mix(0.012, 1.2, rise));
+      ansFront.obj.rotation.set(0, Math.PI * flip, 0);
+      ansFront.obj.scale.setScalar(1);
+      ansFront.show = t >= t0 - 0.02 && t < 24.1; noteBack.show = ansFront.show; ansFront.op = 1; ansFront.nearFade = false; noteBack.nearFade = false;
+      ansFront.el.querySelector(".claude-root").style.opacity = 1; ansFront.el.querySelector(".claude-root").style.background = "transparent";
+      // the dark plate's own background arrives with the lift (it starts as bare text lying on the window)
+      const g = sstep(t0 + 0.06, t0 + 0.5, t), bw = mix(640, 760, g), bh = mix(84, noteH, g);
+      ansBg.style.width = bw.toFixed(1) + "px"; ansBg.style.height = bh.toFixed(1) + "px"; ansBg.style.borderRadius = mix(16, 40, g).toFixed(1) + "px"; ansBg.style.opacity = sstep(t0, t0 + 0.1, t).toFixed(3);
+      ansFront.mesh.scale.set(bw / 760, bh / noteH, 1); ansFront.mesh.visible = t > t0 + 0.02;
+    }
+
+    // ------------------------------------------------------------------ the dot's route
+    const dotStops = []; // {t, pos(out), z hover}
+    // the dot rides beside the text, never on it: after the closing bracket, after the ellipsis, left of the bullet
+    const wSkill = () => { const [x, y] = win(204, (G.rect("tool:Skill") || { y: 16 }).y + 10); return tmpW.set(x, y, 0.1 * 1); };
+    const wCall = () => { const [x, y] = win(270, (G.rect("tool:vi_brief") || REF.call).y + 10); return tmpW.set(x, y, 0.1); };
+    const vec = (x, y, z) => new THREE.Vector3(x, y, z);
+    const lineY0 = Math.min(...draft.words.map((w) => w.y));
+    // first line: the dot rides above the words; later lines: just under them
+    const draftWord = (i, out) => { const w = draft.words[i]; return phraseWorld(draft, { cx: w.cx, cy: w.y < lineY0 + 4 ? w.y - 24 : w.y + w.h + 26 }, out).clone(); };
+    const belowPill = (i) => { const c = [P1c, P2c, P4c][i], p = PILL[i]; return vec(c[0], c[1] + PILL_DY[i] - (p.h * p.u) / 2 - 0.075, ZP[i] + 4.45); };
+    const besideStat = (i) => phraseWorld(STAT[i], { cx: STAT[i].w + 24, cy: 44 }, tmpV).clone();
+    function dotPos(t, out) {
+      // legs: [time, () => Vector3 target, ease]
+      const L = [];
+      L.push([3.3, () => vec(3.8, 3.2, 2.4)]);
+      L.push([3.75, () => wSkill().clone()]);
+      L.push([4.25, () => wCall().clone()]);
+      L.push([5.85, () => wCall().clone()]);
+      L.push([7.0, () => belowPill(0)]);
+      L.push([8.0, () => belowPill(0)]); // the dot waits under each pill's bottom edge until that pill leaves
+      L.push([8.5, () => belowPill(1)]);
+      L.push([9.7, () => belowPill(1)]);
+      L.push([10.0, () => belowPill(2)]);
+      L.push([11.7, () => belowPill(2)]);
+      L.push([12.9, () => draftWord(0, tmpV)]);
+      draft.words.forEach((w, i) => { if (wordTimes[i] != null) L.push([wordTimes[i], () => draftWord(i, tmpV)]); });
+      L.push([15.75, () => besideStat(0)]);
+      L.push([16.2, () => besideStat(1)]);
+      L.push([16.65, () => besideStat(2)]);
+      L.push([17.3, () => besideStat(2)]);
+      L.push([18.3, () => vec(...win(1, REF.ans.y + 10), 0.1)]);
+      L.push([22.6, () => vec(...win(1, REF.ans.y + 10), 0.1)]);
+      let i = 0; while (i < L.length - 1 && t >= L[i + 1][0]) i++;
+      if (t < L[0][0]) return null;
+      const a = L[i], b = L[Math.min(i + 1, L.length - 1)];
+      if (i === L.length - 1) return a[1]().clone();
+      const pa = a[1](), pb = b[1](), u = clamp((t - a[0]) / (b[0] - a[0]));
+      const k = E(b[0] - a[0] > 0.6 ? "power3.inOut" : "power2.inOut")(u);
+      const p = pa.clone().lerp(pb, k); p.z += 0.5 * Math.sin(Math.PI * u) * Math.min(1, (b[0] - a[0]) / 0.5);
+      return p;
+    }
+
+    // ------------------------------------------------------------------ per frame
+    const lnMix = (a, b, k) => Math.exp(mix(Math.log(a), Math.log(b), k));
+    function updateWindow(t) {
+      // UI state
+      if (t < 2.6 + 0.4) { const k = clamp((t - 0.2) / 2.4); G.type(t < 0.2 ? 0 : k); }
+      else if (t < 18.4) G.seek(t < 6.4 ? sMap(Math.min(t, 6.0)) : 15.95);
+      else G.seek(16.218);
+      // masks / highlights
+      const st = 18.4, dur = 0.7, pr = clamp((t - st) / dur);
+      const nAll = 118, n = Math.round(nAll * E("power1.inOut")(pr)), n1 = Math.min(65, n), n2 = Math.max(0, n - 65 - 0);
+      const showM = t >= 18.4 && t < 22.4 + 0.02;
+      [n1, Math.min(53, n2)].forEach((c, i) => { const m = masks[i]; m.style.display = showM || t >= 22.4 ? (pr >= 1 || t >= 22.4 ? "none" : "block") : (t > 18.0 ? "block" : "none"); m.style.left = 28 + c * 9 + "px"; m.style.width = Math.max(0, 884 - 28 - c * 9 - 10) + "px"; });
+      if (t >= 22.38) masks.forEach((m) => { m.style.display = "block"; m.style.left = "28px"; m.style.width = "846px"; }); // the two lines have lifted off the window
+      { const u1 = sstep(21.2, 21.4, t), u2 = sstep(21.6, 21.8, t), gone = t >= 22.38 ? 0 : 1;
+        hlA1.style.opacity = (u1 * gone).toFixed(3); hlA1.style.transform = `scaleX(${(0.3 + 0.7 * u1).toFixed(3)})`;
+        hlA2.style.opacity = (u2 * gone).toFixed(3); hlA2.style.transform = `scaleX(${(0.3 + 0.7 * u2).toFixed(3)})`; }
+      hlSkill.style.top = ((G.rect("tool:Skill") || { y: 16 }).y) + "px"; hlCall.style.top = ((G.rect("tool:vi_brief") || REF.call).y) + "px";
+      const hs = sstep(3.62, 3.82, t) * (1 - sstep(4.1, 4.25, t) * 0.0), hc = sstep(4.15, 4.35, t) * (1 - sstep(6.1, 6.25, t));
+      hlSkill.style.opacity = (hs * (1 - sstep(4.0, 4.3, t) * 0.55)).toFixed(3); hlSkill.style.transform = `scaleX(${(0.3 + 0.7 * hs).toFixed(3)})`;
+      hlCall.style.opacity = hc.toFixed(3); hlCall.style.transform = `scaleX(${(0.3 + 0.7 * hc).toFixed(3)})`;
+      const on = t < 6.4 || t > 17.5;
+      Wn.show = on && t < 22.85; Wn.op = t < 6.4 ? 1 - sstep(6.2, 6.4, t) : sstep(17.65, 17.95, t) * (1 - sstep(22.42, 22.72, t));
+      Wn.obj.position.set(0, 0, 0);
+      if (Wn.side) { Wn.mesh.visible = Wn.op > 0.02; Wn.side.opacity = Wn.op; }
+      const nm = sstep(0.4, 1.3, t) * (1 - sstep(5.0, 5.6, t));
+      nameMesh.visible = nm > 0.01 && t < 21; nameMesh.material.opacity = Math.min(1, nm);
+      const wk = spring(t - 0.5, { zeta: 0.8, freq: 1.3 }), wk2 = spring(t - 18.1, { zeta: 0.8, freq: 1.3 });
+      nameMesh.position.y = nameBaseY - 3.6 * (1 - (t < 10 ? wk : wk2));
+      nameMesh.position.x = 0;
+    }
+    function renderA(t, S) {
+      updateWindow(t);
+      const c = cam(t);
+      const kk = Math.exp(c[5]), dist = F21 / kk;
+      S.look({ target: [c[0], c[1], c[2]], yaw: c[3], pitch: c[4], roll: c[6], dist });
+      key.position.set(c[0] - 2.5, c[1] + 3.5, 16 + c[2]); key.target.position.set(c[0], c[1], 0);
+      S.scene.environmentRotation.y = 0.5 + t * 0.1;
+      wall.visible = t < 6.5 || t > 17.8; wall.material.opacity = 0.34;
+      placePlates(t); placeMarks(t); placePills(t); placeChamber(t); placePage(t); placeNums(t); placeNote(t);
+      for (let i = 0; i < STREAK.length; i++) STREAK[i].visible = t > 22.6;
+      // mist world for the whip
+      $("#c1-mist").style.opacity = sstep(23.35, 23.85, t).toFixed(3);
+      // fields
+      const tmp = new THREE.Vector3(), FOC = 540 / TAN14;
+      FIELDS.forEach((f, i) => {
+        const el = fieldEls[i]; tmp.set(f[0], f[1], f[2]).applyMatrix4(S.camera.matrixWorldInverse);
+        if (tmp.z > -1) { el.style.visibility = "hidden"; return; }
+        const d = -tmp.z, rad = (f[3] * FOC) / d, x = 960 + (tmp.x * FOC) / d, y = 540 - (tmp.y * FOC) / d;
+        el.style.visibility = x + rad < 0 || x - rad > 1920 || y + rad < 0 || y - rad > 1080 ? "hidden" : "inherit";
+        el.style.opacity = sstep(0.3, 1.4, t).toFixed(3);
+        el.style.transform = `translate(${(x - rad).toFixed(1)}px, ${(y - rad).toFixed(1)}px) scale(${((2 * rad) / 100).toFixed(4)})`;
+      });
+      // depth pass: z-order, depth of field, near fade, visibility
+      S.scene.updateMatrixWorld(true);
+      const cp = S.camera.position, fwd = S.camera.getWorldDirection(new THREE.Vector3());
+      const p = new THREE.Vector3();
+      for (const it of ITEMS) {
+        if (!it.show) { it.el.style.display = "none"; if (it.mesh) it.mesh.visible = false; continue; }
+        it.obj.getWorldPosition(p);
+        const d = p.distanceTo(cp), dz = p.clone().sub(cp).dot(fwd);
+        let op = it.op * (it.nearFade ? sstep(0.6, 2.4, dz) : 1);
+        if (dz < 0.3) op = 0;
+        it.el.style.display = op < 0.01 ? "none" : "";
+        if (it.mesh) { it.mesh.visible = op > 0.02; if (it.side) it.side.opacity = op; }
+        it.el.style.opacity = op >= 0.999 ? "1" : op.toFixed(3);
+        it.el.style.zIndex = String(1000 - Math.round(d * 20));
+        const b = it.sharp ? 0 : Math.min(12, Math.max(it.minBlur || 0, Math.abs(dz - dist) * 0.5 * (10.8 / dist) - 0.5));
+        it.el.style.filter = b > 0.3 ? `blur(${b.toFixed(2)}px)` : "none";
+      }
+      { // keep the caption zone (y 880-1000) clear of transcript plates while the pills are up
+        const s = sstep(6.9, 7.4, t) * (1 - sstep(11.5, 11.9, t)), m = `linear-gradient(to bottom,#000 0,#000 74%,rgba(0,0,0,${(1 - s).toFixed(3)}) 80%)`;
+        for (const pe of [$("#c1-pins"), canvasA]) { pe.style.webkitMaskImage = s > 0.001 ? m : "none"; pe.style.maskImage = s > 0.001 ? m : "none"; } }
+      setCaps(t);
+      $("#c1-flash").style.opacity = "0";
+    }
+    function renderB(t, S) {
+      const c = cam(t);
+      S.look({ target: [c[0], c[1], c[2]], yaw: c[3], pitch: c[4], roll: c[6], dist: F21 / Math.exp(c[5]) });
+      const p = t >= 3.3 && t < 23.0 ? dotPos(t, tmpV) : null;
+      bead.visible = !!p; ring.visible = false;
+      if (p) {
+        // presses at each landing
+        const press = [3.75, 4.25, 7.0, 8.5, 10.0, 18.3].reduce((m, te) => Math.max(m, Math.exp(-Math.pow((t - te) / 0.08, 2))), 0);
+        // the dot keeps one size on screen: 34 px across, whatever the camera does
+        const dz = Math.max(1, c[2] + F21 / Math.exp(c[5]) - p.z), pxToWorld = dz / 2166, sc = (17 * pxToWorld) / 0.085;
+        bead.position.copy(p); bead.scale.setScalar(sc * clamp((t - 3.3) / 0.15) * (1 + 0.25 * press) * (1 - sstep(22.4, 22.6, t)));
+        ring.visible = press > 0.02; ring.material.opacity = 0.7 * press; ring.position.copy(p); ring.position.z -= 0.05; ring.scale.setScalar((0.14 + 0.2 * (1 - press)) * sc / 1);
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    A.ready(); B.ready();
+    await window.__hf.buildReady["kit" + START + A.renderer.domElement.id];
+    await window.__hf.buildReady["kit" + START + B.renderer.domElement.id];
+    (window.__timelines = window.__timelines || {})[ID] = tl;
+    window.__c1 = { G, A, B, cam, PL, PILL, draft, CHIP, STAT, segs, ansFront, noteBack, wordTimes, dotPos };
+    built();
+  })();
+})();
+  </script>
+</template>

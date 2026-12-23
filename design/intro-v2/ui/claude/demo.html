@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>UI.claude demo</title>
+<link rel="stylesheet" href="claude.css">
+<style>
+  body{margin:0;background:#0b0a1f;color:#b9bdf0;font:13px/1.4 ui-monospace,Menlo,monospace}
+  h2{font:600 14px ui-monospace,monospace;margin:34px 24px 6px;color:#eef0fb}
+  .row{display:flex;flex-wrap:wrap;gap:28px;margin:0 24px}
+  .cell .cap{margin:0 0 6px 2px;font-size:12px;color:#8a90c8}
+  #live{margin:18px 24px}
+  #live label{margin-right:16px}
+  #live input[type=range]{width:520px;vertical-align:middle}
+</style>
+
+<div id="live">
+  <b>live</b>
+  <label>session <select id="ls"><option>without</option><option>with</option><option>idle</option><option>install</option></select></label>
+  <label>t <input id="lt" type="range" min="0" max="40" step="0.05" value="12"> <span id="ltv"></span></label>
+  <label>type <input id="lk" type="range" min="0" max="1" step="0.01" value="0.5"> <button id="lkb">use</button></label>
+  <label><input id="lc" type="checkbox" checked> caret</label>
+  <label><input id="lall" type="checkbox"> tall</label>
+  <label>rows <input id="lr" type="number" value="34" style="width:48px"></label>
+  <div id="livehost" style="margin-top:10px"></div>
+</div>
+
+<div id="sheet"></div>
+
+<script src="data/idle.js"></script><script src="data/without.js"></script><script src="data/with.js"></script><script src="data/install.js"></script>
+<script src="claude.js"></script>
+<script>
+function sheet(title, items) {
+  var h = document.createElement('h2'); h.textContent = title; document.getElementById('sheet').appendChild(h);
+  var row = document.createElement('div'); row.className = 'row'; document.getElementById('sheet').appendChild(row);
+  items.forEach(function (it) {
+    var c = document.createElement('div'); c.className = 'cell';
+    c.innerHTML = '<div class="cap"></div>'; row.appendChild(c); var host = document.createElement('div'); c.appendChild(host);
+    var w = UI.claude.mount(host, { session: it.s, rows: it.rows });
+    if (it.caret === false) w.caret(false);
+    if (it.tall) w.tall(true);
+    if (it.scroll != null) w.scroll(it.scroll);
+    var m = w.marks, t = typeof it.t === 'string' ? m[it.t] : it.t;
+    if (it.type != null) w.type(it.type, it.turn || 1); else w.seek(t || 0);
+    c.querySelector('.cap').textContent = it.s + ' ' + (it.type != null ? 'type(' + it.type + (it.turn ? ',' + it.turn : '') + ')' : 'seek(' + (typeof it.t === 'string' ? it.t + '=' : '') + (+t).toFixed(2) + ')') +
+      (it.rows ? ' rows=' + it.rows : '') + (it.tall ? ' tall' : '') + (it.scroll != null ? ' scroll=' + it.scroll : '') + (it.caret === false ? ' caret(false)' : '');
+    c.style.width = w.width + 'px';
+    (window.W = window.W || []).push(w);
+  });
+}
+sheet('idle: header animation, steady, caret off', [
+  { s: 'idle', t: 0.2 }, { s: 'idle', t: 'ready' }, { s: 'idle', t: 5, caret: false }]);
+sheet('typing, driven by w.type(k): turn 1 (without / with)', [
+  { s: 'without', type: 0 }, { s: 'without', type: 0.3 }, { s: 'without', type: 0.62 },
+  { s: 'without', type: 1 }, { s: 'with', type: 0.85 }]);
+sheet('without: streaming, end of each turn, turn 2 typing', [
+  { s: 'without', t: 'first_token:1' }, { s: 'without', t: 13.5 }, { s: 'without', t: 'answer_end:1' },
+  { s: 'without', type: 0.5, turn: 2 }, { s: 'without', t: 'answer_end:2' }, { s: 'without', t: 'answer_end:3' }]);
+sheet('with: spinner, Skill, vi_brief, vi_check, answer, ctrl+o transcript', [
+  { s: 'with', t: 'spinner:1' }, { s: 'with', t: 'tool:Skill' }, { s: 'with', t: 'tool:vi_brief' },
+  { s: 'with', t: 'tool:vi_check' }, { s: 'with', t: 'answer_end:1' }, { s: 'with', t: 'expand' }]);
+sheet('with: ctrl+o transcript as one tall virtual screen; scroll(r) and rows', [
+  { s: 'with', t: 'expand', tall: true }, { s: 'with', t: 'expand', scroll: 3 }, { s: 'with', t: 'expand', scroll: 20.5, rows: 24 }]);
+sheet('install: npx skills add zt-hky/vietnamese-drill (real run)', [
+  { s: 'install', type: 0.6 }, { s: 'install', t: 'banner' }, { s: 'install', t: 17.8 }, { s: 'install', t: 'summary' },
+  { s: 'install', t: 'success' }, { s: 'install', t: 31 }]);
+
+// live controls
+var host = document.getElementById('livehost'), lw = null;
+function live() {
+  host.innerHTML = '';
+  lw = UI.claude.mount(host, { session: document.getElementById('ls').value, rows: +document.getElementById('lr').value });
+  document.getElementById('lt').max = lw.duration;
+  lw.caret(document.getElementById('lc').checked); lw.tall(document.getElementById('lall').checked);
+  lw.seek(+document.getElementById('lt').value);
+  document.getElementById('ltv').textContent = (+document.getElementById('lt').value).toFixed(2) + ' / ' + lw.duration.toFixed(2);
+}
+['ls', 'lt', 'lc', 'lall', 'lr'].forEach(function (id) { document.getElementById(id).addEventListener('input', live); });
+document.getElementById('lkb').onclick = function () { live(); lw.type(+document.getElementById('lk').value, 1); };
+document.getElementById('lk').addEventListener('input', function () { if (lw) lw.type(+this.value, 1); });
+live();
+</script>

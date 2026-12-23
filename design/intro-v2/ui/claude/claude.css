@@ -1,0 +1,42 @@
+/* UI.claude: recorded Claude Code terminal session inside a macOS-style window. Fonts: see fonts/ (all OFL). */
+@font-face{font-family:"claude-mono";font-weight:400;font-style:normal;src:url("fonts/JetBrainsMono-Regular.subset.woff2") format("woff2")}
+@font-face{font-family:"claude-mono";font-weight:700;font-style:normal;src:url("fonts/JetBrainsMono-Bold.subset.woff2") format("woff2")}
+@font-face{font-family:"claude-mono";font-weight:400;font-style:italic;src:url("fonts/JetBrainsMono-Italic.subset.woff2") format("woff2")}
+@font-face{font-family:"claude-mono";font-weight:700;font-style:italic;src:url("fonts/JetBrainsMono-BoldItalic.subset.woff2") format("woff2")}
+@font-face{font-family:"claude-sym";src:url("fonts/NotoSansSymbols2.subset.woff2") format("woff2")}
+@font-face{font-family:"claude-sym2";src:url("fonts/MapleMono-23bf.subset.woff2") format("woff2")}
+@font-face{font-family:"claude-ui";font-weight:500;src:url("fonts/Inter-500.subset.woff2") format("woff2")}
+
+.claude-root{position:relative;display:block;overflow:visible;
+  --claude-bg:#1e1e1e;--claude-fg:#ececec;--claude-bar:#2f2f31;--claude-bar-line:#161617;
+  font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.claude-win{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:var(--claude-bg);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+.claude-bar{position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(#3b3b3d,#2d2d2f);
+  border-bottom:1px solid var(--claude-bar-line);box-sizing:border-box}
+.claude-bar::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.14)}
+.claude-lights{position:absolute;left:13px;top:8px;height:12px;display:flex;gap:8px}
+.claude-lights i{display:block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+.claude-lights i:nth-child(1){background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.claude-lights i:nth-child(2){background:#febc2e;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.claude-lights i:nth-child(3){background:#28c840;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.claude-title{position:absolute;left:70px;right:70px;top:0;height:27px;line-height:27px;text-align:center;white-space:pre;
+  overflow:hidden;text-overflow:ellipsis;font:500 13px/27px "claude-ui","claude-sym",-apple-system,"SF Pro Text","Inter",system-ui,sans-serif;
+  color:rgba(255,255,255,.86)}
+.claude-term{position:absolute;left:0;right:0;top:28px;bottom:0;color:var(--claude-fg);
+  font:400 15px/20px "claude-mono","claude-sym","claude-sym2",ui-monospace,Menlo,monospace;font-variant-ligatures:none;font-kerning:none;
+  font-feature-settings:"liga" 0,"calt" 0}
+.claude-view{position:absolute;left:10px;top:8px;overflow:hidden}
+.claude-rows{position:absolute;left:0;top:0}
+.claude-foot{position:absolute;left:10px}
+.claude-row{height:20px;white-space:pre;overflow:visible;position:relative}
+.claude-row .k{display:inline-block;height:20px;line-height:20px;vertical-align:top;white-space:pre}
+.claude-row .b{font-weight:700}
+.claude-row .i{font-style:italic}
+.claude-row .l{text-decoration:underline}
+.claude-row .s{text-decoration:line-through}
+.claude-row .l.s{text-decoration:underline line-through}
+.claude-row .u{width:9px;text-align:center;overflow:visible}
+/* procedurally drawn cells (box drawing, block elements): the character stays in the DOM, ink is transparent */
+.claude-row .g{font-style:normal;display:inline-block;height:20px;vertical-align:top;color:transparent;white-space:pre;overflow:hidden;
+  background-repeat:no-repeat;line-height:20px}

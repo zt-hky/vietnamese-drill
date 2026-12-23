@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #a1-ask-root { position: absolute; inset: 0; overflow: hidden; background: #0b0a1f; }
+  </style>
+  <div id="a1-ask-root" data-composition-id="a1-ask" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap></div>
+  <script>
+    let built;
+    ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["a1-ask-build"] = new Promise((r) => (built = r));
+    (async () => {
+      const ID = "a1-ask", START = (window.FILM_START || {})[ID] ?? 0;
+      await (window.__AW_LOAD = window.__AW_LOAD || new Promise((ok) => { const s = document.createElement("script"); s.src = "compositions/a-shared.js"; s.onload = ok; document.head.appendChild(s); }));
+      await window.AWORLD.build(document.getElementById(ID + "-root"), ID, START, START + (6 - 0));
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 6 - 0 });
+      (window.__timelines = window.__timelines || {})[ID] = tl;
+      built();
+    })();
+  </script>
+</template>

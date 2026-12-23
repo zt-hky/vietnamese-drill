@@ -1,0 +1,114 @@
+{
+ "music": [
+  {
+   "title": "Wandering Station (house-05)",
+   "author": "Kainotomic (Kaino.dev Library)",
+   "licence": "CC0 1.0 Universal",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "url": "https://kaino.dev/library/music?page=18",
+   "download": "https://kaino.dev/api/library/music/house-05/download?format=wav",
+   "attribution_required": false,
+   "suggested_credit": "Music: \"Wandering Station\" and \"Quiet Monsoon\" by Kainotomic (kaino.dev), CC0",
+   "role": "main groove 26-112 s, intro texture",
+   "modifications": "measured 122.00 BPM (listed 120, D major; measured A major / F# minor), time-stretched to 120.000 BPM with Rubber Band, split into drums/bass/other/vocals with Demucs htdemucs, re-arranged (cycle-aligned blocks, band-split drums, filters, gating), layered with original synthesised parts"
+  },
+  {
+   "title": "Quiet Monsoon (house-01)",
+   "author": "Kainotomic (Kaino.dev Library)",
+   "licence": "CC0 1.0 Universal",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "url": "https://kaino.dev/library/music?page=17",
+   "download": "https://kaino.dev/api/library/music/house-01/download?format=wav",
+   "attribution_required": false,
+   "suggested_credit": "Music: \"Quiet Monsoon\" by Kainotomic (kaino.dev), CC0",
+   "role": "6-24 s tension and crowding (kick, hats, claps, bass, filtered chords), 92-100 s width layer",
+   "modifications": "measured 120.00 BPM (listed 120, D major; measured A major), split into stems with Demucs htdemucs, kick/hat/clap band split, gated and filtered, no time-stretch"
+  }
+ ],
+ "music_original": {
+  "author": "this project",
+  "licence": "CC0 1.0 (original work)",
+  "what": "quiet pulse + drone bed (0-6 s and 112-116 s), marimba/pluck/bell/pad/sub/crash/riser/snare synthesis, drop and chord hits, accents, reverb and master, all by tools/build_music.py"
+ },
+ "tools": [
+  {
+   "name": "Demucs (htdemucs)",
+   "author": "Meta AI Research",
+   "licence": "MIT",
+   "url": "https://github.com/facebookresearch/demucs",
+   "use": "stem separation of the CC0 sources, not shipped"
+  },
+  {
+   "name": "Rubber Band Library (ffmpeg rubberband filter)",
+   "author": "Particular Programs Ltd",
+   "licence": "GPL-2.0-or-later",
+   "url": "https://breakfastquay.com/rubberband/",
+   "use": "time-stretch 122 -> 120 BPM, not shipped"
+  }
+ ],
+ "sfx": [
+  {
+   "files": [
+    "ui_pop",
+    "ui_tick",
+    "whoosh_short",
+    "whoosh_long",
+    "whoosh_reverse",
+    "riser_2s"
+   ],
+   "source": "Pixabay sound effects via the HyperFrames media-use skill bundle (pop, click-soft, whoosh-short, whoosh-cinematic, riser)",
+   "licence": "Pixabay Content Licence",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "attribution_required": false
+  },
+  {
+   "files": [
+    "stamp",
+    "impact_deep",
+    "paper_slide",
+    "paper_page_turn",
+    "bowl_wood",
+    "notify_1",
+    "notify_2",
+    "notify_3",
+    "shutter",
+    "glass_ting"
+   ],
+   "source": "synthesised by the v1 tools/make_sfx.py (design/intro/tools)",
+   "licence": "CC0 1.0 (original work)",
+   "attribution_required": false
+  },
+  {
+   "files": [
+    "key_1",
+    "key_2",
+    "key_3",
+    "key_4",
+    "key_5",
+    "key_6",
+    "key_7",
+    "key_8",
+    "key_enter",
+    "key_space",
+    "caret_tick",
+    "ui_scroll",
+    "ui_ratchet",
+    "glass_whoosh_s",
+    "glass_whoosh_m",
+    "glass_whoosh_l",
+    "dot_drop",
+    "dot_drop_b",
+    "dot_drop_c",
+    "dot_drop_d",
+    "dot_drop_e",
+    "clutter_swell",
+    "power_down",
+    "paper_soft",
+    "notify_soft"
+   ],
+   "source": "synthesised by tools/make_sfx.py",
+   "licence": "CC0 1.0 (original work)",
+   "attribution_required": false
+  }
+ ]
+}

@@ -1,0 +1,773 @@
+<template>
+  <style>
+    #d1-many-root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+    #d1-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #d1-white { position: absolute; inset: 0; background: #ffffff; }
+    #d1-cnts { position: absolute; inset: 0; visibility: hidden; transform-origin: 960px 540px; }
+    #d1-scrim { position: absolute; left: 90px; top: 60px; width: 1740px; height: 960px; background: radial-gradient(50% 50% at 50% 50%, rgba(8, 10, 70, .72) 0%, rgba(8, 10, 70, .5) 52%, rgba(8, 10, 80, 0) 100%); }
+    .d1-row { position: absolute; left: 0; width: 1920px; height: 270px; transform-origin: 960px 135px; color: #fff; }
+    .d1-row b { position: absolute; right: 1130px; top: 0; font-size: 290px; line-height: 270px; font-weight: 800; letter-spacing: -.045em; font-variant-numeric: tabular-nums; text-shadow: 0 10px 50px rgba(6, 8, 70, .5); }
+    .d1-row span { position: absolute; left: 820px; top: 0; font-size: 84px; line-height: 270px; padding-top: 58px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; text-shadow: 0 6px 30px rgba(6, 8, 70, .55); }
+  </style>
+  <div id="d1-many-root" data-composition-id="d1-many" data-width="1920" data-height="1080">
+    <canvas id="d1-gl" width="1920" height="1080"></canvas>
+    <div id="d1-cnts" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="d1-scrim"></div>
+      <div class="d1-row" id="d1-c0" style="top: 120px"><b>70</b><span>loại văn bản</span></div>
+      <div class="d1-row" id="d1-c1" style="top: 405px"><b>21</b><span>ngành</span></div>
+      <div class="d1-row" id="d1-c2" style="top: 690px"><b>31</b><span>nhóm người đọc</span></div>
+    </div>
+    <div id="d1-white"></div>
+  </div>
+  <script>
+(() => {
+  // d1-many, film 92-100 s. One WebGL renderer: a cobalt desk with a menu, a letter and a glass notice, then a flight through a tunnel of text cards that spirals into the pink bead.
+  let built; ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["d1-many-build"] = new Promise((r) => (built = r));
+  (async () => {
+    const ID = "d1-many", START = (window.FILM_START || {})[ID] ?? 92, DUR = 8;
+    const $ = (s) => document.querySelector(s);
+    const THREE = window.THREE, { track, clamp, mix, rng } = KIT, E = (n) => gsap.parseEase(n);
+    const RAD = Math.PI / 180;
+    let LOGN = 0; const LOG = (m) => console.log("d1 #" + ++LOGN, m);
+    const CARDS = [["f", "Email giao dịch", "Đơn hàng #A1024 đã được xác nhận và sẽ giao trước 18/12."], ["f", "Email marketing", "Giảm 20% gói Pro đến hết 31/12, áp dụng cho khách đăng ký năm đầu."], ["f", "Email chào mừng và hướng dẫn bắt đầu", "Chào Lan, tài khoản của bạn đã sẵn sàng."], ["f", "Email xin lỗi và báo sự cố", "Từ 09:10 đến 10:25 ngày 14/12, bạn không thể thanh toán trên…"], ["f", "Email chào hàng", "Chào chị Hà, em thấy cửa hàng chị vừa mở thêm chi nhánh ở Đà Nẵng."], ["f", "Email nội bộ", "Từ thứ Hai 16/12, team Hỗ trợ trực theo ca mới."], ["f", "Bản tin định kỳ", "Tuần này có một thay đổi nhỏ nhưng ảnh hưởng đến cách bạn tính…"], ["f", "Trang đích", "Quản lý kho cho cửa hàng nhỏ: biết hàng nào sắp hết ngay trên…"], ["f", "Khối hero của trang đích", "Hóa đơn điện tử xong trong 30 giây."], ["f", "Khối tính năng", "Nhắc đơn tự động: khách quên thanh toán, hệ thống nhắn lại sau…"], ["f", "Mục câu hỏi thường gặp", "Tôi có thể hủy bất cứ lúc nào không?"], ["f", "Khối kêu gọi hành động cuối trang", "Sẵn sàng thử? Tạo tài khoản miễn phí, không cần thẻ."], ["f", "Mô tả sản phẩm", "Áo thun cotton 100%, dày vừa, hợp đi làm hằng ngày."], ["f", "Bài giới thiệu", "Nhà mình trồng cà phê ở Cầu Đất từ năm 1998."], ["f", "Bài blog", "Tháng trước, ba khách hàng cùng hỏi một câu: vì sao đơn hoàn…"], ["f", "Bài viết chuẩn SEO", "Phí chuyển khoản liên ngân hàng là bao nhiêu?"], ["f", "Thông cáo báo chí", "Hà Nội, ngày 12/12/2025 - Công ty ABC công bố mở thêm hai trung…"], ["f", "Câu chuyện khách hàng", "Sau ba tháng, cửa hàng giảm đơn giao nhầm từ 6% xuống 1,5%."], ["f", "Thực đơn", "Phở bò tái: nước dùng ninh xương 12 tiếng, thịt bò thái mỏng…"], ["f", "Quảng cáo tìm kiếm", "Phần mềm kế toán SME | Dùng thử 14 ngày, không cần thẻ"], ["f", "Quảng cáo mạng xã hội", "Ship hỏa tốc trong 2 giờ cho đơn nội thành."], ["f", "Bài đăng Facebook", "Tuần này shop đổi giờ giao hàng: nhận đơn trước 15h, giao trong…"], ["f", "Caption TikTok", "Cách gấp áo không nhăn trong 10 giây #meovat"], ["f", "Caption Instagram", "Cà phê muối mới ra mắt hôm nay, có ở cả ba chi nhánh."], ["f", "Bài đăng Threads", "Có ai ở đây từng chuyển hệ thống kho giữa chừng mùa sale chưa?"], ["f", "Bài đăng trên X", "Bản 2.3 đã sửa lỗi mất đồng bộ khi mở app sau nhiều ngày."], ["f", "Tin nhắn Zalo OA", "Chào chị Lan, đơn 2418 đã giao thành công lúc 14:20."], ["f", "Tin nhắn ZNS", "Đơn hàng A1024 của bạn đã được giao thành công lúc…"], ["f", "Tiêu đề và mô tả video YouTube", "Hướng dẫn lập báo cáo thuế theo quý trong 10 phút."], ["f", "Kịch bản video ngắn", "Mỗi tháng bạn mất 300 nghìn vì một thói quen này."], ["f", "Kịch bản livestream", "Chào cả nhà, ai mới vào thì xem nhanh: hôm nay mình giới thiệu…"], ["f", "Lời bình video", "Mỗi sáng, lúc sáu giờ, kho đã mở cửa."], ["f", "Hướng dẫn sử dụng", "Để thêm nhân viên: vào Cài đặt > Nhân sự, chọn Thêm nhân viên."], ["f", "Bài hướng dẫn cách làm", "Cách đặt lại mật khẩu khi không còn truy cập email cũ."], ["f", "Câu hỏi thường gặp trong trung tâm trợ giúp", "Hoàn tiền mất bao lâu? Thông thường 3 đến 5 ngày làm việc sau…"], ["f", "Ghi chú phát hành", "Đã sửa: ứng dụng không mở được hóa đơn có hơn 100 dòng."], ["f", "Ghi chú cập nhật trên cửa hàng ứng dụng", "Mới: quét mã vạch để thêm sản phẩm."], ["f", "README dự án", "vi-drill kiểm tra chuỗi giao diện tiếng Việt: dấu thanh, giọng…"], ["f", "Tài liệu tham chiếu API", "Tạo đơn hàng mới. Trả về mã đơn và trạng thái ban đầu."], ["f", "Bài hướng dẫn thực hành", "Cuối bài này bạn có một API đặt hàng chạy được trên máy, kèm…"], ["f", "RFC hoặc đặc tả kỹ thuật", "Đề xuất chuyển hàng đợi tin nhắn sang cơ chế giao ít nhất một…"], ["f", "Sổ tay xử lý sự cố", "Khi cảnh báo `queue_lag` vượt 5 phút: kiểm tra số consumer đang…"], ["f", "Báo cáo sau sự cố", "Từ 09:10 đến 10:25 (UTC+7) thanh toán thất bại với khoảng một…"], ["f", "Quy trình vận hành chuẩn", "Bước 3. Kế toán đối chiếu hóa đơn với phiếu nhập kho trong vòng…"], ["f", "Bản đề xuất", "Đề xuất triển khai hệ thống đặt lịch cho 12 chi nhánh trong 10…"], ["f", "Báo giá", "Báo giá số BG-012 có hiệu lực đến hết 31/12/2025."], ["f", "Kế hoạch kinh doanh", "Chúng tôi bán phần mềm quản lý kho cho cửa hàng bán lẻ từ 1 đến…"], ["f", "Biên bản họp", "Quyết định: chuyển kho Bình Dương sang hệ thống mới trước 31/12."], ["f", "Bài thuyết trình", "Mất 18% đơn vì giao chậm: chúng ta cần rút thời gian xử lý…"], ["f", "Báo cáo tuần", "Tuần 50: hoàn thành 8/10 đầu việc."], ["f", "Báo cáo nghiên cứu", "Khảo sát 1.200 chủ cửa hàng nhỏ tháng 10/2025 cho thấy tồn kho…"], ["f", "Tóm tắt điều hành", "Đề nghị phê duyệt ngân sách 450 triệu đồng để nâng cấp kho…"], ["f", "Hợp đồng", "Điều 1. Bên A đồng ý bán và Bên B đồng ý mua hàng hóa theo Phụ…"], ["f", "Chính sách bảo mật", "Chúng tôi thu thập họ tên, số điện thoại và địa chỉ giao hàng…"], ["f", "Điều khoản dịch vụ", "1.1. Bằng việc tạo tài khoản, bạn xác nhận đã đọc và đồng ý với…"], ["f", "Thông báo gửi khách hàng", "Từ 01/01/2026, phí chuyển khoản ngoài hệ thống là 5.500 đồng…"], ["f", "Công văn", "Kính gửi: Sở Tài chính. Thực hiện Kế hoạch số 15/KH-UBND ngày…"], ["f", "Thông báo", "THÔNG BÁO. Về việc tạm ngừng cấp điện để bảo trì lưới điện khu…"], ["f", "Quyết định", "Điều 1. Phê duyệt Kế hoạch tổ chức Hội nghị khách hàng năm 2026…"], ["f", "Tờ trình", "Kính gửi: Ủy ban nhân dân thành phố."], ["f", "Báo cáo", "I. KẾT QUẢ THỰC HIỆN NHIỆM VỤ NĂM 2025."], ["f", "Biên bản", "Thời gian bắt đầu: 08 giờ 30 phút, ngày 12/12/2025."], ["f", "Kế hoạch", "I. MỤC ĐÍCH, YÊU CẦU. 1. Mục đích: ..."], ["f", "Giấy mời", "Sở Công Thương trân trọng kính mời: Ông Nguyễn Văn An, Giám đốc…"], ["f", "Đơn xin nghỉ phép", "Kính gửi: Giám đốc Công ty ABC."], ["f", "Đơn đề nghị", "Tôi làm đơn này đề nghị Phòng Nhân sự cấp bản sao hợp đồng lao…"], ["f", "Mô tả công việc", "Bạn sẽ chịu trách nhiệm kế hoạch giao hàng cho hai kho ở TP.HCM…"], ["f", "Sơ yếu lý lịch nghề nghiệp", "Giảm 30% thời gian đối soát công nợ bằng cách tự động hóa báo…"], ["f", "Thư xin việc", "Kính gửi anh Nam, tôi ứng tuyển vị trí điều phối kho."], ["f", "Đánh giá hiệu suất nhân viên", "Trong quý 3, chị Hà hoàn thành 9/10 mục tiêu và rút thời gian…"], ["a", "Gen Z", "Đặt xong trong 30 giây. Thử luôn nhé!"], ["a", "Thiếu niên và Gen Alpha", "Chỉ bạn bè được xem ảnh này."], ["a", "Sinh viên đại học", "Ưu đãi sinh viên giảm 30% trong 12 tháng."], ["a", "Nhân viên văn phòng", "Lịch họp đã đồng bộ. Bạn sẽ nhận nhắc trước 15 phút."], ["a", "Bố mẹ trẻ", "Món này phù hợp cho bé từ 12 tháng."], ["a", "Người cao tuổi", "Cô/chú bấm nút Gọi màu xanh để gặp nhân viên."], ["a", "Công nhân nhà máy", "Lương tháng 12 sẽ chuyển ngày 5/1."], ["a", "Nông dân", "Giá lúa tại Cần Thơ hôm nay: 8.200 ₫/kg (cập nhật 07:00)."], ["a", "Tài xế và người giao hàng", "Đơn mới cách 1,2 km. Thu hộ 250.000 ₫."], ["a", "Tiểu thương và chủ cửa hàng nhỏ", "Hôm nay anh/chị bán được 38 đơn, lời khoảng 1.240.000 ₫ sau khi…"], ["a", "Chủ doanh nghiệp vừa và nhỏ", "Anh/chị theo dõi dòng tiền từng ngày, xuất hóa đơn trong 1 phút."], ["a", "Lãnh đạo doanh nghiệp", "Doanh thu quý III đạt 42 tỷ đồng, tăng 8% so với quý II."], ["a", "Bộ phận mua hàng", "Báo giá có hiệu lực đến 15/1, chưa gồm VAT."], ["a", "Lập trình viên", "Hàm `parse()` trả về `null` khi chuỗi rỗng."], ["a", "Nhà thiết kế và quản lý sản phẩm", "Thử nghiệm A/B trên 2.000 người dùng cho thấy luồng mới ít bỏ…"], ["a", "Kế toán viên", "Bút toán 211/112 đã ghi nhận ngày 20/12."], ["a", "Chuyên viên nhân sự", "Có 3 ứng viên đã xác nhận lịch phỏng vấn ngày 26/12."], ["a", "Bác sĩ và điều dưỡng", "Cảnh báo dị ứng: bệnh nhân dị ứng penicillin."], ["a", "Bệnh nhân và người chăm sóc", "Kết quả xét nghiệm đã có. Anh/chị xem kết quả cùng bác sĩ tại…"], ["a", "Giáo viên", "Thầy/cô có thể chấm bài trắc nghiệm tự động."], ["a", "Phụ huynh học sinh", "Lớp 5A có buổi họp phụ huynh lúc 18:00 thứ Sáu, 27/12 tại phòng…"], ["a", "Người tìm việc", "Bạn đã ứng tuyển vị trí Kế toán."], ["a", "Nhà đầu tư", "Giá trị quỹ có thể biến động; ông/bà có thể mất một phần hoặc…"], ["a", "Cán bộ, công chức", "Văn bản đã gửi phê duyệt. Sau khi ký số, hệ thống tự động lưu trữ."], ["a", "Người dân khi làm thủ tục", "Ông/bà mang theo căn cước và một ảnh 4×6."], ["a", "Người Việt ở nước ngoài", "Giờ hỗ trợ: 9:00–17:00 giờ Việt Nam (GMT+7)."], ["a", "Người nước ngoài học tiếng Việt", "Từ mới: “cảm ơn” (thank you)."], ["a", "Người ít quen công nghệ", "Bấm nút Tiếp theo màu xanh ở dưới cùng."], ["a", "Người dùng trình đọc màn hình", "Tải hóa đơn tháng 12 (PDF, 120 KB)."], ["a", "Khách hàng cao cấp", "Chuyên viên Lan sẽ liên hệ quý khách trong ngày để sắp xếp lịch…"], ["a", "Game thủ", "Mùa 5 bắt đầu. Leo hạng để nhận skin giới hạn trước 31/1."], ["i", "Tài chính và công nghệ tài chính", "Vay tối đa 50 triệu đồng, kỳ hạn 12 tháng, lãi suất 1,5%/tháng…"], ["i", "Thương mại điện tử", "Đơn #2381 đã giao cho đơn vị vận chuyển, dự kiến đến ngày 24/12."], ["i", "Y tế và chăm sóc sức khỏe", "Thuốc này dùng theo chỉ định của bác sĩ."], ["i", "Giáo dục và đào tạo", "Khóa học gồm 12 buổi, mỗi buổi 90 phút."], ["i", "Logistics và vận chuyển", "Vận đơn VD123 đang ở kho Tân Bình."], ["i", "Nhân sự và tuyển dụng", "Cảm ơn bạn đã ứng tuyển. Lần này chúng tôi chưa chọn hồ sơ của…"], ["i", "Kế toán và thuế", "Số dư cuối kỳ 31/12: 128.400.000 ₫."], ["i", "Bảo hiểm", "Quyền lợi nằm viện tối đa 1 triệu đồng/ngày, tối đa 60 ngày."], ["i", "Pháp lý và hợp đồng", "Bên B thanh toán cho Bên A trong 15 ngày kể từ ngày nhận hóa…"], ["i", "Bất động sản", "Căn hộ 68 m², 2 phòng ngủ, giá 3,2 tỷ đồng chưa gồm phí bảo trì."], ["i", "Du lịch và lưu trú", "Tour Hà Giang 3 ngày 2 đêm, giá 3.900.000 ₫."], ["i", "Ẩm thực và thực phẩm", "Phở bò tái nạm, nước dùng hầm 8 tiếng."], ["i", "Viễn thông", "Gói 5G 120.000 ₫/30 ngày, 4 GB mỗi ngày."], ["i", "Phần mềm dịch vụ", "Kết nối với kế toán, xuất báo cáo theo tháng."], ["i", "Lập trình và phát triển phần mềm", "Tạo nhánh mới từ `main`, commit thay đổi rồi mở pull request."], ["i", "Trò chơi điện tử", "Bản cập nhật 2.4 thêm bản đồ mới."], ["i", "Giao thông và vận tải hành khách", "Tuyến số 1 chậm khoảng 10 phút."], ["i", "Hệ thống quản lý doanh nghiệp", "Phiếu nhập kho PN-0045 chưa thể ghi sổ: thiếu số lượng ở dòng 3."], ["i", "Truyền thông và nội dung", "Ban tổ chức cho biết lễ hội kéo dài đến ngày 28/12, theo thông…"], ["i", "Cơ quan nhà nước và hành chính công", "Để đăng ký tạm trú, ông/bà nộp tờ khai và giấy tờ chứng minh…"], ["i", "Bảo mật và an ninh mạng", "Có đăng nhập lạ vào tài khoản của bạn lúc 21:05."]];
+
+    // ---------------------------------------------------------------- fonts and pictures
+    await Promise.all([
+      ["400", "normal"], ["460", "normal"], ["560", "normal"], ["600", "normal"], ["650", "normal"], ["700", "normal"], ["780", "normal"], ["800", "normal"], ["860", "normal"], ["900", "normal"],
+    ].map(([w]) => document.fonts.load(`${w} 60px "Mona Sans"`, "Phở Cô Mơ Đà Lạt ệ")));
+    await Promise.all([document.fonts.load('400 57px "Tinos"', "Đà Lạt ngày"), document.fonts.load('700 57px "Tinos"', "CỘNG HÒA")]);
+    const loadImgs = (map) => Promise.all(Object.entries(map).map(([k, src]) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res([k, i]); i.onerror = () => rej(new Error("missing " + src)); i.src = src; }))).then(Object.fromEntries);
+    const EM = (n) => `assets/img/emoji/${n}.png`;
+    const PICS = {
+      pho: "assets/img/pho-bo-1.webp", cup: "assets/img/coffee-top-2.webp", gcuon: "assets/img/goi-cuon.webp", steth: EM("stethoscope"), lotus: EM("lotus"),
+      croissant: EM("croissant"), baguette: EM("baguette-bread"), star: EM("glowing-star"), warning: EM("warning"), pack: EM("package"), palette: EM("artist-palette"), crayon: EM("crayon"), tools: EM("hammer-and-wrench"), talk: EM("speech-balloon"),
+      banhmi: "assets/img/banh-mi.webp",
+      ph0: "assets/img/classroom.jpg", ph1: "assets/img/coffee-pour.jpg", ph2: "assets/img/longcoc-fog.jpg", ph3: "assets/img/eatery-night.jpg", ph4: "assets/img/rider-box.jpg", ph5: "assets/img/vaccination.jpg", ph6: "assets/img/sewing.jpg", ph7: "assets/img/halong.jpg",
+      ph8: "assets/img/hoian-red.jpg", ph9: "assets/img/child-running.jpg", ph10: "assets/img/feast-overhead.jpg", ph11: "assets/img/dog-corgi.jpg", ph12: "assets/img/pet-shop.jpg", ph13: "assets/img/homestay-veranda.jpg", ph14: "assets/img/coffee-harvest-hand.jpg",
+      i0: EM("bell"), i1: EM("calendar"), i2: EM("books"), i3: EM("ticket"), i4: EM("graduation-cap"), i5: EM("wrapped-gift"), i6: EM("steaming-bowl"), i7: EM("hot-beverage"), i8: EM("house-with-garden"), i9: EM("stethoscope"),
+      i10: EM("motor-scooter"), i11: EM("airplane"), i12: EM("megaphone"), i13: EM("envelope"), i14: EM("key"), i15: EM("rocket"), i16: EM("gear"), i17: EM("lotus"), i18: EM("memo"), i19: EM("scroll"),
+      bakery: "assets/img/banh-mi-photo.jpg", paper: "assets/img/paper-white.jpg",
+    };
+    const pics = await loadImgs(PICS); LOG("pics");
+
+    // ---------------------------------------------------------------- canvas helpers
+    const setF = (g, w, px, st = "normal", fam = "Mona Sans") => { g.font = `${w} ${px}px "${fam}"`; g.fontStretch = st; };
+    // Paper: soft cloudiness, curling fibres, grain. Everything from a seeded generator, so each frame is the same.
+    function paperCanvas(W, H, seed) {
+      const R = rng(seed), c = document.createElement("canvas"); c.width = W; c.height = H;
+      const g = c.getContext("2d");
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+      const cl = document.createElement("canvas"); cl.width = 128; cl.height = Math.round((128 * H) / W);
+      const gc = cl.getContext("2d");
+      for (let i = 0; i < 900; i++) { gc.fillStyle = R() < 0.5 ? `rgba(232,228,216,${0.03 + R() * 0.035})` : `rgba(255,255,255,${0.05 + R() * 0.08})`; gc.beginPath(); gc.arc(R() * 128, R() * cl.height, 1.2 + R() * 5.5, 0, 7); gc.fill(); }
+      g.imageSmoothingQuality = "high"; g.drawImage(cl, 0, 0, W, H);
+      const n = Math.round((W * H) / 380);
+      for (let i = 0; i < n; i++) {
+        const x = R() * W, y = R() * H, a = R() * Math.PI * 2, L = 6 + R() * 34, b = (R() - 0.5) * 0.9;
+        g.strokeStyle = R() < 0.62 ? `rgba(150,138,112,${0.04 + R() * 0.08})` : `rgba(255,255,255,${0.25 + R() * 0.3})`;
+        g.lineWidth = 0.6 + R() * 1.2;
+        g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + b) * L * 0.5, y + Math.sin(a + b) * L * 0.5, x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
+      }
+      const im = g.getImageData(0, 0, W, H), d = im.data;
+      for (let i = 0; i < d.length; i += 4) { const k = (R() - 0.5) * 6; d[i] += k; d[i + 1] += k; d[i + 2] += k; }
+      g.putImageData(im, 0, 0);
+      return c;
+    }
+    const cloneCanvas = (c) => { const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d").drawImage(c, 0, 0); return o; };
+    const wrapLines = (g, text, maxW) => { const out = []; let cur = ""; for (const w of text.split(" ")) { const t = cur ? cur + " " + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; };
+    const tex = (c, o = {}) => { const t = new THREE.CanvasTexture(c); t.colorSpace = o.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; };
+
+    // ---------------------------------------------------------------- the menu (640 px per world unit, a card 3.8 x 3.05, just larger than the letter under it)
+    const MW = 3.8, MH = 3.05, MPPU = 640;
+    const BR = 0.95, BOWL_PX = [2100, 640];
+    const menuPaper = paperCanvas(MW * MPPU, MH * MPPU, 11), menuBumpC = cloneCanvas(menuPaper);
+    {
+      const g = menuPaper.getContext("2d"), W = menuPaper.width, H = menuPaper.height, INK = "#12103a", RED = "#d6263c";
+      // the sun-coloured plate the bowl sits on, printed full bleed off the top right corner
+      const cx = 1990, cy = 600, rr = 640;
+      const gr = g.createRadialGradient(cx - 140, cy - 160, 60, cx, cy, rr); gr.addColorStop(0, "#ffe27a"); gr.addColorStop(1, "#ffc21f");
+      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.fill();
+      g.strokeStyle = "#ffb000"; g.lineWidth = 8; g.beginPath(); g.arc(cx, cy, rr - 34, 0, 7); g.stroke();
+      g.textAlign = "left"; g.textBaseline = "alphabetic";
+      g.fillStyle = RED; setF(g, 860, 214, "expanded");
+      const tw = g.measureText("Phở Cô Mơ").width, sc = Math.min(1, 1350 / tw);
+      setF(g, 860, 214 * sc, "expanded"); g.fillText("Phở Cô Mơ", 150, 330);
+      g.fillStyle = RED; g.fillRect(150, 388, 1350, 9);
+      const items = [
+        ["Phở bò tái", "55.000 đ", "Nước dùng ninh xương 12 tiếng, thịt bò thái mỏng, thêm quế chi."],
+        ["Gỏi cuốn tôm thịt", "35.000 đ", "Cuốn khi khách gọi, chấm tương đậu phộng."],
+        ["Cà phê sữa đá", "25.000 đ", "Cà phê pha phin, sữa đặc, nhiều đá."],
+      ];
+      const RX = 1500;
+      items.forEach(([name, price, desc], i) => {
+        const by = 660 + i * 440;
+        g.fillStyle = INK; setF(g, 780, 98, "normal"); g.fillText(name, 150, by);
+        const nw = g.measureText(name).width;
+        g.fillStyle = RED; setF(g, 740, 98, "normal"); const pw = g.measureText(price).width; g.fillText(price, RX - pw, by);
+        g.fillStyle = "rgba(18,16,58,.5)"; for (let x = 150 + nw + 30; x < RX - pw - 30; x += 17) { g.beginPath(); g.arc(x, by - 12, 4, 0, 7); g.fill(); }
+        g.fillStyle = "#4a476f"; setF(g, 480, 56); wrapLines(g, desc, RX - 150).forEach((ln, k) => g.fillText(ln, 150, by + 78 + k * 68));
+      });
+      // lotus, large, at the foot of the right column
+      g.drawImage(pics.lotus, 1830, H - 520, 330, 330);
+    }
+    LOG("menu");
+    const menuTex = tex(menuPaper), menuBump = tex(menuBumpC, { linear: true });
+
+    // ---------------------------------------------------------------- the letter (A4 = 2.1 x 2.97, authored on the v1 page at 12 px per mm, drawn at 10 px per mm)
+    const LW = 2.1, LH = 2.97, LK = 10 / 12;
+    const letterPaper = paperCanvas(2100, 2970, 5), letterBumpC = cloneCanvas(letterPaper);
+    {
+      const g = letterPaper.getContext("2d"), INK = "#17161c";
+      const T = (txt, x, top, px, { b = 0, i = 0, c = 0 } = {}) => {
+        g.fillStyle = INK; g.font = `${i ? "italic " : ""}${b ? 700 : 400} ${px * LK}px "Tinos"`; g.fontStretch = "normal"; g.textAlign = c ? "center" : "left";
+        g.fillText(txt, x * LK, (top + px * 0.9375) * LK); return g.measureText(txt).width / LK;
+      };
+      const rule = (x, y, w) => { g.fillStyle = INK; g.fillRect(x * LK, y * LK, w * LK, 4 * LK); };
+      T("CÔNG TY TNHH MAI LAN", 720, 144, 53, { b: 1, c: 1 }); rule(540, 214, 360);
+      T("Số: 24/CV-ML", 720, 244, 55, { c: 1 }); T("V/v mời dự lễ bàn giao thư viện", 720, 318, 51, { c: 1 });
+      T("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", 1740, 144, 53, { b: 1, c: 1 });
+      const mw = T("Độc lập - Tự do - Hạnh phúc", 1740, 208, 57, { b: 1, c: 1 }); rule(1740 - mw / 2, 280, mw);
+      T("Đà Lạt, ngày 04 tháng 01 năm 2027", 1740, 314, 57, { i: 1, c: 1 });
+      T("Kính gửi: Trường Tiểu học Hoa Sen.", 1320, 548, 57, { c: 1 });
+      // body: justified, first line indented
+      const paras = ["Công ty TNHH Mai Lan trân trọng kính mời đại diện Quý trường dự lễ bàn giao thư viện mới cho học sinh.", "Thời gian: 8 giờ 30, thứ Bảy, ngày 16 tháng 01 năm 2027.", "Địa điểm: Sân Trường Tiểu học Hoa Sen.", "Đề nghị Quý trường xác nhận số người tham dự trước ngày 10 tháng 01 năm 2027 để chúng tôi chuẩn bị chu đáo.", "Trân trọng./."];
+      g.fillStyle = INK; g.font = `400 ${57 * LK}px "Tinos"`; g.fontStretch = "normal"; g.textAlign = "left";
+      let y = 684;
+      for (const p of paras) {
+        const words = p.split(" "), lines = []; let cur = [], curW = 0, first = true;
+        const sp = g.measureText(" ").width / LK;
+        for (const w of words) { const ww = g.measureText(w).width / LK, lim = 2040 - (first ? 120 : 0); if (cur.length && curW + sp + ww > lim) { lines.push([cur, first]); cur = [w]; curW = ww; first = false; } else { curW += (cur.length ? sp : 0) + ww; cur.push(w); } }
+        lines.push([cur, first, true]); first = true;
+        lines.forEach(([ws, f0, last], li) => {
+          const ind = li === 0 ? 120 : 0, avail = 2040 - ind, tot = ws.reduce((a, w) => a + g.measureText(w).width / LK, 0);
+          const gap = last || ws.length < 2 ? sp : (avail - tot) / (ws.length - 1);
+          let x = 300 + ind; ws.forEach((w) => { g.fillText(w, x * LK, (y + 57 * 0.9375 + 8) * LK); x += g.measureText(w).width / LK + gap; });
+          y += 74;
+        });
+        y += 18;
+      }
+      T("Nơi nhận:", 300, 1332, 51, { b: 1, i: 1 }); T("- Như trên;", 300, 1398, 51); T("- Lưu: VT.", 300, 1462, 51);
+      T("GIÁM ĐỐC", 1740, 1332, 57, { b: 1, c: 1 });
+      g.save(); g.scale(LK, LK); g.translate(1580, 1404); g.strokeStyle = "#1f2f8f"; g.lineWidth = 6; g.lineCap = "round"; g.lineJoin = "round";
+      g.stroke(new Path2D("M30 128 C 52 70, 78 40, 86 62 C 94 86, 64 150, 70 146 C 82 136, 104 82, 122 86 C 136 90, 118 132, 132 128 C 150 122, 160 96, 176 98 C 188 100, 178 124, 192 122 C 214 118, 236 84, 262 92 C 280 98, 300 104, 316 92")); g.restore();
+      T("Nguyễn Mai Lan", 1740, 1604, 57, { b: 1, c: 1 });
+    }
+    LOG("letter");
+    const letterTex = tex(letterPaper), letterBump = tex(letterBumpC, { linear: true });
+
+    // rubber-stamp ink: double ring, the words, a rule; ink starved in specks (from v1)
+    function stampCanvas() {
+      const S = 1024, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d"), o = S / 2, RR = 500, P2 = Math.PI * 2;
+      g.fillStyle = g.strokeStyle = "#d6263c";
+      g.beginPath(); g.arc(o, o, RR, 0, P2); g.moveTo(o + RR - 40, o); g.arc(o, o, RR - 40, 0, P2, true); g.fill();
+      g.beginPath(); g.arc(o, o, RR - 64, 0, P2); g.moveTo(o + RR - 76, o); g.arc(o, o, RR - 76, 0, P2, true); g.fill();
+      g.textAlign = "center"; g.textBaseline = "alphabetic";
+      setF(g, 800, 168, "condensed"); g.fillText("ĐÃ", o, o - 46);
+      setF(g, 800, 150, "condensed"); g.fillText("KIỂM TRA", o, o + 150);
+      g.fillRect(o - 330, o + 2, 660, 14);
+      for (let i = 0; i < 48; i++) { const a = (i / 48) * P2; g.save(); g.translate(o + Math.cos(a) * (RR - 52), o + Math.sin(a) * (RR - 52)); g.rotate(a); g.fillRect(-5, -2.5, 10, 5); g.restore(); }
+      const r2 = rng(9); g.globalCompositeOperation = "destination-out";
+      for (let i = 0; i < 220; i++) { const x = r2() * S, y = r2() * S, r = 6 + r2() * 40, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(0,0,0,${0.2 + r2() * 0.3})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      g.globalCompositeOperation = "source-over";
+      const im = g.getImageData(0, 0, S, S), d = im.data;
+      for (let i = 3; i < d.length; i += 4) if (d[i]) d[i] *= r2() < 0.025 ? 0.2 : 0.86 + r2() * 0.14;
+      g.putImageData(im, 0, 0);
+      return c;
+    }
+    const softCanvas = (round) => {
+      const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+      if (round) { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(0.55, "rgba(0,0,0,.5)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }
+      else { g.filter = "blur(14px)"; g.fillStyle = "#000"; g.fillRect(36, 36, 184, 184); }
+      return c;
+    };
+
+    // ---------------------------------------------------------------- the glass notice (500 px per unit, 4.0 x 2.0), text of v1's clinic notice
+    const NW = 4.0, NH = 1.6, NPPU = 500;
+    function noticeCanvas() {
+      const c = document.createElement("canvas"); c.width = NW * NPPU; c.height = NH * NPPU; const g = c.getContext("2d"), K = 1;
+      const pad = 112, icon = 290;
+      // the app tile
+      const gr = g.createLinearGradient(0, pad, 0, pad + icon); gr.addColorStop(0, "#e4f8ee"); gr.addColorStop(1, "#a9e3c8");
+      g.fillStyle = gr; g.beginPath(); g.roundRect(pad, pad, icon, icon, 70); g.fill();
+      const s = icon * 0.78; g.drawImage(pics.steth, pad + (icon - s) / 2, pad + (icon - s) / 2 + 6, s, s);
+      const x0 = pad + icon + 84;
+      g.textAlign = "left"; g.textBaseline = "alphabetic";
+      g.fillStyle = "#3d3a63"; setF(g, 640, 62); g.fillText("Phòng khám An Bình", x0, pad + 66);
+      g.fillStyle = "#12103a"; setF(g, 760, 124, "normal"); g.fillText("Mai bác tái khám ạ", x0, pad + 66 + 142);
+      g.fillStyle = "#1e1c47"; setF(g, 480, 84);
+      wrapLines(g, "Bác Hòa nhớ nhịn ăn sáng, 8:00 có mặt ở phòng 204.", c.width - x0 - pad).forEach((ln, i) => g.fillText(ln, x0, pad + 66 + 142 + 124 + i * 106));
+      return c;
+    }
+
+    LOG("canvases");
+    // ---------------------------------------------------------------- renderer
+    const canvas = $("#d1-gl");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(1); renderer.setSize(1920, 1080, false);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.transmissionResolutionScale = 0.35;
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 16 / 9, 0.04, 200);
+    scene.environment = KIT.studio(renderer, { ground: "#d3d9ff", floor: "#222a96", strips: 1 });
+    scene.environmentIntensity = 0.9;
+    LOG("env");
+    const world = new THREE.Group(); scene.add(world);
+    const COBALT = new THREE.Color("#2b3ff2");
+    scene.fog = new THREE.Fog("#2b3ff2", 12, 40);
+    const rtM = new THREE.WebGLRenderTarget(1920, 1080, { type: THREE.HalfFloatType, depthBuffer: true });
+    const acc = new THREE.WebGLRenderTarget(1920, 1080, { type: THREE.HalfFloatType, depthBuffer: false });
+    const accScene = new THREE.Scene(), accCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const accMat = new THREE.MeshBasicMaterial({ map: rtM.texture, blending: THREE.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+    accScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), accMat));
+    const finMat = new THREE.ShaderMaterial({
+      uniforms: { acc: { value: acc.texture }, dither: { value: 1 }, sc: { value: new THREE.Vector2(1, 1) }, hi: { value: new THREE.Vector2(1, 1) } }, depthTest: false, depthWrite: false,
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }`,
+      fragmentShader: `uniform sampler2D acc; uniform float dither; uniform vec2 sc, hi; varying vec2 vUv;
+        const vec2 px = vec2(1.0 / 1920.0, 1.0 / 1080.0);
+        vec3 tap(vec2 uv){ return texture2D(acc, clamp(uv * sc, vec2(0.5) * px, hi)).rgb; }
+        float lum(vec3 c){ return sqrt(dot(c, vec3(0.2126, 0.7152, 0.0722))); }
+        vec3 l2s(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+        float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){
+          vec2 q = vUv, st = px / sc;
+          vec3 c = tap(q);
+          vec3 n = tap(q + vec2(0.0, st.y)), s = tap(q - vec2(0.0, st.y)), e = tap(q + vec2(st.x, 0.0)), w = tap(q - vec2(st.x, 0.0));
+          float lc = lum(c), ln = lum(n), ls = lum(s), le = lum(e), lw = lum(w);
+          float mn = min(lc, min(min(ln, ls), min(le, lw))), mx = max(lc, max(max(ln, ls), max(le, lw)));
+          vec3 col = c;
+          if (mx - mn > max(0.03, mx * 0.1)) {
+            float lne = lum(tap(q + st)), lnw = lum(tap(q + vec2(-st.x, st.y))), lse = lum(tap(q + vec2(st.x, -st.y))), lsw = lum(tap(q - st));
+            vec2 dir = vec2(-((lnw + lne) - (lsw + lse)), (lnw + lsw) - (lne + lse));
+            float red = max((lnw + lne + lsw + lse) * 0.03125, 1.0 / 128.0);
+            dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + red), -6.0, 6.0) * st;
+            vec3 a = 0.5 * (tap(q + dir * (1.0 / 3.0 - 0.5)) + tap(q + dir * (2.0 / 3.0 - 0.5)));
+            vec3 b = a * 0.5 + 0.25 * (tap(q - dir * 0.5) + tap(q + dir * 0.5));
+            float lb = lum(b);
+            col = (lb < mn || lb > mx) ? a : b;
+          }
+          col = l2s(col);
+          float m = max(col.r, max(col.g, col.b));
+          if (m > 0.955) { float k = 0.955 + 0.045 * (1.0 - exp(-(m - 0.955) / 0.045)); col *= k / m; }
+          vec2 p = gl_FragCoord.xy;
+          col += (h(p) + h(p + 17.3) - 1.0) * dither / 255.0;
+          gl_FragColor = vec4(col, 1.0);
+        }`,
+    });
+    const finScene = new THREE.Scene(), finQuad = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), finMat); finQuad.frustumCulled = false; finScene.add(finQuad);
+
+    // ---------------------------------------------------------------- backdrop: the void, and v1's soft radial light for the last half second
+    const bgU = { edge: { value: new THREE.Color("#1a29b8") }, mid: { value: new THREE.Color("#2b3ff2") }, vig: { value: 0 }, glow: { value: 0 } };
+    const bgMat = new THREE.ShaderMaterial({
+      uniforms: bgU, depthTest: false, depthWrite: false, fog: false,
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy * 2.0, 1.0, 1.0); }`,
+      fragmentShader: `uniform vec3 edge, mid; uniform float vig, glow; varying vec2 vUv;
+        vec3 l2s(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+        vec3 s2l(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+        void main(){
+          vec2 q = vec2(vUv.x, 1.0 - vUv.y);
+          vec3 base = l2s(mix(edge, mid, smoothstep(1.05, 0.0, length((q - vec2(0.5, 0.47)) * vec2(1.15, 1.0)) * 1.55) * glow + (1.0 - glow)));
+          // v1 s9: radial-gradient(70% 75% at 50% 46%, rgba(70,92,255,.55) 0, rgba(43,63,242,0) 60%), radial-gradient(95% 90% at 50% 50%, 0 55%, rgba(14,12,90,.36) 100%)
+          float u1 = length((q - vec2(0.5, 0.46)) / vec2(0.70, 0.75)), t1 = clamp(u1 / 0.6, 0.0, 1.0);
+          vec3 p1 = mix(vec3(70.0, 92.0, 255.0) / 255.0 * 0.55, vec3(0.0), t1); float a1 = 0.55 * (1.0 - t1);
+          float u2 = length((q - vec2(0.5)) / vec2(0.95, 0.90)), t2 = clamp((u2 - 0.55) / 0.45, 0.0, 1.0);
+          vec3 p2 = vec3(14.0, 12.0, 90.0) / 255.0 * 0.36 * t2; float a2 = 0.36 * t2;
+          vec3 withVig = p1 + (p2 + base * (1.0 - a2)) * (1.0 - a1);
+          gl_FragColor = vec4(s2l(mix(base, withVig, vig)), 1.0);
+        }`,
+    });
+    const bgMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgMat); bgMesh.frustumCulled = false; bgMesh.renderOrder = -1000; scene.add(bgMesh);
+
+    // ---------------------------------------------------------------- light
+    const key = KIT.key({ pos: [-3.2, 6.5, -2.2], intensity: 3.1, size: 4.6, color: "#fff4e6", soft: 9 });
+    key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0002; key.shadow.radius = 8; key.shadow.blurSamples = 16; key.shadow.intensity = 0.55;
+    world.add(key, key.target, new THREE.HemisphereLight("#f4f6ff", "#3040d0", 1.1));
+
+    // ---------------------------------------------------------------- the desk: a thick cobalt slab, floating in the blue
+    const table = new THREE.Group(); world.add(table);
+    const slabC = document.createElement("canvas"); slabC.width = slabC.height = 512;
+    { const g = slabC.getContext("2d"), gr = g.createRadialGradient(256, 236, 10, 256, 256, 300); gr.addColorStop(0, "#3a52ff"); gr.addColorStop(0.45, "#2c42ee"); gr.addColorStop(1, "#1d2cc6"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+      const blob = (x, y, r, c, a) => { const b = g.createRadialGradient(x, y, 0, x, y, r); b.addColorStop(0, c.replace("A", a)); b.addColorStop(1, c.replace("A", 0)); g.fillStyle = b; g.fillRect(0, 0, 512, 512); };
+      blob(120, 400, 190, "rgba(255,122,168,A)", 0.62); blob(430, 110, 170, "rgba(40,214,160,A)", 0.5); blob(400, 430, 150, "rgba(255,216,74,A)", 0.34); blob(90, 90, 150, "rgba(150,120,255,A)", 0.4); }
+    const slabTex = tex(slabC); slabTex.anisotropy = 1; slabTex.generateMipmaps = false; slabTex.minFilter = THREE.LinearFilter;
+    const slabGeo = new KIT.RoundedBoxGeometry(18, 0.6, 12.5, 5, 0.14);
+    { const p = slabGeo.attributes.position, uv = slabGeo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, 0.5 + p.getX(i) / 13, 0.5 - p.getZ(i) / 9); }
+    const slab = new THREE.Mesh(slabGeo, new THREE.MeshLambertMaterial({ map: slabTex, color: "#ffffff" }));
+    slab.position.set(0, -0.3, -0.2); slab.receiveShadow = true; table.add(slab);
+    const aoMat = (o, c = "#0a1070") => new THREE.MeshBasicMaterial({ map: tex(softCanvas(false), { linear: true }), transparent: true, depthWrite: false, opacity: o, color: c, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    const aoRound = (w, h, o, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex(softCanvas(true), { linear: true }), transparent: true, depthWrite: false, opacity: o, color: "#0a1070", fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.rotation.x = -Math.PI / 2; m.position.y = y; return m; };
+    const ao = (w, h, o, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), aoMat(o)); m.rotation.x = -Math.PI / 2; m.position.y = y; return m; };
+
+    // card whose back face shows plain paper
+    const paperCard = (w, h, depth, r, faceTex, bumpTex, bumpScale) => {
+      const geo = KIT.card(w, h, { r, depth, bevel: 0, segments: 10 }), uv = geo.attributes.uv, p = geo.attributes.position;
+      for (let i = 0; i < p.count; i++) if (p.getZ(i) < -depth * 0.5) uv.setXY(i, 0.004, 0.004);
+      const face = new THREE.MeshLambertMaterial({ map: faceTex, color: "#ffffff" });
+      const m = new THREE.Mesh(geo, [face, new THREE.MeshLambertMaterial({ color: "#efece4" })]);
+      m.castShadow = m.receiveShadow = true; return m;
+    };
+
+    // the letter, on the desk
+    const LD = 0.0045, letter = paperCard(LW, LH, LD, 0.004, letterTex, letterBump, 0.5);
+    letter.rotation.x = -Math.PI / 2; letter.position.set(0, LD, 0); table.add(letter);
+    const letterAO = ao(LW * 1.5, LH * 1.4, 0.4, 0.0008); letterAO.position.z = 0.05; table.add(letterAO);
+    const mmx = (mm) => mm / 100 - LW / 2, mmz = (mm) => mm / 100 - LH / 2;
+    // ink of the stamp, multiplied onto the print
+    const SR = 0.18, SCX = mmx(118), SCZ = mmz(124), SROT = -9;
+    const inkC = stampCanvas();
+    { const g = inkC.getContext("2d"), R = rng(31), W = inkC.width; g.globalCompositeOperation = "destination-out";
+      const lg = g.createLinearGradient(W * 0.1, W * 0.9, W * 0.9, W * 0.1); lg.addColorStop(0, "rgba(0,0,0,.34)"); lg.addColorStop(0.5, "rgba(0,0,0,0)"); lg.addColorStop(1, "rgba(0,0,0,.18)"); g.fillStyle = lg; g.fillRect(0, 0, W, W);
+      for (let i = 0; i < 70; i++) { const x = W * (0.08 + 0.84 * R()), y = W * (0.08 + 0.84 * R()), r = 5 + 34 * R() * R(), bl = g.createRadialGradient(x, y, 0, x, y, r); bl.addColorStop(0, `rgba(0,0,0,${0.18 + 0.3 * R()})`); bl.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = bl; g.fillRect(x - r, y - r, r * 2, r * 2); }
+      g.globalCompositeOperation = "source-over"; }
+    const inkTex = new THREE.CanvasTexture(inkC); inkTex.colorSpace = THREE.SRGBColorSpace; inkTex.anisotropy = 16; inkTex.premultiplyAlpha = true;
+    const ink = new THREE.Mesh(new THREE.PlaneGeometry(SR * 2 * (512 / 500), SR * 2 * (512 / 500)), new THREE.MeshBasicMaterial({ map: inkTex, transparent: true, blending: THREE.MultiplyBlending, premultipliedAlpha: true, depthWrite: false, opacity: 1, fog: false }));
+    ink.rotation.set(-Math.PI / 2, 0, SROT * RAD); ink.position.set(SCX, LD + 0.0006, SCZ); ink.renderOrder = 2; table.add(ink);
+
+    // the stamp (turned base, brass ring, wooden knob)
+    const stamp = new THREE.Group();
+    {
+      const rub = new THREE.Mesh(new THREE.CylinderGeometry(SR * 1.02, SR * 1.02, 0.012, 96), new THREE.MeshStandardMaterial({ color: "#a51f30", roughness: 0.75 })); rub.position.y = 0.006;
+      const baseM = new THREE.MeshStandardMaterial({ color: "#55301c", roughness: 0.55, metalness: 0, envMapIntensity: 0.45 });
+      const bp = [[0, 0], [SR * 1.1, 0], [SR * 1.1, 0.03], [SR * 1.09, 0.04], [SR * 1.05, 0.05], [SR * 0.9, 0.055], [0, 0.055]].map(([x, y]) => new THREE.Vector2(x, y));
+      const plate = new THREE.Mesh(new THREE.LatheGeometry(bp, 96), baseM); plate.position.y = 0.012;
+      const brass = new THREE.Mesh(new THREE.TorusGeometry(SR * 1.102, 0.0035, 12, 96), new THREE.MeshStandardMaterial({ color: "#c9a35a", metalness: 1, roughness: 0.28 })); brass.rotation.x = Math.PI / 2; brass.position.y = 0.024;
+      const prof = [[0, 0], [0.07, 0], [0.075, 0.01], [0.042, 0.05], [0.036, 0.16], [0.05, 0.22], [0.085, 0.27], [0.09, 0.3], [0.07, 0.335], [0, 0.345]].map(([x, y]) => new THREE.Vector2(x, y));
+      const knob = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), new THREE.MeshPhysicalMaterial({ color: "#c8182f", roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.15 })); knob.position.y = 0.067;
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.0075, 12, 48), new THREE.MeshStandardMaterial({ color: "#d4ac5e", metalness: 1, roughness: 0.25 })); collar.rotation.x = Math.PI / 2; collar.position.y = 0.067 + 0.045;
+      stamp.add(rub, plate, brass, knob, collar); stamp.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    }
+    stamp.rotation.y = -SROT * RAD; stamp.visible = false; table.add(stamp);
+
+    // the menu: a heavier card lying on the letter, turned up from its near edge when it leaves; the bowl is a cut-out floating over it
+    const MD = 0.014, menu = paperCard(MW, MH, MD, 0.05, menuTex, menuBump, 0.7);
+    const menuPivot = new THREE.Group(); table.add(menuPivot);
+    menu.rotation.x = -Math.PI / 2; menu.position.set(0, MD + 0.0012, -MH / 2); menuPivot.add(menu);
+    const menuAO = ao(MW * 1.25, MH * 1.4, 0.45, 0.0006); menuAO.position.z = 0.1; table.add(menuAO);
+    const bowl = new THREE.Group();
+    {
+      const bt = new THREE.Texture(pics.pho); bt.colorSpace = THREE.SRGBColorSpace; bt.anisotropy = 16; bt.generateMipmaps = true; bt.minFilter = THREE.LinearMipmapLinearFilter; bt.needsUpdate = true;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(BR * 2, BR * 2), new THREE.MeshLambertMaterial({ map: bt, alphaTest: 0.5 }));
+      face.castShadow = true; face.receiveShadow = true;
+      face.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: bt, alphaTest: 0.5 });
+      face.customDistanceMaterial = undefined;
+      bowl.add(face);
+    }
+    const BOWL_AT = [BOWL_PX[0] / MPPU - MW / 2, MH / 2 - BOWL_PX[1] / MPPU];
+    menu.add(bowl); bowl.position.set(BOWL_AT[0], BOWL_AT[1], 0.16);
+    // soft contact shadow of the floating bowl, and steam
+    const bowlSh = new THREE.Mesh(new THREE.PlaneGeometry(BR * 2.7, BR * 2.7), aoMat(0.42)); bowlSh.position.set(BOWL_AT[0] + 0.1, BOWL_AT[1] - 0.14, 0.004); menu.add(bowlSh);
+    const steamC = document.createElement("canvas"); steamC.width = steamC.height = 128;
+    { const g = steamC.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.5, "rgba(255,255,255,.45)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+    const steamTex = tex(steamC, { linear: false });
+    const steam = Array.from({ length: 7 }, (_, i) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false, opacity: 0, fog: false })); menu.add(m); return m; });
+    const imgTex = (im) => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t; };
+    // things on the table: the dishes the menu lists, and a pair of chopsticks
+    const propsA = new THREE.Group(), propsB = new THREE.Group(); table.add(propsA, propsB);
+    {
+      const cupT = imgTex(pics.cup), plT = imgTex(pics.gcuon);
+      const cup = (w, x, z, grp) => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.47, w * 0.4, 0.17, 48), new THREE.MeshLambertMaterial({ color: "#f6f3ec" })); body.position.y = 0.085; body.castShadow = true; body.receiveShadow = true;
+        const top = new THREE.Mesh(new THREE.PlaneGeometry(w, w), new THREE.MeshLambertMaterial({ map: cupT, alphaTest: 0.5 })); top.rotation.x = -Math.PI / 2; top.position.y = 0.172; top.receiveShadow = true;
+        const sh = ao(w * 2.1, w * 2.1, 0.5, 0.0009); sh.position.set(0.1, 0, 0.08);
+        g.add(body, top, sh); g.position.set(x, 0, z); grp.add(g);
+      };
+      const plate = (w, x, z, rot, grp) => {
+        const h = w * 846 / 1600, g = new THREE.Group();
+        const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: plT, alphaTest: 0.5 })); pl.rotation.x = -Math.PI / 2; pl.position.y = 0.012; pl.receiveShadow = true; pl.castShadow = true;
+        pl.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: plT, alphaTest: 0.5 });
+        const sh = ao(w * 1.15, h * 1.6, 0.42, 0.0008); sh.position.set(0.06, 0, 0.06);
+        g.add(pl, sh); g.rotation.y = rot; g.position.set(x, 0, z); grp.add(g);
+      };
+      const sticks = (x, z, yaw, grp) => {
+        const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: "#c98a4b", roughness: 0.55, metalness: 0 });
+        for (const dz of [-0.045, 0.045]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.024, 2.0, 14), wood); c.rotation.z = Math.PI / 2; c.position.set(0, 0.024, dz); c.castShadow = true; g.add(c); }
+        const sh = ao(2.1, 0.4, 0.4, 0.0008); sh.position.set(0.05, 0, 0.05); g.add(sh);
+        g.rotation.y = yaw; g.position.set(x, 0, z); grp.add(g);
+      };
+      cup(0.95, 2.55, 0.85, propsA); plate(1.35, -2.6, -0.1, 0.35, propsA); sticks(-2.5, 0.95, Math.PI / 2 - 0.12, propsA);
+      cup(0.9, -1.0, -2.1, propsB); plate(1.35, 1.05, -2.3, -0.25, propsB); sticks(0.1, -2.75, 0.12, propsB);
+    }
+
+    // the glass notice: a thick rounded slab drawn in its own pass, over the picture the lens has made so far (frosted, refracting), with its text printed on its face
+    const glassScene = new THREE.Scene();
+    const noticeGroup = new THREE.Group(); glassScene.add(noticeGroup);
+    const nTex = tex(noticeCanvas());
+    const glassU = { bg: { value: rtM.texture }, txt: { value: nTex }, n: { value: 1 }, tm: { value: 0 }, opa: { value: 1 }, sc: { value: 1 }, lim: { value: new THREE.Vector2(1919.5, 1079.5) }, Lv: { value: new THREE.Vector3(0, 1, 0) }, size: { value: new THREE.Vector2(NW, NH) } };
+    const glassMat = new THREE.ShaderMaterial({
+      uniforms: glassU, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, fog: false,
+      vertexShader: `varying vec3 vN, vV, vNo, vP;
+        void main(){ vNo = normal; vP = position; vN = normalize(normalMatrix * normal); vec4 pv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-pv.xyz); gl_Position = projectionMatrix * pv; }`,
+      fragmentShader: `uniform sampler2D bg, txt; uniform float n, tm, opa, sc; uniform vec2 lim, size; uniform vec3 Lv; varying vec3 vN, vV, vNo, vP;
+        const vec2 RES = vec2(1920.0, 1080.0);
+        float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+        vec3 bgAt(vec2 px){ return texture2D(bg, clamp(px, vec2(0.5), lim) / RES).rgb; }
+        void main(){
+          vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+          vec3 V = normalize(vV);
+          float ndv = clamp(dot(N, V), 0.0, 1.0);
+          float face = smoothstep(0.96, 0.995, vNo.z), edge = 1.0 - smoothstep(0.15, 0.97, abs(vNo.z));
+          vec2 px = gl_FragCoord.xy, off = -N.xy * (10.0 + 150.0 * edge) * sc;
+          vec3 scene = bgAt(px), blur = vec3(0.0);
+          float R = 20.0 * sc;
+          for (int i = 0; i < 14; i++) { float r = sqrt((float(i) + 0.5) / 14.0), a = float(i) * 2.39996; blur += bgAt(px + off + vec2(cos(a), sin(a)) * r * R); }
+          blur /= 14.0;
+          vec3 col = mix(blur * vec3(0.94, 0.97, 1.0), vec3(1.0), 0.38 * face + 0.12);
+          float d = box(vP.xy, size * 0.5, 0.34);
+          // light: a broad band that drifts across the face, a lit rim just inside the border, fresnel at the bevel
+          float band = exp(-pow((dot(vP.xy / size, vec2(0.82, 0.57)) - (-0.1 + 0.5 * sin(tm * 0.9))) * 3.4, 2.0));
+          col += vec3(0.5, 0.55, 0.7) * band * 0.22 * face;
+          float rim = 1.0 - smoothstep(0.0, 0.016, abs(d + 0.014));
+          float lit = 0.35 + 0.65 * max(dot(normalize(vec3(vP.xy, 0.0) + 1e-4), normalize(vec3(-0.55, 0.85, 0.0))), 0.0);
+          col = mix(col, vec3(1.0), rim * face * (0.5 + 0.5 * lit));
+          col += (vec3(0.65, 0.75, 1.0) * pow(1.0 - ndv, 2.2) * 0.9 + vec3(1.0) * max(dot(N, Lv), 0.0) * edge * 0.7) * (1.0 - face * 0.85);
+          col *= 1.0 - 0.1 * edge * (1.0 - max(dot(N, Lv), 0.0));
+          vec4 tx = texture2D(txt, vP.xy / size + 0.5);
+          col = mix(col, tx.rgb, tx.a * face);
+          gl_FragColor = vec4((col - scene) * opa / n, 1.0);
+        }`,
+    });
+    const glass = new THREE.Mesh(KIT.card(NW, NH, { r: 0.34, depth: 0.1, bevel: 0.03, segments: 28 }), glassMat); glass.frustumCulled = false; noticeGroup.add(glass);
+    const noticeAO = ao(NW * 1.2, NH * 1.3, 0.5, 0.0012); table.add(noticeAO);
+
+        // ---------------------------------------------------------------- the tunnel: posters and glossary cards, lit and dimmed with depth
+    const POSTERS = [
+      { tag: "tin tuyển dụng", bg: "#f3e1bb", ink: "#2a1608", tagBg: "#2a1608", tagInk: "#f3e1bb", font: "900 condensed", lines: ["Tuyển thợ bánh", "ca sáng"], pic: "croissant", pr: [0.62, 0.36, 0.42] },
+      { tag: "nhiệm vụ game", bg: ["#1d0f52", "#6a2d8f", "#ff7aa8"], ink: "#ffffff", tagBg: "#ffd84a", tagInk: "#12103a", font: "800 expanded", lines: ["Nhặt 5 ngôi sao", "trước khi trời tối"], pic: "star", pr: [0.5, 0.08, 0.2], center: 1 },
+      { tag: "bài blog", bg: "#fbfaf6", ink: "#12103a", tagBg: "#2b3ff2", tagInk: "#ffffff", font: "300 normal", lines: ["Vì sao bánh mì", "để nguội", "thì dai?"], pic: "banhmi", pr: [0.02, 0.22, 0.5], right: 0.52 },
+      { tag: "hỏi đáp", bg: "#0b7a5e", ink: "#ffffff", tagBg: "#c9f5df", tagInk: "#0b3d2f", font: "700 normal", lines: ["Đổi hàng trong bao lâu?", "Trong 7 ngày, còn nguyên tem mác."], pic: "talk", pr: [0.72, 0.55, 0.26] },
+      { tag: "sổ tay sự cố", bg: "#12103a", ink: "#ffffff", tagBg: "#ff6b7d", tagInk: "#12103a", font: "700 condensed", lines: ["API trả lỗi 503:", "kiểm tra kết nối", "cơ sở dữ liệu trước."], pic: "tools", pr: [0.72, 0.5, 0.24] },
+      { tag: "kịch bản TikTok", bg: "#1a1410", ink: "#ffffff", tagBg: "#ffffff", tagInk: "#12103a", font: "900 expanded", lines: ["3 giây đầu:", "mở lò, khói bay ra"], photo: "bakery" },
+      { tag: "biển báo", bg: "#ffd21f", ink: "#111111", tagBg: "#111111", tagInk: "#ffd21f", font: "900 condensed", lines: ["Sàn ướt,", "đi chậm nhé"], pic: "warning", pr: [0.05, 0.25, 0.34], right: 0.42 },
+      { tag: "hợp đồng", bg: "#f7f4ec", ink: "#1b1a2e", tagBg: "#1b1a2e", tagInk: "#f7f4ec", font: "tinos", lines: ["Điều 3.", "Thời hạn thuê: 12 tháng"], photo: "paper", center: 1 },
+      { tag: "email", bg: "#eef0fb", ink: "#2b3ff2", tagBg: "#2b3ff2", tagInk: "#ffffff", font: "800 normal", lines: ["Đơn A1024", "đã đóng gói xong"], pic: "pack", pr: [0.66, 0.3, 0.32] },
+      { tag: "bài Facebook", bg: "#ff7aa8", ink: "#12103a", tagBg: "#12103a", tagInk: "#ffffff", font: "800 semi-expanded", lines: ["Mình mở lớp vẽ", "cho bé 6 tuổi"], pic: "palette", pr: [0.66, 0.34, 0.3] },
+    ];
+    const CARD_GROUNDS = {
+      f: [["#fbfaf6", "#12103a", "#2b3ff2"], ["#2b3ff2", "#ffffff", "#ffd84a"], ["#ffe3ec", "#12103a", "#c2185b"], ["#12103a", "#ffffff", "#ff7aa8"], ["#f3e1bb", "#2a1608", "#9a4a12"], ["#ffffff", "#12103a", "#d6263c"], ["#0b7a5e", "#ffffff", "#c9f5df"]],
+      a: [["#ffd84a", "#12103a", "#12103a"], ["#eef0fb", "#12103a", "#2b3ff2"], ["#ff7aa8", "#12103a", "#12103a"], ["#12103a", "#ffffff", "#ff7aa8"]],
+      i: [["#0b7a5e", "#ffffff", "#c9f5df"], ["#12103a", "#ffffff", "#ff7aa8"], ["#2b3ff2", "#ffffff", "#ffd84a"], ["#d6263c", "#ffffff", "#ffe3ec"], ["#ffd84a", "#12103a", "#12103a"]],
+    };
+    const tunRound = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+    const tunFont = (ctx, spec, px) => { if (spec === "tinos") { ctx.font = `700 ${px}px Tinos`; ctx.fontStretch = "normal"; return; } const [wt, st] = spec.split(" "); ctx.font = `${wt} ${px}px "Mona Sans"`; ctx.fontStretch = st; };
+    const tunTag = (ctx, x, y, text, bg, ink2, px) => { ctx.font = `650 ${px}px "Mona Sans"`; ctx.fontStretch = "normal"; const w = ctx.measureText(text).width + px * 1.3; ctx.fillStyle = bg; tunRound(ctx, x, y, w, px * 1.6, px * 0.8); ctx.fill(); ctx.fillStyle = ink2; ctx.textBaseline = "middle"; ctx.fillText(text, x + px * 0.65, y + px * 0.82); ctx.textBaseline = "alphabetic"; };
+    const tunCover = (ctx, img, W, H) => { const k = Math.max(W / img.width, H / img.height); ctx.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k); };
+    function tunPoster(p) {
+      const W = 768, H = 432, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+      if (Array.isArray(p.bg)) { const g = x.createLinearGradient(0, 0, 0, H); p.bg.forEach((col, i) => g.addColorStop(i / (p.bg.length - 1), col)); x.fillStyle = g; } else x.fillStyle = p.bg;
+      x.fillRect(0, 0, W, H);
+      if (p.photo) { tunCover(x, pics[p.photo], W, H); if (p.photo === "bakery") { const g = x.createLinearGradient(0, H * 0.3, 0, H); g.addColorStop(0, "rgba(10,6,4,0)"); g.addColorStop(1, "rgba(10,6,4,.78)"); x.fillStyle = g; x.fillRect(0, 0, W, H); } }
+      if (p.pic === "star") { const im = pics.star; for (let i = 0; i < 5; i++) x.drawImage(im, W / 2 + (i - 2) * 92 - 40, 50 + Math.abs(i - 2) * 14, 80, 80); }
+      else if (p.pic) { const im = pics[p.pic], sz = p.pr[2] * W; x.drawImage(im, p.pr[0] * W, p.pr[1] * H, sz, (sz * im.height) / im.width); }
+      tunTag(x, 40, 34, p.tag, p.tagBg, p.tagInk, 20);
+      const n = p.lines.length, px = n > 2 ? 54 : p.lines[0].length > 18 ? 52 : 70;
+      x.fillStyle = p.ink; tunFont(x, p.font, px);
+      const left = p.right ? p.right * W : 40;
+      p.lines.forEach((ln, i) => {
+        if (i > 0 && p.font === "700 normal") { x.font = `500 ${px * 0.62}px "Mona Sans"`; x.fillStyle = "#c9f5df"; }
+        const y = p.photo === "bakery" ? H - 60 - (n - 1 - i) * px * 1.05 : H * 0.42 + (i - (n - 1) / 2) * px * 1.05 + px * 0.35 + (p.center ? 24 : 0);
+        const w = x.measureText(ln).width; x.fillText(ln, p.center ? (W - w) / 2 : left, y);
+      });
+      return c;
+    }
+    function tunCard(card, k) {
+      const W = 640, H = 400, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+      const set = CARD_GROUNDS[card[0]], [bg, ink2, acc] = set[k % set.length];
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      const wrap = (text, mw) => { const out = []; let cur = ""; for (const w of text.split(" ")) { const t = cur ? cur + " " + w : w; if (x.measureText(t).width > mw && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; };
+      const photo = k % 4 === 2 ? pics["ph" + ((k >> 2) % 15)] : null;
+      if (photo) {
+        x.save(); x.beginPath(); x.rect(0, 0, W, 214); x.clip(); const sc = Math.max(W / photo.width, 214 / photo.height); x.drawImage(photo, (W - photo.width * sc) / 2, (214 - photo.height * sc) / 2, photo.width * sc, photo.height * sc); x.restore();
+        x.font = `650 22px "Mona Sans"`; x.fontStretch = "normal"; const tw = x.measureText(card[1]).width;
+        x.fillStyle = bg; tunRound(x, 30, 166, tw + 30, 34, 17); x.fill(); x.fillStyle = acc; x.fillText(card[1], 45, 190);
+        let px = 34, lines;
+        for (;;) { x.font = `650 ${px}px "Mona Sans"`; lines = wrap(card[2], W - 80); if (lines.length <= 3 || px < 24) break; px -= 3; }
+        x.fillStyle = ink2; lines.forEach((ln, i) => x.fillText(ln, 36, 214 + 22 + px + i * px * 1.14));
+        return c;
+      }
+      x.fillStyle = acc; x.beginPath(); x.arc(52, 58, 10, 0, 7); x.fill();
+      x.font = `650 26px "Mona Sans"`; x.fontStretch = "normal"; x.fillText(card[1], 74, 67);
+      const st = ["normal", "semi-condensed", "condensed", "semi-expanded"][k % 4], wt = [650, 700, 800, 560][(k >> 1) % 4];
+      let px = 48, lines;
+      for (;;) { x.font = `${wt} ${px}px "Mona Sans"`; x.fontStretch = st; lines = wrap(card[2], W - 92); if (lines.length <= 4 || px < 30) break; px -= 4; }
+      x.fillStyle = ink2;
+      if (k % 3 === 0) x.drawImage(pics["i" + ((k / 3) % 20)], W - 150, 26, 116, 116);
+      lines.forEach((ln, i) => x.fillText(ln, 42, H - 44 - (lines.length - 1 - i) * px * 1.12));
+      return c;
+    }
+    // cards sharpen near the lens and soften with depth; faces turned away dim; a band of light runs down the tunnel on each beat
+    const sw = { uSw0: { value: -99 }, uSw1: { value: -99 }, uSw2: { value: -99 }, uSw3: { value: -99 }, uLit: { value: 1 }, uCnt: { value: 0 } };
+    function tunMat(map) {
+      const m = new THREE.MeshBasicMaterial({ map, toneMapped: false });
+      m.onBeforeCompile = (sh) => {
+        Object.assign(sh.uniforms, sw);
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vDepth; varying vec3 vNv; varying vec3 vWp;")
+          .replace("#include <project_vertex>", "#include <project_vertex>\nvDepth = -mvPosition.z; vNv = normalize(normalMatrix * normal); vWp = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vDepth; varying vec3 vNv; varying vec3 vWp; uniform float uSw0, uSw1, uSw2, uSw3, uLit, uCnt;")
+          .replace("#include <map_fragment>", `vec2 sp = gl_FragCoord.xy / vec2(1920.0, 1080.0);
+            float calm = uCnt * (1.0 - smoothstep(0.5, 1.0, length((sp - vec2(0.5, 0.5)) / vec2(0.36, 0.4))));
+            vec4 tc = texture2D(map, vMapUv, clamp((vDepth - 7.5) / 3.5, 0.0, 3.5) + 3.2 * calm);
+            float ndv = abs(vNv.z);
+            vec2 ed = min(vMapUv, 1.0 - vMapUv);
+            float rim = 1.0 - smoothstep(0.0, 0.03, min(ed.x * 0.62, ed.y));
+            tc.rgb = mix(tc.rgb, tc.rgb * 0.42 + vec3(0.04, 0.07, 0.3), 0.85 * calm);
+            tc.rgb *= (0.7 + 0.3 * ndv) * (1.0 - 0.14 * rim) * (0.78 + 0.22 * smoothstep(34.0, 6.0, vDepth));
+            float b = exp(-pow((vWp.z - uSw0) / 2.2, 2.0)) + exp(-pow((vWp.z - uSw1) / 2.2, 2.0)) + exp(-pow((vWp.z - uSw2) / 2.2, 2.0)) + exp(-pow((vWp.z - uSw3) / 2.2, 2.0));
+            tc.rgb = tc.rgb * (1.0 + 0.55 * b) + vec3(0.1, 0.12, 0.2) * b;
+            diffuseColor *= tc;`);
+      };
+      m.customProgramCacheKey = () => "d1-tun";
+      return m;
+    }
+    const tunSide = new THREE.MeshBasicMaterial({ color: "#aebaff", toneMapped: false });
+    const tunTex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+    const geoP = KIT.card(1.92 * 0.95, 1.08 * 0.95, { r: 0.05, depth: 0.03, bevel: 0, segments: 4 }), geoC = KIT.card(1.76, 1.1, { r: 0.05, depth: 0.03, bevel: 0, segments: 4 });
+    LOG("cards start");
+    const textures = [], kinds = [];
+    POSTERS.forEach((p) => { textures.push(tunTex(tunPoster(p))); kinds.push("p"); });
+    CARDS.forEach((cd, i) => { textures.push(tunTex(tunCard(cd, i))); kinds.push("c"); });
+    const tunMats = textures.map((t) => [tunMat(t), tunSide]);
+    LOG("cards done");
+
+    // layout: rings along -z; a dense layer on the wall, a sparse one nearer the axis, now and then one that brushes the lens
+    const tunnel = new THREE.Group(); tunnel.position.set(0, 2.4, 0); world.add(tunnel);
+    const YC = 2.4;
+    const HERO_SLOT = { glass: [2.45, 0.35, -9.4], letter: [-2.55, -0.2, -12.4], menu: [2.3, -1.0, -15.6] };
+    const items = [];
+    {
+      const R = rng(7), GAP = 1.0, Z0 = -6.8, NR = 62, N = textures.length;
+      const perm = Array.from({ length: N * 6 }, (_, i) => i % N); for (let i = perm.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+      let pi = 0;
+      const add = (th, r, z, tilt, d, scl) => {
+        for (const h of Object.values(HERO_SLOT)) { const hx = Math.hypot(r * Math.cos(th) - h[0], r * Math.sin(th) - h[1]); if (hx < 2.1 && z > h[2] - 0.6 && z < h[2] + 4.2) return; }
+        const ti = perm[pi++ % perm.length];
+        const m = new THREE.Mesh(kinds[ti] === "p" ? geoP : geoC, tunMats[ti]); m.rotation.order = "YXZ"; m.scale.setScalar(scl);
+        items.push({ m, th, r, z, tilt, d, scl }); tunnel.add(m);
+      };
+      for (let i = 0; i < NR; i++) {
+        const z = Z0 - i * GAP;
+        for (let j = 0; j < 10; j++) add(((j + 0.5) / 10) * 2 * Math.PI + i * 0.37 + (R() - 0.5) * 0.14, 3.2 + R() * 0.7, z - R() * 0.55, 0.5 + R() * 0.35, R() * 0.7, 1.12);
+        for (let j = 0; j < 3; j++) add(((j + 0.3) / 3) * 2 * Math.PI + i * 0.9 + R() * 0.6, 2.55 + R() * 0.6, z - 0.3 - R() * 0.5, 0.9 + R() * 0.3, R() * 0.7, 0.9);
+        if (i % 4 === 1) add(R() * 6.283, 2.0 + R() * 0.25, z - 0.2, 0.45, R() * 0.7, 0.78);
+      }
+    }
+    LOG("items " + items.length);
+
+    // camera path down the axis
+    const TUN = { T0: 5.0, V: 11.5, z0: 4.15 };
+    const speed = (t) => (t < TUN.T0 ? 0 : t < 5.9 ? TUN.V * E("power2.in")((t - TUN.T0) / 0.9) : t < 7.1 ? TUN.V : t < 8 ? TUN.V * (1 - E("sine.inOut")((t - 7.1) / 0.9)) : 0);
+    const ZT = []; { const DT = 1 / 1200; for (let i = 0, z = TUN.z0; i <= 1200 * 3; i++) { ZT.push(z); z -= ((speed(TUN.T0 + i * DT) + speed(TUN.T0 + (i + 1) * DT)) / 2) * DT; } }
+    const zc = (t) => { const u = clamp((t - TUN.T0) * 1200, 0, ZT.length - 1.001), i = Math.floor(u); return mix(ZT[i], ZT[i + 1], u - i); };
+    const ZEND = zc(8), PC = new THREE.Vector3(0, YC, ZEND - 10);
+    LOG("zend " + ZEND.toFixed(2));
+
+    // the bead the tunnel collapses into: radius so that it is 40 px on the frame from 10 units away
+    const BEAD_R = (10 * (40 * Math.tan((14 * Math.PI) / 180)) / 540) / Math.sqrt(1 + Math.pow((40 * Math.tan((14 * Math.PI) / 180)) / 540, 2));
+    const bead = KIT.dot(BEAD_R, { flat: 1 }); bead.position.copy(PC); bead.castShadow = false; world.add(bead); bead.visible = false;
+    const POP = (t) => KIT.spring(t - 7.55, { zeta: 1, freq: 3.4 });
+
+    const tunnelUpdate = (t) => {
+      const cz = zc(t), collapse = t > 7.2;
+      const sweeps = [5.5, 6.0, 6.5, 7.0];
+      sweeps.forEach((b, i) => { sw["uSw" + i].value = t > b ? cz - 3 - 42 * (t - b) : -99; });
+      const lo = cz - 40, hi = cz + 1.5;
+      sw.uCnt.value = clamp((t - 5.2) / 0.4) * (1 - clamp((t - 7.2) / 0.5));
+      for (const it of items) {
+        // one vortex: every card keeps its place in the tunnel and the whole tunnel winds in around the axis
+        let k = 0, sp = 0;
+        if (collapse) { const u = clamp((t - 7.2 - 0.06 * clamp((cz - it.z) / 45)) / 0.7); k = E("power3.in")(u); sp = 6.2 * E("power1.inOut")(u); }
+        const zw = collapse ? mix(it.z, PC.z, k) : it.z;
+        const vis = (collapse || (zw > lo && zw < hi)) && (1 - k) > 0.004;
+        it.m.visible = vis; if (!vis) continue;
+        const a = it.th + sp, r = it.r * (1 - k), s = it.scl * Math.pow(1 - k, 1.25);
+        it.m.position.set(r * Math.cos(a), r * Math.sin(a), zw);
+        it.m.rotation.set(Math.sin(a) * it.tilt * (1 - k), -Math.cos(a) * it.tilt * (1 - k), sp);
+        it.m.scale.setScalar(Math.max(s, 0.001));
+      }
+      const bp = POP(t); bead.visible = t > 7.55; bead.scale.setScalar(Math.max(0.001, bp));
+    };
+
+
+        // ---------------------------------------------------------------- camera: orbit keys while the desk is in view, then straight down the tunnel axis
+    const V3 = THREE.Vector3;
+    const dd = (ppu) => 2166 / ppu; // camera distance that gives ppu pixels per world unit at the target
+    const TBK = [ // [t, target, yaw, pitch, ppu, ease]
+      [0, [-1.55, 0.03, -0.55], 0, 44, 9000],
+      [1.05, [0.0, 0, 0.04], -4, 66, 320, "expo.out"],
+      [1.5, [0.55, 0, -0.1], 3, 62, 370, "sine.inOut"],
+      [2.08, [0.3, 0, -1.0], -7, 56, 700, "power2.inOut"],
+      [2.72, [0.0, 0, -0.42], 0, 82, 540, "power2.inOut"],
+      [3.0, [0.05, 0, -0.3], 1, 76, 640, "sine.inOut"],
+      [3.4, [SCX, 0.02, SCZ - 0.15], 4, 68, 900, "sine.inOut"],
+      [4.15, [0, 0.62, 0.0], 0, 40, 410, "power3.inOut"],
+      [5.0, [0, 0.64, 0.0], -3, 38, 425, "none"],
+    ];
+    const tk = (i, f = (v) => v) => track(TBK.map((k) => [k[0], f(k[i]), k[5] || "none"]));
+    const TB = { target: tk(1), yaw: tk(2), pitch: tk(3), dist: tk(4, dd) };
+    // small banks on the beats, a slow sway, all gone by the last frame
+    const tunRoll = track([[5.0, 0], [5.5, 2.4, "sine.inOut"], [6.0, -2.8, "sine.inOut"], [6.5, 2.4, "sine.inOut"], [7.0, -1.8, "sine.inOut"], [7.5, 0, "sine.inOut"]]);
+    const tunYaw = track([[5.0, 0], [5.7, 2.2, "sine.inOut"], [6.5, -2.2, "sine.inOut"], [7.2, 1.2, "sine.inOut"], [7.9, 0, "sine.inOut"]]);
+    const tunPit = track([[5.0, 0], [5.9, -1.2, "sine.inOut"], [6.8, 1.0, "sine.inOut"], [7.9, 0, "sine.inOut"]]);
+    const camPos = new V3(), camTgt = new V3(), tmpA = new V3();
+    function applyCamera(t) {
+      const tg = TB.target(t), yaw = TB.yaw(t) * RAD, pit = TB.pitch(t) * RAD, d = TB.dist(t);
+      camPos.set(tg[0] + d * Math.sin(yaw) * Math.cos(pit), tg[1] + d * Math.sin(pit), tg[2] + d * Math.cos(yaw) * Math.cos(pit)); camTgt.set(tg[0], tg[1], tg[2]);
+      let roll = 0;
+      if (t > TUN.T0) {
+        const m = E("power2.inOut")(clamp((t - TUN.T0) / 0.8)), z = zc(t);
+        camPos.lerp(tmpA.set(0, YC, z), m); camTgt.lerp(tmpA.set(0, YC, z - 10), m);
+        // yaw/pitch deviations of the look direction, as an offset of the look point
+        camTgt.x += Math.tan(tunYaw(t) * RAD) * 10 * m; camTgt.y += Math.tan(tunPit(t) * RAD) * 10 * m;
+        roll = tunRoll(t) * m;
+      }
+      camera.position.copy(camPos); camera.up.set(0, 1, 0); camera.lookAt(camTgt); camera.rotateZ(roll * RAD); camera.updateMatrixWorld();
+    }
+
+    // ---------------------------------------------------------------- the actors
+    const menuFlip = track([[1.5, 0], [2.08, 180, "power3.in"]]);
+    const bowlPop = (t) => KIT.spring(t - 0.5, { zeta: 0.62, freq: 2.0 });
+    const stampH = track([[2.45, 1.6], [2.8, 0.45, "power2.out"], [3.0, 0, "power4.in"], [3.12, 0], [3.55, 1.9, "power2.in"]]);
+    const stampX = track([[2.45, 1.7], [2.8, 0, "power2.out"], [3.12, 0], [3.55, 1.1, "power2.in"]]);
+    const noticeIn = track([[3.62, [7.5, 2.0, 1.2, -62]], [4.3, [0, 1.0, 0.3, 0], "expo.out"]]);
+    const letterOut = track([[3.55, [0, 0, 0, 0]], [4.15, [-7.5, 0.7, 0.5, 0.5], "power3.in"]]);
+    const HERO_E = E("power3.inOut"), flyU = (t, a, b, e = HERO_E) => e(clamp((t - a) / (b - a)));
+    const eul = new THREE.Euler(), qa = new THREE.Quaternion();
+    // ink of the stamp rides on the letter, in the letter's own coordinates
+    letter.add(ink); ink.rotation.set(0, 0, SROT * RAD); ink.position.set(SCX, -SCZ, 0.0006);
+    const stampAO = aoRound(SR * 3.4, SR * 3.4, 0.5, 0); table.add(stampAO);
+    const slotW = (h) => new V3(h[0], YC + h[1], h[2]);
+    function setState(t) {
+      applyCamera(t);
+      // menu: lifts from its near edge and turns over; later it comes back past the lens into the tunnel
+      const fl = menuFlip(t), inTun = t >= 5.2;
+      if (inTun) {
+        if (menu.parent !== world) world.add(menu);
+        const u = flyU(t, 5.2, 6.2, E("power3.out")), sl = slotW(HERO_SLOT.menu), a = new V3(1.9, 3.1, 7.5);
+        menu.position.copy(a).lerp(sl, u); menu.rotation.set(mix(-1.2, 0.05, u), mix(0.7, -0.3, u), mix(0.5, -0.08, u)); menu.scale.setScalar(mix(0.8, 0.5, u)); menu.visible = true;
+        menuAO.visible = false;
+      } else {
+        if (menu.parent !== menuPivot) { menuPivot.add(menu); }
+        menu.position.set(0, MD + 0.0012, -MH / 2); menu.rotation.set(-Math.PI / 2, 0, 0); menu.scale.setScalar(1);
+        menuPivot.position.set(0, 0, MH / 2); menuPivot.rotation.x = fl * RAD; menu.visible = menuAO.visible = fl < 178;
+        menuAO.material.opacity = 0.45 * (1 - clamp(fl / 40));
+      }
+      propsA.visible = t < 2.6; propsB.visible = t < 5.1;
+      {
+        const bp0 = clamp(bowlPop(t)), vis = (1 - clamp((t - 1.5) / 0.12)) * bp0;
+        steam.forEach((m, i) => { const ph = (((t * 0.32 + i / steam.length) % 1) + 1) % 1, bl = Math.sin(Math.PI * ph);
+          m.position.set(BOWL_AT[0] - 0.25 + 0.5 * ((i * 0.37) % 1) + 0.06 * Math.sin(t * 1.3 + i * 2), BOWL_AT[1] + 0.05 * i - 0.1, 0.35 + ph * 0.8); m.scale.setScalar(0.3 + ph * 0.55); m.material.opacity = 0.5 * bl * bl * vis; m.visible = !inTun && vis > 0.01; });
+        bowlSh.material.opacity = 0.42 * bp0;
+      }
+      const bp = bowlPop(t); bowl.scale.setScalar(Math.max(0.001, bp)); bowl.position.z = 0.16 + 0.018 * Math.sin(t * 2.2) * clamp(bp);
+      // stamp
+      const h = stampH(t), hx = stampX(t), press = t >= 3.0 && t < 3.12;
+      stamp.visible = t > 2.4 && t < 3.6;
+      const sq = press ? 1 - 0.05 * Math.exp(-(t - 3.0) * 30) : 1;
+      stamp.position.set(SCX + hx, LD + h, SCZ); stamp.scale.set(1, sq, 1); stamp.rotation.z = h * 0.16 + hx * 0.12; stamp.rotation.x = -h * 0.05;
+      ink.visible = t >= 3.0;
+      stampAO.visible = stamp.visible; stampAO.position.set(SCX + hx + 0.04 + h * 0.1, LD + 0.001, SCZ + 0.05 + h * 0.12); stampAO.scale.setScalar(1 + h * 0.9); stampAO.material.opacity = 0.5 * clamp(1 - h / 1.6);
+      // letter: on the desk, swept off to the left when the glass comes, then it returns past the lens into the tunnel
+      {
+        const lo = letterOut(t), u = flyU(t, 5.05, 6.0, E("power3.out")), sl = slotW(HERO_SLOT.letter);
+        if (t < 4.2) { letter.position.set(lo[0], LD + lo[1], lo[2]); letter.rotation.set(-Math.PI / 2, 0, 0); letter.rotateOnWorldAxis(new V3(0, 1, 0), lo[3]); letter.scale.setScalar(1); }
+        else { letter.position.set(-2.6, 3.2, 7.0).lerp(sl, u); letter.rotation.set(mix(-1.1, -0.1, u), mix(-0.8, 0.35, u), mix(-0.5, 0.1, u)); letter.scale.setScalar(mix(0.8, 0.56, u)); }
+        letter.visible = t < 4.2 || t >= 5.05; letterAO.visible = t < 4.2; letterAO.material.opacity = 0.4 * (1 - clamp((t - 3.55) / 0.4));
+      }
+      // notice: flies in, rests, then goes to its place in the tunnel
+      {
+        const n = noticeIn(t), u = flyU(t, 5.0, 5.95, E("power3.inOut")), sl = slotW(HERO_SLOT.glass);
+        noticeGroup.visible = t >= 3.6 && t < 6.9; noticeAO.visible = t >= 3.6 && t < 5.1;
+        noticeGroup.position.set(n[0], n[1], n[2]).lerp(sl, u); noticeGroup.position.y += 0.035 * Math.sin(t * 2.3) * (1 - u) * clamp((t - 4.3) / 0.3); noticeGroup.rotation.set(mix(-0.62, 0.0, u), mix(n[3] * RAD, -0.28, u) + 0.05 * Math.sin(t * 1.7) * (1 - u) * clamp((t - 4.3) / 0.3), mix(0, 0.05, u)); noticeGroup.scale.setScalar(mix(0.95, 0.5, u)); noticeGroup.updateMatrixWorld(true);
+        noticeAO.position.set(n[0] + 0.25, 0.002, n[2] + 0.1); noticeAO.material.opacity = 0.5 * clamp((1.6 - n[1]) / 1.0 + 0.45) * (1 - u);
+        glassU.Lv.value.set(-0.35, 0.8, 0.45).transformDirection(camera.matrixWorldInverse);
+      }
+      slab.visible = t < 6.6;
+      tunnel.visible = t >= 4.95;
+      if (t >= 4.95) tunnelUpdate(t);
+      else bead.visible = false;
+      // the void and the light
+      const gl0 = mix(0.55, 1, clamp((t - 5.0) / 0.7)) * (1 - E("power2.inOut")(clamp((t - 7.3) / 0.65)));
+      bgU.glow.value = gl0; bgU.vig.value = E("power2.inOut")(clamp((t - 7.25) / 0.7));
+      scene.fog.color.set("#2438dc"); scene.fog.near = 12; scene.fog.far = 40;
+      key.position.set(-3.2, 6.5, -2.2); key.target.position.set(0, 0, 0);
+    }
+
+    // ---------------------------------------------------------------- counters, rolling up out of depth on the beats; at the end they spiral into the point
+    const CNT = [[5.5, 70], [6.0, 21], [6.5, 31]], cWrap = $("#d1-cnts"), cRows = CNT.map((_, i) => $("#d1-c" + i)), cScrim = $("#d1-scrim");
+    const cEo = E("expo.out"), cP2 = E("power2.out"), cP3in = E("power3.in");
+    function counters(t) {
+      cWrap.style.visibility = t >= CNT[0][0] - 0.34 && t < 8.0 ? "inherit" : "hidden";
+      const k = cP3in(clamp((t - 7.3) / 0.62));
+      cWrap.style.transform = k > 0 ? `rotate(${(-k * 70).toFixed(2)}deg) scale(${Math.max(0.001, 1 - k).toFixed(4)})` : "none";
+            cWrap.style.opacity = (1 - k * k).toFixed(3);
+      cScrim.style.opacity = clamp((t - 5.2) / 0.4).toFixed(3);
+      CNT.forEach(([b, num], i) => {
+        const u = clamp((t - (b - 0.34)) / 0.34), e = cEo(u), el = cRows[i];
+        el.style.visibility = t >= b - 0.34 ? "inherit" : "hidden";
+        el.firstChild.textContent = String(Math.round(num * cP2(u)));
+        el.style.transform = `scale(${mix(1.9, 1, e).toFixed(4)})`;
+                el.style.opacity = Math.min(1, u * 2.5).toFixed(3);
+      });
+    }
+
+    // ---------------------------------------------------------------- one frame: sub-frames averaged over a half-frame shutter, rendered smaller the more of them there are
+    const SHUT = 0.5 / 60;
+    const probesCam = [[0, 0, 1.2], [1.2, 0.6, 2.5], [-2, 1, 5], [0.5, -0.8, 1.0], [2.4, -0.4, 7], [-1.6, 0.2, 3.5]];
+    const actorPts = [() => (menu.visible ? menu.localToWorld(new V3(0, MH / 2, 0)) : null), () => (stamp.visible ? stamp.position.clone() : null), () => (noticeGroup.visible ? noticeGroup.position.clone() : null), () => letter.position.clone()];
+    function motionPx(t) {
+      const dt = SHUT / 2, VP = new THREE.Matrix4(), pr = [];
+      for (const tt of [t - dt, t + dt]) { setState(tt); VP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); pr.push({ m: VP.clone(), pts: actorPts.map((f) => f()) }); }
+      setState(t);
+      const fwd = new V3(), right = new V3(), up = new V3(); camera.matrixWorld.extractBasis(right, up, fwd);
+      let worst = 0; const a = new V3(), b = new V3();
+      for (const [x, y, d] of probesCam) {
+        const w = camera.position.clone().addScaledVector(fwd, -d).addScaledVector(right, x).addScaledVector(up, y);
+        a.copy(w).applyMatrix4(pr[0].m); b.copy(w).applyMatrix4(pr[1].m);
+        worst = Math.max(worst, Math.hypot((a.x - b.x) * 960, (a.y - b.y) * 540));
+      }
+      pr[0].pts.forEach((p0, i) => { const p1 = pr[1].pts[i]; if (!p0 || !p1) return; a.copy(p0).applyMatrix4(pr[0].m); b.copy(p1).applyMatrix4(pr[1].m); worst = Math.max(worst, Math.hypot((a.x - b.x) * 960, (a.y - b.y) * 540)); });
+      return worst;
+    }
+    const px4 = new Uint8Array(4), gl = renderer.getContext();
+    function draw(film) {
+      const t = film - START;
+      let px = motionPx(t), n = clamp(Math.ceil(px / 4), 1, 14), s = n === 1 ? 1 : clamp(1.25 / Math.sqrt(px / 4), 0.4, 1);
+      n = 1; s = 1; // the film's renderer averages sub-frames itself
+      const W = Math.round(1920 * s), H = Math.round(1080 * s);
+      glassU.sc.value = s; glassU.lim.value.set(W - 0.5, H - 0.5);
+      rtM.viewport.set(0, 0, W, H); acc.viewport.set(0, 0, W, H);
+      rtM.texture.repeat.set((W - 1) / 1920, (H - 1) / 1080); rtM.texture.offset.set(0.5 / 1920, 0.5 / 1080);
+      finMat.uniforms.sc.value.set(W / 1920, H / 1080); finMat.uniforms.hi.value.set((W - 0.5) / 1920, (H - 0.5) / 1080);
+      renderer.autoClear = false; accMat.opacity = 1 / n;
+      renderer.setRenderTarget(acc); renderer.setClearColor(0x000000, 0); renderer.clear();
+      for (let k = 0; k < n; k++) {
+        const jit = n === 1 ? 0 : ((Math.sin((k + 1) * 12.9898 + film * 78.233) * 43758.5453) % 1 + 1) % 1 - 0.5, tt = n === 1 ? t : t + ((k + 0.8 * jit) / (n - 1) - 0.5) * SHUT;
+        setState(tt);
+        renderer.setRenderTarget(rtM); renderer.clear(); renderer.render(scene, camera);
+        renderer.setRenderTarget(acc); renderer.render(accScene, accCam);
+        if (noticeGroup.visible) { glassU.n.value = n; glassU.tm.value = tt; renderer.render(glassScene, camera); }
+      }
+      renderer.setRenderTarget(null); renderer.autoClear = true;
+      finMat.uniforms.dither.value = 1 - clamp((t - 7.7) / 0.2);
+      renderer.render(finScene, accCam);
+      // DOM overlays
+      $("#d1-white").style.opacity = (1 - E("power2.out")(clamp(t / 0.45))).toFixed(4);
+      $("#d1-white").style.visibility = t < 0.45 ? "inherit" : "hidden";
+      counters(t);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px4);
+      if (window.__d1) { window.__d1.last = n; window.__d1.scale = s; window.__d1.px = px; }
+    }
+    window.addEventListener("hf-seek", (ev) => { const f = ev.detail.time; if (f < START - 1e-6 || f >= START + DUR) return; draw(f); });
+    LOG("objects");
+    await renderer.compileAsync(scene, camera); LOG("compiled");
+    draw(START); LOG("first draw");
+
+    const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR });
+    (window.__timelines = window.__timelines || {})[ID] = tl;
+    window.__d1 = { renderer, scene, camera, world, THREE, draw };
+    built();
+
+  })();
+})();
+
+  </script>
+</template>

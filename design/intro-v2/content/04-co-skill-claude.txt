@@ -1,0 +1,16 @@
+
+===== work/out/skill-tb-claude-opus-5-5-2.md
+CALL> read {"path": "skill://vietnamese"}
+RES< [Skill file: skills/vietnamese/SKILL.md] | --- | name: vietnamese | description: "Vietnamese (tiếng Việt): write, translate or review UI strings, errors, notifications, i18n files (vi.json, vi-VN) AND documents of any length (ema
+TEXT> Short in-app notice → document workflow. Get brief.
+CALL> bash {"command": "mcp__vietnamese_drill_vi_brief --help | head -30; mcp__vietnamese_drill_vi_brief '{\"format\":\"notification\",\"size\":\"xs\",\"industry\":\"healthcare\",\"audience\":\"patient\"}' 2>&1 | head -40"}
+RES< mcp__vietnamese_drill_vi_brief — Call before writing any Vietnamese text longer than a UI slot. Returns a short brief in Vietnamese for that piece: length in chữ, how this kind of text is laid out, tone, address term, how to keep sentences natural. Combine for
+CALL> bash {"command": "mcp__vietnamese_drill_vi_brief --format zalo_oa_message --size xs --product clinic_booking --industry healthcare --audience patients_caregivers"}
+RES< Viết Tin nhắn Zalo OA cho Bệnh nhân và người chăm sóc (Đặt lịch khám và phòng khám, ngành Y tế và chăm sóc sức khỏe), như một người trong nghề viết cho chính người đọc này, không phải điền biểu mẫu. | Độ dài 10–25 chữ, nhắm khoảng 18. | Dòng đầu đủ hay để dừng lại
+CALL> bash {"command": "mcp__vietnamese_drill_vi_check -j '{\"docs\":[{\"id\":\"1\",\"text\":\"Từ ngày 01/08, anh chị có thể tự đổi giờ khám ngay trên ứng dụng.\\nVui lòng đổi chậm nhất 2 tiếng trước giờ khám đã hẹn.\",\"facts\":[\"từ 01/08 đổi được giờ khám ngay trên app\",\"chậm nhất 2 tiếng trước giờ khám\"],\"ctx\":{\"format\":\"zalo_oa_message\",\"size\":\"xs\",\"product\":\"clinic_booking\",\"industry\":\"healthcare\",\"audience\":\"patients_caregivers\"}}]}'"}
+RES< {"status":"clean","next":"Nothing to fix. Your next message is the text itself, exactly as checked, from its first word.","findings":[{"code":"DOC_LONG","severity":"info","message":"27 chữ > 25; remove about 2 by dropping whole secondary ideas or sentences. Lo
+TEXT> Từ ngày 01/08, anh chị có thể tự đổi giờ khám ngay trên ứng dụng.
+Vui lòng đổi chậm nhất 2 tiếng trước giờ khám đã hẹn.
+
+---
+Tôi đã kiểm tra bằng vi_check: không có lỗi. Còn một ghi chú: tin dài 27 chữ, vượt gợi ý tối đa 25 chữ cho tin nhắn Zalo OA. Tôi giữ nguyên vì không có ý phụ nào bỏ được mà vẫn đủ hai thông tin chính.

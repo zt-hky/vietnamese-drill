@@ -37,4 +37,4 @@ Mỗi dòng ghi rõ nguồn và giấy phép. Dữ liệu không thuộc giấy 
 
 ## Phim và ảnh
 
-Phim dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes) từ HTML, GSAP và Three.js. Mã nguồn, giấy phép của ảnh, nhạc, chữ: [`design/intro/`](../design/intro/) (phim giới thiệu) và [`design/film/`](../design/film/) (các clip và biểu đồ trong README).
+Phim dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes) từ HTML, GSAP và Three.js. Mã nguồn, giấy phép của ảnh, nhạc, chữ: [`design/intro-v2/`](../design/intro-v2/) và [`design/intro/`](../design/intro/) (phim giới thiệu bản 2 và bản 1) và [`design/film/`](../design/film/) (các clip và biểu đồ trong README).

@@ -1,0 +1,17 @@
+node_modules
+.hyperframes/
+package-lock.json
+__pycache__/
+renders/
+one-*.html
+assets/kit.js
+assets/kit.css
+assets/gsap.min.js
+assets/audio/mix.wav
+ref/
+# recording rig and side-by-side checks against the real apps (machine paths, vendor screenshots)
+ui/claude/record/
+ui/claude/check.html
+ui/claude/cmp.html
+ui/claude/rects.html
+ui/*/compare*.png

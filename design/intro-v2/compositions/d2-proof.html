@@ -1,0 +1,376 @@
+<template>
+  <style>
+    #d2-proof-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; color: #fff; }
+    #d2-bg { position: absolute; inset: 0; background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%), #2b3ff2; }
+    #d2-bg2 { position: absolute; inset: 0; opacity: 0; background: radial-gradient(46% 40% at 50% 78%, rgba(140, 160, 255, .55) 0%, rgba(43, 63, 242, 0) 100%); }
+    #d2-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 55% at 50% 72%, rgba(190, 205, 255, .5) 0%, rgba(120, 140, 255, 0) 100%); }
+    #d2-bg3 { position: absolute; inset: -80px; opacity: 0; background: radial-gradient(34% 44% at 76% 34%, rgba(255, 122, 168, .30) 0%, rgba(255, 122, 168, 0) 100%), radial-gradient(40% 50% at 14% 70%, rgba(130, 150, 255, .34) 0%, rgba(43, 63, 242, 0) 100%), radial-gradient(30% 36% at 88% 86%, rgba(255, 150, 190, .22) 0%, rgba(255, 122, 168, 0) 100%); }
+    .d2-dof { position: absolute; left: 0; width: 1920px; opacity: 0; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+    #d2-dof1 { top: 0; height: 660px; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); }
+    #d2-dof2 { top: 930px; height: 150px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 100%); }
+    #d2-acc { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #d2-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; visibility: hidden; }
+    #d2-txt { position: absolute; inset: 0; transform-origin: 960px 400px; }
+    .d2-g { position: absolute; inset: 0; opacity: 0; }
+    .d2-g > * { position: absolute; white-space: nowrap; }
+    .d2-cap { left: 96px; top: 44px; font-size: 76px; font-weight: 740; letter-spacing: -.035em; line-height: 92px; }
+    .d2-cap b { display: inline-block; font-weight: inherit; }
+    .d2-src { right: 96px; top: 66px; font-size: 28px; font-weight: 600; letter-spacing: -.005em; line-height: 36px; color: rgba(244, 246, 255, .95); }
+    .d2-chip { height: 70px; padding: 0 32px 0 24px; border-radius: 35px; display: flex; align-items: center; gap: 16px; font-size: 38px; font-weight: 660; letter-spacing: -.012em; color: #fff;
+      background: rgba(255, 255, 255, .15); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .34), inset 0 2px 0 rgba(255, 255, 255, .28), 0 14px 30px -14px rgba(8, 8, 80, .5); }
+    .d2-chip i { width: 30px; height: 30px; border-radius: 50%; flex: none; }
+    .d2-chip i.m { background: radial-gradient(circle at 34% 28%, #fff, #dfe4ff 55%, #aab6ff); }
+    .d2-chip i.p { background: radial-gradient(circle at 34% 28%, #ffc4d8, #ff7aa8 55%, #ee4d86); }
+    .d2-chip.a { background: rgba(255, 255, 255, .22); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5), inset 0 2px 0 rgba(255, 255, 255, .4), 0 14px 30px -14px rgba(8, 8, 80, .5); }
+    .d2-nb { font-size: 182px; font-weight: 740; letter-spacing: -.04em; line-height: 204px; color: rgba(226, 231, 255, .8); }
+    .d2-hero { font-size: 330px; font-weight: 780; letter-spacing: -.045em; line-height: 340px; color: #fff; text-shadow: 0 14px 60px rgba(8, 10, 110, .38); transform-origin: 0 60%; }
+    .d2-hero small { position: absolute; left: 600px; top: 204px; line-height: 110px; font-size: 104px; font-weight: 680; letter-spacing: -.03em; color: rgba(255, 255, 255, .72); text-shadow: none; }
+    .d2-hero b { display: inline-block; font-weight: inherit; transform-origin: 0 60%; }
+    .d2-arrow { width: 84px; height: 60px; }
+  </style>
+  <div id="d2-proof-root" data-composition-id="d2-proof" data-width="1920" data-height="1080">
+    <div id="d2-bg"></div>
+    <div id="d2-bg2"></div>
+    <div id="d2-bg3"></div>
+    <canvas id="d2-gl" width="1920" height="1080"></canvas>
+    <canvas id="d2-acc" width="1920" height="1080"></canvas>
+    <div class="d2-dof" id="d2-dof1"></div>
+    <div class="d2-dof" id="d2-dof2"></div>
+    <div id="d2-flash"></div>
+    <div id="d2-txt" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="d2-g" id="d2-g1">
+        <div class="d2-cap">Đúng độ dài yêu cầu</div>
+        <div class="d2-src">108 bài viết</div>
+        <div class="d2-chip d2-cb" style="left: 96px; top: 150px"><i class="m"></i>Không có skill</div>
+        <div class="d2-nb d2-nbv" style="left: 90px; top: 343px">79</div>
+        <svg class="d2-arrow d2-ar" style="left: 660px; top: 330px" viewBox="0 0 84 60"><path d="M6 30h66M50 8l22 22-22 22" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div class="d2-chip a d2-ca" style="left: 790px; top: 150px"><i class="p"></i>Có skill</div>
+        <div class="d2-hero" style="left: 780px; top: 216px"><b>106</b><small>/108 bài</small></div>
+      </div>
+      <div class="d2-g" id="d2-g2">
+        <div class="d2-cap">Lỗi bộ kiểm tra tìm thấy</div>
+        <div class="d2-src">108 bài viết</div>
+        <div class="d2-chip d2-cb" style="left: 96px; top: 150px"><i class="m"></i>Không có skill</div>
+        <div class="d2-nb d2-nbv" style="left: 90px; top: 343px">106</div>
+        <svg class="d2-arrow d2-ar" style="left: 660px; top: 330px" viewBox="0 0 84 60"><path d="M6 30h66M50 8l22 22-22 22" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div class="d2-chip a d2-ca" style="left: 790px; top: 150px"><i class="p"></i>Có skill</div>
+        <div class="d2-hero" style="left: 780px; top: 216px"><b>40</b></div>
+      </div>
+      <div class="d2-g" id="d2-g3">
+        <div class="d2-cap">Dùng đúng thuật ngữ ngành</div>
+        <div class="d2-src">188 chuỗi giao diện</div>
+        <div class="d2-chip d2-cb" style="left: 96px; top: 150px"><i class="m"></i>Không có skill</div>
+        <div class="d2-nb d2-nbv" style="left: 90px; top: 343px">80,4%</div>
+        <svg class="d2-arrow d2-ar" style="left: 660px; top: 330px" viewBox="0 0 84 60"><path d="M6 30h66M50 8l22 22-22 22" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div class="d2-chip a d2-ca" style="left: 790px; top: 150px"><i class="p"></i>Có skill</div>
+        <div class="d2-hero" style="left: 780px; top: 216px"><b>94,6%</b></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (async () => {
+      await Promise.all(["740 76px", "660 32px", "740 170px", "780 330px", "680 104px", "560 32px"].map((f) => document.fonts.load(`${f} "Mona Sans"`, "Đúng độ dài yêu cầu Lỗi bộ kiểm tra thuật ngữ 0123456789,%/")));
+      const { THREE, clamp, mix, spring } = { THREE: window.THREE, ...KIT };
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+      const T0 = (window.FILM_START || {})["d2-proof"] || 0;
+      const E = (n) => gsap.parseEase(n);
+      const PXU = 80; // css px per world unit at the pose distance
+      const G = 110, GG = G; // gravity, units/s^2
+      const rnd = KIT.rng(20241224);
+
+      // ---------- the camera pose that is also the hand-off pose (bead on screen centre, radius 40 px) ----------
+      const D0 = 1080 / (2 * Math.tan((14 * Math.PI) / 180) * PXU), PITCH0 = 50;
+      const TGT0 = [0, 3.7 * Math.cos((PITCH0 * Math.PI) / 180), -3.7 * Math.sin((PITCH0 * Math.PI) / 180)];
+      const P0 = TGT0.slice();
+
+      const canvas = $("#d2-gl");
+      const S = KIT.stage(canvas, { start: T0, end: T0 + 6.01, fov: 28, env: { ground: "#8d9bff", floor: "#0c1370", strips: 1.05 }, exposure: 1.0, render });
+      const { scene } = S;
+      S.renderer.shadowMap.type = THREE.VSMShadowMap;
+      scene.add(new THREE.HemisphereLight("#cfd6ff", "#2431b8", 0.3));
+      const key = KIT.key({ pos: [-4, 15, 8], intensity: 2.5, size: 17, soft: 14, color: "#fff4ee" });
+      key.shadow.blurSamples = 25; key.shadow.bias = -0.0006;
+      scene.add(key, key.target);
+      const rimP = new THREE.DirectionalLight("#ff8fb6", 1.1); rimP.position.set(9, 4, -8); scene.add(rimP);
+      const rimC = new THREE.DirectionalLight("#7f8dff", 1.3); rimC.position.set(-10, 3, -6); scene.add(rimC);
+      const floorM = KIT.shadowPlane(120, 0.3); floorM.rotation.x = -Math.PI / 2; floorM.material.color.set("#050a6e"); scene.add(floorM);
+
+      // ---------- colours ----------
+      const CC = (c, e, ei, r) => ({ c: new THREE.Color(c), e: new THREE.Color(e), ei, r });
+      const PAL = { dark: CC("#0b1370", "#000000", 0, 0.16), mist: CC("#e4e9ff", "#6f7fff", 0.07, 0.2), pink: CC("#ff6f9f", "#ff3d80", 0.07, 0.24) };
+      const GLOW = { dark: [0, 0, 0], mist: [0.42, 0.55, 1.0], pink: [1.0, 0.36, 0.62] };
+
+      // ---------- slots ----------
+      const N = 108;
+      const gridSlot = (i) => [((i % 18) - 8.5) * 1.1, 0.5, (Math.floor(i / 18) - 2.5) * 1.1 + 0.1];
+      const perm = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      // pile: close-packed layers, lowest score first, so every layer sits on lower ones
+      const pileAll = [];
+      for (let k = 0; k < 8; k++) for (let ix = -8; ix <= 8; ix++) for (let iz = -8; iz <= 8; iz++) {
+        const o = (k & 1) * 0.5, x = ix + o, z = iz + o, h = k * 0.7071;
+        pileAll.push({ k, x: x + (rnd() - 0.5) * 0.05, y: 0.5 + h, z: z + 0.7 + (rnd() - 0.5) * 0.05, s: Math.hypot(x, z + 0.01) + h + 1e-4 * (ix * 3.1 + iz * 1.7) });
+      }
+      pileAll.sort((a, b) => a.s - b.s);
+      const pile = pileAll.slice(0, 106);
+      // bars: three rows each, cell width set so length is exactly proportional to the value
+      const L100 = 21.6, ZSP = 1.08;
+      const bar1 = [], bar2 = [];
+      const s1 = (L100 * 0.804) / 17, s2 = (L100 * 0.946) / 19;
+      for (let c = 0; c < 17; c++) for (let r = 0; r < 3; r++) bar1.push({ c, x: -L100 / 2 + (c + 0.5) * s1, y: 0.5, z: -1.95 + (r - 1) * ZSP + 0.1 });
+      for (let c = 0; c < 19; c++) for (let r = 0; r < 3; r++) bar2.push({ c, x: -L100 / 2 + (c + 0.5) * s2, y: 0.5, z: 1.95 + (r - 1) * ZSP + 0.1 });
+
+      // ---------- per ball plan ----------
+      const slotPerm = perm(N); // ball i sits on grid slot slotPerm[i]
+      const litOrder = perm(N); // grid slots in the order they are lit: first 79 before, 27 more after, last 2 never
+      const litRank = new Array(N); litOrder.forEach((s, r) => (litRank[s] = r));
+      const balls = [];
+      for (let i = 0; i < N; i++) balls.push({ i, grid: gridSlot(slotPerm[i]), lr: litRank[slotPerm[i]], segs: [], col: [], flash: [], visFrom: null });
+      // balls nearest the centre take the lowest pile slots
+      const byCenter = [...balls].sort((a, b) => Math.hypot(a.grid[0], a.grid[2] - 0.7) - Math.hypot(b.grid[0], b.grid[2] - 0.7));
+      const farOrder = [...balls].sort((a, b) => Math.hypot(b.grid[0], b.grid[2]) - Math.hypot(a.grid[0], a.grid[2]));
+      const twoDark = balls.filter((b) => b.lr >= 106);
+      const lit = byCenter.filter((b) => b.lr < 106);
+      lit.forEach((b, j) => (b.pile = pile[j], b.core = j < 40, b.pileRank = j));
+      twoDark.forEach((b) => (b.pile = null, b.core = false));
+      const fallers = lit.filter((b) => !b.core);
+      const cores = lit.filter((b) => b.core);
+
+      const seg = (b, s) => b.segs.push(s);
+      const colEv = (b, t, dur, to) => b.col.push({ t, dur, to });
+      const dist2 = (a, p) => Math.hypot(a[0] - p[0], a[2] - p[2]);
+
+      // 1. burst: bead -> grid
+      balls.forEach((b) => {
+        const delay = 0.015 * rnd(), g = 260, vy0 = Math.sqrt(2 * g * (0.5 + 1.2 * rnd())), T = (vy0 + Math.sqrt(vy0 * vy0 + 2 * g * (P0[1] - 0.5))) / g;
+        seg(b, { k: "flight", t0: delay, p0: P0, p1: b.grid, T, e: 0.36, drag: 3.2, g });
+        colEv(b, 0.04 + delay, 0.1, b.lr < 79 ? "mist" : "dark");
+        if (b.lr < 106) colEv(b, 0.46 + 0.19 * Math.min(1, Math.hypot(b.grid[0] * 0.8, b.grid[2] * 2) / 9), 0.1, "pink");
+      });
+      // 2. grid -> pile (the two unlit ones hop out of frame)
+      lit.forEach((b) => {
+        const p = b.pile, L = 1.8 + 0.04 * p.k + 0.03 * rnd(), T = 0.4 + 0.015 * p.k;
+        seg(b, { k: "flight", t0: L - T, p0: b.grid, p1: [p.x, p.y, p.z], T, e: 0.22 });
+        colEv(b, L - T + 0.12, 0.26, "mist");
+        b.pp = [p.x, p.y, p.z];
+      });
+      twoDark.forEach((b, j) => {
+        const sx = j ? 17 : -17;
+        seg(b, { k: "flight", t0: 1.48, p0: b.grid, p1: [sx, 0.5, b.grid[2] + 6], T: 0.55, e: 0.3 });
+        seg(b, { k: "hide", t0: 2.2 });
+        colEv(b, 2.4, 0.1, "mist");
+      });
+      // 3. the 66 outer ones fall away, the 40 inner ones stay and light up
+      fallers.forEach((b, j) => {
+        const order = farOrder.indexOf(b), t0 = 2.2 + 0.22 * (order / N), dx = Math.sign(b.pp[0] || 1);
+        seg(b, { k: "fall", t0, p0: b.pp, v: [(b.pp[0] * 0.7 + dx * 0.6) * (1 + rnd()), 1 + 4 * rnd(), 4 + 5 * rnd() + (b.pp[2] - 0.7)], g: G });
+        seg(b, { k: "hide", t0: t0 + 0.7 });
+        colEv(b, 3.3, 0.1, "mist");
+      });
+      cores.forEach((b, j) => colEv(b, 2.3 + 0.2 * (j / 40), 0.1, "pink"));
+      // 4. bars: cores hop into the first bar, everyone else leaps up from below the frame
+      const b1cores = [...bar1].sort((a, c) => a.c - c.c);
+      const coreSlots = b1cores.slice(0, 40), b1rest = b1cores.slice(40);
+      const incoming = balls.filter((b) => !b.core);
+      const inSlots = perm(incoming.length).map((j) => [...b1rest.map((s) => ({ ...s, bar: 1 })), ...bar2.map((s) => ({ ...s, bar: 2 }))][j]);
+      const coresSorted = [...cores].sort((a, c) => a.pp[0] - c.pp[0]);
+      coresSorted.forEach((b, j) => {
+        const s = coreSlots[j], L = 3.86 + 0.012 * s.c + 0.01 * rnd(), T = 0.5;
+        seg(b, { k: "flight", t0: L - T, p0: b.pp, p1: [s.x, s.y, s.z], T, e: 0.38 });
+        colEv(b, L - T + 0.1, 0.25, "mist");
+        b.bp = [s.x, s.y, s.z];
+      });
+      incoming.forEach((b, j) => {
+        const s = inSlots[j], L = s.bar === 1 ? 3.9 + 0.012 * s.c + 0.01 * rnd() : 4.22 + 0.012 * s.c + 0.01 * rnd(), T = 0.62;
+        const p0 = [s.x * 0.9 + (rnd() - 0.5) * 3, 0.5, 15 + 3 * rnd()];
+        seg(b, { k: "flight", t0: L - T, p0, p1: [s.x, s.y, s.z], T, e: 0.38, show: true });
+        b.bp = [s.x, s.y, s.z]; b.bar = s.bar; b.L = L;
+        if (s.bar === 2) { colEv(b, L - 0.3, 0.22, "pink"); b.flash.push(L); }
+      });
+      // 5. collapse into the bead
+      balls.forEach((b) => {
+        const d = dist2(b.bp, P0), dl = 0.1 * (1 - Math.min(1, d / 14));
+        seg(b, { k: "collapse", t0: 5.58 + dl, t1: 6.0, p0: b.bp, p1: P0, lift: 0.2 + 0.6 * rnd() });
+        colEv(b, 5.56 + dl, 0.22, "pink");
+      });
+      balls.forEach((b) => b.segs.sort((a, c) => a.t0 - c.t0));
+      balls.forEach((b) => b.col.sort((a, c) => a.t - c.t));
+      // flashes at every pink flip
+      balls.forEach((b) => b.col.forEach((e) => { if (e.to === "pink") b.flash.push(e.t + e.dur * 0.5); }));
+
+      // ---------- meshes ----------
+      const geo = new THREE.SphereGeometry(0.5, 64, 40);
+      const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.35, "rgba(255,255,255,.4)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+      const glowGeo = new THREE.PlaneGeometry(1, 1); glowGeo.rotateX(-Math.PI / 2);
+      balls.forEach((b) => {
+        b.mat = new THREE.MeshPhysicalMaterial({ color: "#ff7aa8", roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, emissive: "#ff3d80", emissiveIntensity: 0.16, envMapIntensity: 1.4 });
+        b.mesh = new THREE.Mesh(geo, b.mat); b.mesh.castShadow = true; scene.add(b.mesh);
+        b.gm = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0, color: "#ffffff" });
+        b.glow = new THREE.Mesh(glowGeo, b.gm); b.glow.position.y = 0.012; b.glow.renderOrder = 2; scene.add(b.glow);
+      });
+      // glass trays under the two bars: the full 100 % length
+      const trayGeo = (w, d) => { const g = KIT.card(w, d, { r: 0.5, depth: 0.1, bevel: 0.03, segments: 20 }); g.rotateX(-Math.PI / 2); return g; };
+      const trayMat = new THREE.MeshPhysicalMaterial({ color: "#c9d3ff", transparent: true, opacity: 0, roughness: 0.1, clearcoat: 1, envMapIntensity: 1.2, depthWrite: false });
+      const trays = [-1.95, 1.95].map((z) => { const m = new THREE.Mesh(trayGeo(L100 + 0.5, 3 * ZSP + 0.3), trayMat.clone()); m.position.set(0, 0.04, z + 0.1); m.renderOrder = 1; scene.add(m); return m; });
+
+      // ---------- evaluators ----------
+      const lerp3 = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
+      function flightEval(s, tau, out) {
+        const { p0, p1, T, e } = s, G = s.g || GG, vy = (p1[1] - p0[1] + 0.5 * G * T * T) / T;
+        let sq = 0;
+        if (tau < T) { const k = tau / T, kh = s.drag ? 1 - Math.pow(1 - k, s.drag) : k; out.x = mix(p0[0], p1[0], kh); out.z = mix(p0[2], p1[2], kh); out.y = p0[1] + vy * tau - 0.5 * G * tau * tau; }
+        else {
+          out.x = p1[0]; out.z = p1[2];
+          let sp = -(vy - G * T), r = tau - T, h = 0, since = r, imp = sp;
+          for (let n = 0; n < 6; n++) {
+            const v = e * sp, hop = (2 * v) / G;
+            if (v < 0.7) { h = 0; break; }
+            if (r < hop) { h = v * r - 0.5 * G * r * r; break; }
+            r -= hop; sp = v; since = r; imp = sp;
+          }
+          out.y = p1[1] + h;
+          sq = Math.min(0.2, 0.016 * imp) * (1 - Math.exp(-since / 0.008)) * Math.exp(-since / 0.05);
+        }
+        out.sy = 1 - sq; out.vis = true;
+      }
+      const ease = E("power2.inOut"), easeC = E("power2.inOut");
+      const R = { x: 0, y: 0, z: 0, sy: 1, vis: true };
+      function pose(b, t) {
+        let s = null;
+        for (let i = b.segs.length - 1; i >= 0; i--) if (t >= b.segs[i].t0) { s = b.segs[i]; break; }
+        R.sy = 1; R.vis = true;
+        if (!s) { R.x = P0[0]; R.y = P0[1]; R.z = P0[2]; return R; }
+        const tau = t - s.t0;
+        if (s.k === "flight") flightEval(s, tau, R);
+        else if (s.k === "fall") { R.x = s.p0[0] + s.v[0] * tau; R.y = s.p0[1] + s.v[1] * tau - 0.5 * s.g * tau * tau; R.z = s.p0[2] + s.v[2] * tau; }
+        else if (s.k === "hide") { R.vis = false; R.x = 0; R.y = -20; R.z = 0; }
+        else if (s.k === "collapse") { const k = easeC(clamp((t - s.t0) / (s.t1 - s.t0))); R.x = mix(s.p0[0], s.p1[0], k); R.y = mix(s.p0[1], s.p1[1], k) + Math.sin(k * Math.PI) * s.lift; R.z = mix(s.p0[2], s.p1[2], k); }
+        return R;
+      }
+      const cA = new THREE.Color(), cE = new THREE.Color();
+      const W = { dark: 0, mist: 0, pink: 1 };
+      function colorOf(b, t) {
+        let prev = "pink", cur = null, k = 0;
+        for (const e of b.col) {
+          if (t < e.t) break;
+          const f = clamp((t - e.t) / e.dur);
+          if (f >= 1) { prev = e.to; cur = null; continue; }
+          cur = e.to; k = f * f * (3 - 2 * f); break;
+        }
+        W.dark = W.mist = W.pink = 0;
+        W[prev] += cur ? 1 - k : 1;
+        if (cur) W[cur] += k;
+        return W;
+      }
+
+      // ---------- camera ----------
+      const bump = (x, k) => (x <= 0 ? 0 : x * k * Math.exp(1 - x * k));
+      const ACC = [0.5, 2.5, 4.5];
+      function camAt(t) {
+        const u = clamp(t / 6), env = Math.sin(Math.PI * u) ** 2;
+        const yaw = 15 * env * Math.sin(2 * Math.PI * u + 0.25);
+        const sm = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+        const pitch = PITCH0 - 22 * sm((t - 1.7) / 0.8) + 9 * sm((t - 3.1) / 0.9) + 13 * sm((t - 5.35) / 0.65) + 2 * env * Math.cos(2 * Math.PI * u * 1.5);
+        const r1 = sm((t - 0.4) / 0.5) * (1 - sm((t - 1.5) / 0.6));
+        let dist = D0 + 1.3 * r1 + 4.3 * (sm(t / 0.8) - sm((t - 5.35) / 0.65)) + 0.8 * env - 6.2 * (sm((t - 1.7) / 0.8) - sm((t - 3.2) / 0.9)) + 2.2 * Math.sin(Math.PI * clamp((t - 3.4) / 2.4)) ** 2;
+        const off = 3.7 + 0.45 * r1 - 0.6 * (sm((t - 1.7) / 0.8) - sm((t - 3.2) / 0.9)), pr = (pitch * Math.PI) / 180, tgt = [0, off * Math.cos(pr), -off * Math.sin(pr)];
+        for (const a of ACC) { const b = bump(t - a, 11); dist -= 0.9 * b; }
+        return { yaw, pitch, dist, tgt };
+      }
+
+      const tmpV = new THREE.Vector3();
+      // one 240 fps slice of the shutter; render.mjs averages four of these into each 60 fps frame
+      const acc = $("#d2-acc"), actx = acc.getContext("2d"), SHUT = 1 / 240;
+      function render(t, S) {
+        actx.clearRect(0, 0, 1920, 1080);
+        // enough sub-frames that the fastest ball travels at most ~8 px between two of them
+        let fastest = 0;
+        for (const b of balls) { const a = pose(b, t); const x = a.x, y = a.y, z = a.z; const q = pose(b, Math.max(0, t - SHUT)); fastest = Math.max(fastest, Math.hypot(x - q.x, y - q.y, z - q.z)); }
+        const SUB = Math.max(1, Math.min(16, Math.ceil((fastest * PXU) / 8)));
+        for (let k = 0; k < SUB; k++) {
+          frame(SUB === 1 ? t : Math.max(0, t - SHUT * (1 - k / (SUB - 1))), S);
+          S.renderer.render(scene, S.camera);
+          actx.globalAlpha = 1 / (k + 1); actx.drawImage(canvas, 0, 0);
+        }
+        actx.globalAlpha = 1;
+      }
+      function frame(t, S) {
+        const c = camAt(t);
+        S.look({ target: c.tgt, yaw: c.yaw, pitch: c.pitch, dist: c.dist });
+        const u = t / 6;
+        const lm = Math.sin(Math.PI * u) ** 2; key.position.set(c.tgt[0] - 4 + 7 * Math.sin(u * 8.2) * lm, 15, c.tgt[2] + 11 + 3 * Math.sin(u * 6.3) * lm); key.target.position.set(c.tgt[0], 0, c.tgt[2] + 3);
+        scene.environmentRotation.y = 0.9 * Math.sin(u * 7.0) * lm;
+        const fl = 1 - Math.pow(1 - clamp(t / 0.3), 2), fo = 1 - clamp((t - 5.7) / 0.3);
+        floorM.material.opacity = 0.3 * Math.min(fl, fo) ;
+        for (const b of balls) {
+          const p = pose(b, t);
+          const cw = colorOf(b, t);
+          cA.setRGB(0, 0, 0); cE.setRGB(0, 0, 0);
+          let ei = 0, ro = 0;
+          for (const n of ["dark", "mist", "pink"]) { const w = cw[n]; if (!w) continue; cA.r += PAL[n].c.r * w; cA.g += PAL[n].c.g * w; cA.b += PAL[n].c.b * w; cE.r += PAL[n].e.r * w; cE.g += PAL[n].e.g * w; cE.b += PAL[n].e.b * w; ei += PAL[n].ei * w; ro += PAL[n].r * w; }
+          let fx = 0; for (const f of b.flash) { const d = t - f; if (d > 0 && d < 0.5) fx += 0.9 * Math.exp(-d / 0.07); }
+          b.mat.color.copy(cA); b.mat.emissive.copy(cE); b.mat.emissiveIntensity = ei + fx; b.mat.roughness = ro;
+          b.mesh.visible = p.vis;
+          b.mesh.position.set(p.x, p.y - 0.5 * (1 - p.sy), p.z);
+          const sxz = 1 / Math.sqrt(p.sy); b.mesh.scale.set(sxz, p.sy, sxz);
+          // light pooled on the floor under lit balls
+          const h = Math.max(0, p.y - 0.5), g = (cw.mist * GLOW.mist[0] + cw.pink * GLOW.pink[0]);
+          const gi = (cw.mist * 0.2 + cw.pink * 0.26 + fx * 0.1) / (1 + 0.7 * h) * clamp(1 - h / 1.6);
+          b.glow.visible = p.vis && p.y > 0.1 && t > 0.2 && gi > 0.01;
+          b.glow.position.set(p.x, 0.012, p.z); const gs = 3.1 + 0.5 * h; b.glow.scale.set(gs, 1, gs);
+          b.gm.color.setRGB((cw.mist * GLOW.mist[0] + cw.pink * GLOW.pink[0]), (cw.mist * GLOW.mist[1] + cw.pink * GLOW.pink[1]), (cw.mist * GLOW.mist[2] + cw.pink * GLOW.pink[2]));
+          b.gm.opacity = Math.min(1, gi) * Math.min(fl, fo);
+        }
+        trays.forEach((m, i) => { const a = i ? 4.05 : 3.7; m.material.opacity = 0.14 * clamp((t - a) / 0.3) * (1 - clamp((t - 5.55) / 0.2)); m.visible = m.material.opacity > 0.002; });
+        // text layer leans with the camera
+        $("#d2-txt").style.transform = `perspective(2400px) rotateY(${(-c.yaw * 0.28).toFixed(3)}deg) rotateX(${((c.pitch - PITCH0) * 0.25).toFixed(3)}deg)`;
+        let flash = 0; for (const a of ACC) flash += bump(t - a, 9);
+        $("#d2-flash").style.opacity = Math.min(1, 0.55 * flash).toFixed(3);
+        const dofk = clamp((t - 0.45) / 0.5) * (1 - clamp((t - 5.45) / 0.3));
+        $("#d2-dof1").style.opacity = dofk.toFixed(3); $("#d2-dof2").style.opacity = dofk.toFixed(3);
+        $("#d2-bg3").style.opacity = (Math.sin(Math.PI * clamp((t - 0.2) / 5.6)) ** 1.5).toFixed(3);
+        $("#d2-bg3").style.transform = `translate(${(-c.yaw * 7).toFixed(1)}px, ${((c.pitch - PITCH0) * -2.5).toFixed(1)}px)`;
+        $("#d2-bg2").style.opacity = (0.5 * Math.sin(Math.PI * clamp(t / 6)) ** 2).toFixed(3);
+        updateHeroes(t);
+      }
+
+      // ---------- heroes: rolling numbers ----------
+      const fmtI = (v) => String(Math.round(v)), fmtP = (v) => v.toFixed(1).replace(".", ",") + "%";
+      const HER = [
+        { g: "#d2-g1", from: 79, to: 106, r0: 0.28, r1: 0.5, f: fmtI, acc: 0.5 },
+        { g: "#d2-g2", from: 106, to: 40, r0: 2.2, r1: 2.5, f: fmtI, acc: 2.5 },
+        { g: "#d2-g3", from: 80.4, to: 94.6, r0: 4.2, r1: 4.5, f: fmtP, acc: 4.5 },
+      ].map((h) => ({ ...h, b: $(h.g + " .d2-hero b") }));
+      const eo = E("power3.out");
+      function updateHeroes(t) {
+        for (const h of HER) {
+          const k = clamp((t - h.r0) / (h.r1 - h.r0)), v = mix(h.from, h.to, eo(k)), s = h.f(v);
+          if (h.b.textContent !== s) h.b.textContent = s;
+          const sc = 1 + 0.09 * (1 - spring(t - h.acc, { zeta: 0.62, freq: 2.4 })) * (t >= h.acc ? 1 : 0) + 0.0;
+          h.b.style.transform = `scale(${(t >= h.acc ? sc : 1).toFixed(4)})`;
+        }
+      }
+
+      // ---------- text choreography ----------
+      const tl = gsap.timeline({ paused: true });
+      const words = (el) => { el.innerHTML = el.textContent.normalize("NFC").split(" ").map((w) => `<b>${w}</b>`).join(" "); return el.querySelectorAll("b"); };
+      function group(sel, at, out) {
+        const g = $(sel), cap = words(g.querySelector(".d2-cap"));
+        tl.set(g, { opacity: 1 }, at);
+        tl.fromTo(cap, { opacity: 0, filter: "blur(12px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power2.out", stagger: 0.04 }, at);
+        tl.fromTo(g.querySelector(".d2-src"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at + 0.1);
+        tl.fromTo([g.querySelector(".d2-cb"), g.querySelector(".d2-nbv")], { opacity: 0, filter: "blur(10px)", y: 16 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.22, ease: "power2.out", stagger: 0.05 }, at + 0.06);
+        tl.fromTo([g.querySelector(".d2-ar"), g.querySelector(".d2-ca")], { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.04 }, at + 0.14);
+        tl.fromTo(g.querySelector(".d2-hero"), { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, at + 0.18);
+        tl.to(g.children, { opacity: 0, filter: "blur(12px)", duration: 0.15, ease: "power2.in", immediateRender: false }, out);
+        tl.set(g, { opacity: 0 }, out + 0.16);
+      }
+      group("#d2-g1", 0.1, 1.9);
+      group("#d2-g2", 2.04, 3.88);
+      group("#d2-g3", 3.98, 5.7);
+      window.__d2 = { camAt, balls, pose, HER, S, P0 };
+
+      S.ready();
+      (window.__timelines = window.__timelines || {})["d2-proof"] = tl;
+    })();
+  </script>
+</template>

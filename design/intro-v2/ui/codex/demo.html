@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8"><title>UI.codex demo</title>
+<link rel="stylesheet" href="codex.css"><script src="codex.js"></script>
+<style>
+ body{margin:0;background:#c9ccd3;font:13px system-ui,sans-serif}
+ #bar{position:fixed;z-index:9;left:0;right:0;top:0;height:34px;background:#12103a;color:#fff;display:flex;gap:6px;align-items:center;padding:0 10px}
+ #bar button{font:inherit;border:0;border-radius:6px;padding:4px 10px;background:#2b3ff2;color:#fff;cursor:pointer}
+ #bar button.on{background:#ff7aa8;color:#12103a}
+ #stage{padding-top:var(--pt,34px)}
+ .cell{position:relative;overflow:hidden}
+ .cell .tag{position:absolute;left:8px;bottom:6px;background:#12103a;color:#fff;border-radius:4px;padding:2px 8px;font:12px system-ui}
+ .sheet{display:grid;grid-template-columns:repeat(3,640px);gap:8px;padding:42px 8px 8px}
+ .sheet .in{width:1600px;height:1000px;transform:scale(.4);transform-origin:0 0}
+ .sheet .cell{width:640px;height:400px}
+</style>
+<div id="bar"></div><div id="stage"></div>
+<script>
+/* Six states. Every one is just w.set({...}) with continuous parameters:
+   typed 0..1 (prompt chars), popup 'auto'|0..1, sent 0..1, steps 0..5 (fraction = step easing in),
+   diff 0..1 (lines written), panel null|0..1, done 0..1, elapsed (s), caretOn 0|1, t (s, shimmer) */
+var STATES={
+ home:   {typed:0,   sent:0, steps:0,   diff:0,  done:0, panel:null, caretOn:1},
+ popup:  {typed:.23, sent:0, steps:0,   diff:0,  done:0, panel:null, caretOn:1},
+ typed:  {typed:1,   sent:0, steps:0,   diff:0,  done:0, panel:null, caretOn:1},
+ running:{typed:1,   sent:1, steps:3.6, diff:0,  done:0, panel:null, caretOn:1, elapsed:19, t:.3},
+ diff:   {typed:1,   sent:1, steps:5,   diff:.64,done:0, panel:null, caretOn:1, elapsed:27, t:.6},
+ done:   {typed:1,   sent:1, steps:5,   diff:1,  done:1, panel:0,    caretOn:1, elapsed:38}
+};
+var q=new URLSearchParams(location.search), W=+(q.get('w')||1600), H=+(q.get('h')||1000);
+var stage=document.getElementById('stage'), bar=document.getElementById('bar');
+if(q.get('sheet')){
+  document.getElementById('bar').style.display='none'; stage.className='sheet'; stage.style.paddingTop=0;
+  Object.keys(STATES).forEach(function(k){
+    var c=document.createElement('div'); c.className='cell'; var i=document.createElement('div'); i.className='in'; c.appendChild(i);
+    var t=document.createElement('span'); t.className='tag'; t.textContent=k; c.appendChild(t); stage.appendChild(c);
+    UI.codex.mount(i).set(STATES[k]);
+  });
+}else{
+  if(q.get('bare')){bar.style.display='none';stage.style.paddingTop=0;}
+  var host=document.createElement('div'); stage.appendChild(host);
+  var w=UI.codex.mount(host,{width:W,height:H}); window.w=w;
+  Object.keys(STATES).forEach(function(k){ var b=document.createElement('button'); b.textContent=k; b.onclick=function(){go(k)}; bar.appendChild(b); });
+  function go(k){ w.set(STATES[k]); [].forEach.call(bar.children,function(b){b.classList.toggle('on',b.textContent===k)}); }
+  var s=q.get('s'); if(s&&STATES[s]) go(s); else if(q.get('j')) w.set(JSON.parse(q.get('j'))); else go('home');
+  window.go=go;
+}
+window.STATES=STATES;
+</script>

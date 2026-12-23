@@ -1,0 +1,472 @@
+<template>
+  <style>
+    #b2-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; font-family: "Mona Sans"; }
+    #b2-bg { position: absolute; inset: -4%; background:
+      radial-gradient(62% 54% at 22% 18%, rgba(190, 205, 255, .55) 0%, rgba(120, 140, 255, 0) 70%),
+      radial-gradient(70% 46% at 50% 108%, rgba(238, 240, 251, .62) 0%, rgba(238, 240, 251, 0) 72%),
+      radial-gradient(60% 70% at 46% 34%, #4a60ff 0%, #3247f6 45%, #2b3ff2 72%), #2b3ff2; }
+    #b2-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(14, 12, 90, .34) 100%); }
+    #b2-fields { position: absolute; inset: 0; overflow: hidden; }
+    #b2-fields i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; transform-origin: 0 0; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 18%, transparent) 72%, transparent 100%); }
+    .b2-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #b2-gl { z-index: 3; }
+    #b2-cap1 { font-size: 110px; top: 790px; }
+    #b2-cap2 { top: 890px; }
+    #b2-pins { position: absolute; inset: 0; overflow: hidden; z-index: 4; }
+    #b2-glows { position: absolute; inset: 0; overflow: hidden; z-index: 5; }
+    #b2-gl2 { z-index: 6; pointer-events: none; }
+    .b2-glow { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; opacity: 0; mix-blend-mode: screen; will-change: transform;
+      background: radial-gradient(circle, rgba(255, 122, 168, .9) 0%, rgba(255, 122, 168, .34) 24%, rgba(255, 122, 168, .1) 50%, rgba(255, 122, 168, 0) 70%); }
+    .claude-row .k { color: var(--claude-fg); } /* ui/cursor leaks bare .k/.s colours */
+    .b2-hold { position: absolute; left: 0; top: 0; will-change: transform; }
+    .b2-refl { opacity: .85; -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 26%); mask-image: linear-gradient(to top, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 26%); filter: blur(6px); pointer-events: none; }
+    .b2-clip { position: absolute; inset: 0; overflow: hidden; background: #111; box-shadow: 0 0 0 2px rgba(205, 216, 255, .5), 0 0 24px 2px rgba(150, 170, 255, .35); }
+    .b2-ui { position: absolute; left: 0; top: 0; }
+    .b2-dim { position: absolute; inset: 0; background: #0d0f46; opacity: 0; pointer-events: none; }
+    .b2-flash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 206, 224, .9)); opacity: 0; pointer-events: none; }
+    .b2-pglow { position: absolute; opacity: 0; border-radius: 16px; pointer-events: none;
+      box-shadow: 0 0 0 3px #ff7aa8, 0 0 36px 10px rgba(255, 122, 168, .75), inset 0 0 34px 6px rgba(255, 122, 168, .5); background: rgba(255, 122, 168, .12); }
+    .b2-cap { position: absolute; left: 0; width: 1920px; top: 866px; text-align: center; font-size: 96px; font-weight: 740; font-stretch: 100%; letter-spacing: -.035em; line-height: 1.25; color: #fff; white-space: nowrap; z-index: 8;
+      text-shadow: 0 4px 30px rgba(6, 8, 70, .55), 0 2px 6px rgba(6, 8, 70, .4); }
+    .b2-cap b { display: inline-block; font-weight: inherit; opacity: 0; }
+    #b2-disc { position: absolute; inset: 0; background: #ff7aa8; z-index: 9; }
+  </style>
+  <div id="b2-root" data-composition-id="b2-install" data-width="1920" data-height="1080" data-motion-blur="on">
+    <div id="b2-bg"></div>
+    <div id="b2-fields"></div>
+    <canvas class="b2-gl" id="b2-gl" width="1920" height="1080"></canvas>
+    <div id="b2-pins" data-layout-allow-overflow data-layout-allow-overlap></div>
+    <div id="b2-glows"><i class="b2-glow"></i><i class="b2-glow"></i><i class="b2-glow"></i><i class="b2-glow"></i></div>
+    <canvas class="b2-gl" id="b2-gl2" width="1920" height="1080"></canvas>
+    <div class="b2-cap" id="b2-cap1"><b>Cài</b> <b>một</b> <b>lệnh</b></div>
+    <div class="b2-cap" id="b2-cap2"><b>Dùng</b> <b>ngay</b> <b>trong</b> <b>agent</b> <b>bạn</b> <b>quen</b></div>
+    <div id="b2-disc"></div>
+  </div>
+  <script>
+(() => {
+  const ID = "b2-install", START = (window.FILM_START || {})[ID] ?? 30;
+  let built; ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["b2-build"] = new Promise((r) => (built = r));
+  const $ = (s) => document.querySelector(s);
+  const { clamp, mix, spring, track } = KIT, E = (n) => gsap.parseEase(n);
+  const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+  const css = (href) => new Promise((ok) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = ok; document.head.appendChild(l); });
+  async function loadUI(name, data = []) {
+    await css(`ui/${name}/${name}.css`);
+    for (const d of data) await load(`ui/${name}/data/${d}.js`);
+    await load(`ui/${name}/${name}.js`);
+  }
+  const TAN14 = Math.tan((14 * Math.PI) / 180), FOC = 540 / TAN14;
+  const distFor = (s) => 540 / (100 * s * TAN14);
+
+  (async () => {
+    const THREE = window.THREE;
+    await loadUI("claude", ["install", "without"]);
+    await load("ui/claude/open-shot.js");
+    await loadUI("codex"); await loadUI("cursor"); await loadUI("antigravity");
+    await document.fonts.load('820 200px "Mona Sans"', "Claude Code Codex Cursor Antigravity");
+    await document.fonts.load('740 96px "Mona Sans"', "Cài một lệnh Dùng ngay trong agent bạn quen");
+
+    // ------------------------------------------------------------------ the windows
+    const pins = $("#b2-pins");
+    function holder(w, h, radius) {
+      const hold = document.createElement("div"); hold.className = "b2-hold"; hold.style.width = w + "px"; hold.style.height = h + "px";
+      const clip = document.createElement("div"); clip.className = "b2-clip"; clip.style.borderRadius = radius + "px";
+      const ui = document.createElement("div"); ui.className = "b2-ui";
+      const dim = document.createElement("div"); dim.className = "b2-dim";
+      const flash = document.createElement("div"); flash.className = "b2-flash";
+      const glow = document.createElement("div"); glow.className = "b2-pglow";
+      clip.append(ui, dim, flash, glow); hold.appendChild(clip); pins.appendChild(hold);
+      return { hold, clip, ui, dim, flash, glow };
+    }
+    // terminal: the real `npx skills add` recording, a 15-row view of the 96-column screen
+    const TROWS = 14;
+    const HT = holder(884, 28 + 16 + TROWS * 20, 10);
+    const wT = UI.claude.mount(HT.ui, { session: "install", rows: TROWS });
+    const TW = wT.width / 100, TH = wT.height / 100;
+    // the four agents
+    const SPEC = [
+      { id: "claude", name: "Claude Code", lw: OPEN.W, lh: OPEN.H, k: 1.394, rad: 10 },
+      { id: "codex", name: "Codex", lw: 16, lh: 10, k: 0.77, rad: 12 },
+      { id: "cursor", name: "Cursor", lw: 16, lh: 10, k: 0.77, rad: 12 },
+      { id: "anti", name: "Antigravity", lw: 16, lh: 10, k: 0.77, rad: 12 },
+    ];
+    const H = SPEC.map((s) => holder(s.lw * 100, s.lh * 100, s.rad));
+    const wC = UI.claude.mount(H[0].ui, { session: "without", rows: OPEN.ROWS }); wC.type(0);
+    const wX = UI.codex.mount(H[1].ui, { width: 1600, height: 1000 }); wX.set({ typed: 0, sent: 0, steps: 0, diff: 0, done: 0, panel: null, caretOn: 1 });
+    const wU = UI.cursor.mount(H[2].ui); wU.set({ typed: 0, sent: 0, step: 0, diff: 0, keep: false, done: false });
+    const wA = UI.antigravity.mount(H[3].ui); wA.set({ typed: 0, sent: 0, step: 0, answer: 0 });
+    const WS = [wC, wX, wU, wA];
+    // DOM stacking = depth order of the fan (back to front): Claude, Codex, Cursor, Antigravity
+    const REFL = H.map((h) => {
+      const c = h.hold.cloneNode(true); c.classList.add("b2-refl");
+      c.querySelectorAll(".b2-dim,.b2-flash,.b2-pglow").forEach((e) => e.remove());
+      return c;
+    });
+    REFL.forEach((c) => pins.insertBefore(c, pins.firstChild));
+    [0, 1, 2, 3].forEach((i) => pins.appendChild(H[i].hold));
+    pins.appendChild(HT.hold); // the terminal stands in front of the fan
+
+    // terminal view rows: top-anchored until the output fills the view, then following it
+    const TD = UI.claudeData.install, TF = TD.frames;
+    const fiOf = (t) => { let lo = 0, hi = TF.length - 1; if (t <= TF[0].t) return 0; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (TF[m].t <= t) lo = m; else hi = m - 1; } return lo; };
+    const SCR = [];
+    for (let i = 0; i < TF.length; i++) {
+      const t = TF[i].t, fi = fiOf(t); if (SCR[fi] != null) continue;
+      wT.set({ t, scroll: null, caret: false });
+      const rows = wT.virtual().rows; let last = rows.length - 1; while (last > 0 && rows[last] === "") last--;
+      SCR[fi] = Math.max(0, last + 1 - TROWS);
+    }
+    const SUCCESS_T = 26.849;
+    wT.set({ t: SUCCESS_T, scroll: SCR[fiOf(SUCCESS_T)], caret: false });
+    const sl = wT.rect("line:◆  Installed");
+    const tl2w = (cx, cy) => [(cx - 442) / 100, (TH / 2 * 100 - cy) / 100];
+    const SUC = tl2w(sl.x + sl.w + 14, sl.y + sl.h / 2);
+    wT.set({ t: 0.5, scroll: 0, caret: false });
+    // time warp: scene second -> recording second
+    const WARP = [[0, 0.5], [0.6, 1.858], [1.85, 4.465], [1.995, 4.5], [2.0, 5.068], [2.1, 7.45], [2.22, 9.84], [2.5, 15.72], [2.7, 17.6], [2.95, 22.66], [3.12, 24.22], [3.35, SUCCESS_T]];
+    const tsOf = (t) => {
+      if (t >= WARP[WARP.length - 1][0]) return SUCCESS_T;
+      for (let i = 1; i < WARP.length; i++) if (t < WARP[i][0]) return mix(WARP[i - 1][1], WARP[i][1], (t - WARP[i - 1][0]) / (WARP[i][0] - WARP[i - 1][0]));
+      return SUCCESS_T;
+    };
+    let lastFi = -1;
+    function termAt(t) {
+      const fi = fiOf(tsOf(t)); if (fi === lastFi) return; lastFi = fi;
+      wT.set({ t: TF[fi].t + 1e-4, scroll: SCR[fi], caret: false });
+    }
+
+    const RREST = 0.28; // resting bead radius, world units (about 18 px on frame)
+    // landing points: the text caret of each input (composer centre where the app has none)
+    const LAND = [], GLOWR = [];
+    SPEC.forEach((s, i) => {
+      const w = WS[i], c = w.rect("caret") || w.rect("composer"), g = i === 0 ? w.rect("input") : w.rect("composer");
+      const rc = (RREST / s.k) * 100, low = i === 1 || i === 2, // bottom-docked composers: left of the box; others: above its top-left corner
+        cx = low ? g.x - rc * 1.3 : g.x + rc * 0.15, cy = low ? g.y + g.h / 2 : g.y - rc * 1.2;
+      LAND.push([(cx - s.lw * 50) / 100, (s.lh * 50 - cy) / 100]);
+      GLOWR.push(g);
+      const el = H[i].glow; Object.assign(el.style, { left: g.x - 6 + "px", top: g.y - 4 + "px", width: g.w + 12 + "px", height: g.h + 8 + "px" });
+    });
+
+    await document.fonts.ready;
+
+    // ------------------------------------------------------------------ 3D: stage A (world, under the window pins) and B (beads, over everything)
+    const A = KIT.stage($("#b2-gl"), { start: START, end: START + 8, fov: 28, env: { ground: "#dfe5ff", floor: "#3340b8" }, exposure: 1.0, render: renderA });
+    const B = KIT.stage($("#b2-gl2"), { start: START, end: START + 8, fov: 28, env: {}, shadows: false, render: renderB });
+    A.renderer.shadowMap.type = THREE.VSMShadowMap;
+    A.scene.add(new THREE.HemisphereLight("#ffffff", "#6b74d8", 0.95));
+    const rimC = new THREE.DirectionalLight("#9fb0ff", 1.4); rimC.position.set(-8, -3, -6); A.scene.add(rimC);
+    const rimP = new THREE.DirectionalLight("#ff9cc0", 1.0); rimP.position.set(8, 4, -6); A.scene.add(rimP);
+    const key = KIT.key({ pos: [-9, 17, 22], intensity: 1.7, size: 36, soft: 40 }); key.shadow.blurSamples = 25; key.shadow.mapSize.set(2048, 2048);
+    key.target.position.set(0, 0, -14); A.scene.add(key, key.target);
+        const wall = KIT.shadowPlane(60, 0.3); wall.material.color.set("#070a52"); wall.position.z = -1.6; A.scene.add(wall);
+    B.scene.add(new THREE.HemisphereLight("#ffffff", "#8b93c9", 0.55));
+    const kb = KIT.key({ pos: [1.5, 2.6, 10], intensity: 1.6, size: 6, soft: 8 }); B.scene.add(kb, kb.target); kb.castShadow = false;
+
+    const BEV = 0.02;
+    function slabMesh(w, h, r, depth, tint) {
+      const geo = KIT.card(w - 2 * BEV, h - 2 * BEV, { r: r - BEV, depth, bevel: BEV, segments: 32 });
+      const cap = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+      const side = new THREE.MeshPhysicalMaterial({ color: tint, roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2.0, iridescence: 0.3, iridescenceIOR: 1.3, emissive: "#ff5c98", emissiveIntensity: 0 });
+      const m = new THREE.Mesh(geo, [cap, side]); m.castShadow = true; m.userData.side = side; return m;
+    }
+    function nameTex(text, F) {
+      const K = 120, fpx = F * K, font = `820 ${fpx}px "Mona Sans"`, g0 = document.createElement("canvas").getContext("2d");
+      g0.font = font; g0.letterSpacing = `${-0.04 * fpx}px`;
+      const tw = Math.ceil(g0.measureText(text).width), pad = Math.round(fpx * 0.35), Wc = tw + 2 * pad, Hc = Math.round(fpx * 1.5), base = Math.round(Hc * 0.74);
+      const c = document.createElement("canvas"); c.width = Wc; c.height = Hc; const g = c.getContext("2d");
+      g.font = font; g.letterSpacing = `${-0.04 * fpx}px`; g.textBaseline = "alphabetic";
+      g.shadowColor = "rgba(6,8,70,.5)"; g.shadowBlur = fpx * 0.16; g.shadowOffsetY = fpx * 0.05;
+      const gr = g.createLinearGradient(0, base - fpx * 0.72, 0, base); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#d6ddff");
+      g.fillStyle = gr; g.fillText(text, pad, base);
+      const tex = KIT.texture(c, { color: true }); tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+      return { tex, w: Wc / K, h: Hc / K, pad: pad / K, dBase: (base - Hc / 2) / K };
+    }
+    function haloTex() {
+      const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      r.addColorStop(0, "rgba(255,122,168,.95)"); r.addColorStop(0.35, "rgba(255,122,168,.38)"); r.addColorStop(0.7, "rgba(255,122,168,.1)"); r.addColorStop(1, "rgba(255,122,168,0)");
+      g.fillStyle = r; g.fillRect(0, 0, 256, 256); return KIT.texture(c, { color: true });
+    }
+    const halo = haloTex();
+
+    // terminal group
+    const GT = new THREE.Group(); A.scene.add(GT);
+    GT.add(slabMesh(TW, TH, 0.1, 0.34, "#dfe5ff"));
+    A.pin(HT.hold, GT, TW, TH, { offset: [0, 0, 0] });
+
+    // fan layout: four windows turned ~24 deg, stepping right and back like record sleeves
+    const NGAP = 0.8, NAME_F = 1.0, Z0 = -28, Y0 = 1.5, ST = 1.05, XS = 6.4, YAW = 24;
+    const HGT = SPEC.map((q) => q.lh * q.k), TOP = [0, 1, 2, 3].map((i) => i * ST);
+    const YF = -(HGT[0] - Y0) - 1.3;
+    const LAY = [0, 1, 2, 3].map((i) => ({ x: (i - 1.5) * XS, top: TOP[i], yaw: YAW }));
+    const FW = 2.2; // a landed window steps forward
+    const G = SPEC.map((s, i) => {
+      const L = LAY[i], g = new THREE.Group(); A.scene.add(g);
+      const yaw = (L.yaw * Math.PI) / 180, wH = s.lh * s.k, wW = s.lw * s.k;
+      const base = { x: L.x, y: L.top - wH / 2 + Y0, z: Z0, yaw, nrm: [Math.sin(yaw), Math.cos(yaw)], top: L.top + Y0 };
+      const inner = new THREE.Group(); inner.scale.setScalar(s.k); g.add(inner);
+      const slab = slabMesh(s.lw, s.lh, s.rad / 100, 0.5 / s.k, "#dfe5ff"); inner.add(slab);
+      A.pin(H[i].hold, inner, s.lw, s.lh, { offset: [0, 0, 0] });
+      // reflection on the glossy floor: the same page pinned onto the mirrored window
+      const rg = new THREE.Group(); A.scene.add(rg); const ri = new THREE.Group(); ri.scale.set(s.k, -s.k, s.k); rg.add(ri);
+      A.pin(REFL[i], ri, s.lw, s.lh, { offset: [0, 0, 0], cull: false });
+      // the name: always faces the camera, above the visible part of its window
+      const nm = nameTex(s.name, NAME_F);
+      const nmesh = new THREE.Mesh(new THREE.PlaneGeometry(nm.w, nm.h), new THREE.MeshBasicMaterial({ map: nm.tex, transparent: true, toneMapped: false, depthWrite: false }));
+      const nu = [Math.cos(yaw), -Math.sin(yaw)];
+      nmesh.position.set(base.x - nu[0] * wW / 2 + nm.w / 2 - nm.pad, base.top + NGAP + nm.dBase, base.z - nu[1] * wW / 2 + 0.3); B.scene.add(nmesh);
+      const hm = new THREE.Mesh(new THREE.PlaneGeometry(s.lw * 1.5, s.lh * 1.6), new THREE.MeshBasicMaterial({ map: halo, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+      hm.position.z = -0.9 / s.k; inner.add(hm);
+      return { g, rg, ri, inner, slab, hm, base, s, nmesh, nmY: nm.dBase, side: slab.userData.side };
+    });
+    // glossy floor: a soft sheen of light and a crisp-soft contact shadow under every window
+    const mkTex = (stops) => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(([o, col]) => r.addColorStop(o, col)); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return KIT.texture(c, { color: true }); };
+    const shTex = mkTex([[0, "rgba(6,8,90,.62)"], [0.45, "rgba(6,8,90,.26)"], [1, "rgba(6,8,90,0)"]]);
+    const sheen = new THREE.Mesh(new THREE.PlaneGeometry(150, 80), new THREE.MeshBasicMaterial({ map: mkTex([[0, "rgba(220,228,255,.55)"], [0.5, "rgba(190,205,255,.22)"], [1, "rgba(190,205,255,0)"]]), transparent: true, depthWrite: false, toneMapped: false }));
+    sheen.rotation.x = -Math.PI / 2; sheen.position.set(0, YF - 0.02, Z0 - 6); A.scene.add(sheen);
+    G.forEach((g) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(g.s.lw * g.s.k * 1.25, 5.6), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, toneMapped: false }));
+      m.rotation.order = "YXZ"; m.rotation.set(-Math.PI / 2, g.base.yaw, 0); m.position.set(g.base.x, YF, g.base.z - 0.4); A.scene.add(m); g.sh = m;
+    });
+    G[0].g.updateMatrixWorld(true);
+    // the open shot, expressed in the Claude window's own frame
+    const OPENSHOT = OPEN.shot(wC);
+    { // oversample the Claude page 4x so the 10x open shot stays sharp (same recipe as a-shared.js)
+      const ZK = 4, hd = H[0], pn = A.pins.find((q) => q.el === hd.hold);
+      hd.hold.style.width = 884 * ZK + "px"; hd.hold.style.height = OPEN.H * 100 * ZK + "px"; Object.assign(hd.clip.style, { inset: "auto", left: "0", top: "0", width: "884px", height: OPEN.H * 100 + "px", zoom: ZK });
+      pn.w = 884 * ZK; pn.h = OPEN.H * 100 * ZK;
+    }
+
+    // beads
+    const beads = [0, 1, 2, 3].map(() => { const b = KIT.dot(1, { flat: 0.85 }); b.visible = false; B.scene.add(b); return b; });
+    const rings = [0, 1, 2, 3].map(() => { const r = new THREE.Mesh(new THREE.RingGeometry(0.93, 1, 64), new THREE.MeshBasicMaterial({ color: "#ff7aa8", transparent: true, opacity: 0, depthWrite: false })); r.visible = false; B.scene.add(r); return r; });
+    const glowEls = [...document.querySelectorAll(".b2-glow")];
+    const fieldDefs = [[-30, 8, -95, 26, "rgba(255,122,168,.5)"], [34, 14, -100, 30, "rgba(238,240,251,.55)"], [-6, -14, -90, 24, "rgba(120,140,255,.7)"], [20, 30, -105, 26, "rgba(255,122,168,.38)"],
+      [-42, 28, -105, 28, "rgba(11,122,94,.3)"], [52, -6, -95, 24, "rgba(255,122,168,.34)"], [4, 40, -110, 30, "rgba(238,240,251,.4)"], [-20, -24, -95, 26, "rgba(238,240,251,.45)"]];
+    const fieldsHost = $("#b2-fields"); fieldsHost.innerHTML = fieldDefs.map((f) => `<i style="--c:${f[4]}"></i>`).join("");
+    const fieldEls = [...fieldsHost.children];
+
+    // ------------------------------------------------------------------ timeline (scene seconds; film = +30)
+    const T_CARET = 0.6, T_ENTER = 2.0, T_SUCC = 3.35, T_JUMP = 3.5, T_SPLIT = 3.85, T_FLY = 4.8, T_FALL = 3.9;
+    const LANDS = [5.0, 5.5, 6.0, 6.5], FLY = 7.0, DROP = 0.28;
+    const tg = (L) => [L[0], L[1], L[2]];
+
+    // camera ---------------------------------------------------------------
+    const D1 = distFor(1.9), D2 = distFor(1.98), D3 = distFor(1.99), DW = 41, DW2 = 40.6;
+    const TIP = 150; // the terminal window's centre sits at y = 540 - TIP px
+    const TT = [0, -(TIP * TAN14 * D3) / 540, 0], FANT = [0.8, -1.25, Z0 + 0.3], FANT2 = [-0.15, -1.25, Z0 + 0.3];
+    const kTgt = track([[0, TT], [3.55, TT], [5.2, FANT, "power3.inOut"], [6.6, FANT2, "sine.inOut"]]);
+    const kDist = track([[0, Math.log(D1)], [1.0, Math.log(D2), "power3.out"], [3.55, Math.log(D3), "none"], [5.2, Math.log(DW), "power3.inOut"], [6.6, Math.log(DW2), "sine.inOut"]]);
+    const kYaw = track([[0, 2], [1.1, 0, "power3.out"], [3.55, 0, "none"], [5.2, 1.6, "power3.inOut"], [6.6, -0.8, "sine.inOut"]]);
+    const kPitch = track([[0, 0], [3.55, 0], [5.2, 5, "power3.inOut"]]);
+    const camP = (t) => {
+      const u = clamp((t - 3.55) / 1.65), sw = -17 * Math.pow(Math.sin(Math.PI * u), 2), dist = Math.exp(kDist(t)), tg = kTgt(t);
+      if (t < 3.55) tg[1] = -(TIP * TAN14 * dist) / 540;
+      return { target: tg, yaw: kYaw(t) + sw, pitch: kPitch(t), dist };
+    };
+    // the final pose: the open shot in the Claude window's frame
+    const v3 = new THREE.Vector3();
+    function finalPose() {
+      const g = G[0], k = g.s.k;
+      g.g.rotation.set(0, g.base.yaw, 0); g.g.position.set(g.base.x + g.base.nrm[0] * FW, g.base.y, g.base.z + g.base.nrm[1] * FW); g.g.updateMatrixWorld(true);
+      v3.set(OPENSHOT.target[0], OPENSHOT.target[1], 0).multiplyScalar(k).applyMatrix4(g.g.matrixWorld);
+      return { target: [v3.x, v3.y, v3.z], yaw: (g.base.yaw * 180) / Math.PI, pitch: 0, dist: OPENSHOT.dist * k };
+    }
+    const FIN = finalPose();
+    const P7 = camP(7.0);
+    const camAt = (t) => {
+      if (t < 7.0) return camP(t);
+      const u = clamp((t - 7.0) / 1.0), p = E("power3.inOut")(u), pa = E("power2.inOut")(clamp(u * 1.3)); // aim first, then dive
+      return {
+        target: P7.target.map((v, i) => mix(v, FIN.target[i], pa)), yaw: mix(P7.yaw, FIN.yaw, pa), pitch: mix(P7.pitch, 0, pa),
+        dist: Math.exp(mix(Math.log(P7.dist), Math.log(FIN.dist), p)),
+      };
+    };
+    const look = (S, c) => S.look({ target: c.target, yaw: c.yaw, pitch: c.pitch, dist: c.dist, roll: 0 });
+
+    // window poses ---------------------------------------------------------
+    const press = (tau) => {
+      if (tau <= 0) return 0;
+      const d = tau < 0.07 ? sstep(0, 0.07, tau) : Math.exp(-(tau - 0.07) * 6.5) * Math.cos((tau - 0.07) * 13);
+      return d * (1 - sstep(1.1, 1.5, tau));
+    };
+    function poseAll(t) {
+      // terminal: stands at the origin, then tips back and falls
+      const f = clamp((t - T_FALL) / 1.0), fy = f * f;
+      GT.position.set(0, -30 * fy, -2 * f); GT.rotation.set(-0.7 * fy, 0.25 * fy, 0.1 * fy);
+      GT.visible = t < 5.1;
+      HT.hold.style.display = t < 5.1 ? "" : "none";
+      H.forEach((h) => { h.hold.style.display = t < 3.55 ? "none" : ""; });
+      const fan = sstep(3.55, 4.2, t); // the fan fades up behind the terminal as the camera pulls back
+      sheen.visible = fan > 0; sheen.material.opacity = fan;
+      G.forEach((g, i) => {
+        g.g.visible = g.rg.visible = g.sh.visible = fan > 0; g.sh.material.opacity = fan; g.side.opacity = fan; g.side.transparent = fan < 1;
+        H[i].hold.style.opacity = fan.toFixed(3); REFL[i].style.opacity = (0.85 * fan).toFixed(3);
+        const tau = t - LANDS[i], d = press(tau), fw = FW * sstep(0.04, 0.4, tau), bs = g.base, off = fw - 1.2 * d;
+        g.g.position.set(bs.x + bs.nrm[0] * off, bs.y - 0.3 * d, bs.z + bs.nrm[1] * off);
+        g.g.rotation.set(0.04 * d, bs.yaw, 0);
+        g.g.updateMatrixWorld(true);
+        g.rg.position.set(g.g.position.x, 2 * YF - g.g.position.y, g.g.position.z); g.rg.rotation.set(-g.g.rotation.x, bs.yaw, 0); g.rg.updateMatrixWorld(true);
+        REFL[i].style.display = t < 3.55 ? "none" : "";
+        g.nmesh.position.y = bs.top + NGAP + g.nmY + 0.3 * fw / FW;
+        const no = sstep(4.45, 4.95, t) * (1 - sstep(7.0, 7.3, t)); g.nmesh.material.opacity = no; g.nmesh.visible = no > 0.003;
+      });
+      GT.updateMatrixWorld(true);
+    }
+    const L2W = (i, lx, ly, lz) => G[i].inner.localToWorld(new THREE.Vector3(lx, ly, lz));
+
+    // beads ---------------------------------------------------------------
+    const lerp3 = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
+    const R0 = 0.095, RSPLIT = 0.19;
+    const SPLIT_P = [0.35, 0.25, 4.6];
+    const sucW = [SUC[0], SUC[1], R0 * 0.85 + 0.03];
+    const dirs = [[-0.1, 0.1], [0.05, 0.12], [0.0, 0.1], [0.1, 0.1]];
+    // returns {pos, r, sx, sy, sz, vis}
+    function beadState(i, t) {
+      const out = { pos: [0, 0, 0], r: 0, sx: 1, sy: 1, sz: 1, vis: false };
+      if (i === 0 && t < T_SPLIT) {
+        if (t < T_ENTER + 0.25) { // cursor bead
+          if (t < 0.5) return out;
+          const rc = wT.rect("caret"); if (!rc) return out;
+          const [x, y] = tl2w(rc.x + rc.w / 2, rc.y + rc.h / 2);
+          const k = 1 - sstep(T_ENTER, T_ENTER + 0.2, t);
+          const key = Math.max(0, 1 - ((t - T_CARET) * 24) % 1);
+          const hop = t > T_CARET && t < T_ENTER - 0.03 ? 0.025 * Math.sin(Math.PI * ((t - T_CARET) * 24 % 1)) : 0;
+          out.pos = [x, y + hop, R0 * 0.85 + 0.03]; out.r = R0 * k; out.sx = 1 + 0.12 * (1 - k); out.sy = k > 0 ? 1 - 0.4 * (1 - k) : 1; out.vis = k > 0.01; return out;
+        }
+        if (t < T_SUCC + 0.05) return out;
+        if (t < T_JUMP) { // pops out of the success line, squashes for the jump
+          const u = clamp((t - (T_SUCC + 0.05)) / 0.1), e = u < 1 ? E("back.out(2.2)")(u) : 1, q = sstep(T_JUMP - 0.1, T_JUMP, t);
+          out.pos = [...sucW]; out.r = R0 * e; out.sy = 1 - 0.3 * q; out.sx = 1 + 0.2 * q; out.vis = true; return out;
+        }
+        const u = clamp((t - T_JUMP) / (T_SPLIT - T_JUMP)), p = E("power2.inOut")(u);
+        const pos = lerp3(sucW, SPLIT_P, p); pos[1] += 0.9 * Math.sin(Math.PI * u);
+        out.pos = pos; out.r = mix(R0, RSPLIT, E("power2.in")(u)); out.sy = 1 + 0.18 * Math.sin(Math.PI * Math.min(1, u * 1.2)); out.sx = 1 / Math.sqrt(out.sy); out.vis = true; return out;
+      }
+      if (t < T_SPLIT) return out;
+      // four beads: leave the split point, hover over their window, drop on a beat
+      const tl = LANDS[i], td = tl - DROP, fu = clamp((t - T_SPLIT - 0.04 * i) / (T_FLY - T_SPLIT));
+      const hov = (tt) => { const bob = 0.3 * sstep(T_FLY, T_FLY + 0.5, tt) * Math.sin(2 * Math.PI * 0.8 * (tt - T_FLY) + i * 1.3); return 3.0 + bob; };
+      const rest = (RREST * 0.85) / G[i].s.k + 0.03;
+      const [lx, ly] = LAND[i];
+      const r = mix(RSPLIT, RREST, sstep(T_SPLIT, T_FLY, t));
+      out.r = r; out.vis = true;
+      if (t < td) {
+        const hz = hov(Math.min(t, td)) / G[i].s.k;
+        const target = L2W(i, lx, ly + 0.8 / G[i].s.k, hz);
+        const e = E("power3.out")(fu), pos = lerp3(SPLIT_P, [target.x, target.y, target.z], e);
+        pos[1] += 2.2 * Math.sin(Math.PI * fu) * (1 - fu * 0.2);
+        out.pos = pos;
+      } else {
+        const du = clamp((t - td) / DROP), e = du * du;
+        const z0 = hov(td) / G[i].s.k, y0 = ly + 0.8 / G[i].s.k;
+        const w = L2W(i, lx, mix(y0, ly, e), mix(z0, rest, e));
+        out.pos = [w.x, w.y, w.z];
+        const tau = t - tl;
+        if (tau > 0) { const q = Math.exp(-tau * 12) * Math.cos(tau * 36); out.sx = 1 + 0.35 * q; out.sy = 1 - 0.3 * q; out.sz = 1 - 0.2 * q; }
+      }
+      { const k = 1 - sstep(7.0, 7.3, t); out.r *= k; out.vis = k > 0.01; }
+      return out;
+    }
+
+    // ------------------------------------------------------------------ captions
+    const caps = [[$("#b2-cap1"), 1.78, 3.45], [$("#b2-cap2"), 5.2, 7.0]];
+    const capWords = caps.map((c) => [...c[0].querySelectorAll("b")]);
+    function captions(t) {
+      caps.forEach(([el, a, b], ci) => {
+        const co = clamp((t - (b - 0.1)) / 0.1);
+        capWords[ci].forEach((w, i) => {
+          const p = clamp((t - a - i * 0.03) / 0.12), q = p * (1 - co);
+          w.style.opacity = q.toFixed(3);
+          w.style.transform = `translateY(${((1 - p) * 14).toFixed(2)}px)`;
+          w.style.filter = p < 1 ? `blur(${((1 - p) * 8).toFixed(2)}px)` : "none";
+        });
+        el.style.visibility = t >= a - 0.1 && t < b + 0.05 ? "inherit" : "hidden";
+      });
+    }
+
+    // fields ---------------------------------------------------------------
+    const tmp = new THREE.Vector3();
+    function placeFields(S) {
+      fieldDefs.forEach((f, i) => {
+        const el = fieldEls[i]; tmp.set(f[0], f[1], f[2]).applyMatrix4(S.camera.matrixWorldInverse);
+        if (tmp.z > -1) { el.style.visibility = "hidden"; return; }
+        const d = -tmp.z, rad = (f[3] * FOC) / d, x = 960 + (tmp.x * FOC) / d, y = 540 - (tmp.y * FOC) / d;
+        el.style.visibility = x + rad < 0 || x - rad > 1920 || y + rad < 0 || y - rad > 1080 ? "hidden" : "inherit";
+        el.style.transform = `translate(${(x - rad).toFixed(1)}px, ${(y - rad).toFixed(1)}px) scale(${((2 * rad) / 100).toFixed(4)})`;
+      });
+    }
+
+    // ------------------------------------------------------------------ frames
+    const disc = $("#b2-disc");
+    const v4 = new THREE.Vector3();
+    function renderA(t, S) {
+      const c = camAt(t); look(S, c);
+      poseAll(t);
+      termAt(Math.min(t, 5.1));
+      key.position.set(c.target[0] - 9, 17, 22); 
+      wall.visible = t < 4.8; wall.material.opacity = 0.3 * (1 - sstep(4.2, 4.8, t));
+      placeFields(S);
+      captions(t);
+      // window states
+      G.forEach((g, i) => {
+        const tau = t - LANDS[i], lit = sstep(0, 0.12, tau), fl = tau < 0 ? 0 : Math.exp(-tau * 4.5) * sstep(0, 0.03, tau);
+        const gl = tau < 0 ? 0 : sstep(0, 0.05, tau) * (0.62 + 0.38 * Math.exp(-tau * 3.5)) * (1 - sstep(7.0, 7.3, t));
+        H[i].dim.style.opacity = (0.1 * (1 - lit)).toFixed(3);
+        H[i].flash.style.opacity = (0.5 * fl).toFixed(3);
+        H[i].glow.style.opacity = gl.toFixed(3);
+        g.hm.material.opacity = (0.9 * fl + 0.28 * lit * (1 - sstep(7.0, 7.3, t))); g.hm.visible = g.hm.material.opacity > 0.004;
+        g.side.emissiveIntensity = 0.9 * fl + 0.15 * lit;
+      });
+      // the pink disc: an iris that closes onto the cursor, becoming the bead
+      disc.style.visibility = t < 0.7 ? "inherit" : "hidden";
+      if (t < 0.7) {
+        const cam = S.camera, rc = wT.rect("caret"), p0 = tl2w(rc.x + rc.w / 2, rc.y + rc.h / 2);
+        v4.set(p0[0], p0[1], R0 * 0.85 + 0.03).applyMatrix4(GT.matrixWorld);
+        const dist = cam.position.distanceTo(v4), rpx = (R0 * FOC) / dist, sp = S.project([v4.x, v4.y, v4.z]);
+        const u = clamp(t / 0.62), R = Math.exp(mix(Math.log(1700), Math.log(rpx), E("power3.inOut")(u)));
+        disc.style.opacity = (1 - sstep(0.52, 0.64, t)).toFixed(3);
+        disc.style.clipPath = `circle(${R.toFixed(2)}px at ${sp[0].toFixed(2)}px ${sp[1].toFixed(2)}px)`;
+      }
+    }
+    function renderB(t, S) {
+      look(S, camAt(t)); poseAll(t); termAt(Math.min(t, 5.1));
+      const cam = S.camera;
+      $("#b2-gl2").style.opacity = t < 0.7 ? sstep(0.5, 0.64, t).toFixed(3) : 1;
+      for (let i = 0; i < 4; i++) {
+        const b = beads[i], st = beadState(i, t), ge = glowEls[i];
+        if (!st.vis || st.r <= 0.001) { b.visible = false; ge.style.opacity = 0; continue; }
+        {
+          const pos = st.pos; // the terminal stands at the origin until the bead has left it
+          b.visible = true; b.position.set(pos[0], pos[1], pos[2]);
+          b.scale.set(st.r * st.sx, st.r * st.sy, st.r * st.sz * 0.85);
+          const d = cam.position.distanceTo(b.position), rpx = (st.r * FOC) / d, sp = S.project([pos[0], pos[1], pos[2]]);
+          const big = Math.min(1, rpx / 20);
+          ge.style.opacity = (0.75 * (t < T_ENTER ? 0.6 : 1) * big).toFixed(3);
+          ge.style.transform = `translate(${sp[0].toFixed(1)}px, ${sp[1].toFixed(1)}px) scale(${Math.max(0.01, (rpx * 5.5) / 200).toFixed(3)})`;
+        }
+      }
+      // landing rings
+      for (let i = 0; i < 4; i++) {
+        const tau = t - LANDS[i], r = rings[i];
+        r.visible = tau > 0 && tau < 0.3;
+        if (r.visible) {
+          const [lx, ly] = LAND[i], w = L2W(i, lx, ly, 0.06);
+          r.position.copy(w); r.quaternion.copy(G[i].g.quaternion);
+          const e = E("power2.out")(tau / 0.3); r.scale.setScalar(0.35 + 0.8 * e);
+          r.material.opacity = 0.7 * (1 - e);
+        }
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    A.ready(); B.ready();
+    await window.__hf.buildReady["kit" + START + A.renderer.domElement.id];
+    await window.__hf.buildReady["kit" + START + B.renderer.domElement.id];
+    (window.__timelines = window.__timelines || {})[ID] = tl;
+    window.__b2 = { A, OPENSHOT, REFL, camAt, FIN, G, LAND, SUC, tsOf, beadState, wT };
+    built();
+  })();
+})();
+  </script>
+</template>

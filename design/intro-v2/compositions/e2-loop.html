@@ -1,0 +1,210 @@
+<template>
+  <style>
+    #e2-loop-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; color: #fff; font-family: "Mona Sans"; }
+    #e2-bg { position: absolute; inset: 0; background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%); }
+    #e2-bsh { position: absolute; left: 0; top: 0; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(6, 10, 100, .55) 0%, rgba(6, 10, 100, .22) 45%, rgba(6, 10, 100, 0) 70%); }
+    #e2-gl, #e2-wgl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #e2-pins { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; visibility: hidden; }
+    #e2-winpin { position: absolute; left: 0; top: 0; }
+    @font-face { font-family: "e2-mono"; font-weight: 400; src: url("ui/claude/fonts/JetBrainsMono-Regular.subset.woff2") format("woff2"); }
+    #e2-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .e2-svg { position: absolute; left: 0; top: 0; width: 241px; height: 475px; overflow: visible; transform-origin: 0 0; }
+    .e2-row { position: absolute; left: 0; top: 0; white-space: nowrap; }
+    #e2-word { font-size: 136px; font-weight: 800; font-stretch: 100%; letter-spacing: -.04em; line-height: 160px; }
+    #e2-tag { font-size: 54px; font-weight: 540; letter-spacing: -.015em; line-height: 70px; color: rgba(255, 255, 255, .88); }
+    #e2-free { font-size: 48px; font-weight: 700; letter-spacing: -.02em; line-height: 62px; color: #fff; }
+    #e2-url { font-size: 44px; font-weight: 560; letter-spacing: -.01em; line-height: 58px; color: rgba(255, 255, 255, .92); }
+    .e2-wl, .e2-tl { position: absolute; top: 0; opacity: 0; }
+    #e2-pill { position: absolute; left: 0; top: 0; box-sizing: border-box; border: 3.8667px solid rgba(255, 255, 255, .22); border-radius: 48px; background: rgba(12, 14, 96, .34); box-shadow: 0 28px 64px -22px rgba(8, 8, 60, .6); }
+    .e2-mono { position: absolute; top: 0; height: 77.333px; line-height: 77.333px; font: 400 58px/77.333px "e2-mono", ui-monospace, monospace; font-variant-ligatures: none; font-kerning: none; white-space: pre; letter-spacing: 0; color: #ececec; }
+    #e2-cmd em { font-style: normal; color: rgba(236, 236, 236, .58); }
+    #e2-caret { position: absolute; top: 0; width: 34.8px; height: 77.333px; background: #ececec; }
+
+  </style>
+  <div id="e2-loop-root" data-composition-id="e2-loop" data-width="1920" data-height="1080">
+    <div id="e2-bg"></div>
+    <canvas id="e2-wgl" width="1920" height="1080"></canvas>
+    <div id="e2-pins" data-layout-allow-overflow data-layout-allow-overlap><div id="e2-winpin"><div id="e2-winhost"></div></div></div>
+    <div id="e2-bsh"></div>
+    <canvas id="e2-gl" width="1920" height="1080"></canvas>
+    <div id="e2-cam" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="e2-row" id="e2-word">vietnamese-drill</div>
+      <div class="e2-row" id="e2-tag">Skill tiếng Việt cho AI agent</div>
+      <div id="e2-pill"></div>
+      <div class="e2-mono" id="e2-prm">❯</div>
+      <div class="e2-mono" id="e2-cmd"><b id="e2-cmdt" style="font-weight: inherit"></b></div>
+      <div id="e2-caret"></div>
+      <div class="e2-row" id="e2-free">Miễn phí, mã nguồn mở</div>
+      <div class="e2-row" id="e2-url">github.com/zt-hky/vietnamese-drill</div>
+      <svg id="e2-body" class="e2-svg" viewBox="0 0 241 475" aria-label="ê"><path d="M120.6 390.2Q84.9 390.2 59.7 377.1Q34.5 364 21.2 340.4Q7.9 316.8 7.9 285.4Q7.9 251.6 21.7 227.5Q35.6 203.3 60.8 190.4Q85.9 177.5 119.7 177.5Q159.2 177.5 184.9 193.3Q210.5 209 221.9 236.8Q233.3 264.6 229.3 300.8H81.3Q81.3 312.8 86.5 321.2Q91.6 329.5 100.9 333.7Q110.2 338 122.5 338Q136.3 338 145.6 333.2Q154.9 328.4 157.9 320.9H227.6Q224.3 342.4 209.9 357.8Q195.5 373.3 172.6 381.8Q149.7 390.2 120.6 390.2ZM80.4 264.6 76 259.5H162.4L157.6 264.3Q157.9 252.6 153.4 244.7Q148.9 236.7 140.4 232.6Q131.8 228.4 119.7 228.4Q107.5 228.4 98.8 232.8Q90 237.2 85.3 245.3Q80.5 253.5 80.4 264.6Z" fill="#fff" /></svg>
+      <svg id="e2-hat" class="e2-svg" viewBox="0 0 241 475"><defs><filter id="e2-glh" x="-80%" y="-80%" width="260%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="18.94" result="sb"/><feOffset in="sb" dy="45.47" result="so"/><feFlood flood-color="#0a0930" flood-opacity=".09"/><feComposite in2="so" operator="in" result="shadow"/><feMorphology in="SourceAlpha" operator="erode" radius="7.58" result="e0"/><feGaussianBlur in="e0" stdDeviation="8.34" result="cb"/><feOffset in="cb" dx="7.58" dy="41.68" result="co"/><feFlood flood-color="#ff7aa8" flood-opacity=".22"/><feComposite in2="co" operator="in" result="caustic"/><feOffset in="SourceAlpha" dx="-3.41" dy="-1.89" result="l1"/><feComposite in="l1" in2="SourceAlpha" operator="out" result="l2"/><feFlood flood-color="#bcc6ff" flood-opacity=".75"/><feComposite in2="l2" operator="in" result="fl"/><feOffset in="SourceAlpha" dx="3.41" dy="1.89" result="r1"/><feComposite in="r1" in2="SourceAlpha" operator="out" result="r2"/><feFlood flood-color="#ff2f7d" flood-opacity=".6"/><feComposite in2="r2" operator="in" result="fr"/><feMerge result="fringe"><feMergeNode in="fl"/><feMergeNode in="fr"/></feMerge><feGaussianBlur in="fringe" stdDeviation="1.33" result="fringeb"/><feGaussianBlur in="SourceAlpha" stdDeviation="9.85" result="bump"/><feDiffuseLighting in="bump" surfaceScale="18.94" diffuseConstant="1.5" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting><feComponentTransfer in="dif" result="dif2"><feFuncR type="linear" slope=".16" intercept=".82"/><feFuncG type="linear" slope=".16" intercept=".82"/><feFuncB type="linear" slope=".16" intercept=".82"/></feComponentTransfer><feBlend in="SourceGraphic" in2="dif2" mode="multiply" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="body"/><feOffset in="e0" dx="9.09" dy="9.09" result="g1"/><feComposite in="e0" in2="g1" operator="out" result="g2"/><feGaussianBlur in="g2" stdDeviation="3.79" result="g3"/><feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="g3" operator="in" result="glow"/><feSpecularLighting in="bump" surfaceScale="22.73" specularConstant="1.3" specularExponent="38" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="spec" in2="SourceAlpha" operator="in" result="lit"/><feMerge result="m1"><feMergeNode in="shadow"/><feMergeNode in="caustic"/><feMergeNode in="fringeb"/><feMergeNode in="body"/><feMergeNode in="glow"/></feMerge><feComposite in="lit" in2="m1" operator="arithmetic" k2="1" k3="1"/></filter>
+        <linearGradient id="e2-sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+        <clipPath id="e2-hclip"><path d="M36.6 159.2 82.4 103.1H155.9L201.7 159.2H142.5L119.2 131.4L95.8 159.2Z" /></clipPath></defs>
+        <path d="M36.6 159.2 82.4 103.1H155.9L201.7 159.2H142.5L119.2 131.4L95.8 159.2Z" fill="#ff7aa8" filter="url(#e2-glh)" /><g clip-path="url(#e2-hclip)" style="mix-blend-mode: screen"><rect id="e2-sw-h" x="-10" y="60" width="90" height="140" fill="url(#e2-sw)" transform="skewX(-24)" /></g>
+      </svg>
+
+    </div>
+  </div>
+  <script>
+    (() => {
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["e2-loop-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const loadCss = (href) => new Promise((r) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = r; l.onerror = r; document.head.appendChild(l); });
+        const loadJs = (src) => new Promise((r) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = r; document.head.appendChild(s); });
+        if (!(window.UI && UI.claude)) { await loadCss("ui/claude/claude.css"); await loadJs("ui/claude/data/without.js"); await loadJs("ui/claude/claude.js"); }
+        if (!window.OPEN) await loadJs("ui/claude/open-shot.js");
+        await Promise.all([document.fonts.load('800 136px "Mona Sans"', "vietnamese-drill"), document.fonts.load('540 54px "Mona Sans"', "Skill tiếng Việt cho AI agent"), document.fonts.load('700 48px "Mona Sans"', "Miễn phí, mã nguồn mở"), document.fonts.load('560 44px "Mona Sans"', "github.com/zt-hky/vietnamese-drill"), document.fonts.load('400 58px "e2-mono"', "❯ npx skills add zt-hky/vietnamese-drill"), document.fonts.load('400 15px "claude-mono"', "❯ ⏵⏵ auto mode on")]);
+        // ---- shared helpers (pasted into b1-mark and e1-end) ----
+        const $ = (s) => document.querySelector(s);
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+        // Logo glyph units (../../assets/logo.svg): e body bbox x 7.9-230.3, y 177.5-390.2; hat y 103.1-159.2; dot centre (120.8, 432), 69.4 x 58.3.
+        const LG = { pvx: 119.1, pvy: 283.85, dx: 120.8, dy: 432, dw: 69.4, dh: 58.3, w: 241, h: 475, top: 103.1, bot: 461.2, left: 7.9, right: 230.3 };
+        // A transform {cx, cy, s, rot}: logo pivot (centre of the e) at screen (cx, cy), scale s, rotation rot (deg, clockwise).
+        const markCss = (m) => `translate(${m.cx.toFixed(2)}px, ${m.cy.toFixed(2)}px) rotate(${(m.rot || 0).toFixed(3)}deg) scale(${m.s.toFixed(5)}) translate(${-LG.pvx}px, ${-LG.pvy}px)`;
+        const markPt = (m, u, v) => { const a = ((m.rot || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), x = (u - LG.pvx) * m.s, y = (v - LG.pvy) * m.s; return [m.cx + x * c - y * s, m.cy + x * s + y * c]; };
+        // Splits an element's text into absolutely positioned letters at their measured positions (kerning kept). Returns the letter elements.
+        function splitLetters(el, cls) {
+          const node = el.firstChild, text = node.textContent, box = el.getBoundingClientRect(), out = [], r = document.createRange();
+          const pos = [];
+          for (let i = 0; i < text.length; i++) { r.setStart(node, i); r.setEnd(node, i + 1); const b = r.getBoundingClientRect(); pos.push(b.left - box.left); }
+          const w = box.width, h = box.height; el.textContent = ""; el.style.width = w + "px"; el.style.height = h + "px";
+          for (let i = 0; i < text.length; i++) {
+            if (text[i] === " ") continue;
+            const s = document.createElement("span"); s.className = cls; s.textContent = text[i]; s.style.left = pos[i].toFixed(2) + "px"; el.appendChild(s); out.push(s);
+          }
+          return out;
+        }
+                
+        const F0 = (window.FILM_START || {})["e2-loop"] ?? 112;
+// ---- end lock-up (shared by e1-end and e2-loop; e2 = scene id). Layout px at camera k = 1; 1 terminal px = GRID lock-up px. ----
+const word = $("#e2-word"), tag = $("#e2-tag"), pill = $("#e2-pill"), free = $("#e2-free"), url = $("#e2-url");
+const cmdt = $("#e2-cmdt"), caret = $("#e2-caret"), cmd = $("#e2-cmd"), prm = $("#e2-prm"), cam = $("#e2-cam");
+const bodyEl = $("#e2-body"), hatEl = $("#e2-hat"), swh = $("#e2-sw-h");
+const FULL = "npx skills add zt-hky/vietnamese-drill", DIM = 15, NC = FULL.length;
+const GRID = 58 / 15, CELL = 34.8, LH = (58 * 20) / 15, RULE = GRID, PADL = 44;
+const wl = splitLetters(word, "e2-wl"), tl_ = splitLetters(tag, "e2-tl");
+const S0 = 1.153, S1 = 0.95, GAP = 60;
+const markW = (LG.right - LG.left) * S1, markH = (LG.bot - LG.top) * S1;
+const colW = Math.max(word.offsetWidth, tag.offsetWidth);
+const rowL = Math.round((1920 - (markW + GAP + colW)) / 2), colX = rowL + markW + GAP;
+const PW = 2 * PADL + CELL * (2 + NC + 1), PH = 116 + RULE + 38.667 + 0;
+const HF = 62, HU = 58, g1 = 70, g2 = 44, g3 = 6;
+const stackH = markH + g1 + PH + g2 + HF + g3 + HU, top0 = Math.round((1080 - stackH) / 2);
+const Ymark = top0, PT = Ymark + markH + g1, PL = Math.round((1920 - PW) / 2), Yc = PT + 38.667;
+const Y = { word: Ymark + markH / 2 - 118, tag: Ymark + markH / 2 - 118 + 166, free: PT + PH + g2, url: PT + PH + g2 + HF + g3 };
+const PRX = PL + PADL, CMDX = PRX + 2 * CELL, CARX = (n) => CMDX + CELL * n;
+const CARET = { x: CARX(NC), y: Yc, w: CELL, h: LH };
+Object.assign(word.style, { left: colX - 7 + "px", top: Y.word + "px" }); Object.assign(tag.style, { left: colX + "px", top: Y.tag + "px" });
+Object.assign(free.style, { left: Math.round(960 - free.offsetWidth / 2) + "px", top: Y.free + "px" });
+Object.assign(url.style, { left: Math.round(960 - url.offsetWidth / 2) + "px", top: Y.url + "px" });
+Object.assign(pill.style, { left: PL + "px", top: PT + "px", width: PW + "px", height: PH + "px" });
+Object.assign(prm.style, { left: PRX + "px", top: Yc + "px" }); Object.assign(cmd.style, { left: CMDX + "px", top: Yc + "px" });
+Object.assign(caret.style, { top: Yc + "px" });
+const P0 = { s: S0, rot: 0 }; // closing pose: the bead (dot of the mark) at the frame centre
+{ const o = markPt({ cx: 0, cy: 0, s: S0, rot: 0 }, LG.dx, LG.dy); P0.cx = 960 - o[0]; P0.cy = 540 - o[1]; }
+const P1 = { s: S1, rot: 0, cx: rowL - LG.left * S1 + LG.pvx * S1, cy: Ymark + (LG.pvy - LG.top) * S1 };
+// camera drift 108.6 - 112.0 toward the caret, velocity 0 at 112.0; cam = {k, fx, fy}: screen = 960 + k (x - fx), 540 + k (y - fy)
+const DRIFT0 = 108.6, DRIFT1 = 112.0, DK = 0.035, DF = 0.1;
+const camAt = (f) => {
+  const u = clamp((f - DRIFT0) / (DRIFT1 - DRIFT0)), e = (1 - Math.cos(Math.PI * u)) / 2;
+  const cx = CARET.x + CARET.w / 2, cy = CARET.y + CARET.h / 2;
+  return { k: 1 + DK * e, fx: mix(960, cx, DF * e), fy: mix(540, cy, DF * e) };
+};
+const scr = (c, x, y) => [960 + c.k * (x - c.fx), 540 + c.k * (y - c.fy)];
+const setCmd = (n) => { if (cmdt.dataset.n !== String(n)) { cmdt.dataset.n = n; cmdt.innerHTML = `<em>${FULL.slice(0, Math.min(n, DIM))}</em>${FULL.slice(DIM, Math.max(DIM, n))}`; } caret.style.left = CARX(n) + "px"; };
+
+        // ---- e1-end's last state, held: the finished lock-up
+        setCmd(NC);
+        bodyEl.style.transform = markCss(P1); hatEl.style.transform = markCss(P1); swh.setAttribute("x", "340");
+        for (const el of [...wl, ...tl_]) el.style.opacity = "1";
+        // ---- the real Claude Code window on the open-shot plane (hidden until the lock-up has become it)
+        const win = UI.claude.mount($("#e2-winhost"), { session: "without", rows: OPEN.ROWS });
+        win.type(0); win.caret(true);
+        const ZK = 4, holder = document.createElement("div"); // same 4x holder as a-shared.js (sharp text raster)
+        win.root.parentNode.insertBefore(holder, win.root); holder.appendChild(win.root); win.root.style.zoom = ZK; win.root.style.left = win.root.style.top = "0";
+        holder.style.width = 884 * ZK + "px"; holder.style.height = OPEN.H * 100 * ZK + "px";
+        const WC = win.rect("caret"), WREF = [WC.x, WC.y + WC.h / 2];
+        const hint = win.root.querySelector(".claude-foot").lastElementChild;
+        // ---- camera: R = the caret's left edge, vertically centred. s = screen px per terminal px; (sx, sy) = where R is on screen.
+        const REF = [CARET.x, CARET.y + CARET.h / 2], c0 = camAt(112), [sx0, sy0] = scr(c0, REF[0], REF[1]), s0 = c0.k * GRID;
+        const PUSH0 = 112.6, PUSH1 = 115.3, TS = 115.1, push = E("power3.inOut");
+        const camS = (f) => {
+          if (f >= PUSH1) return { s: 10, sx: OPEN.CARET_X, sy: 540 };
+          const e = push(clamp((f - PUSH0) / (PUSH1 - PUSH0)));
+          return { s: s0 * Math.pow(10 / s0, e), sx: mix(sx0, OPEN.CARET_X, e), sy: mix(sy0, 540, e) };
+        };
+        const toScr = (c, x, y) => [c.sx + (c.s / GRID) * (x - REF[0]), c.sy + (c.s / GRID) * (y - REF[1])];
+        // ---- bead: same stage as e1-end (pitch 0), only needed while the mark is on screen
+        const bsh = $("#e2-bsh");
+        const THREE = window.THREE, D0 = 1080 / (2 * Math.tan((14 * Math.PI) / 180) * 80), PITCH0 = 50;
+        const TGT0 = [0, 3.7 * Math.cos((PITCH0 * Math.PI) / 180), -3.7 * Math.sin((PITCH0 * Math.PI) / 180)];
+        const S = KIT.stage($("#e2-gl"), { start: F0, end: F0 + 4.01, fov: 28, env: { ground: "#8d9bff", floor: "#0c1370", strips: 1.05 }, exposure: 1.0, render: (t) => drawBead(F0 + t) });
+        const { scene } = S;
+        S.renderer.shadowMap.type = THREE.VSMShadowMap;
+        scene.add(new THREE.HemisphereLight("#cfd6ff", "#2431b8", 0.3));
+        const key = KIT.key({ pos: [-4, 15, 8], intensity: 3.0, size: 17, soft: 14, color: "#fff4ee" });
+        key.shadow.blurSamples = 25; key.shadow.bias = -0.0006;
+        scene.add(key, key.target);
+        const rimP = new THREE.DirectionalLight("#ff8fb6", 1.1); rimP.position.set(9, 4, -8); scene.add(rimP);
+        const rimC = new THREE.DirectionalLight("#7f8dff", 1.3); rimC.position.set(-10, 3, -6); scene.add(rimC);
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(0.5, 64, 40), new THREE.MeshPhysicalMaterial({ color: "#ff7aa8", roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, emissive: "#ff3d80", emissiveIntensity: 0.16, envMapIntensity: 1.15 }));
+        bead.castShadow = true; scene.add(bead);
+        scene.environmentRotation && scene.environmentRotation.set(0, 0.6, 0);
+        const BEAD = markPt(P1, LG.dx, LG.dy), FLAT = LG.dh / LG.dw;
+        function drawBead(f) {
+          const c = camS(f), [bx, by] = toScr(c, BEAD[0], BEAD[1]), r = (LG.dw / 2) * S1 * (c.s / GRID);
+          S.look({ target: TGT0, yaw: 0, pitch: 0, dist: D0 });
+          const U = 1 / 80, on = bx + r > -40 && bx - r < 1960 && by + r > -40 && by - r < 1120;
+          bead.visible = on;
+          bead.position.set(TGT0[0] + (bx - 960) * U, TGT0[1] - (by - 540) * U, TGT0[2]);
+          bead.scale.set(r / 40, (r * FLAT) / 40, (r * FLAT) / 40);
+          bsh.style.opacity = on ? "0.5" : "0"; bsh.style.transform = `translate(${(bx + 6).toFixed(1)}px, ${(by + r * FLAT * 0.9).toFixed(1)}px) scale(${(r / 40).toFixed(3)}, ${((r * FLAT) / 40 * 0.5).toFixed(3)})`;
+        }
+        S.ready();
+        // ---- the window stage: only the pin and the camera; at f >= PUSH1 this IS OPEN.shot(win)
+        const W = KIT.stage($("#e2-wgl"), { start: F0, end: F0 + 4.01, fov: 28, env: null, shadows: false, render: (t) => { W.look(OPEN.frame(WREF[0], WREF[1], camS(F0 + t).s, camS(F0 + t).sx, camS(F0 + t).sy)); } });
+        const plane = new THREE.Object3D(); W.scene.add(plane); W.pin(holder, plane, OPEN.W, OPEN.H); W.pins[0].w = 884 * ZK;
+        W.ready();
+
+        const root = $("#e2-loop-root"), bg = $("#e2-bg"), pins = $("#e2-pins");
+        const L_END = CARET.x - 2 * CELL, CMDW = CELL * NC, hexMix = (a, b, t) => a.map((v, i) => Math.round(mix(v, b[i], t)));
+        const COBALT = [43, 63, 242], INK = [11, 10, 31], TERM = [30, 30, 30], RGRAY = 136;
+        function render(f) {
+          const c = camS(f), m = c.s / GRID;
+          cam.style.transform = `translate(${c.sx.toFixed(3)}px, ${c.sy.toFixed(3)}px) scale(${m.toFixed(6)}) translate(${-REF[0]}px, ${-REF[1].toFixed(3)}px)`;
+          // cobalt sinks through deep ink to the terminal's #1e1e1e
+          bg.style.opacity = (1 - sstep(113.0, 114.0, f)).toFixed(3);
+          const base = f < 114.2 ? hexMix(COBALT, INK, sstep(113.0, 114.2, f)) : hexMix(INK, TERM, sstep(114.2, 114.9, f));
+          root.style.background = `rgb(${base.join(",")})`;
+          // everything that leaves the frame is gone for good by 114.0 (no pink after 114.5)
+          const gone = f >= 114.0 ? "hidden" : "inherit";
+          for (const el of [word, tag, free, url, bodyEl, hatEl]) el.style.visibility = gone;
+          // the caret: blinks on the beat until 112.5, then solid
+          const ph = (((f - 106) / 0.5) % 1 + 1) % 1;
+          caret.style.opacity = (f >= 112.5 ? 1 : ph < 0.5 ? 1 : 1 - clamp((ph - 0.5) / 0.08)).toFixed(3);
+          // the command slides out to the left; the pill becomes the two rules; the prompt arrives
+          const tx = -(CMDW + 400) * E("power3.in")(clamp((f - 114.15) / 0.5));
+          cmd.style.transform = `translateX(${tx.toFixed(2)}px)`;
+          const q = clamp((f - 114.72) / 0.36), Lp = L_END - (L_END - PL) * (1 - E("expo.out")(q));
+          const Rp = PL + PW + 8000 * E("power3.in")(clamp((f - 114.2) / 0.6));
+          const bt = sstep(114.0, 114.8, f), fa = 0.34 * (1 - sstep(113.5, 114.4, f)), va = 0.22 * (1 - sstep(114.3, 114.7, f));
+          const bw = f >= 114.7 ? 0 : RULE;
+          pill.style.cssText += `;left:${Lp.toFixed(2)}px;width:${(Rp - Lp).toFixed(2)}px;border-radius:${(48 * (1 - sstep(114.2, 114.8, f))).toFixed(2)}px;background:rgba(12,14,96,${fa.toFixed(3)});box-shadow:0 28px 64px -22px rgba(8,8,60,${(0.6 * fa / 0.34).toFixed(3)});border-width:${RULE}px ${bw}px ${RULE}px ${bw}px;border-color:rgba(${Math.round(mix(255, RGRAY, bt))},${Math.round(mix(255, RGRAY, bt))},${Math.round(mix(255, RGRAY, bt))},${mix(0.22, 1, bt).toFixed(3)}) rgba(255,255,255,${va.toFixed(3)}) rgba(${Math.round(mix(255, RGRAY, bt))},${Math.round(mix(255, RGRAY, bt))},${Math.round(mix(255, RGRAY, bt))},${mix(0.22, 1, bt).toFixed(3)}) rgba(255,255,255,${va.toFixed(3)})`;
+          prm.style.left = (f < 114.72 ? PRX : Lp) + "px"; prm.style.visibility = f > 113.2 && f < 114.72 ? "hidden" : "inherit";
+          // the plane takes over once the lock-up has become it
+          // (the plane fades in under the identical lock-up, then the lock-up steps aside)
+          cam.style.visibility = f >= TS + 0.3 ? "hidden" : "inherit"; pins.style.visibility = f >= TS ? "visible" : "hidden"; pins.style.opacity = sstep(TS, TS + 0.25, f).toFixed(3);
+          const hu = E("expo.out")(clamp((f - TS) / 0.4));
+          hint.style.transform = hu < 1 ? `translateY(${(40 * (1 - hu)).toFixed(3)}px)` : ""; hint.style.opacity = hu < 1 ? (clamp(hu * 2)).toFixed(3) : "";
+        }
+        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tl.to(clock, { t: 4, duration: 4, ease: "none", onUpdate: () => render(F0 + clock.t) }, 0);
+        render(F0);
+        window.__e2 = { camS };
+        (window.__timelines = window.__timelines || {})["e2-loop"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

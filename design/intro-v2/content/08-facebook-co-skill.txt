@@ -1,0 +1,23 @@
+
+===== work/out/skill-post-claude-opus-5-5.md
+CALL> read {"path": "skill://vietnamese"}
+RES< [Skill file: skills/vietnamese/SKILL.md] | --- | name: vietnamese | description: "Vietnamese (tiếng Việt): write, translate or review UI strings, errors, notifications, i18n files (vi.json, vi-VN) AND documents of any length (ema
+CALL> bash {"command": "mcp__vietnamese_drill_vi_brief --help 2>&1 | head -30; cd skills/vietnamese; node scripts/vi.mjs formats | grep -i -E \"social|facebook|post\"; node scripts/vi.mjs voices | grep -i -E \"art|kid|child|parent|educ\""}
+RES< mcp__vietnamese_drill_vi_brief — Call before writing any Vietnamese text longer than a UI slot. Returns a short brief in Vietnamese for that piece: length in chữ, how this kind of text is laid out, tone, address term, how to keep sentences natural. Combine for
+CALL> bash {"command": "mcp__vietnamese_drill_vi_brief --format facebook_post --industry education --audience young_parents"}
+RES< Viết Bài đăng Facebook cho Bố mẹ trẻ (ngành Giáo dục và đào tạo), như một người trong nghề viết cho chính người đọc này, không phải điền biểu mẫu. | Độ dài 31–80 chữ, nhắm khoảng 56. | Dòng đầu đủ hay để dừng lại đọc, ngắt dòng cho dễ lướt, kết bằng lời mời; hasht
+CALL> bash {"command": "cat > /tmp/p.json <<'EOF'\n{\"docs\":[{\"id\":\"1\",\"text\":\"Bé nhà bạn mê tô tô vẽ vẽ? Sáng thứ Bảy này, cho bé đến lớp vẽ nhé!\\n\\nLớp dành cho bé 6 tuổi, mỗi lớp chỉ 8 bé để cô kèm sát từng con.\\nBé được tự chọn màu, tự kể chuyện bằng tranh và vui chơi cùng bạn mới.\\n\\nHọc phí 150.000 đồng một buổi.\\n\\nLớp ít chỗ, bạn nhắn tin cho chúng tôi để giữ chỗ cho bé nhé!\\n\\n#lopvethieunhi #vechobe\",\"facts\":[\"bé 6 tuổi\",\"sáng thứ Bảy\",\"lớp 8 bé\",\"150.000 đồng một buổi\"],\"ctx\":{\"format\":\"facebook_post\",\"industry\":\"education\",\"audience\":\"young_parents\"}}]}\nEOF\nmcp__vietnamese_drill_vi_check @/tmp/p.json"}
+RES< {"status":"clean","next":"Nothing to fix. Your next message is the text itself, exactly as checked, from its first word.","findings":[],"total":0,"truncated":false,"stats":{"1":{"words":74,"chars":324,"paragraphs":5,"sentences":7,"avgSentence":10.6,"longestSen
+TEXT> Bé nhà bạn mê tô tô vẽ vẽ? Sáng thứ Bảy này, cho bé đến lớp vẽ nhé!
+
+Lớp dành cho bé 6 tuổi, mỗi lớp chỉ 8 bé để cô kèm sát từng con.
+Bé được tự chọn màu, tự kể chuyện bằng tranh và vui chơi cùng bạn mới.
+
+Học phí 150.000 đồng một buổi.
+
+Lớp ít chỗ, bạn nhắn tin cho chúng tôi để giữ chỗ cho bé nhé!
+
+#lopvethieunhi #vechobe
+
+---
+Bài đã qua công cụ kiểm tra tiếng Việt, không có lỗi và giữ đủ bốn thông tin bạn đưa. Bài chưa có giờ học, địa chỉ và số điện thoại, bạn thêm vào trước khi đăng nhé.

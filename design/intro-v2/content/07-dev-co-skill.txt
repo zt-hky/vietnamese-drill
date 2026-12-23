@@ -1,0 +1,33 @@
+
+===== work/out/skill-dev-claude-opus-5-5.md
+CALL> read {"path": "skill://vietnamese"}
+CALL> read {"path": "src/messages.ts"}
+RES< [Skill file: skills/vietnamese/SKILL.md] | --- | name: vietnamese | description: "Vietnamese (tiếng Việt): write, translate or review UI strings, errors, notifications, i18n files (vi.json, vi-VN) AND documents of any length (ema
+RES< export const messages = { |   buildFailed: "Build failed. Check the logs.", |   sessionExpired: "Your session has expired. Please log in again.", |   retrying: "Failed to fetch. Retrying in 5 seconds...", |   mergeConflict: "Merge conflict in 3 files. Resolve them bef
+CALL> bash {"command": "cd work/skill; ls; grep -rniE \"max|characters|ký tự|limit\" README* docs 2>/dev/null | head; ls glossary* locales 2>/dev/null\ncat > /tmp/i.json <<'E'\n{\"items\":[{\"id\":\"buildFailed\",\"src\":\"Build failed. Check the logs.\"},{\"id\":\"sessionExpired\",\"src\":\"Your session has expired. Please log in again.\"},{\"id\":\"retrying\",\"src\":\"Failed to fetch. Retrying in 5 seconds...\"},{\"id\":\"mergeConflict\",\"src\":\"Merge conflict in 3 files. Resolve them before you push.\"},{\"id\":\"deployed\",\"src\":\"Your deployment has been completed successfully!\"}]}\nE\nmcp__vietnamese_drill_vi_lookup --help | head -20"}
+RES< locales | lop-he.md | prompts.tsv | src | locales: | en.json | mcp__vietnamese_drill_vi_lookup — Return only the glossary lines relevant to the given English strings (core UI terms + auto-routed industry packs, with avoid-forms) plus the length and punctuation spec of eve
+CALL> bash {"command": "cd work/skill; head -40 lop-he.md; head prompts.tsv; cat locales/en.json | head\njq '{strings:[.items[]|.ctx={surface:\"toast\"}], domains:[\"dev\"]}' /tmp/i.json | mcp__vietnamese_drill_vi_lookup -"}
+RES< # Lớp Toán tư duy hè 2027 | - Trung tâm: Toán Mầm Xanh | - Học sinh lớp 3–5 | - Kiểm tra đầu vào: 01/06–07/06/2027, trực tuyến, 40 phút | - Đăng nhập bằng mã học sinh trong tin nhắn đăng ký | - Kết quả xếp lớp: trước 10/06/2027 | - Khai giảng 15/06/2027, 8 tuần, 1.800.000
+CALL> bash {"command": "cd work/skill; cat > /tmp/c.json <<'E'\n{\"items\":[\n{\"id\":\"buildFailed\",\"src\":\"Build failed. Check the logs.\",\"tgt\":\"Build thất bại. Xem log để biết chi tiết.\",\"ctx\":{\"surface\":\"toast\"}},\n{\"id\":\"sessionExpired\",\"src\":\"Your session has expired. Please log in again.\",\"tgt\":\"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\",\"ctx\":{\"surface\":\"toast\"}},\n{\"id\":\"retrying\",\"src\":\"Failed to fetch. Retrying in 5 seconds...\",\"tgt\":\"Không tải được dữ liệu. Thử lại sau 5 giây…\",\"ctx\":{\"surface\":\"toast\"}},\n{\"id\":\"mergeConflict\",\"src\":\"Merge conflict in 3 files. Resolve them before you push.\",\"tgt\":\"Có xung đột merge ở 3 tệp. Xử lý xong rồi hãy push.\",\"ctx\":{\"surface\":\"toast\"}},\n{\"id\":\"deployed\",\"src\":\"Your deployment has been completed successfully!\",\"tgt\":\"Đã triển khai xong.\",\"ctx\":{
+RES< {"status":"warning","hint":"NOT verified against the project's limits: 5 item(s) used GENERIC surface defaults (no ctx.max): buildFailed, sessionExpired, retrying, mergeConflict, deployed. Read README* and design/spec docs for stated limits (e.g. \"max 16 char
+CALL> bash {"command": "cd work/skill; cat > src/messages.ts <<'E'\nexport const messages = {\n  buildFailed: \"Không build được. Xem log để biết chi tiết.\",\n  sessionExpired: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\",\n  retrying: \"Không tải được dữ liệu. Thử lại sau 5 giây…\",\n  mergeConflict: \"Có xung đột merge ở 3 tệp. Xử lý xong rồi hãy push.\",\n  deployed: \"Đã triển khai xong.\",\n};\nE\nsed -i 's/\"Build thất bại. Xem log để biết chi tiết.\"/\"Không build được. Xem log để biết chi tiết.\"/' /tmp/c.json; mcp__vietnamese_drill_vi_check - < /tmp/c.json | jq -c .findings; npx -y tsc --noEmit src/messages.ts && echo ok"}
+RES< [{"code":"GLOSSARY_MISS","severity":"info","path":"buildFailed","message":"\"build failed\" [dev]: expected \"build thất bại\""}] | npm warn deprecated tsc@2.0.4: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info. |  |      
+TEXT> Mình đã dịch xong 5 thông báo trong `src/messages.ts`, chỉ đổi giá trị, giữ nguyên các key:
+
+```ts
+export const messages = {
+  buildFailed: "Không build được. Xem log để biết chi tiết.",
+  sessionExpired: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+  retrying: "Không tải được dữ liệu. Thử lại sau 5 giây…",
+  mergeConflict: "Có xung đột merge ở 3 tệp. Xử lý xong rồi hãy push.",
+  deployed: "Đã triển khai xong.",
+};
+```
+
+- **Từ tiếng Anh:** "build", "log", "merge" và "push" để nguyên vì dev quen dùng như vậy, đúng theo bảng thuật ngữ dev. "Deployment" dịch là "triển khai".
+- **Thông báo thành công:** bỏ "successfully" và dấu "!" để câu gọn và tự nhiên hơn.
+
+**Kiểm tra:**
+- Đã chạy công cụ kiểm tra tiếng Việt `vi_check`. Lần đầu nó cảnh báo cụm "Build thất bại" và gợi ý viết "Không … được" nên mình sửa thành "Không build được". Chạy lại thì không còn lỗi hay cảnh báo, chỉ còn một ghi chú: bảng thuật ngữ dùng "build thất bại". Bạn muốn dùng cụm đó thì đổi lại được.
+- Độ dài các câu chỉ được so với mức mặc định chung của công cụ, vì mình không tìm thấy giới hạn ký tự nào trong dự án.
+- Chưa chạy được bước kiểm tra kiểu TypeScript vì `tsc` chưa có trong dự án (`npx` tải nhầm gói khác). File vẫn có cấu trúc như cũ và chỉ có giá trị chuỗi thay đổi.

@@ -1,0 +1,519 @@
+<template>
+  <style>
+    #c2-codex-root { position: absolute; inset: 0; overflow: hidden; background: #eef0fb; color: #12103a; font-family: "Mona Sans"; }
+    #c2-sky { position: absolute; inset: 0; background: #eef0fb; }
+    #c2-sky2 { position: absolute; inset: 0; background: radial-gradient(70% 80% at 30% 18%, #ffffff 0%, rgba(255, 255, 255, 0) 60%), radial-gradient(60% 70% at 86% 92%, #dfe2fb 0%, rgba(223, 226, 251, 0) 70%); }
+    #c2-fields { position: absolute; inset: 0; overflow: hidden; }
+    #c2-fields i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 14%, transparent) 76%, transparent 100%); }
+    #c2-cobalt { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 70% at 50% 44%, #4a60ff 0%, #2b3ff2 55%, #1d2cc9 100%); }
+    #c2-cobalt i { position: absolute; left: 62%; top: 55%; width: 1100px; height: 1100px; margin: -550px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 122, 168, .42), rgba(255, 122, 168, 0)); }
+    #c2-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c2-pins { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+    #c2-bigpin { width: 2100px; height: 760px; display: flex; align-items: center; justify-content: center; }
+    #c2-big { font-size: 300px; line-height: 760px; font-weight: 800; letter-spacing: -.055em; color: #2b3ff2; white-space: nowrap; }
+    #c2-winpin { width: 1600px; height: 1000px; }
+    #c2-win { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; border-radius: 12px; overflow: hidden; background: #ededef; }
+    #c2-winhost { position: absolute; inset: 0; }
+    #c2-ov { position: absolute; inset: 0; pointer-events: none; }
+    @font-face { font-family: "c2-mono"; font-weight: 400; font-style: normal; src: url("ui/claude/fonts/JetBrainsMono-Regular.subset.woff2") format("woff2"); }
+    #c2-win * { --f-mono: "c2-mono", "DejaVu Sans Mono", monospace; }
+    #c2-win .codex-step .v { color: #2b2b30; }
+    #c2-win .codex-step .d { color: #46464c; }
+    #c2-win .codex-step .sh { background-image: linear-gradient(90deg, #55555b 0%, #55555b 35%, #0e0e16 50%, #55555b 65%, #55555b 100%); }
+    .c2-bar { position: absolute; background: rgba(226, 255, 238, .92); box-shadow: 0 0 22px 2px rgba(60, 220, 130, .55); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; border-radius: 3px; }
+    .c2-pulse { position: absolute; background: rgba(214, 255, 230, .85); border-radius: 8px; opacity: 0; }
+    #c2-links { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 9; pointer-events: none; overflow: visible; }
+    /* clinic app */
+    #c2-apppin { width: 860px; height: 960px; }
+    #c2-app { position: absolute; left: 0; top: 0; width: 860px; height: 960px; border-radius: 44px; overflow: hidden; padding: 26px 36px 0; font-family: "Mona Sans"; color: #12103a;
+      background: linear-gradient(165deg, #ffffff 0%, #f3f5ff 100%);
+      box-shadow: inset 0 2px 0 #fff, inset 0 0 0 1.5px rgba(255, 255, 255, .95), inset 0 -26px 50px -30px rgba(43, 63, 242, .18), inset 18px 0 40px -30px rgba(255, 122, 168, .22); }
+    .c2-hd { height: 72px; display: flex; align-items: center; gap: 18px; }
+    .c2-logo { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(180deg, #4459ff, #2b3ff2); position: relative; flex: none; box-shadow: 0 8px 16px -8px rgba(43, 63, 242, .7); }
+    .c2-logo::before, .c2-logo::after { content: ""; position: absolute; background: #fff; border-radius: 3px; left: 22px; top: 12px; width: 8px; height: 28px; }
+    .c2-logo::after { left: 12px; top: 22px; width: 28px; height: 8px; }
+    .c2-h1 { font-size: 48px; font-weight: 760; letter-spacing: -.035em; flex: 1; }
+    .c2-av { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #ff9fc0, #7f8dff); color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .c2-bn { margin-top: 12px; height: 96px; border-radius: 26px; background: #e5f6ee; box-shadow: inset 0 0 0 1.5px #bfe8d5; display: flex; align-items: center; gap: 18px; padding: 0 22px; }
+    .c2-bn .ic { width: 50px; height: 50px; border-radius: 50%; background: #0b7a5e; flex: none; display: flex; align-items: center; justify-content: center; }
+    .c2-bn .tx { flex: 1; font-size: 30px; line-height: 36px; font-weight: 620; color: #0a4f3c; letter-spacing: -.01em; }
+    .c2-lb { margin-top: 18px; font-size: 30px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+    .c2-doc { margin-top: 6px; height: 176px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 1.5px #e3e7fb, 0 14px 30px -18px rgba(43, 63, 242, .35); padding: 18px 22px; }
+    .c2-doc .top { display: flex; align-items: center; gap: 18px; height: 80px; }
+    .c2-doc .nm { font-size: 34px; font-weight: 740; letter-spacing: -.03em; line-height: 40px; }
+    .c2-doc .rt { font-size: 24px; color: #5b587f; font-weight: 560; line-height: 30px; display: flex; align-items: center; gap: 8px; }
+    .c2-doc .sl { display: flex; gap: 12px; margin-top: 14px; }
+    .c2-doc .sl b { flex: 1; height: 54px; border-radius: 18px; background: #eef0fb; color: #12103a; font-size: 26px; font-weight: 650; display: flex; align-items: center; justify-content: center; }
+    .c2-doc .sl b.on { background: #2b3ff2; color: #fff; box-shadow: 0 8px 18px -8px rgba(43, 63, 242, .8); }
+    .c2-bk { margin-top: 16px; height: 76px; border-radius: 38px; background: linear-gradient(180deg, #4459ff, #2b3ff2); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 16px 28px -14px rgba(43, 63, 242, .8); color: #fff; font-size: 34px; font-weight: 760; letter-spacing: -.02em; display: flex; align-items: center; justify-content: center; }
+    .c2-up { margin-top: 6px; height: 100px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 1.5px #e3e7fb; display: flex; align-items: center; gap: 18px; padding: 0 20px; }
+    .c2-up .dt { width: 68px; height: 68px; border-radius: 20px; background: #eef0fb; color: #2b3ff2; font-size: 24px; font-weight: 760; display: flex; align-items: center; justify-content: center; flex: none; }
+    .c2-up .in { flex: 1; }
+    .c2-up .in b { display: block; font-size: 32px; font-weight: 740; letter-spacing: -.02em; line-height: 36px; }
+    .c2-up .in span { font-size: 24px; color: #5b587f; font-weight: 540; }
+    .c2-cn { height: 56px; border-radius: 28px; background: #ffe6ea; color: #d6263c; font-size: 30px; font-weight: 700; padding: 0 24px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .c2-rows { margin-top: 18px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 1.5px #e3e7fb; }
+    .c2-row { height: 70px; display: flex; align-items: center; gap: 18px; padding: 0 22px; border-top: 1.5px solid #eef0fb; }
+    .c2-row:first-child { border-top: 0; }
+    .c2-row .ic { width: 42px; height: 42px; border-radius: 13px; flex: none; display: flex; align-items: center; justify-content: center; }
+    .c2-row .lb { flex: 1; font-size: 30px; font-weight: 620; letter-spacing: -.015em; }
+    .c2-row .ch { width: 14px; height: 14px; border-right: 4px solid #b4b8dc; border-top: 4px solid #b4b8dc; transform: rotate(45deg); flex: none; margin-right: 6px; }
+    .c2-sw { position: relative; display: block; }
+    .c2-sw > .o, .c2-sw > .n { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; white-space: nowrap; }
+    .c2-sw.wrap > .o, .c2-sw.wrap > .n { white-space: normal; }
+    .c2-sw.ctr > .o, .c2-sw.ctr > .n { justify-content: center; }
+    .c2-sw > .n { visibility: hidden; }
+    .c2-k { position: relative; z-index: 0; display: inline-block; }
+    .c2-k > i { position: absolute; left: -4px; right: -4px; top: 8%; bottom: 0; border-radius: 12px; background: #ffd3e4; box-shadow: inset 0 -5px 0 #ff7aa8; z-index: -1; transform: scaleX(0); transform-origin: 0 50%; }
+    .c2-bk .c2-k > i { background: #ff6fa3; box-shadow: inset 0 -5px 0 #d9387a; }
+    /* glossary hero chips */
+    .c2-hero { position: absolute; left: 0; top: 0; height: 128px; padding: 0 46px; border-radius: 64px; display: flex; align-items: center; gap: 26px; white-space: nowrap; background: linear-gradient(180deg, #ffffff, #eff1ff);
+      box-shadow: inset 0 2px 0 #fff, 0 36px 60px -24px rgba(8, 10, 90, .6), 0 0 0 0 rgba(255, 122, 168, 0); }
+    .c2-hero .en { font-size: 50px; line-height: 64px; font-weight: 560; letter-spacing: -.02em; color: #12103a; }
+    .c2-hero .vi { position: relative; z-index: 0; font-size: 54px; line-height: 70px; font-weight: 760; letter-spacing: -.03em; color: #2b3ff2; }
+    .c2-hero .vi i { position: absolute; left: -14px; right: -14px; top: 8%; bottom: 8%; border-radius: 22px; background: #ff7aa8; z-index: -1; transform: scaleX(0); transform-origin: 0 50%; }
+    .c2-hero svg { width: 56px; height: 30px; flex: none; }
+    #c2-dotpin { width: 100px; height: 100px; }
+    #c2-dot { width: 100px; height: 100px; }
+    #c2-dot i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff0f6 0%, #ffb2cd 16%, #ff7aa8 48%, #e84a86 100%); box-shadow: inset -8px -10px 18px rgba(170, 20, 90, .35), 0 0 44px 10px rgba(255, 122, 168, .65); }
+    #c2-ring { position: absolute; border-radius: 50%; visibility: hidden; z-index: 6; box-shadow: 0 0 0 5px rgba(255, 255, 255, .95), 0 0 50px 16px rgba(255, 150, 195, .75), inset 0 0 40px 8px rgba(255, 255, 255, .5); }
+    #c2-flare { position: absolute; inset: 0; z-index: 7; opacity: 0; background: radial-gradient(70% 80% at 50% 48%, #ffffff 0%, #ffffff 40%, #e9edff 100%); }
+    .c2-cap { position: absolute; font-weight: 760; letter-spacing: -.035em; line-height: 1.22; white-space: nowrap; z-index: 8; visibility: hidden; }
+    .c2-cap b { display: inline-block; font-weight: inherit; }
+    #c2-cap1 { left: 0; width: 1920px; top: 96px; text-align: center; font-size: 104px; color: #fff; text-shadow: 0 4px 40px rgba(12, 16, 120, .55), 0 0 2px rgba(12, 16, 120, .35); }
+    #c2-cap2 { left: 96px; top: 380px; font-size: 108px; color: #12103a; }
+  </style>
+  <div id="c2-codex-root" data-composition-id="c2-codex" data-width="1920" data-height="1080">
+    <div id="c2-sky"></div>
+    <div id="c2-sky2"></div>
+    <div id="c2-fields"><i style="--c: rgba(43, 63, 242, .5)"></i><i style="--c: rgba(255, 122, 168, .55)"></i><i style="--c: rgba(11, 122, 94, .3)"></i><i style="--c: rgba(255, 122, 168, .5)"></i><i style="--c: rgba(43, 63, 242, .5)"></i><i style="--c: rgba(255, 122, 168, .45)"></i></div>
+    <div id="c2-cobalt"><i></i></div>
+    <canvas id="c2-gl" width="1920" height="1080"></canvas>
+    <div id="c2-pins" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c2-bigpin"><div id="c2-big">Codex</div></div>
+      <div id="c2-winpin"><div id="c2-win"><div id="c2-winhost"></div><div id="c2-ov"></div></div></div>
+      <div id="c2-apppin"><div id="c2-app"></div></div>
+      <div id="c2-dotpin"><div id="c2-dot"><i></i></div></div>
+    </div>
+    <div id="c2-ring"></div>
+    <div id="c2-flare"></div>
+    <div class="c2-cap" id="c2-cap1"><b>11.446</b> <b>thuật</b> <b>ngữ,</b> <b>21</b> <b>ngành</b></div>
+    <div class="c2-cap" id="c2-cap2"><b>Một</b> <b>khái</b> <b>niệm,</b><br /><b>một</b> <b>cách</b> <b>gọi</b></div>
+  </div>
+  <script>
+    (() => {
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["c2-codex-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const ID = "c2-codex", T0 = (window.FILM_START || {})[ID] ?? 62;
+        const { track, clamp, mix, spring } = KIT, THREE = window.THREE;
+        const E = (n) => gsap.parseEase(n), $ = (s) => document.querySelector(s);
+        const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+        const loadCss = (href) => new Promise((r) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = r; l.onerror = r; document.head.appendChild(l); });
+        const loadJs = (src) => new Promise((r) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = r; document.head.appendChild(s); });
+        if (!(window.UI && UI.codex)) { await loadCss("ui/codex/codex.css"); await loadJs("ui/codex/codex.js"); }
+        await Promise.all([document.fonts.load('400 12px c2-mono', "thử sắp ắằẳẵặ"), document.fonts.load('400 13px CodexSans', "Dịch"), document.fonts.load('500 13px CodexSans', "Dịch"), ...["540 38px", "560 50px", "620 30px", "650 26px", "700 30px", "740 34px", "760 108px", "800 680px"].map((f) => document.fonts.load(`${f} "Mona Sans"`, "Lịch khám ệẹổặủỗạợểđạố Codex"))]);
+        const TERMS = [["residential land", "đất ở"], ["campus", "cơ sở"], ["confidentiality", "Bảo mật thông tin"], ["incorrect pin", "mã PIN không đúng"], ["waiver", "Từ bỏ quyền"], ["elective", "môn tự chọn"], ["subcontracting", "gia công ngoài"], ["meet at lobby", "nhận tại sảnh"], ["renew policy", "tái tục hợp đồng"], ["starter plan", "gói cơ bản"], ["inspection criteria", "tiêu chí kiểm tra"], ["phishing attempt", "nỗ lực lừa đảo"], ["supplier code", "mã nhà cung cấp"], ["inpatient benefit", "quyền lợi nội trú"], ["premium holiday", "tạm ngừng đóng phí"], ["view bill", "xem cước"], ["my vouchers", "kho voucher"], ["live chat", "chat trực tiếp"], ["split bill", "chia tiền"], ["lease agreement", "hợp đồng thuê nhà"], ["current password", "mật khẩu hiện tại"], ["report lost item", "báo cáo đồ bỏ quên"], ["release notes", "ghi chú phát hành"], ["caption", "chú thích"], ["criminal record", "lý lịch tư pháp"], ["leave at door", "để trước cửa"], ["vehicle inspection", "đăng kiểm"], ["refundable", "được hoàn tiền"], ["attached file", "tệp đính kèm"], ["show house", "nhà mẫu"], ["anonymization", "Ẩn danh hóa"], ["net salary", "lương thực nhận"], ["cohort", "nhóm đối tượng"], ["credit balance", "số dư Có"], ["warranty", "bảo hành"], ["choose size", "chọn kích cỡ"], ["e-prescription", "đơn thuốc điện tử"], ["story highlight", "tin nổi bật"], ["accidental death", "tử vong do tai nạn"], ["student id", "mã số sinh viên"], ["cash deposit", "nộp tiền mặt"], ["out for delivery", "đang giao hàng"], ["unexcused absence", "vắng không phép"], ["real estate", "bất động sản"], ["smart list", "danh sách động"], ["statistical code", "mã thống kê"], ["command line", "dòng lệnh"], ["suspended", "tạm ngưng dịch vụ"], ["age verification", "Xác minh độ tuổi"], ["org chart", "sơ đồ tổ chức"], ["seller center", "kênh người bán"], ["depreciation", "khấu hao"], ["metrics", "chỉ số"], ["ward/commune", "phường/xã"], ["bachelor's degree", "bằng cử nhân"], ["trip history", "lịch sử chuyến đi"], ["skill tree", "cây kỹ năng"], ["class list", "danh sách lớp"], ["shortness of breath", "khó thở"], ["one-stop shop", "bộ phận một cửa"], ["syntax error", "lỗi cú pháp"], ["price includes vat", "giá đã bao gồm VAT"], ["merchant", "người bán"], ["utm parameters", "tham số UTM"], ["dns record", "bản ghi DNS"], ["skill matrix", "ma trận kỹ năng"], ["digital signature", "Chữ ký số"], ["telemedicine", "khám bệnh từ xa"], ["passport", "hộ chiếu"], ["change wifi password", "đổi mật khẩu Wi-Fi"], ["buy now pay later", "mua trước trả sau"], ["suspicious link", "liên kết đáng ngờ"], ["storekeeper", "thủ kho"], ["right to complain", "Quyền khiếu nại"], ["single pull", "quay 1 lần"], ["public holiday", "ngày nghỉ lễ"], ["driver", "tài xế"], ["watch time", "thời gian xem"], ["report an issue", "báo sự cố"], ["side quest", "nhiệm vụ phụ"], ["airport fee", "phí sân bay"], ["voice chat", "chat thoại"], ["destination", "điểm đến"], ["primary school", "tiểu học"], ["otolaryngology", "tai mũi họng"], ["a/b test", "thử nghiệm A/B"], ["management report", "báo cáo quản trị"], ["technical debt", "nợ kỹ thuật"], ["sold out", "hết món"], ["pickup", "lấy hàng"], ["current address", "địa chỉ hiện tại"], ["maternity leave", "nghỉ thai sản"], ["viewers", "người xem"], ["province", "tỉnh/thành phố"], ["dungeon", "hầm ngục"], ["placement match", "trận phân hạng"], ["tag people", "gắn thẻ người khác"], ["barcode", "mã vạch"], ["monthly parking pass", "vé gửi xe tháng"], ["number of rooms", "số phòng"], ["incoming quantity", "số lượng đang về"], ["move out", "dọn đi"], ["upcoming project", "dự án sắp mở bán"], ["hotspot", "phát Wi-Fi"], ["billing cycle", "chu kỳ cước"], ["report fault", "báo hỏng"], ["general journal", "sổ nhật ký chung"], ["suspicious activity", "hoạt động đáng ngờ"], ["highlights", "điểm nổi bật"], ["monetization", "kiếm tiền"], ["bandwidth", "băng thông"], ["link wallet", "liên kết ví"], ["publish post", "đăng bài"], ["booking confirmation", "xác nhận đặt chỗ"], ["private room", "phòng riêng"], ["dossier", "hồ sơ"], ["lab result", "kết quả xét nghiệm"], ["verify via email", "xác minh qua email"], ["stock keeper", "thủ kho"], ["production cost", "chi phí sản xuất"], ["new dossier", "hồ sơ mới"]];
+        const HEROES = [["appointment", "lịch khám"], ["referral letter", "giấy chuyển tuyến"], ["health insurance card", "thẻ bảo hiểm y tế"]];
+        const PX = 0.01, NZ = -98, HS = 0.0078, AS = 0.00625;
+
+        // ================= Codex window + probe =================
+        const win = UI.codex.mount($("#c2-winhost"), { width: 1600, height: 1000 });
+        const probeHost = document.createElement("div"); probeHost.style.cssText = "position:absolute;left:-9000px;top:0;width:1600px;height:1000px"; $("#c2-codex-root").appendChild(probeHost);
+        const probe = UI.codex.mount(probeHost, { width: 1600, height: 1000 });
+        const PROMPT_LEN = UI.codex.prompt.length;
+        const TY = []; for (let i = 1; i <= 11; i++) TY[i] = 1.3 + (i - 1) * 0.05; TY[12] = 2.25; for (let i = 13; i <= PROMPT_LEN; i++) TY[i] = 2.35 + (i - 13) * (0.65 / (PROMPT_LEN - 13));
+        const nchAt = (t) => { let n = 0; for (let i = 1; i <= PROMPT_LEN; i++) if (TY[i] <= t) n = i; return n; };
+        const TL0 = 8.5, TL = (i) => TL0 + 0.25 * i; // diff line i lands
+        const diffCnt = (t) => { let c = 0; for (let i = 0; i < 14; i++) c += clamp((t - (TL(i) - 0.22)) / 0.22); return c; };
+        function stateAt(t) {
+          const n = nchAt(t), popup = n >= 1 ? E("power2.out")(clamp((t - TY[1]) / 0.2)) * (1 - sstep(TY[12], TY[12] + 0.18, t)) : 0;
+          const steps = clamp((t - 3.25) / 0.2) + clamp((t - 3.5) / 0.2) + 0.95 * clamp((t - 3.75) / 0.2) + (t > 4.6 ? 2.05 * clamp((t - 4.6) / 2.4) : 0);
+          return { typed: n / PROMPT_LEN, popup, sent: clamp((t - 3.0) / 0.5),           steps, diff: diffCnt(t) / 14, panel: clamp((t - 7.2) / 0.3), done: clamp((t - 13.45) / 0.6), elapsed: 38,
+            caretOn: (t > 1.3 && t < 3.0) ? 1 : (Math.floor(t * 2) % 2 === 0 ? 1 : 0), t };
+        }
+        const relRect = (node) => { const r = node.getBoundingClientRect(), b = probe.root.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; };
+        const cw = (x, y) => [(x - 800) * PX, (500 - y) * PX];
+        // static measurements
+        probe.set(stateAt(2.0)); const RC = probe.rect("composer");
+        probe.set(stateAt(3.95)); const step2 = relRect(probe.root.querySelector('[data-step="2"] .d')), step2Row = relRect(probe.root.querySelector('[data-step="2"]'));
+        const BUB = probe.rect("bubble") || step2Row;
+        probe.set(stateAt(11)); const RP = probe.rect("panel"), RD = probe.rect("diff"), RF = probe.rect("diffFile");
+        const LNs = [...probe.root.querySelectorAll(".codex-ln")].map((ln) => { const rg = document.createRange(); rg.selectNodeContents(ln.querySelector(".tx")); const r = rg.getBoundingClientRect(), b = probe.root.getBoundingClientRect(), q = ln.getBoundingClientRect(); return { endx: r.right - b.left, cy: (q.top + q.bottom) / 2 - b.top }; });
+        probe.set(stateAt(15)); const RA = relRect(probe.root.querySelector("[data-answer]"));
+        probe.set(stateAt(0));
+
+        // ================= clinic app =================
+        const VI_OF = { appointments: "<span class=c2-k><i></i>Lịch khám</span>", book_appointment: "Đặt <span class=c2-k><i></i>lịch khám</span>", upcoming_appointment: "<span class=c2-k><i></i>Lịch khám</span> sắp tới", cancel_appointment: "Hủy <span class=c2-k><i></i>lịch khám</span>",
+          upload_referral: "Tải lên giấy chuyển tuyến", insurance_card: "Thẻ bảo hiểm y tế", choose_doctor: "Chọn bác sĩ", check_in: "Check-in tại phòng khám", results_ready: "Đã có kết quả xét nghiệm của bạn. Mở ứng dụng để xem." };
+        const EN_OF = { appointments: "Appointments", book_appointment: "Book appointment", upcoming_appointment: "Upcoming appointment", cancel_appointment: "Cancel appointment", upload_referral: "Upload your referral letter", insurance_card: "Health insurance card", choose_doctor: "Choose a doctor", check_in: "Check in at the clinic", results_ready: "Your test results are ready to view." };
+        const sw = (key, cls = "") => `<span class="c2-sw ${cls}" data-k="${key}"><span class="o"><span>${EN_OF[key]}</span></span><span class="n"><span>${VI_OF[key]}</span></span></span>`;
+        const ICO = (c, p) => `<span class="ic" style="background:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+        $("#c2-app").innerHTML =
+          `<div class="c2-hd"><i class="c2-logo"></i><div class="c2-h1">${sw("appointments")}</div><div class="c2-av">AN</div></div>` +
+          `<div class="c2-bn">${ICO("#0b7a5e", '<path d="M9 3h6v3H9zM6 5h12v16H6z"/><path d="M9 13l2 2 4-4"/>')}<div class="tx">${sw("results_ready", "wrap")}</div></div>` +
+          `<div class="c2-lb">${sw("choose_doctor")}</div>` +
+          `<div class="c2-doc"><div class="top"><svg width="80" height="80" viewBox="0 0 80 80"><defs><linearGradient id="c2-ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e8ff"/><stop offset="1" stop-color="#b9c4ff"/></linearGradient></defs><circle cx="40" cy="40" r="40" fill="url(#c2-ag)"/><path d="M12 74c2-14 12-20 28-20s26 6 28 20a40 40 0 0 1-56 0z" fill="#fff"/><path d="M32 54l8 14 8-14" fill="none" stroke="#2b3ff2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="42" width="12" height="14" rx="5" fill="#e9b894"/><ellipse cx="40" cy="32" rx="13" ry="15" fill="#f1c9a6"/><path d="M26 31c0-12 8-17 15-17 8 0 13 6 13 15-4-5-8-7-14-7-6 0-10 3-14 9z" fill="#2a2150"/><circle cx="35" cy="33" r="1.6" fill="#2a2150"/><circle cx="45" cy="33" r="1.6" fill="#2a2150"/><path d="M36 40q4 3 8 0" fill="none" stroke="#b5614b" stroke-width="2" stroke-linecap="round"/></svg><div><div class="nm">BS. Trần Minh Anh</div><div class="rt"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z" fill="#ffb93d"/></svg>4.9 · 218</div></div></div><div class="sl"><b>08:00</b><b class="on">08:30</b><b>09:00</b><b>09:30</b></div></div>` +
+          `<div class="c2-bk">${sw("book_appointment", "ctr")}</div>` +
+          `<div class="c2-lb">${sw("upcoming_appointment")}</div>` +
+          `<div class="c2-up"><div class="dt">09/08</div><div class="in"><b>08:30</b><span>BS. Trần Minh Anh</span></div><div class="c2-cn">${sw("cancel_appointment", "ctr")}</div></div>` +
+          `<div class="c2-rows"><div class="c2-row">${ICO("#2b3ff2", '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M12 17v-6M9.5 13.5L12 11l2.5 2.5"/>')}<div class="lb">${sw("upload_referral")}</div><i class="ch"></i></div>` +
+          `<div class="c2-row">${ICO("#0b7a5e", '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>')}<div class="lb">${sw("insurance_card")}</div><i class="ch"></i></div>` +
+          `<div class="c2-row">${ICO("#ff7aa8", '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<div class="lb">${sw("check_in")}</div><i class="ch"></i></div></div>`;
+        const SW = {}; document.querySelectorAll("#c2-app .c2-sw").forEach((el) => { SW[el.dataset.k] = el; });
+        // size each swap box to the larger of its two strings
+        for (const [k, el] of Object.entries(SW)) {
+          const m = document.createElement("span"); m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0"; el.parentNode.appendChild(m);
+          if (el.classList.contains("wrap")) { el.style.height = "76px"; } else {
+            m.innerHTML = EN_OF[k]; const a = m.offsetWidth, h = m.offsetHeight; m.innerHTML = VI_OF[k]; const b = m.offsetWidth;
+            el.style.width = Math.max(a, b) + "px"; el.style.height = Math.max(h, 38) + "px";
+            if (k === "appointments") el.style.height = "58px";
+          }
+          m.remove();
+        }
+        const appOverflow = $("#c2-app").scrollHeight;
+        const LB = {}; { const ab = $("#c2-app").getBoundingClientRect(); for (const [k, el] of Object.entries(SW)) { const r = el.getBoundingClientRect(); LB[k] = { x: r.left - ab.left, y: (r.top + r.bottom) / 2 - ab.top }; }
+          const cn = SW.cancel_appointment.parentNode.getBoundingClientRect(), up = SW.cancel_appointment.parentNode.parentNode.getBoundingClientRect();
+          LB.cancel_appointment.alt = { px: (cn.left + cn.right) / 2 - ab.left, py: cn.bottom - ab.top + 2, lane: up.bottom - ab.top + 9 }; }
+
+        // ================= glossary chips (atlas) =================
+        const CW = 896, CH = 96, COLS = 4;
+        const atlas = document.createElement("canvas"); atlas.width = 4096; atlas.height = 4096; const g = atlas.getContext("2d");
+        const cells = [];
+        TERMS.forEach(([en, vi], i) => {
+          const x = (i % COLS) * CW, y = Math.floor(i / COLS) * CH;
+          let f = 1, w1, w2;
+          for (let it = 0; it < 6; it++) { g.font = `560 ${38 * f}px "Mona Sans"`; g.letterSpacing = "-0.4px"; w1 = g.measureText(en).width; g.font = `760 ${42 * f}px "Mona Sans"`; g.letterSpacing = "-1px"; w2 = g.measureText(vi).width; const W = 44 + w1 + 72 + w2 + 44; if (W <= CW - 4) break; f *= 0.9; }
+          const W = 44 + w1 + 72 + w2 + 44, base = y + 62;
+          g.fillStyle = "#12103a"; g.font = `560 ${38 * f}px "Mona Sans"`; g.letterSpacing = "-0.4px"; g.fillText(en, x + 44, base);
+          const ax = x + 44 + w1 + 14; g.strokeStyle = "#9aa3ff"; g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(ax, y + 48); g.lineTo(ax + 40, y + 48); g.moveTo(ax + 30, y + 40); g.lineTo(ax + 40, y + 48); g.lineTo(ax + 30, y + 56); g.stroke();
+          g.fillStyle = "#2b3ff2"; g.font = `760 ${42 * f}px "Mona Sans"`; g.letterSpacing = "-1px"; g.fillText(vi, x + 44 + w1 + 72, base);
+          cells.push({ x, y, W });
+        });
+
+        // ================= stage =================
+        const S = KIT.stage($("#c2-gl"), { start: T0, end: T0 + 16, fov: 28, env: { ground: "#ffffff", floor: "#b9bfe6" }, exposure: 1.02, render });
+        const { scene, camera, renderer } = S;
+        scene.add(new THREE.HemisphereLight("#ffffff", "#c9cdf0", 1.1));
+        const rimC = new THREE.DirectionalLight("#7f8dff", 1.6); rimC.position.set(-8, -3, -6); scene.add(rimC);
+        const rimP = new THREE.DirectionalLight("#ff8fb6", 1.4); rimP.position.set(8, 4, -6); scene.add(rimP);
+        renderer.shadowMap.type = THREE.VSMShadowMap;
+        const key = KIT.key({ pos: [-2.5, 3.5, 16], intensity: 2.0, size: 16, soft: 40 }); key.shadow.blurSamples = 25; scene.add(key, key.target);
+        const wall = KIT.shadowPlane(200, 0.2); wall.material.color.set("#3b22c9"); scene.add(wall);
+        const BEV = 0.02;
+        function slab(w, h, r, depth, edge = "#f2f4ff") {
+          const geo = KIT.card(w - 2 * BEV, h - 2 * BEV, { r: r - BEV, depth, bevel: BEV, segments: 32 });
+          const cap = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+          const side = new THREE.MeshPhysicalMaterial({ color: edge, roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.9, iridescence: 0.35, iridescenceIOR: 1.3 });
+          const m = new THREE.Mesh(geo, [cap, side]); m.castShadow = true; return m;
+        }
+        const winObj = new THREE.Group(), winSlab = slab(16, 10, 0.12, 0.34); winObj.add(winSlab); scene.add(winObj);
+        const appObj = new THREE.Group(), appSlab = slab(860 * AS, 960 * AS, 0.3, 0.2); appObj.add(appSlab); scene.add(appObj);
+        const bigObj = new THREE.Group(); scene.add(bigObj); bigObj.position.set(0, 6.65, -3.5);
+        const dotObj = new THREE.Group(); scene.add(dotObj);
+        S.pin($("#c2-winpin"), winObj, 16, 10, { offset: [0, 0, 0.004] });
+        S.pin($("#c2-apppin"), appObj, 860 * AS, 960 * AS, { offset: [0, 0, 0.004] });
+        S.pin($("#c2-bigpin"), bigObj, 21, 7.6);
+        S.pin($("#c2-dotpin"), dotObj, 0.78, 0.78, { cull: false });
+        // hero chips (DOM)
+        const arrowSvg = '<svg viewBox="0 0 56 30" fill="none" stroke="#9aa3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h44M36 4l12 11-12 11"/></svg>';
+        const heroes = HEROES.map(([en, vi], i) => {
+          const pin = document.createElement("div"); pin.id = "c2-hp" + i; pin.style.cssText = "position:absolute;left:0;top:0";
+          pin.innerHTML = `<div class="c2-hero" id="c2-h${i}"><span class="en">${en}</span>${arrowSvg}<span class="vi"><i></i>${vi}</span></div>`;
+          $("#c2-pins").appendChild(pin);
+          const el = pin.firstChild, w = el.offsetWidth, vv = el.querySelector(".vi"); pin.style.width = w + "px"; pin.style.height = "128px";
+          const obj = new THREE.Group(); scene.add(obj); S.pin(pin, obj, w * HS, 128 * HS, { cull: false });
+          return { pin, el, obj, w, wu: w * HS, viFrac: (vv.offsetLeft + vv.offsetWidth / 2) / w, vi: vv };
+        });
+        // ---------------- camera ----------------
+        const D2R = Math.PI / 180;
+        const posFrom = (tx, ty, tz, yaw, pitch, dist) => { const y = yaw * D2R, p = pitch * D2R; return [tx + dist * Math.sin(y) * Math.cos(p), ty + dist * Math.sin(p), tz + dist * Math.cos(y) * Math.cos(p)]; };
+        const C1 = cw(RC.x + RC.w / 2, RC.y - 36), C2b = cw(BUB.x + BUB.w - 292, (BUB.y + step2.y + step2.h) / 2), C2 = cw(step2.x + step2.w / 2, step2.y + step2.h / 2);
+        const HOLE = [step2.x + step2.w / 2, step2.y + step2.h / 2];
+        function aimA(t) {
+          const e1 = E("power3.inOut")(clamp((t - 1.0) / 1.1)), e2 = E("power2.inOut")(clamp((t - 3.0) / 0.65)), e3 = E("power2.inOut")(clamp((t - 3.55) / 0.25));
+          const wx = t < 0.8 ? -30.0 * Math.pow(1 - t / 0.8, 3) : 0;
+          const tx = mix(mix(mix(wx, C1[0], e1), C2b[0], e2), C2[0], e3), ty = mix(mix(mix(1.08, C1[1], e1), C2b[1], e2), C2[1], e3);
+          const k0 = Math.exp(mix(Math.log(0.88), Math.log(2.7), e1)) * (1 + 0.03 * E("sine.inOut")(clamp((t - 1.9) / 1.1)));
+          const kb = Math.exp(mix(Math.log(k0), Math.log(3.0), e2)), k = Math.exp(mix(Math.log(kb), Math.log(3.4), e3));
+          const yaw = -6 * Math.sin(Math.PI * e1) + 3 * Math.sin(Math.PI * e2) - 1.5 * Math.sin(Math.PI * e3), pitch = 2 * Math.sin(Math.PI * e1);
+          return { pos: posFrom(tx, ty, 0, yaw, pitch, 21.66 / k), yaw, pitch, tgt: [tx, ty] };
+        }
+        const A38 = aimA(3.8);
+        const HP = [[1.0, 0.25, -24.8], [-1.1, -0.2, -38.8], [0.8, 0.2, -52.8]];
+        const WS = 1.6, AL = cw(RD.x, RD.y + 154), AC = cw(RA.x + RA.w * 0.5, RA.y + RA.h * 0.45);
+        const F1 = { tx: 0, ty: 0, appX: 500 / 160, ax: (-70 - 960) / 160, ay: (540 - 580) / 160 };
+        const camX0 = track([[3.8, A38.pos[0]], [4.35, A38.pos[0], "none"], [4.95, HP[0][0], "power2.inOut"], [5.35, HP[0][0], "none"], [5.95, HP[1][0], "power2.inOut"], [6.35, HP[1][0], "none"], [6.95, HP[2][0], "power2.inOut"], [7.4, HP[2][0], "none"], [8.8, F1.tx, "power3.inOut"], [13.5, F1.tx + 0.15, "sine.inOut"], [14.05, 0, "power3.inOut"], [14.45, 0.1, "sine.inOut"], [14.8, AC[0], "power3.inOut"], [15.2, AC[0], "none"], [15.55, 0, "power3.inOut"]]);
+        const camX = camX0;
+        const camY = track([[3.8, A38.pos[1]], [4.35, A38.pos[1], "none"], [4.95, HP[0][1], "power2.inOut"], [5.35, HP[0][1], "none"], [5.95, HP[1][1], "power2.inOut"], [6.35, HP[1][1], "none"], [6.95, HP[2][1], "power2.inOut"], [7.4, HP[2][1], "none"], [8.8, F1.ty, "power3.inOut"], [13.5, F1.ty, "none"], [14.05, 1.08, "power3.inOut"], [14.45, 1.08, "none"], [14.8, AC[1], "power3.inOut"], [15.2, AC[1], "none"], [15.55, 1.43, "power3.inOut"]]);
+        const D1 = 13.54;
+        const camZ = track([[3.8, A38.pos[2]], [4.3, 0.4, "power2.in"], [4.95, -12, "power2.out"], [5.35, -12.55, "none"], [5.95, -26, "sine.inOut"], [6.35, -26.55, "none"], [6.95, -40, "sine.inOut"], [7.4, -40.6, "none"], [8.8, NZ + D1, "power2.inOut"], [13.5, NZ + D1 + 0.4, "sine.inOut"], [14.05, NZ + 24.6, "power3.inOut"], [14.45, NZ + 25.0, "sine.inOut"], [14.8, NZ + 21.66 / 2.6, "power3.inOut"], [15.2, NZ + 21.66 / 2.6 - 0.3, "sine.inOut"], [15.55, NZ + 30.94, "power3.inOut"]]);
+        function camAt(t) { if (t < 3.8) { const a = aimA(t); return { pos: a.pos, yaw: a.yaw, pitch: a.pitch }; } return { pos: [camX(t), camY(t), camZ(t)], yaw: 0, pitch: 0 }; }
+        function setCam(c) {
+          const y = c.yaw * D2R, p = c.pitch * D2R, dir = [-Math.sin(y) * Math.cos(p), -Math.sin(p), -Math.cos(y) * Math.cos(p)];
+          camera.position.set(...c.pos); camera.up.set(0, 1, 0); camera.lookAt(c.pos[0] + dir[0] * 10, c.pos[1] + dir[1] * 10, c.pos[2] + dir[2] * 10);
+          camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+        }
+        // camera path samples for chip exclusion
+        const path = []; for (let t = 4.3; t <= 8.9; t += 0.02) path.push([camZ(t), camX(t), camY(t)]);
+        const axisAt = (z) => { let b = path[0], bd = 1e9; for (const p of path) { const d = Math.abs(p[0] - z); if (d < bd) { bd = d; b = p; } } return b; };
+
+        // chips
+        const rnd = KIT.rng(20241224);
+        const NCH = 420, chips = [];
+        const chipVert = `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+        const chipFrag = `precision highp float; uniform sampler2D tex; uniform vec4 rect; uniform vec2 size; uniform float coc, opa, tpu, band; varying vec2 vP;
+          float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+          void main(){
+            float c = max(coc, 0.004), r = size.y * 0.5, sd = box(vP, size * 0.5, r);
+            float A = 1.0 - smoothstep(-c, c, sd);
+            vec2 uv = vP / size + 0.5, rs = rect.zw - rect.xy;
+            vec2 tuv = rect.xy + uv * rs;
+            vec4 ct; float ctx = coc * tpu;
+            if (ctx < 0.75) ct = texture2D(tex, tuv);
+            else { float lod = min(4.0, log2(max(1.0, ctx / 3.0))); ct = vec4(0.0);
+              for (int i = 0; i < 16; i++) { float rr = sqrt((float(i) + 0.5) / 16.0), a = float(i) * 2.3999632; ct += textureLod(tex, tuv + vec2(cos(a), sin(a)) * rr * coc / size * rs, lod); }
+              ct /= 16.0; }
+            vec3 base = mix(vec3(1.0), vec3(0.92, 0.94, 1.0), uv.y);
+            float rim = 1.0 - smoothstep(0.0, 0.012 + c, abs(sd + 0.01));
+            base = mix(base, vec3(1.0), rim * 0.6);
+            vec3 col = base * (1.0 - ct.a) + ct.rgb;
+            float yT = 1080.0 - gl_FragCoord.y;
+            float bm = mix(1.0, 0.16, band * (1.0 - smoothstep(170.0, 380.0, yT)));
+            gl_FragColor = vec4(col, A * 0.94 * opa * bm);
+          }`;
+        const atlasTex = KIT.texture(atlas, { color: false }); atlasTex.premultiplyAlpha = true; atlasTex.generateMipmaps = true; atlasTex.minFilter = THREE.LinearMipmapLinearFilter; atlasTex.needsUpdate = true;
+        const chipGroup = new THREE.Group(); scene.add(chipGroup);
+        for (let i = 0; i < NCH; i++) {
+          const ti = i % TERMS.length, cell = cells[ti], m = 1.0 + rnd() * 0.6, h = 0.64 * m, w = cell.W * 0.0067 * m;
+          let z = -2.5 - rnd() * 83, x = (rnd() - 0.5) * 28, y = (rnd() - 0.5) * 14;
+          const ax = axisAt(z); if (Math.abs(x - ax[1]) < 4.8 && Math.abs(y - ax[2]) < 2.8) x = ax[1] + (x < ax[1] ? -1 : 1) * (4.8 + rnd() * 3);
+          const mat = new THREE.ShaderMaterial({ uniforms: { tex: { value: atlasTex }, rect: { value: new THREE.Vector4(cell.x / 4096, 1 - (cell.y + CH) / 4096, (cell.x + cell.W) / 4096, 1 - cell.y / 4096) }, size: { value: new THREE.Vector2(w, h) }, coc: { value: 0 }, opa: { value: 1 }, tpu: { value: 96 / 0.64 }, band: { value: 0 } },
+            vertexShader: chipVert, fragmentShader: chipFrag, transparent: true, depthWrite: false, depthTest: false });
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w + 1, h + 1), mat); mesh.frustumCulled = false;
+          mesh.position.set(x, y, z); mesh.rotation.set((rnd() - 0.5) * 0.12, (rnd() - 0.5) * 0.4, (rnd() - 0.5) * 0.12);
+          chipGroup.add(mesh); chips.push({ mesh, mat, h, w });
+        }
+        // streak slabs
+        const streak = [[-14, 1.9, 1.2, 5.2, 1.3], [-17, -2.6, -0.8, 8.4, 2.6], [-21, 0.7, 2.8, 3.6, 1.3], [-24.5, -0.4, -1.4, 6.8, 3.0], [-28, 2.8, 0.6, 4.4, 1.2], [-31, -1.9, 3.2, 5.6, 1.8], [-35, 1.1, -0.5, 7.2, 2.2], [-39, -2.2, 1.0, 4.0, 1.4], [-43, 2.4, -2, 6.0, 2.0], [-47, -0.8, 2.2, 5.0, 1.6], [-12.5, -4.1, 2.4, 3.4, 1.1], [-26, 4.2, -2, 9.0, 1.6]].map(([x, y, z, w, h]) => {
+          const m = new THREE.Mesh(KIT.card(w, h, { r: Math.min(h / 2, 0.42), depth: 0.14, bevel: 0.02 }), new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.1 }));
+          m.position.set(x, y, z); m.castShadow = true; scene.add(m); return m;
+        });
+        const fieldsW = [[-15, 8, -30, 15], [17, -9, -34, 14], [-5, -13, -28, 10], [8, 11, -30, 11], [23, 9, -30, 13], [13, -11, -30, 12]];
+        const fieldEls = [...$("#c2-fields").children];
+        const FOC = 540 / Math.tan(14 * D2R);
+
+        // ---------------- overlays in window plane ----------------
+        const ov = $("#c2-ov"), bars = [];
+        for (let i = 0; i < 14; i++) { const b = document.createElement("i"); b.className = "c2-bar"; b.style.cssText = `left:${RD.x + 56}px;top:${RD.y + 22 * i}px;width:${RD.w - 56}px;height:22px`; ov.appendChild(b); bars.push(b); }
+        const pulses = [0, 1, 2].map(() => { const p = document.createElement("i"); p.className = "c2-pulse"; p.style.cssText = `left:${RF.x}px;top:${RF.y}px;width:${RF.w}px;height:${RF.h}px`; ov.appendChild(p); return p; });
+        const homeT = (() => { const c = cw(RF.x + RF.w * 0.35, RF.y + RF.h / 2); return [F1.ax + WS * (c[0] - AL[0]), F1.ay + WS * (c[1] - AL[1]), NZ + 0.2]; })();
+        const SWK0 = ["appointments", "book_appointment", "upcoming_appointment", "cancel_appointment", "upload_referral", "insurance_card", "choose_doctor", null, null, null, "check_in", "results_ready"];
+        const linksSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); linksSvg.id = "c2-links"; linksSvg.setAttribute("viewBox", "0 0 1920 1080"); $("#c2-codex-root").appendChild(linksSvg);
+        const links = SWK0.map((k, j) => {
+          if (!k) return null;
+          const mk = (tag, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const q in a) e.setAttribute(q, a[q]); linksSvg.appendChild(e); return e; };
+          return { k, i: j + 1, glow: mk("path", { fill: "none", stroke: "#ffffff", "stroke-width": 9, "stroke-linecap": "round", pathLength: 1, opacity: 0 }), path: mk("path", { fill: "none", stroke: "#2b3ff2", "stroke-width": 4.5, "stroke-linecap": "round", pathLength: 1, opacity: 0 }), bead: mk("circle", { r: 11, fill: "#ff7aa8", stroke: "#fff", "stroke-width": 3, opacity: 0 }) };
+        });
+
+        // ---------------- timeline (DOM tweens) ----------------
+        const tl = gsap.timeline({ paused: true });
+        const wordIn = (sel, at) => tl.fromTo(sel + " b", { opacity: 0, filter: "blur(10px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power2.out", stagger: 0.07 }, at);
+        tl.set("#c2-cap1", { visibility: "visible" }, 4.5); wordIn("#c2-cap1", 4.5);
+        tl.to("#c2-cap1 b", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in", stagger: 0.03 }, 6.45); tl.set("#c2-cap1", { visibility: "hidden" }, 6.8);
+        const TP = [5.0, 6.0, 7.0];
+        heroes.forEach((h, i) => {
+          tl.fromTo(h.vi.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, TP[i]);
+          tl.to(h.vi, { color: "#12103a", duration: 0.12 }, TP[i] + 0.06);
+          tl.to(h.el, { boxShadow: "inset 0 2px 0 #fff, 0 36px 60px -24px rgba(8,10,90,.6), 0 0 0 6px rgba(255,122,168,1)", duration: 0.16, ease: "power2.out" }, TP[i]);
+        });
+        const SWK = ["appointments", "book_appointment", "upcoming_appointment", "cancel_appointment", "upload_referral", "insurance_card", "choose_doctor", null, null, null, "check_in", "results_ready"];
+        SWK.forEach((k, j) => {
+          const T = TL(j + 1);
+          if (!k) return;
+          const el = SW[k], o = el.querySelector(".o"), n = el.querySelector(".n");
+          tl.set(el, { overflow: "hidden" }, T - 0.01);
+          tl.set(n, { visibility: "visible" }, T - 0.01);
+          tl.fromTo(o, { yPercent: 0 }, { yPercent: -110, duration: 0.22, ease: "power4.inOut" }, T);
+          tl.fromTo(n, { yPercent: 110 }, { yPercent: 0, duration: 0.22, ease: "power4.inOut", immediateRender: false }, T);
+          tl.set(o, { visibility: "hidden" }, T + 0.23); tl.set(el, { overflow: "visible" }, T + 0.24);
+        });
+        // light up the four "lịch khám"
+        document.querySelectorAll("#c2-app .c2-k").forEach((k, i) => {
+          tl.fromTo(k.firstChild, { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 12.0);
+          tl.to(k, { y: -4, filter: "drop-shadow(0 10px 10px rgba(255,90,150,.38))", duration: 0.4, ease: "back.out(2.4)" }, 12.0);
+        });
+        tl.set("#c2-cap2", { visibility: "visible" }, 12.0); wordIn("#c2-cap2", 12.0);
+        tl.to("#c2-cap2 b", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in", stagger: 0.03 }, 13.3); tl.set("#c2-cap2", { visibility: "hidden" }, 13.7);
+
+        // ---------------- per-frame ----------------
+        const tmp = new THREE.Vector3(), fwd = new THREE.Vector3(), rgt = new THREE.Vector3(), upv = new THREE.Vector3();
+        const camRel = (sx, sy, dd, out) => { const cp = camera.position, ppu = 2166 / dd; return out.copy(cp).addScaledVector(fwd, dd).addScaledVector(rgt, (sx - 960) / ppu).addScaledVector(upv, (540 - sy) / ppu); };
+        const RACK = [[430, 955], [960, 955], [1500, 955]];
+        const CAPB = (() => { const r = $("#c2-cap1").getBoundingClientRect(); const rb = $("#c2-codex-root").getBoundingClientRect(); return { x0: r.left - rb.left - 40, y0: r.top - rb.top - 40, x1: r.right - rb.left + 40, y1: r.bottom - rb.top + 40 }; })();
+        const heroPos = HP.map((p) => new THREE.Vector3(...p));
+        let wallZ = -3.2, lastWinShown = true;
+        function render(t, S) {
+          const c = camAt(t); setCam(c);
+          camera.getWorldDirection(fwd); rgt.set(1, 0, 0).applyQuaternion(camera.quaternion); upv.set(0, 1, 0).applyQuaternion(camera.quaternion);
+          const cp = camera.position, cpz = cp.z;
+          // phases
+          const winVisible = t < 4.4 || t >= 7.96;
+          const winZ = t < 4.5 ? 0 : NZ - 4 * E("power2.inOut")(clamp((t - 11.5) / 0.5)) * (1 - E("power2.inOut")(clamp((t - 13.5) / 0.55)));
+          const pb = E("power3.inOut")(clamp((t - 13.5) / 0.55)), wsc = t >= 7.9 ? mix(WS, 1, pb) : 1;
+          const push = t < 4.5 ? 0 : (-(winZ - NZ)) / 4;
+          const spin = t > 15.55 ? 90 * Math.pow(clamp((t - 15.55) / 0.45), 2) : 0;
+          if (t >= 7.9) winObj.position.set(mix(F1.ax, AL[0], pb) - wsc * AL[0], mix(F1.ay, AL[1], pb) - wsc * AL[1], winZ); else winObj.position.set(0, 0, winZ);
+          winObj.scale.setScalar(wsc); winObj.rotation.set(0, spin * D2R, 0);
+          winSlab.visible = winVisible; $("#c2-win").style.display = winVisible ? "block" : "none";
+          const appVis = t >= 7.96 && t < 14.1;
+          const fling = E("power2.in")(clamp((t - 13.5) / 0.5));
+          appObj.position.set(F1.appX + 22 * fling, F1.ty, NZ + 0.55); appSlab.visible = appVis; $("#c2-apppin").style.display = appVis ? "block" : "none";
+          const post = t >= 7.96;
+          wall.visible = (t < 4.4) || post; wallZ = (t < 4.5 ? 0 : winZ) - 3.2; wall.position.z = wallZ;
+          bigObj.visible = t < 3.6; $("#c2-bigpin").style.display = t < 3.6 ? "block" : "none";
+          streak.forEach((m) => { m.visible = t < 1.4; });
+          key.position.set(cp[0] - 2.5, cp[1] + 3.5, cp[2] - (post ? 0 : 0) + 16 - (cp[2] - (post ? NZ : 0) > 0 ? 0 : 0)); key.target.position.set(c.pos[0], c.pos[1], post ? NZ : 0);
+          key.position.set(c.pos[0] - 2.5, c.pos[1] + 3.5, (post ? NZ : 0) + 16);
+          S.scene.environmentRotation && (S.scene.environmentRotation.y = t * 0.05);
+          for (let i = 0; i < 14; i++) { const T = TL(i), b = bars[i], x = clamp((t - (T - 0.06)) / 0.12); b.style.transform = `scaleX(${E("power3.out")(x).toFixed(3)})`; b.style.opacity = (x <= 0 ? 0 : 1 - clamp((t - (T + 0.1)) / 0.4)).toFixed(3); }
+          links.forEach((L) => {
+            if (!L) return;
+            const T = TL(L.i), u = clamp((t - (T - 0.18)) / 0.18), fade = 1 - clamp((t - (T + 0.06)) / 0.25), on = appVis && u > 0 && fade > 0;
+            if (!on) { L.path.setAttribute("opacity", 0); L.glow.setAttribute("opacity", 0); L.bead.setAttribute("opacity", 0); return; }
+            const ln = LNs[L.i], lc = cw(ln.endx + 6, ln.cy), A = S.project([winObj.position.x + wsc * lc[0], winObj.position.y + wsc * lc[1], winZ + 0.2]);
+            const aL = S.project([appObj.position.x - 430 * AS, appObj.position.y, NZ + 0.7])[0];             const gx = aL - 20; if (A[0] > gx) A[0] = gx;
+            const B = S.project([appObj.position.x + (LB[L.k].x - 14 - 430) * AS, appObj.position.y + (480 - LB[L.k].y) * AS, NZ + 0.7]);
+            const ap = (x, y) => S.project([appObj.position.x + (x - 430) * AS, appObj.position.y + (480 - y) * AS, NZ + 0.7]);
+            let pts = [A, [gx, A[1]], [gx, B[1]], B];
+            if (L.k === "cancel_appointment") { const al = LB.cancel_appointment.alt, B2 = ap(al.px, al.py), ln2 = ap(al.px, al.lane)[1]; pts = [A, [gx, A[1]], [gx, ln2], [B2[0], ln2], B2]; }
+            const d = "M" + pts.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L");
+            const e = E("power2.out")(u), off = (1 - e).toFixed(3);
+            for (const p of [L.path, L.glow]) { p.setAttribute("d", d); p.setAttribute("stroke-dasharray", "1 1"); p.setAttribute("stroke-dashoffset", off); }
+            L.path.setAttribute("opacity", fade.toFixed(3)); L.glow.setAttribute("opacity", (0.8 * fade).toFixed(3));
+            const segL = []; let tot = 0; for (let q = 1; q < pts.length; q++) { const l = Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1]); segL.push(l); tot += l; }
+            let sL = e * tot, bx = pts[pts.length - 1][0], by = pts[pts.length - 1][1];
+            for (let q = 0; q < segL.length; q++) { if (sL <= segL[q] || q === segL.length - 1) { const f = segL[q] > 0 ? Math.min(sL / segL[q], 1) : 1; bx = pts[q][0] + (pts[q + 1][0] - pts[q][0]) * f; by = pts[q][1] + (pts[q + 1][1] - pts[q][1]) * f; break; } sL -= segL[q]; }
+            L.bead.setAttribute("cx", bx.toFixed(1)); L.bead.setAttribute("cy", by.toFixed(1)); L.bead.setAttribute("opacity", fade.toFixed(3));
+          });
+          pulses.forEach((p, i) => { const T = 8.5 + 0.05 * i; p.style.opacity = (t < T ? 0 : 0.9 * (1 - E("power2.out")(clamp((t - T) / 0.5)))).toFixed(3); });
+          // codex state
+          if (winVisible) win.set(stateAt(t));
+          // portal
+          let ringR = 0;
+          if (t >= 3.8 && t < 4.4) {
+            const rs = 2600 * E("power2.in")(clamp((t - 3.98) / 0.3)), camz = Math.max(c.pos[2], 0.05), Rl = rs * camz / 21.66, f = 5 * camz / 21.66;
+            const w = $("#c2-win"); const m = rs > 0 ? `radial-gradient(circle at ${HOLE[0]}px ${HOLE[1]}px, transparent ${Rl}px, #000 ${Rl + f + 0.5}px)` : "none";
+            w.style.webkitMaskImage = m; w.style.maskImage = m; ringR = rs;
+            const pr = S.project([(HOLE[0] - 800) * PX, (500 - HOLE[1]) * PX, 0]), ring = $("#c2-ring");
+            ring.style.visibility = rs > 4 ? "visible" : "hidden"; ring.style.left = pr[0] * 1 - rs + "px"; ring.style.top = pr[1] * 1 - rs + "px"; ring.style.width = ring.style.height = 2 * rs + "px";
+          } else { const w = $("#c2-win"); w.style.webkitMaskImage = "none"; w.style.maskImage = "none"; $("#c2-ring").style.visibility = "hidden"; }
+          // backgrounds
+          const inB = t >= 3.92 && t < 8.0;
+          $("#c2-cobalt").style.opacity = inB ? 1 : 0; $("#c2-cobalt").firstChild.style.transform = `translate(${-t * 14}px, ${t * 6}px)`;
+          const flare = sstep(7.82, 8.0, t) * (1 - sstep(8.0, 8.25, t)); $("#c2-flare").style.opacity = flare.toFixed(3);
+          const fk = (1 - sstep(15.1, 15.9, t)); $("#c2-sky2").style.opacity = fk;
+          fieldEls.forEach((el, i) => {
+            const f = fieldsW[i], zz = f[2] + (post ? NZ : 0);
+            tmp.set(f[0], f[1], zz).applyMatrix4(camera.matrixWorldInverse);
+            if (tmp.z > -1 || t < 0.001 && false) { el.style.visibility = "hidden"; return; }
+            const d = -tmp.z, rad = f[3] * FOC / d, x = 960 + tmp.x * FOC / d, y = 540 - tmp.y * FOC / d;
+            el.style.visibility = "inherit"; el.style.opacity = (fk * sstep(0, 0.8, t)).toFixed(3);
+            el.style.transform = `translate(${(x - rad).toFixed(1)}px, ${(y - rad).toFixed(1)}px) scale(${(2 * rad / 100).toFixed(4)})`; el.style.transformOrigin = "0 0";
+          });
+          // chips
+          const chipsOn = t >= 3.98 && t < 8.5, band = sstep(4.5, 4.8, t) * (1 - sstep(6.65, 6.95, t)), cfade = 1 - sstep(7.7, 8.1, t);
+          chipGroup.visible = chipsOn;
+          if (chipsOn) for (const ch of chips) {
+            const d = tmp.copy(ch.mesh.position).sub(cp).dot(fwd), dd = Math.max(d, 0.3);
+            ch.mesh.visible = d > 0.5;
+            const cocPx = dd < 9 ? Math.min(60, (9 - dd) * 7) : dd > 32 ? Math.min(22, (dd - 32) * 0.7) : 0, ppu = 540 / (dd * 0.2493);
+            ch.mat.uniforms.coc.value = cocPx / ppu; ch.mat.uniforms.band.value = band;
+            ch.base = cfade * sstep(3.5, 6.0, d) * (1 - sstep(46, 72, d));
+            ch.mesh.renderOrder = -d;
+            ch.sharp = cocPx < 9; ch.d = dd; ch.cx = ch.cy = 0;
+            if (ch.base > 0.01) { const P = S.project([ch.mesh.position.x, ch.mesh.position.y, ch.mesh.position.z]), pp = 2166 / dd; ch.sx = P[0]; ch.sy = P[1]; ch.hw = ch.w * pp / 2; ch.hh = ch.h * pp / 2; }
+          }
+          if (chipsOn) {
+            // obstacles: headline box (+40 px) and the hero chip in view
+            const obs = [];
+            if (band > 0.01) obs.push([CAPB.x0, CAPB.y0, CAPB.x1, CAPB.y1, band, 80]);
+            heroes.forEach((h, i) => { const wt = i === heroes.length - 1 ? 1 : 1 - sstep(TP[i] + 0.28, TP[i] + 0.75, t); /* chips return gradually; behind the last hero they stay away */ if (t >= 4.22 && wt > 0) { const dh = Math.max(heroPos[i].z - 0, 0.1), dd2 = Math.abs(heroPos[i].z - cpz), P = S.project([heroPos[i].x, heroPos[i].y, heroPos[i].z]), pp = 2166 / Math.max(dd2, 0.5), hwp = h.wu * pp / 2 + 24, hhp = 128 * HS * pp / 2 + 24; obs.push([P[0] - hwp, P[1] - hhp, P[0] + hwp, P[1] + hhp, wt, 60]); } });
+            heroes.forEach((h, i) => { if (t >= TP[i] + 0.3 && t < 8.1) { const hwp = h.w * 0.396 / 2 + 24, hhp = 25 + 24; obs.push([RACK[i][0] - hwp, RACK[i][1] - hhp, RACK[i][0] + hwp, RACK[i][1] + hhp, sstep(TP[i] + 0.3, TP[i] + 0.55, t), 50]); } });
+            const acc = [];
+            for (const ch of chips) {
+              let f = 1;
+              if (ch.base > 0.01) {
+                const floor = ch.sharp ? 0 : 0.3;
+                for (const o of obs) { const dxr = Math.max(o[0] - (ch.sx + ch.hw), (ch.sx - ch.hw) - o[2], 0), dyr = Math.max(o[1] - (ch.sy + ch.hh), (ch.sy - ch.hh) - o[3], 0), dist = Math.hypot(dxr, dyr); f *= mix(1, floor + (1 - floor) * sstep(0, o[5], dist), o[4]); }
+                if (ch.sharp && f > 0.02) {
+                  for (const a of acc) { const sep = Math.max(Math.abs(ch.sx - a.sx) - ch.hw - a.hw, Math.abs(ch.sy - a.sy) - ch.hh - a.hh); if (sep < 14) f = Math.min(f, 1 - a.f * (1 - sstep(-24, 14, sep))); }
+                  acc.push({ sx: ch.sx, sy: ch.sy, hw: ch.hw, hh: ch.hh, f });
+                }
+              }
+              ch.mat.uniforms.opa.value = (ch.base || 0) * f;
+            }
+          }
+          // heroes + dot
+          let leave = 0;
+          const rackW = (i) => camRel(RACK[i][0], RACK[i][1], 12.8, new THREE.Vector3());
+          heroes.forEach((h, i) => {
+            const tp = TP[i], tr = tp + 0.28, fh = 8.05 + 0.05 * i, ah = 8.5 + 0.05 * i;
+            const on = t >= 4.22 && t < ah + 0.02;
+            h.pin.style.display = on ? "block" : "none"; if (!on) return; leave = 0;
+            const lift = 0.5 * spring(t - tp, { zeta: 0.6, freq: 2 }) * (t >= tp ? 1 : 0), p = tmp.copy(heroPos[i]); p.z += lift;
+            const pos = new THREE.Vector3().copy(p); let sc = 1 + 0.06 * Math.max(0, spring(t - tp, { zeta: 0.5, freq: 2.4 }) - 0.0) * (t >= tp ? 1 : 0);
+            if (t >= tr) {
+              const e = E("power3.inOut")(clamp((t - tr) / 0.4)); const r = rackW(i); pos.lerp(r, e); sc = mix(sc, 0.3, e); leave = e;
+              if (t >= fh) { const e2 = E("power3.inOut")(clamp((t - fh) / 0.5)), r2 = rackW(i), home = new THREE.Vector3(...homeT); pos.copy(r2).lerp(home, e2); pos.y += Math.sin(Math.PI * e2) * 1.2; sc = mix(0.3, 0.16, e2); }
+            }
+            h.obj.position.copy(pos); h.obj.scale.setScalar(sc); h.obj.quaternion.identity().slerp(camera.quaternion, leave);
+            const d = Math.abs(pos.z - cpz); const b = (1 - leave) * Math.min(12, Math.max(0, Math.abs(d - 12.8) * 0.5 - 0.6));
+            h.pin.style.filter = b > 0.3 ? `blur(${b.toFixed(2)}px)` : "none";
+            h.pin.style.opacity = (t < tr ? 1 - sstep(48, 72, d) : (t >= ah - 0.12 ? 1 - clamp((t - (ah - 0.12)) / 0.12) : 1)).toFixed(3);
+            h.pin.style.zIndex = String(3000 - Math.round(d * 10));
+          });
+          // dot
+          {
+            const anchor = (i) => new THREE.Vector3(heroPos[i].x + (heroes[i].viFrac - 0.5) * heroes[i].wu, heroPos[i].y + 0.95, heroPos[i].z + 0.3);
+            const start = camRel(960, 470, 9, new THREE.Vector3());
+            let p = new THREE.Vector3(), s = 0;
+            if (t < 3.7) s = 0;
+            else if (t < 4.4) {
+              const hw = new THREE.Vector3((HOLE[0] - 800) * PX, (500 - HOLE[1]) * PX, 0.4), land = new THREE.Vector3((step2.x + step2.w + 34 - 800) * PX, hw.y, 0.4), fr = land.clone(); fr.x += 5;
+              if (t < 4.05) { const e = E("power3.out")(clamp((t - 3.7) / 0.32)); p.copy(fr).lerp(land, e); }
+              else { const e = E("power2.in")(clamp((t - 4.05) / 0.22)); p.copy(land).lerp(hw, e); }
+              s = 0.3 * E("power2.out")(clamp((t - 3.7) / 0.12)) * (1 - E("power2.in")(clamp((t - 4.05) / 0.22)));
+            } else if (t < 7.4) {
+              s = spring(t - 4.4, { zeta: 0.6, freq: 2.2 });
+              const segs = [[4.4, 4.95, null, 0], [5.35, 5.95, 0, 1], [6.35, 6.95, 1, 2]];
+              p = anchor(0); let cur = null;
+              if (t < 4.95) { const e = E("power2.inOut")(clamp((t - 4.4) / 0.55)); p.copy(start).lerp(anchor(0), e); p.y += Math.sin(Math.PI * e) * 0.6; }
+              else if (t < 5.35) p = anchor(0);
+              else if (t < 5.95) { const e = E("power2.inOut")(clamp((t - 5.35) / 0.6)); p.copy(anchor(0)).lerp(anchor(1), e); p.y += Math.sin(Math.PI * e) * 1.0; }
+              else if (t < 6.35) p = anchor(1);
+              else if (t < 6.95) { const e = E("power2.inOut")(clamp((t - 6.35) / 0.6)); p.copy(anchor(1)).lerp(anchor(2), e); p.y += Math.sin(Math.PI * e) * 1.0; }
+              else p = anchor(2);
+              p.y += 0.06 * Math.sin(t * 7);
+            } else if (t < 8.65) {
+              const e = E("power2.inOut")(clamp((t - 7.4) / 1.1)); p.copy(anchor(2)).lerp(new THREE.Vector3(...homeT), e); p.y += Math.sin(Math.PI * e) * 1.5;
+              s = 1 - sstep(8.45, 8.6, t);
+            }
+            dotObj.position.copy(p); dotObj.scale.setScalar(Math.max(s, 0.0001)); dotObj.quaternion.copy(camera.quaternion);
+            $("#c2-dotpin").style.display = s > 0.01 ? "block" : "none"; $("#c2-dotpin").style.zIndex = "4000";
+          }
+          // z order + blur for window / app / big
+          const zi = (el, obj) => { obj.getWorldPosition(tmp); el.style.zIndex = String(1000 - Math.round(tmp.distanceTo(cp) * 20)); };
+          zi($("#c2-winpin"), winObj); zi($("#c2-apppin"), appObj); zi($("#c2-bigpin"), bigObj);
+          const wb = 9 * push; $("#c2-winpin").style.filter = wb > 0.3 ? `blur(${wb.toFixed(2)}px)` : "none";
+          bigObj.getWorldPosition(tmp); const bb = Math.min(10, Math.abs(tmp.distanceTo(cp) - 31) * 0.5 - 0.6); $("#c2-bigpin").style.filter = (t < 3.6 && bb > 0.4) ? `blur(${bb.toFixed(2)}px)` : "none";
+        }
+
+        window.__c2 = { S, render, win, probe, RC, RP, RD, RF, F1, step2, appOverflow, heroes, chips };
+        S.ready(); S.draw(0);
+        await window.__hf.buildReady["kit" + T0 + S.renderer.domElement.id];
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>
