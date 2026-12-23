@@ -8,7 +8,7 @@ npx skills add zt-hky/vietnamese-drill
 
 Cần Node.js 18 trở lên, không cần API key. [Cách cài cho từng agent](docs/cai-dat.md) · [Xem phim trên YouTube](https://youtu.be/GVfKTLPSSrc)
 
-<p align="center"><a href="https://youtu.be/GVfKTLPSSrc"><img src="assets/film.webp" alt="Trích phim giới thiệu: trang sổ du lịch lật mở, con dấu đóng lên công văn rồi hóa thành tô phở, ly cà phê thành mặt trời trên vườn cà phê, và 70 loại văn bản bay quanh" width="100%"></a><br><a href="https://youtu.be/GVfKTLPSSrc">▶ Xem trọn phim 64 giây trên YouTube, có nhạc</a></p>
+https://github.com/user-attachments/assets/51acc052-6e18-44c6-80ff-ce0a41977919
 
 ## Dịch đúng từ, chưa chắc đúng chỗ
 

@@ -29,7 +29,7 @@ Cần Node 22.19 trở lên, Python 3, ffmpeg có libwebp và libvorbis, GPU ch�
 cd design/intro
 npm install
 npm run build                       # assets/kit.js, kit.css, gsap.min.js
-pip install numpy scipy soundfile pyloudnorm pillow
+pip install numpy scipy soundfile pyloudnorm
 npm run mix                         # assets/audio/mix.wav từ nhạc nền và cues.json
 npm run render                      # renders/film.mp4, dựng từng cảnh rồi ghép, khoảng 12 phút
 node render.mjs s6-menu             # chỉ dựng lại một cảnh rồi ghép
@@ -44,20 +44,22 @@ python3 kit/title/build.py          # s1-title.html; cần fonttools, uharfbuzz,
 python3 kit/finale/build.py         # s8-many.html, s9-mark.html; thêm --cards để lấy lại chữ từ bảng thuật ngữ
 ```
 
-Xuất cho README:
+Xuất bản nhẹ:
 
 ```bash
 X="-c:v libx264 -preset veryslow -tune animation -pix_fmt yuv420p -b:v 1050k"
 ffmpeg -i renders/film.mp4 $X -pass 1 -an -f null -
 ffmpeg -i renders/film.mp4 $X -pass 2 -maxrate 6M -bufsize 12M -c:a aac -b:a 128k -movflags +faststart ../../assets/film.mp4
-
-T="between(t,17.0,18.3)+between(t,30.75,33.9)+between(t,38.6,41.7)+between(t,49.0,50.6)+between(t,55.5,57.0)"
-mkdir -p renders/teaser
-ffmpeg -i renders/film.mp4 -an -vf "select='$T',setpts=N/30/TB,fps=12.5,scale=880:-2:flags=lanczos" renders/teaser/%03d.png
-python3 tools/teaser.py renders/teaser ../../assets/film.webp 55
 ```
 
 Ảnh bìa YouTube: `python3 tools/thumbnail.py renders/thumbnail.html` (cần fonttools, uharfbuzz, brotli), rồi chụp trang đó ở 1280×720, tỉ lệ 2.
+
+Trình phát trong README: GitHub chỉ phát video được đính kèm, tối đa 10 MB, và lấy khung đầu làm ảnh bìa. Thay khung 0 của phim bằng ảnh bìa, đính kèm vào một issue, rồi đặt link `user-attachments` trên một dòng riêng trong README:
+
+```bash
+ffmpeg -i ../../assets/film.mp4 -i thumbnail.jpg -filter_complex "[1:v]scale=1920:1080:out_color_matrix=bt709:out_range=tv,format=yuv420p[t];[0:v][t]overlay=enable='eq(n,0)',format=yuv420p[v]" -map "[v]" -map 0:a -c:v libx264 -preset slow -b:v 1050k -c:a copy -movflags +faststart renders/vietnamese-drill.mp4
+gh issue create --title "Phim giới thiệu" --body "" --attach renders/vietnamese-drill.mp4
+```
 
 ## Giấy phép
 
