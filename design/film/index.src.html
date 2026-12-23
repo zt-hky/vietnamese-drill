@@ -14,215 +14,465 @@
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--cobalt); }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Mona Sans"; color: var(--ink); font-variant-ligatures: none; }
       .scene { position: absolute; inset: 0; --r: 0px; --cx: 960px; --cy: 540px; clip-path: circle(var(--r) at var(--cx) var(--cy)); overflow: hidden; }
+      .cam, .near, .far { position: absolute; inset: 0; }
       .abs { position: absolute; }
       .ln { display: block; }
       .ln .b { fill: currentColor; }
-      .ln .m { fill: var(--mark, currentColor); transform-box: fill-box; transform-origin: 50% 50%; }
-      .ln .ch { transform-box: fill-box; transform-origin: 50% 100%; }
+      .ln .m { fill: var(--mark, currentColor); }
+      .ln .rp { fill: none; stroke: var(--mark, currentColor); opacity: 0; }
 
-      #a { --r: 2400px; background: var(--cobalt); color: #fff; --mark: var(--pink); }
-      #b, #c { background: var(--mist); }
+      /* Living light: a base colour and three soft glows that drift with the timeline. */
+      .sky { position: absolute; inset: -240px; background: var(--base); overflow: hidden; }
+      .sky i { position: absolute; width: 1500px; height: 1500px; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 62%, transparent) 38%, color-mix(in srgb, var(--c) 24%, transparent) 68%, transparent 100%); }
+      .sky i:nth-child(1) { left: -260px; top: -420px; --c: var(--g1); }
+      .sky i:nth-child(2) { right: -380px; top: 160px; --c: var(--g2); }
+      .sky i:nth-child(3) { left: 560px; bottom: -760px; --c: var(--g3); }
+      #grain { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-      .en { font-size: 72px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
-      .where { margin-top: 12px; font-size: 36px; font-weight: 450; color: #55527e; white-space: nowrap; }
+      #a { --r: 2400px; color: #fff; --mark: var(--pink); --base: var(--cobalt); --g1: #4d66ff; --g2: #1b27c4; --g3: rgba(255, 122, 168, .34); }
+      #b { --base: var(--mist); --g1: #ffffff; --g2: #bfc8ff; --g3: #ffcadc; }
+      #c { --base: var(--mist); --g1: #bfe5d6; --g2: #c4ccff; --g3: #ffd6e4; }
+      #d1 { --base: var(--pink); --g1: #ffa6c4; --g2: #ff5f97; --g3: #ffd3e1; }
+      #d2 { --base: #ffffff; --g1: #dde2fb; --g2: #ffdce8; --g3: #e4f3ed; }
+      #d3 { --base: var(--leaf); --g1: #129170; --g2: #065540; --g3: rgba(70, 175, 140, .55); color: #fff; }
+      #d4 { --base: var(--ink); --g1: #26238a; --g2: #07061e; --g3: rgba(43, 63, 242, .42); color: #fff; --mark: var(--pink); }
+      #d5 { --base: var(--mist); --g1: #cdd6ff; --g2: #c9e9dc; --g3: #ffffff; }
+      #e { color: #fff; --mark: var(--pink); --base: var(--cobalt); --g1: #1d2ad0; --g2: #5068ff; --g3: rgba(255, 122, 168, .3); }
+
+      /* Glass: translucent fill, blurred backdrop, a lit rim and layered depth. */
+      .glass { position: absolute; isolation: isolate; backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5);
+        box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25), 0 1px 2px rgba(18, 16, 58, .08), 0 14px 28px -10px rgba(18, 16, 58, .2), 0 46px 90px -34px rgba(18, 16, 58, .42); }
+      .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
+        background: linear-gradient(150deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .18) 32%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .55) 100%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+      .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; mix-blend-mode: screen;
+        background: radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 46%); }
+      .glass > * { z-index: 3; }
+      .frost { background: linear-gradient(160deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .5)); }
+      .smoke { background: linear-gradient(160deg, rgba(30, 27, 84, .9), rgba(18, 16, 58, .86)); color: #fff; --mark: #fff; }
+      .blue { background: linear-gradient(160deg, rgba(70, 92, 255, .94), rgba(43, 63, 242, .92)); color: #fff; --mark: #fff;
+        box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(255, 255, 255, .25), 0 1px 2px rgba(18, 16, 58, .1), 0 18px 30px -12px rgba(43, 63, 242, .5), 0 46px 90px -34px rgba(43, 63, 242, .6); }
+
+      .en { width: 600px; font-size: 60px; line-height: 1.08; font-weight: 600; letter-spacing: -.02em; }
+      .where { margin-top: 14px; font-size: 36px; font-weight: 450; color: #4d4a78; white-space: nowrap; }
       .swap { position: relative; overflow: visible; }
       .swap > * { position: absolute; left: 0; top: 0; }
+      .clock { width: 62px; height: 62px; border: 6px solid #fff; border-radius: 50%; }
+      .clock::before, .clock::after { content: ""; position: absolute; left: 22px; bottom: 25px; width: 6px; border-radius: 3px; background: #fff; transform-origin: 50% 100%; }
+      .clock::before { height: 18px; }
+      .clock::after { height: 14px; transform: rotate(90deg); }
 
-      .pill { background: var(--cobalt); color: #fff; border-radius: 999px; box-shadow: 0 30px 50px -22px rgba(43, 63, 242, .55); --mark: #fff; }
-      .git { background: #fff; border-radius: 22px; box-shadow: 0 34px 60px -30px rgba(18, 16, 58, .35); }
-      .toast { background: var(--ink); color: #fff; border-radius: 30px; box-shadow: 0 34px 60px -26px rgba(18, 16, 58, .6); --mark: #fff; }
-
-      #card { background: #fff; box-shadow: 0 50px 90px -40px rgba(18, 16, 58, .42); overflow: hidden; }
-      #card > div { position: absolute; left: 0; top: 0; }
-      #card p { margin-bottom: .66em; }
+      #card { overflow: hidden; }
+      #card > .s { position: absolute; left: 0; top: 0; }
+      #card p { margin-bottom: .66em; text-wrap: pretty; }
       .doc { font-family: "Tinos"; color: #111; }
       .n { font-variant-numeric: tabular-nums; }
 
-      .say { left: 120px; }
+      .say { left: 120px; height: 1px; white-space: nowrap; }
+      .say .from { position: absolute; left: 0; top: 0; }
       .who { left: 126px; top: 104px; font-size: 52px; font-weight: 600; letter-spacing: -.015em; }
-      #d1 { background: var(--pink); }
-      #d2 { background: var(--leaf); color: #fff; }
-      #d3 { background: #fff; }
-      #e { background: var(--cobalt); color: #fff; --mark: var(--pink); }
-      #cmd { left: 120px; top: 780px; height: 148px; border-radius: 74px; background: #fff; color: var(--ink); font-size: 60px; font-weight: 600; letter-spacing: -.02em; line-height: 148px; padding: 0 66px; white-space: nowrap; overflow: hidden; }
+      #cmd { left: 120px; top: 780px; height: 148px; border-radius: 74px; color: var(--ink); font-size: 60px; font-weight: 600; letter-spacing: -.02em; line-height: 148px; padding: 0 66px; white-space: nowrap; overflow: hidden; }
+
+      /* The heavy dot as a lens: the next scene inside, the old one bent at its rim. */
+      .lens { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 40; --r: 0px; --w: min(calc(var(--r) * .3), 220px); }
+      .lens .rim { position: absolute; inset: 0; overflow: hidden;
+        -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - var(--w)), #000 calc(var(--r) - var(--w) * .45), #000 calc(var(--r) - 1px), transparent var(--r));
+        mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r) - var(--w)), #000 calc(var(--r) - var(--w) * .45), #000 calc(var(--r) - 1px), transparent var(--r)); }
+      .lens .rim > .cam { filter: saturate(1.25) brightness(1.06); }
+      .lens .ring { position: absolute; --k: 1; left: calc(var(--cx) - var(--r) * var(--k)); top: calc(var(--cy) - var(--r) * var(--k)); width: calc(var(--r) * 2 * var(--k)); height: calc(var(--r) * 2 * var(--k)); border-radius: 50%;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85), inset calc(var(--w) * .22) calc(var(--w) * .3) calc(var(--w) * .5) calc(var(--w) * -.18) rgba(255, 255, 255, .55),
+          inset calc(var(--w) * -.26) calc(var(--w) * -.34) calc(var(--w) * .6) calc(var(--w) * -.2) rgba(10, 9, 48, .3), 0 calc(var(--w) * .25) calc(var(--w) * .8) rgba(10, 9, 48, .28);
+        background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 22%, rgba(255, 255, 255, 0) 40%); }
+      .lens .ring::before, .lens .ring::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2.5px solid rgba(176, 188, 255, .6); transform: translate(-2px, -2px); filter: blur(1px); }
+      .lens .ring::after { border-color: rgba(255, 64, 136, .5); transform: translate(2px, 2px); }
+
+      .wash { position: absolute; inset: 0; border-radius: inherit; z-index: 1; opacity: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .97), rgba(255, 255, 255, .88)); }
+      .wash.co { background: linear-gradient(160deg, rgba(86, 106, 255, .96), rgba(43, 63, 242, .94)); }
+      #wv { position: absolute; inset: 0; z-index: 41; pointer-events: none; opacity: 0; overflow: visible; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="31" data-width="1920" data-height="1080">
-      <div class="clip abs" data-start="0" data-duration="31" data-track-index="0" data-layout-allow-overflow style="inset: 0">
-        <!-- A. Letters wait, marks land -->
-        <div id="a" class="scene">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.4" data-width="1920" data-height="1080">
+      <div class="clip abs" data-start="0" data-duration="35.4" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap style="inset: 0">
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+          <defs>
+            <!-- Liquid glass: the panels stay as they are; blur + alpha threshold adds the necks between them, then a lit edge and a shadow -->
+            <filter id="gooF" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+              <feGaussianBlur id="gooB" in="SourceGraphic" stdDeviation="0.01" result="b" />
+              <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g" />
+              <feColorMatrix in="SourceAlpha" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 30 -12" result="src" />
+              <feComposite in="g" in2="src" operator="out" result="neck" />
+              <!-- gooU fades the merged surface in, gooS fades the separate panels out -->
+              <!-- the merged surface takes sharper colour where it can (blur 6), the wide blur's colour only in the necks -->
+              <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="cw" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b6" />
+              <feColorMatrix in="b6" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 3 -.5" result="cn" />
+              <feMerge result="cm"><feMergeNode in="cw" /><feMergeNode in="cn" /></feMerge>
+              <feComposite in="cm" in2="g" operator="in" result="gc" />
+              <feComponentTransfer in="gc" result="u"><feFuncA id="gooU" type="linear" slope="0" /></feComponentTransfer>
+              <feComponentTransfer in="SourceGraphic" result="p"><feFuncA id="gooS" type="linear" slope="1" /></feComponentTransfer>
+              <feGaussianBlur in="g" stdDeviation="14" result="gb" /><feOffset in="gb" dx="12" dy="18" result="gbo" />
+              <feFlood flood-color="#fff" flood-opacity=".5" /><feComposite in2="u" operator="in" result="uw" />
+              <feComposite in="uw" in2="gbo" operator="out" result="sheen" />
+              <feOffset in="g" dx="2" dy="4" result="go" /><feComposite in="g" in2="go" operator="out" result="edge" />
+              <feGaussianBlur in="edge" stdDeviation="1.6" result="edgeb" />
+              <feColorMatrix in="edgeb" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0" result="hl0" />
+              <feComposite in="hl0" in2="g" operator="in" result="hl" />
+              <feMerge result="body"><feMergeNode in="neck" /><feMergeNode in="u" /></feMerge>
+              <feColorMatrix in="body" values="0 0 0 0 .07  0 0 0 0 .06  0 0 0 0 .23  0 0 0 .22 0" result="sh0" />
+              <feGaussianBlur in="sh0" stdDeviation="16" result="sh1" /><feOffset in="sh1" dy="20" result="sh" />
+              <feMerge><feMergeNode in="sh" /><feMergeNode in="body" /><feMergeNode in="sheen" /><feMergeNode in="p" /><feMergeNode in="hl" /></feMerge>
+            </filter>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" /></filter>
+            <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" /></filter>
+          </defs>
+        </svg>
+
+        <!-- A. Letters spring in, glass marks fall onto them -->
+        <div id="a" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
           <div class="abs" style="left: 112px; top: 158px">{{T|228|106|800|drop|Viết tiếng Việt}}</div>
           <div class="abs" style="left: 112px; top: 446px">{{T|228|106|800|drop|như người Việt}}</div>
-          <div id="a-sub" class="abs" style="left: 126px; top: 890px; font-size: 52px; font-weight: 500; letter-spacing: -.015em">Skill cho Claude, Codex và mọi AI agent</div>
-        </div>
+          <div id="a-sub" class="abs" style="left: 126px; top: 890px; font-size: 52px; font-weight: 500; letter-spacing: -.015em"><span>Skill</span> <span>cho</span> <span>Claude,</span> <span>Codex</span> <span>và</span> <span>mọi</span> <span>AI</span> <span>agent</span></div>
+        </div></div>
 
-        <!-- B. Three real corrections, in the component they live in -->
-        <div id="b" class="scene">
-          <div class="abs" style="left: 120px; top: 124px"><div class="en">Send money</div><div class="where">Nút trong ví điện tử</div></div>
-          <div id="b1" class="abs pill" style="left: 780px; top: 92px; width: 560px; height: 208px"><div class="swap" style="left: 88px; top: 36px">{{T|98|100|700|old|Gửi tiền}}{{T|98|100|700|new|Chuyển tiền}}</div></div>
-
-          <div class="abs" style="left: 120px; top: 452px"><div class="en">Commit changes</div><div class="where">Công cụ cho lập trình viên</div></div>
-          <div id="b2" class="abs git" style="left: 780px; top: 376px; width: 1020px; height: 306px">
-            <div class="abs" style="left: 44px; top: 30px; font-size: 32px; font-weight: 500; color: #55527e">Nhánh main, 3 tệp đã sửa</div>
-            <div class="abs" style="left: 32px; right: 32px; top: 104px; height: 170px; border-radius: 16px; background: var(--leaf); color: #fff; --mark: #fff"><div class="swap" style="left: 40px; top: 29px">{{T|82|100|700|old|Cam kết các thay đổi}}{{T|82|100|700|new|Commit các thay đổi}}</div></div>
+        <!-- B. Three real corrections, in glass components -->
+        <div id="b" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="far">
+            <div class="abs lab" style="left: 120px; top: 104px"><div class="en">Check in at the office</div><div class="where">Nút trong ứng dụng chấm công</div></div>
+            <div class="abs lab" style="left: 120px; top: 430px"><div class="en">Check-in opens 24 hours before departure</div><div class="where">Thẻ chuyến bay, ứng dụng đặt vé</div></div>
+            <div class="abs lab" style="left: 120px; top: 790px"><div class="en">Build failed. Check the logs.</div><div class="where">Thông báo lỗi trong công cụ CI</div></div>
           </div>
-
-          <div class="abs" style="left: 120px; top: 810px"><div class="en">Payment failed</div><div class="where">Thông báo lỗi</div></div>
-          <div id="b3" class="abs toast" style="left: 780px; top: 762px; width: 1020px; height: 226px">
-            <div class="abs" style="left: 48px; top: 69px; width: 88px; height: 88px; border-radius: 50%; background: var(--pink)"><div class="abs" style="left: 39px; top: 18px; width: 10px; height: 32px; border-radius: 5px; background: var(--ink)"></div><div class="abs" style="left: 38px; top: 58px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink)"></div></div>
-            <div class="swap" style="left: 182px; top: 0">
-              <div class="old" style="position: absolute; left: 0; top: 58px">{{T|80|100|700||Thanh toán thất bại}}</div>
-              <div class="new" style="position: absolute; left: 0; top: 28px">{{T|68|100|700||Không thanh toán được}}<div class="new2" style="font-size: 44px; font-weight: 500; white-space: nowrap; margin-top: -2px">Tiền chưa bị trừ. Thử lại nhé.</div></div>
+          <div class="near">
+            <div id="b1" class="glass blue" style="left: 780px; top: 112px; width: 886px; height: 150px; border-radius: 75px"><i class="wash"></i>
+              <div class="abs clock in" style="left: 52px; top: 43px"></div>
+              <div class="swap in" style="left: 150px; top: 38px">{{T|54|100|700|old|Điểm danh tại văn phòng}}{{T|54|100|700|new|Chấm công vào tại văn phòng}}</div>
             </div>
-          </div>
-        </div>
-
-        <!-- C. One message in one box that keeps growing -->
-        <div id="c" class="scene">
-          <div id="num" class="abs" style="left: 104px; top: 170px; height: 560px">
-            <div class="cnt" style="position: absolute">{{T|420|75|700||4}}</div>
-            <div class="cnt" style="position: absolute">{{T|420|85|750||24}}</div>
-            <div class="cnt" style="position: absolute">{{T|420|100|800||67}}</div>
-            <div class="cnt" style="position: absolute">{{T|420|100|900||143}}</div>
-          </div>
-          <div class="abs" style="left: 126px; top: 726px; font-size: 72px; font-weight: 600; letter-spacing: -.02em">chữ</div>
-          <div class="abs" style="left: 126px; top: 824px; height: 60px; font-size: 44px; font-weight: 450; color: #55527e; white-space: nowrap">
-            <div class="kind abs">Nhãn trạng thái</div><div class="kind abs">Thông báo đẩy</div><div class="kind abs">Email</div><div class="kind abs">Văn bản thông báo</div>
-          </div>
-          <div id="card" class="abs" style="left: 1040px; top: 474px; width: 620px; height: 132px; border-radius: 66px">
-            <div class="s" style="width: 620px; height: 132px; line-height: 132px; text-align: center; font-size: 50px; font-weight: 650; letter-spacing: -.015em; white-space: nowrap">Bảo trì 23:00–01:00</div>
-            <div class="s" style="width: 960px; padding: 48px 54px; font-size: 44px; line-height: 1.36">
-              <p style="font-weight: 700; letter-spacing: -.015em; margin-bottom: 14px">Ví bảo trì đêm nay, 23:00–01:00</p>
-              <p style="margin: 0; font-weight: 450">Trong 2 giờ này ví tạm ngừng thanh toán. Bạn chuyển hoặc nạp tiền trước 23:00 nhé.</p>
-            </div>
-            <div class="s" style="width: 900px; padding: 56px 60px; font-size: 33px; line-height: 1.45; font-weight: 450">
-              <p style="font-weight: 700; font-size: 46px; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance">Đêm nay ví bảo trì từ 23:00 đến 01:00</p>
-              <p>Chào bạn,</p>
-              <p>Đêm nay chúng tôi nâng cấp hệ thống. Từ 23:00 đến 01:00, bạn chưa thể chuyển tiền, nạp tiền hay thanh toán hóa đơn.</p>
-              <p>Số dư của bạn không thay đổi. Hóa đơn hẹn giờ trong khung này sẽ tự chạy lại sau 01:00.</p>
-              <p>Cần chuyển tiền gấp? Bạn làm trước 23:00 nhé.</p>
-              <div style="display: inline-block; margin-top: 12px; background: var(--cobalt); color: #fff; font-weight: 650; border-radius: 999px; padding: 18px 38px">Chuyển tiền ngay</div>
-            </div>
-            <div class="s doc" style="width: 880px; padding: 52px 62px; font-size: 28.5px; line-height: 1.32">
-              <div style="display: flex; justify-content: space-between; text-align: center; font-size: 24px; margin-bottom: 26px">
-                <div><b>CÔNG TY CỔ PHẦN MYPAY</b><br />Số: 12/TB-MP</div>
-                <div><i>Hà Nội, ngày 23 tháng 12<br />năm 2026</i></div>
+            <div id="b2" class="glass frost" style="left: 780px; top: 384px; width: 1020px; height: 300px; border-radius: 28px"><i class="wash"></i>
+              <div class="abs in" style="left: 22px; top: 34px; bottom: 34px; width: 8px; border-radius: 4px; background: var(--leaf)"></div>
+              <div class="abs in" style="left: 56px; top: 30px; font-size: 32px; font-weight: 500; color: #4d4a78; white-space: nowrap">SK 213 · Hà Nội – Đà Nẵng · 06:40</div>
+              <div class="swap in" style="left: 56px; top: 92px">
+                <div class="old">{{T|56|100|700||Làm thủ tục check-in mở trước}}{{T|56|100|700||giờ khởi hành 24 giờ}}</div>
+                <div class="new">{{T|56|100|700||Check-in mở trước giờ}}{{T|56|100|700||khởi hành 24 giờ}}</div>
               </div>
-              <p style="text-align: center; font-size: 32px"><b>THÔNG BÁO</b><br /><b style="font-size: 28px">Về việc bảo trì hệ thống ví điện tử</b></p>
-              <p>Kính gửi: Quý khách hàng và đối tác</p>
-              <p>Công ty Cổ phần MyPay thông báo kế hoạch bảo trì hệ thống như sau:</p>
-              <p><b>1. Thời gian:</b> từ 23 giờ 00 ngày 23/12/2026 đến 01 giờ 00 ngày 24/12/2026.</p>
-              <p><b>2. Phạm vi:</b> tạm ngừng toàn bộ giao dịch chuyển tiền, nạp tiền, rút tiền và thanh toán hóa đơn.</p>
-              <p><b>3. Khuyến nghị:</b> Quý khách hoàn tất giao dịch cần thiết trước 23 giờ 00. Giao dịch hẹn giờ trong thời gian bảo trì được xử lý sau khi hệ thống hoạt động trở lại.</p>
-              <p>Mọi thắc mắc, đề nghị liên hệ Trung tâm Chăm sóc khách hàng.</p>
-              <p>Trân trọng thông báo./.</p>
-              <div style="text-align: center; margin-left: 50%"><b>GIÁM ĐỐC</b><br /><i>(Ký, ghi rõ họ tên)</i></div>
+            </div>
+            <div id="b3" class="glass smoke" style="left: 780px; top: 772px; width: 1020px; height: 220px; border-radius: 32px"><i class="wash co"></i><i class="wash"></i>
+              <div class="abs in" style="left: 48px; top: 66px; width: 88px; height: 88px; border-radius: 50%; background: var(--pink)"><div class="abs" style="left: 39px; top: 18px; width: 10px; height: 32px; border-radius: 5px; background: var(--ink)"></div><div class="abs" style="left: 38px; top: 58px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink)"></div></div>
+              <div class="swap in" style="left: 182px; top: 28px">
+                <div class="old">{{T|64|100|700||Bản dựng thất bại.}}<div style="margin-top: -6px">{{T|42|100|500||Vui lòng kiểm tra nhật ký.}}</div></div>
+                <div class="new">{{T|64|100|700||Build thất bại.}}<div style="margin-top: -6px">{{T|42|100|500||Kiểm tra log.}}</div></div>
+              </div>
             </div>
           </div>
-        </div>
+        </div></div>
 
-        <!-- D. Same message, the type itself changes voice -->
-        <div id="d1" class="scene">
-          <div class="abs who">Gen Z</div>
-          <div class="abs say" style="top: 246px">{{T|172|112|850||Ví bảo trì 23:00}}</div>
-          <div class="abs say" style="top: 446px">{{T|172|112|850||đến 01:00. Cần}}</div>
-          <div class="abs say" style="top: 646px">{{T|172|112|850||chuyển thì lẹ nha}}</div>
-        </div>
-        <div id="d2" class="scene">
-          <div class="abs who">Cô chú trên 60 tuổi</div>
-          <div class="abs say" style="top: 230px">{{T|130|100|600||Đêm nay, từ 23 giờ đến}}</div>
-          <div class="abs say" style="top: 394px">{{T|130|100|600||1 giờ sáng, ví tạm nghỉ.}}</div>
-          <div class="abs say" style="top: 622px">{{T|130|100|600||Cô/chú cần chuyển tiền}}</div>
-          <div class="abs say" style="top: 786px">{{T|130|100|600||thì làm trước 23 giờ ạ.}}</div>
-        </div>
-        <div id="d3" class="scene">
-          <div class="abs who">Kế toán doanh nghiệp</div>
-          <div class="abs say" style="top: 320px">{{T|112|84|500||Hệ thống bảo trì 23:00–01:00 ngày 23/12.}}</div>
-          <div class="abs say" style="top: 474px">{{T|112|84|500||Anh/chị vui lòng duyệt lệnh chi}}</div>
-          <div class="abs say" style="top: 628px">{{T|112|84|500||trước 23:00.}}</div>
-        </div>
+        <!-- C. One message in one glass box that keeps growing -->
+        <div id="c" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="far">
+            <div id="num" class="abs" style="left: 104px; top: 170px; height: 560px">
+              <div class="cnt" style="position: absolute">{{T|420|75|700||4}}</div>
+              <div class="cnt" style="position: absolute">{{T|420|85|750||22}}</div>
+              <div class="cnt" style="position: absolute">{{T|420|100|800||65}}</div>
+              <div class="cnt" style="position: absolute">{{T|420|100|900||146}}</div>
+            </div>
+            <div id="chu" class="abs" style="left: 126px; top: 726px; font-size: 72px; font-weight: 600; letter-spacing: -.02em">chữ</div>
+            <div class="abs" style="left: 126px; top: 824px; height: 60px; font-size: 44px; font-weight: 450; color: #4d4a78; white-space: nowrap">
+              <div class="kind abs">Nhãn trạng thái, giao vận</div><div class="kind abs">Thông báo đẩy, phòng khám</div><div class="kind abs">Email, du lịch</div><div class="kind abs">Văn bản thông báo, trường học</div>
+            </div>
+          </div>
+          <div class="near">
+            <div id="card" class="glass frost" style="left: 1040px; top: 474px; width: 620px; height: 132px; border-radius: 66px">
+              <div class="s" style="width: 620px; height: 132px; line-height: 132px; text-align: center; font-size: 50px; font-weight: 650; letter-spacing: -.015em; white-space: nowrap">Đang giao đến bạn</div>
+              <div class="s" style="width: 960px; padding: 48px 54px; font-size: 44px; line-height: 1.36">
+                <p style="font-weight: 700; letter-spacing: -.015em; margin-bottom: 14px">Mai bé Na tiêm mũi 2</p>
+                <p style="margin: 0; font-weight: 450">9:00 tại phòng khám Mầm Xanh. Ba mẹ nhớ mang theo sổ tiêm của bé nhé.</p>
+              </div>
+              <div class="s" style="width: 900px; padding: 56px 60px; font-size: 33px; line-height: 1.45; font-weight: 450">
+                <p style="font-weight: 700; font-size: 46px; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance">Phòng của chị Lan đã được giữ</p>
+                <p>Chào chị Lan,</p>
+                <p>Homestay Mây đã giữ cho chị phòng đôi hướng vườn từ ngày 12 đến 14/3. Chị nhận phòng từ 14:00, nếu tới sớm thì cứ gửi hành lý ở quầy rồi đi dạo trước.</p>
+                <p>Giá phòng đã gồm bữa sáng, phục vụ từ 6:30 đến 9:30.</p>
+                <p>Hẹn gặp chị ở Đà Lạt!</p>
+                <div style="display: inline-block; margin-top: 12px; background: var(--cobalt); color: #fff; font-weight: 650; border-radius: 999px; padding: 18px 38px; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .55), 0 12px 24px -10px rgba(43, 63, 242, .6)">Xem đường đi</div>
+              </div>
+              <div class="s doc" style="width: 880px; padding: 52px 62px; font-size: 28.5px; line-height: 1.32">
+                <div style="display: flex; justify-content: space-between; text-align: center; font-size: 24px; margin-bottom: 26px">
+                  <div><b>TRƯỜNG TIỂU HỌC HOA SEN</b><br />Số: 08/TB-THHS</div>
+                  <div><i>Hà Nội, ngày 01 tháng 3<br />năm 2027</i></div>
+                </div>
+                <p style="text-align: center; font-size: 32px"><b>THÔNG BÁO</b><br /><b style="font-size: 28px">Về việc tổ chức tham quan ngoại khóa cho học sinh khối 4</b></p>
+                <p>Kính gửi: Quý phụ huynh học sinh khối 4</p>
+                <p>Nhằm giúp học sinh tìm hiểu nghề truyền thống của Thủ đô, Trường Tiểu học Hoa Sen tổ chức chuyến tham quan ngoại khóa như sau:</p>
+                <p><b>1. Thời gian:</b> từ 7 giờ 30 đến 16 giờ 00, thứ Sáu, ngày 19/3/2027.</p>
+                <p><b>2. Địa điểm:</b> làng gốm Bát Tràng, Hà Nội.</p>
+                <p><b>3. Chi phí:</b> 180.000 đồng/học sinh, gồm xe đưa đón, vé tham quan và bữa trưa.</p>
+                <p><b>4. Đăng ký:</b> qua giáo viên chủ nhiệm trước ngày 10/3/2027.</p>
+                <p>Nhà trường kính mong Quý phụ huynh quan tâm, tạo điều kiện để các em tham gia đầy đủ.</p>
+                <p>Trân trọng thông báo./.</p>
+                <div style="text-align: center; margin-left: 50%"><b>HIỆU TRƯỞNG</b><br /><i>(Ký, ghi rõ họ tên)</i></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+
+        <!-- D. Five readers: liquid wipes, the type settles into each voice -->
+        <div id="d1" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="abs who">Gen Z, thông báo trong game</div>
+          <div class="abs say" style="top: 246px">{{T|172|112|850||Boss ra lúc 20:00.}}</div>
+          <div class="abs say" style="top: 446px">{{T|172|112|850||Vào đội liền}}</div>
+          <div class="abs say" style="top: 646px">{{T|172|112|850||kẻo lỡ nha!}}</div>
+        </div></div>
+        <div id="d2" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="abs who">Cô chú trên 60 tuổi, phòng khám nhắc lịch</div>
+          <div class="abs say" style="top: 290px">{{T|130|112|850|from|Sáng thứ Ba, cô chú nhớ}}{{T|130|100|600|to|Sáng thứ Ba, cô chú nhớ}}</div>
+          <div class="abs say" style="top: 474px">{{T|130|112|850|from|nhịn ăn để lấy máu}}{{T|130|100|600|to|nhịn ăn để lấy máu}}</div>
+          <div class="abs say" style="top: 658px">{{T|130|112|850|from|cho chính xác ạ.}}{{T|130|100|600|to|cho chính xác ạ.}}</div>
+        </div></div>
+        <div id="d3" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="abs who">Phụ huynh, tin nhắn từ trường mầm non</div>
+          <div class="abs say" style="top: 310px">{{T|112|100|600|from|Hôm nay bé Minh ăn hết suất}}{{T|112|96|550|to|Hôm nay bé Minh ăn hết suất}}</div>
+          <div class="abs say" style="top: 470px">{{T|112|100|600|from|và ngủ rất ngon. Ba mẹ đón}}{{T|112|96|550|to|và ngủ rất ngon. Ba mẹ đón}}</div>
+          <div class="abs say" style="top: 630px">{{T|112|100|600|from|con trước 17:00 nhé.}}{{T|112|96|550|to|con trước 17:00 nhé.}}</div>
+        </div></div>
+        <div id="d4" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="abs who">Tài xế, ứng dụng giao hàng</div>
+          <div class="abs say" style="top: 352px">{{T|150|88|675|from|Đơn kế tiếp cách anh 800 m.}}{{T|150|80|800|to|Đơn kế tiếp cách anh 800 m.}}</div>
+          <div class="abs say" style="top: 562px">{{T|150|88|675|from|Khách dặn gọi trước khi tới.}}{{T|150|80|800|to|Khách dặn gọi trước khi tới.}}</div>
+        </div></div>
+        <div id="d5" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="abs who">Kế toán, phần mềm doanh nghiệp</div>
+          <div class="abs say" style="top: 330px">{{T|104|80|800|from|Còn 3 hóa đơn chưa khớp.}}{{T|104|84|500|to|Còn 3 hóa đơn chưa khớp.}}</div>
+          <div class="abs say" style="top: 478px">{{T|104|80|800|from|Anh chị đối chiếu trước}}{{T|104|84|500|to|Anh chị đối chiếu trước}}</div>
+          <div class="abs say" id="kip" style="top: 626px">{{T|104|80|800|from|ngày 20 để kịp kê khai thuế.}}{{T|104|84|500|to|ngày 20 để kịp kê khai thuế.}}</div>
+        </div></div>
 
         <!-- E -->
-        <div id="e" class="scene">
-          <div class="abs" style="left: 112px; top: 150px">{{T|212|106|800|drop|Cài một lệnh,}}</div>
-          <div class="abs" style="left: 112px; top: 404px">{{T|212|106|800|drop|viết đúng giọng}}</div>
-          <div id="cmd" class="abs">npx skills add zt-hky/vietnamese-drill</div>
-        </div>
+        <div id="e" class="scene"><div class="cam">
+          <div class="sky"><i></i><i></i><i></i></div>
+          <div class="abs t" style="left: 112px; top: 150px">{{T|212|106|800|drop|Cài một lệnh,}}</div>
+          <div class="abs t" style="left: 112px; top: 404px">{{T|212|106|800|drop|viết đúng giọng}}</div>
+          <div id="cmd" class="abs glass frost">npx skills add zt-hky/vietnamese-drill</div>
+        </div></div>
+
+        <svg id="wv" width="1920" height="1080" viewBox="0 0 1920 1080">
+          <path fill="none" stroke="rgba(10,9,48,.26)" stroke-width="54" filter="url(#soft)" />
+          <path fill="none" stroke="rgba(255,255,255,.42)" stroke-width="18" filter="url(#soft2)" />
+          <path fill="none" stroke="rgba(255,255,255,.92)" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div id="lenses"></div>
+        <div id="grain"></div>
       </div>
     </div>
     <script>
       const $ = s => gsap.utils.toArray(s);
       const tl = gsap.timeline({ paused: true });
+      // GSAP owns SVG transform origins (CSS transform-origin would be applied on top of them).
+      gsap.set(".ln .b", { transformOrigin: "50% 80%" });
+      gsap.set(".ln .m", { transformOrigin: "50% 50%" });
+      gsap.set(".ln .ch", { transformOrigin: "50% 100%" });
       // Tiny seeded generator: every render is identical.
       let seed = 7; const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
+      const NS = "http://www.w3.org/2000/svg", root = document.getElementById("root");
+      const rect = el => { const r = el.getBoundingClientRect(), o = root.getBoundingClientRect(); return { x: r.x - o.x, y: r.y - o.y, w: r.width, h: r.height }; };
+      const center = el => { const r = rect(el); return [r.x + r.w / 2, r.y + r.h / 2]; };
+      const later = []; // steps that need the frame as it looks at a given time
 
-      // Marks fall, the letter underneath takes the hit.
-      const land = (root, at, { from = -520, step = 0.1, d = 0.5 } = {}) => {
-        $(`${root} .m`).forEach((m, i) => {
-          const t = at + i * step, below = m.getBBox().y > m.parentNode.querySelector(".b").getBBox().y + m.parentNode.querySelector(".b").getBBox().height * 0.8;
-          tl.fromTo(m, { y: below ? -from : from, rotation: rnd(-70, 70), opacity: 0 }, { y: 0, rotation: 0, duration: d, ease: "power3.in" }, t);
+      // Living light: each scene's glows drift while the scene is on screen.
+      // `python3 glyphs.py --still` sets DRIFT to 0 for the README clips: held frames then stay identical and the animated WebP stays small.
+      const DRIFT = 1;
+      const WIN = { a: [0, 5], b: [4.1, 12.4], c: [11.5, 20.9], d1: [20, 23.2], d2: [22.4, 25.6], d3: [24.8, 28.2], d4: [27.4, 30.6], d5: [29.8, 33.3], e: [32.4, 35.4] };
+      Object.entries(WIN).forEach(([id, [s, e]]) => $(`#${id} .sky i`).forEach(g =>
+        tl.fromTo(g, { x: rnd(-170, 170), y: rnd(-130, 130), scale: rnd(.88, 1.02) }, { x: rnd(-240, 240), y: rnd(-170, 170), scale: rnd(1.06, 1.22), duration: DRIFT ? e - s : 0, ease: "sine.inOut" }, s)));
+
+      // Letters spring in: a little small, soft and faint, then settle.
+      const enter = (sel, at, stagger = 0.026) =>
+        tl.fromTo(`${sel} .b`, { opacity: 0.22, scale: 0.84, filter: "blur(9px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "back.out(1.9)", stagger }, at);
+
+      // Glass marks fall, stretch, land with a ripple; the letter underneath takes the hit.
+      const land = (sel, at, { from = -520, step = 0.1, d = 0.5, ripple = true } = {}) => {
+        $(`${sel} .m`).forEach((m, i) => {
+          const t = at + i * step, g = m.parentNode, bb = g.querySelector(".b").getBBox(), mb = m.getBBox();
+          const below = mb.y > bb.y + bb.height * 0.8;
+          tl.fromTo(m, { y: below ? -from : from, rotation: rnd(-70, 70), opacity: 0, scaleY: 1.4, scaleX: 0.78 }, { y: 0, rotation: 0, duration: d, ease: "power3.in" }, t);
           tl.to(m, { opacity: 1, duration: 0.06, ease: "none" }, t + d * 0.28);
-          tl.to(m.parentNode, { scaleY: below ? 1.05 : 0.93, duration: 0.07, ease: "power2.out" }, t + d);
-          tl.to(m.parentNode, { scaleY: 1, duration: 0.42, ease: "elastic.out(1, .45)" }, t + d + 0.07);
+          tl.to(m, { scaleY: 1, scaleX: 1, duration: 0.5, ease: "elastic.out(1, .5)" }, t + d);
+          tl.to(g, { scaleY: below ? 1.05 : 0.93, duration: 0.07, ease: "power2.out" }, t + d);
+          tl.to(g, { scaleY: 1, duration: 0.42, ease: "elastic.out(1, .45)" }, t + d + 0.07);
+          if (!ripple || !m.getAttribute("filter")) return;
+          const e = document.createElementNS(NS, "ellipse"), rx = Math.max(mb.width, mb.height) * 0.95;
+          e.setAttribute("class", "rp"); e.setAttribute("cx", mb.x + mb.width / 2); e.setAttribute("cy", below ? mb.y : mb.y + mb.height);
+          e.setAttribute("rx", rx); e.setAttribute("ry", rx * 0.3); e.setAttribute("stroke-width", Math.max(1.5, rx * 0.06));
+          g.appendChild(e);
+          tl.fromTo(e, { scale: 0.2, opacity: 0.8, transformOrigin: "50% 50%" }, { scale: 1, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, t + d);
         });
       };
-      // The wrong wording loses its marks first, then the letters go.
+      // The wrong wording loses its marks first, then the letters go; the right one springs in.
       const swap = (row, at) => {
-        $(`${row} .old .m, ${row} .old.ln .m`).forEach((m, i) => tl.to(m, { y: rnd(260, 420), x: rnd(-50, 50), rotation: rnd(-160, 160), opacity: 0, duration: 0.5, ease: "power2.in" }, at + i * 0.03));
-        tl.to(`${row} .old .b`, { opacity: 0, y: -26, duration: 0.18, stagger: 0.008, ease: "power2.in" }, at + 0.22);
-        tl.fromTo(`${row} .new .b`, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.014, ease: "power3.out" }, at + 0.46);
+        $(`${row} .old .m`).forEach((m, i) => tl.to(m, { y: rnd(260, 420), x: rnd(-50, 50), rotation: rnd(-160, 160), opacity: 0, duration: 0.5, ease: "power2.in" }, at + i * 0.03));
+        tl.to(`${row} .old .b`, { opacity: 0, y: -26, filter: "blur(6px)", duration: 0.2, stagger: 0.008, ease: "power2.in" }, at + 0.22);
+        tl.fromTo(`${row} .new .b`, { opacity: 0, y: 30, scale: 0.9, filter: "blur(6px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, stagger: 0.014, ease: "back.out(1.7)" }, at + 0.46);
         land(`${row} .new`, at + 0.62, { from: -170, step: 0.05, d: 0.3 });
       };
-      // A heavy dot (dấu nặng) opens into the next scene.
-      const dot = (scene, x, y, at) => {
-        tl.set(scene, { "--cx": `${x}px`, "--cy": `${y}px` }, at);
-        tl.fromTo(scene, { "--r": "0px" }, { "--r": "2300px", duration: 0.85, ease: "power3.inOut" }, at);
+
+      // The heavy dot becomes a glass lens: the next scene magnified inside, the old one pinched at its rim.
+      const lens = (fromId, toId, cx, cy, at, { dur = 0.9, r0 = 18, mag = 1.32, k = 0.72 } = {}) => {
+        const L = document.createElement("div"); L.className = "lens"; document.getElementById("lenses").appendChild(L);
+        L.style.setProperty("--cx", `${cx}px`); L.style.setProperty("--cy", `${cy}px`);
+        L.innerHTML = `<div class="rim"></div><div class="ring"></div>`;
+        const to = document.getElementById(toId), from = document.getElementById(fromId);
+        later.push(() => {
+          tl.seek(at, false);
+          const c = from.querySelector(".cam").cloneNode(true);
+          c.style.transform = `scale(${k})`; c.style.transformOrigin = `${cx}px ${cy}px`;
+          L.querySelector(".rim").appendChild(c);
+        });
+        tl.set(to, { "--cx": `${cx}px`, "--cy": `${cy}px` }, at);
+        tl.set(L, { opacity: 1 }, at); tl.set(L, { opacity: 0 }, at + dur);
+        tl.fromTo([to, L], { "--r": `${r0}px` }, { "--r": "2300px", duration: dur, ease: "power2.inOut", immediateRender: false }, at);
+        tl.fromTo(to.querySelector(".cam"), { scale: mag, transformOrigin: `${cx}px ${cy}px` }, { scale: 1, duration: dur, ease: "power2.out", immediateRender: false }, at);
+        tl.fromTo(L.querySelectorAll(".ring"), { opacity: 1 }, { opacity: 0, duration: dur * 0.3, ease: "none", immediateRender: false }, at + dur * 0.62);
+        tl.set(from, { opacity: 0 }, at + dur);
       };
-      const center = el => { const r = el.getBoundingClientRect(), o = document.getElementById("root").getBoundingClientRect(); return [r.x + r.width / 2 - o.x, r.y + r.height / 2 - o.y]; };
+
+      // A liquid wipe: a wavy edge with a lit meniscus, from one side of the frame.
+      const wv = document.getElementById("wv"), wp = [...wv.querySelectorAll("path")];
+      const wave = (toId, dir, at, dur = 0.78) => {
+        const to = document.getElementById(toId), o = { p: 0 }, ph = rnd(0, 6.28), ease = gsap.parseEase("power2.inOut");
+        const W = 1920, H = 1080, horiz = dir === "l" || dir === "r", len = horiz ? H : W, span = horiz ? W : H;
+        const at2 = (u, v) => dir === "u" ? [u, H - v] : dir === "d" ? [W - u, v] : dir === "l" ? [v, H - u] : [W - v, u];
+        const draw = () => {
+          const p = ease(o.p), amp = 84 * Math.sin(Math.PI * o.p), dist = -amp * 1.6 + (span + amp * 3.2) * p, pts = [];
+          for (let i = 0; i <= 64; i++) {
+            const u = (i / 64) * len;
+            pts.push(at2(u, dist + amp * Math.sin((u / len) * 7.6 + ph + o.p * 4.2) + amp * 0.42 * Math.sin((u / len) * 18.4 + ph * 2 - o.p * 6.5)));
+          }
+          const poly = [at2(len, -10), at2(0, -10), ...pts];
+          to.style.clipPath = `polygon(${poly.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`;
+          const d = "M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+          wp.forEach(q => q.setAttribute("d", d));
+          wp[0].setAttribute("transform", `translate(${at2(0, 22)[0] - at2(0, 0)[0]} ${at2(0, 22)[1] - at2(0, 0)[1]})`);
+          wv.style.opacity = o.p > 0.01 && o.p < 0.99 ? 1 : 0;
+        };
+        tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: draw, immediateRender: false }, at);
+      };
+      // The type settles into the new voice: the line arrives in the last reader's width and weight, then morphs to its own.
+      const settle = (id, at, dx) => {
+        const s = document.getElementById(id);
+        s.querySelectorAll(".say").forEach((ln, i) => {
+          const a = ln.querySelector(".from"), b = ln.querySelector(".to"), wa = +a.getAttribute("width"), wb = +b.getAttribute("width"), t = at + i * 0.07;
+          tl.fromTo(a, { opacity: 0, x: dx, scaleX: 1, transformOrigin: "0% 50%", filter: "blur(12px)" }, { opacity: 1, x: dx * 0.3, filter: "blur(3px)", duration: 0.24, ease: "power2.out" }, t);
+          tl.to(a, { opacity: 0, x: 0, scaleX: wb / wa, filter: "blur(6px)", duration: 0.5, ease: "expo.out" }, t + 0.2);
+          tl.fromTo(b, { opacity: 0, x: dx * 0.3, scaleX: wa / wb, transformOrigin: "0% 50%", filter: "blur(6px)" }, { opacity: 1, x: 0, scaleX: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, t + 0.2);
+        });
+        tl.fromTo(s.querySelector(".who"), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, at);
+      };
 
       const marks = $("#a .m"), heavy = center(marks[marks.length - 2]);
 
       // A
+      enter("#a", 0);
       land("#a", 0.45, { step: 0.12 });
-      tl.fromTo("#a-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.5);
+      tl.fromTo("#a-sub span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, stagger: 0.07, ease: "none" }, 2.5);
 
-      // B
-      dot("#b", heavy[0], heavy[1], 4.1);
-      tl.to("#b1", { width: 756, duration: 0.45, ease: "power3.inOut" }, 5.85);
+      // A -> B: the dot under "Việt" swells into a lens.
+      tl.to(marks[marks.length - 2], { scale: 2.2, opacity: 0, duration: 0.18, ease: "power2.in" }, 4.0);
+      lens("a", "b", heavy[0], heavy[1], 4.1, { dur: 0.9 });
+      if (DRIFT) {
+        tl.fromTo("#b .near", { x: 26 }, { x: -18, duration: 8, ease: "none" }, 4.1);
+        tl.fromTo("#b .far", { x: 10 }, { x: -6, duration: 8, ease: "none" }, 4.1);
+      }
+      tl.fromTo("#b .glass", { y: 40, scale: 0.97 }, { y: 0, scale: 1, duration: 1, ease: "expo.out", stagger: 0.08 }, 4.35);
+      tl.to("#b1", { width: 1010, duration: 0.45, ease: "power3.inOut" }, 5.85);
       swap("#b1", 5.6);
       swap("#b2", 7.4);
       swap("#b3", 9.2);
-      tl.fromTo("#b3 .new2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.2);
+
+      // B -> C: the three glass panels keep their look while their text blurs out, stretch towards each other until
+      // surface-tension necks join them, then pull together into one drop that turns into the white label's glass.
+      const T = 11.45, pill = { left: 1040, top: 474, width: 620, height: 132, borderRadius: 66 };
+      tl.to("#b .lab", { opacity: 0, filter: "blur(10px)", duration: 0.3, stagger: 0.05, ease: "power2.in" }, T - 0.1);
+      tl.to("#b .in", { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power2.in" }, T - 0.1);
+      tl.set("#b .near", { filter: "url(#gooF)" }, T + 0.12);
+      tl.fromTo("#gooB", { attr: { stdDeviation: 0.01 } }, { attr: { stdDeviation: 24 }, duration: 0.4, ease: "power1.in", immediateRender: false }, T + 0.12);
+      // Stretch: rounder and narrower, reaching towards the middle panel; as the gaps close the blur threshold draws necks.
+      tl.to("#b1", { left: 960, top: 136, width: 660, height: 180, borderRadius: 90, duration: 0.42, ease: "power2.inOut" }, T + 0.1);
+      tl.to("#b2", { left: 880, top: 360, width: 820, height: 310, borderRadius: 130, duration: 0.42, ease: "power2.inOut" }, T + 0.1);
+      tl.to("#b3", { left: 930, top: 714, width: 720, height: 180, borderRadius: 90, duration: 0.42, ease: "power2.inOut" }, T + 0.1);
+      // Pull together into one drop; the middle one swallows the others.
+      tl.set("#b2", { zIndex: 2 }, T + 0.44);
+      tl.fromTo("#gooU", { attr: { slope: 0 } }, { attr: { slope: 1 }, duration: 0.2, ease: "power1.inOut", immediateRender: false }, T + 0.38);
+      tl.fromTo("#gooS", { attr: { slope: 1 } }, { attr: { slope: 0 }, duration: 0.26, ease: "power1.inOut", immediateRender: false }, T + 0.44);
+      ["#b1", "#b2", "#b3"].forEach((sel, i) => tl.to(sel, { ...pill, duration: 0.56, ease: "power3.inOut" }, T + 0.44 + i * 0.03));
+      // Colour: dark -> cobalt, then everything -> white glass over 0.4 s while pulling.
+      tl.to("#b3 .wash.co", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, T + 0.22);
+      tl.to("#b .wash:not(.co)", { opacity: 1, duration: 0.42, ease: "power1.inOut" }, T + 0.5);
+      // The panels' own shadows would tint the merged surface (it takes its colour from them): the drop casts one shadow instead.
+      const rimOnly = "inset 0 1.5px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25), 0 0 0 rgba(18, 16, 58, 0), 0 0 0 rgba(18, 16, 58, 0), 0 0 0 rgba(18, 16, 58, 0)";
+      tl.to(["#b1", "#b2", "#b3"], { boxShadow: rimOnly, duration: 0.3, ease: "power1.inOut" }, T + 0.36);
+      tl.to("#gooB", { attr: { stdDeviation: 6 }, duration: 0.3, ease: "power1.out" }, T + 0.78);
+      // C's light comes up behind the merging glass: B rises above C and its sky fades.
+      tl.set("#c", { "--r": "2400px", opacity: 1 }, T);
+      tl.set("#b", { zIndex: 3 }, T);
+      tl.to("#b .sky", { opacity: 0, duration: 0.6, ease: "power1.inOut" }, T + 0.15);
+      tl.fromTo("#card", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "none" }, T + 0.96);
+      tl.to("#b .near", { opacity: 0, duration: 0.14, ease: "none" }, T + 1.04);
+      tl.set("#b", { opacity: 0 }, T + 1.2);
 
       // C
-      dot("#c", 1200, 540, 11.7);
-      const box = [[1040, 474, 620, 132, 66], [860, 364, 960, 352, 44], [890, 146, 900, 788, 34], [900, 32, 880, 1016, 4]];
-      const at = [12.0, 13.7, 15.4, 17.4];
-      gsap.set([$("#card .s").slice(1), $("#num .cnt").slice(1), $("#c .kind").slice(1)], { opacity: 0 });
+      const box = [[1040, 474, 620, 132, 66], [860, 395, 960, 290, 44], [890, 160, 900, 760, 34], [900, 32, 880, 1016, 4]];
+      const at = [12.3, 13.7, 15.4, 17.6];
+      const groups = [$("#card .s"), $("#num .cnt"), $("#c .kind")];
+      gsap.set(groups.map(g => g.slice(1)), { opacity: 0 });
+      tl.fromTo([groups[1][0], groups[2][0], document.getElementById("chu")], { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, stagger: 0.06, ease: "power2.out" }, at[0] - 0.05);
+      if (DRIFT) {
+        tl.fromTo("#c .near", { x: 20, y: 6 }, { x: -16, y: -6, duration: 9, ease: "none" }, 11.6);
+        tl.fromTo("#c .far", { x: 8 }, { x: -6, duration: 9, ease: "none" }, 11.6);
+      }
       box.forEach(([left, top, width, height, borderRadius], i) => {
         if (!i) return;
         const t = at[i];
-        tl.to("#card", { left, top, width, height, borderRadius, duration: 0.6, ease: "expo.inOut" }, t);
-        [$("#card .s"), $("#num .cnt"), $("#c .kind")].forEach(g => {
-          tl.to(g[i - 1], { opacity: 0, duration: 0.14, ease: "none" }, t + 0.14);
-          tl.to(g[i], { opacity: 1, duration: 0.2, ease: "none" }, t + 0.36);
+        tl.to("#card", { left, top, width, height, borderRadius, duration: 0.7, ease: "expo.inOut" }, t);
+        groups.forEach(g => {
+          tl.to(g[i - 1], { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power1.in" }, t + 0.1);
+          tl.fromTo(g[i], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, t + 0.38);
         });
       });
 
-      // D
-      dot("#d1", 960, 1080, 19.6);
-      land("#d1", 19.95, { from: -300, step: 0.035, d: 0.34 });
-      dot("#d2", 1700, 900, 22.4);
-      dot("#d3", 1500, 860, 25.4);
+      // D: liquid wipes in turn from below, the right, above, the left and below.
+      wave("d1", "u", 20.0, 0.8);
+      land("#d1", 20.4, { from: -300, step: 0.035, d: 0.34 });
+      tl.fromTo("#d1 .who", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 20.3);
+      tl.set("#c", { opacity: 0 }, 20.85);
+      wave("d2", "r", 22.4); settle("d2", 22.62, 90); tl.set("#d1", { opacity: 0 }, 23.2);
+      wave("d3", "d", 24.8); settle("d3", 25.02, 0); tl.set("#d2", { opacity: 0 }, 25.6);
+      wave("d4", "l", 27.4); settle("d4", 27.62, -90); tl.set("#d3", { opacity: 0 }, 28.2);
+      wave("d5", "u", 29.8); settle("d5", 30.02, 0); tl.set("#d4", { opacity: 0 }, 30.6);
+
+      // D -> E: the dot under "kịp" opens a lens with ripples.
+      const kipDot = [...document.querySelectorAll("#kip .to .ch")].find(g => g.querySelector(".m") && g.querySelector(".m").getBBox().y > g.querySelector(".b").getBBox().y + g.querySelector(".b").getBBox().height * 0.8).querySelector(".m");
+      const [kx, ky] = center(kipDot);
+      tl.to(kipDot, { scale: 2.2, opacity: 0, duration: 0.18, ease: "power2.in" }, 32.3);
+      lens("d5", "e", kx, ky, 32.4, { dur: 0.9, mag: 1.3 });
+      // E's title starts under the lens and slides home as it opens, so the lens is never empty.
+      tl.fromTo("#e .t", { x: kx - 560, y: ky - 290 }, { x: 0, y: 0, duration: 0.9, ease: "power2.inOut" }, 32.4);
 
       // E
-      dot("#e", 960, 540, 28.0);
-      land("#e", 28.35, { from: -420, step: 0.08, d: 0.4 });
+      enter("#e", 31.55, 0.012);
+      land("#e", 32.75, { from: -420, step: 0.08, d: 0.4 });
       const w = document.getElementById("cmd").offsetWidth;
-      tl.fromTo("#cmd", { width: 148, color: "rgba(18,16,58,0)" }, { width: w, duration: 0.7, ease: "expo.inOut" }, 28.9);
-      tl.to("#cmd", { color: "rgba(18,16,58,1)", duration: 0.25 }, 29.45);
+      tl.fromTo("#cmd", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 33.2);
+      tl.fromTo("#cmd", { width: 148, color: "rgba(18,16,58,0)" }, { width: w, duration: 0.7, ease: "expo.inOut" }, 33.3);
+      tl.to("#cmd", { color: "rgba(18,16,58,1)", duration: 0.25 }, 33.85);
 
+      later.forEach(f => f());
+      tl.seek(0, false);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>

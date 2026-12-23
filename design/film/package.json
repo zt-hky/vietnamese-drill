@@ -2,9 +2,11 @@
   "name": "vietnamese-drill-film",
   "private": true,
   "scripts": {
-    "build": "cp node_modules/gsap/dist/gsap.min.js assets/ && python3 glyphs.py",
+    "build": "cp node_modules/gsap/dist/gsap.min.js assets/ && python3 glyphs.py && python3 brand.py",
     "preview": "hyperframes preview",
-    "render": "hyperframes render --quality high --output dau.mp4"
+    "render": "python3 glyphs.py && hyperframes render --fps 30 --crf 10 --output dau.mp4",
+    "render:still": "python3 glyphs.py --still && hyperframes render --fps 25 --crf 10 --output dau-still.mp4 && python3 glyphs.py",
+    "render:brand": "hyperframes render -c banner.html --fps 25 --crf 10 --output banner.mp4 && hyperframes snapshot social.html --at 0 --no-end -o .hyperframes/social && hyperframes snapshot industries.html --at 0 --no-end --zoom 0,0,1600,1156 --zoom-scale 2 -o .hyperframes/industries"
   },
   "devDependencies": {
     "gsap": "^3.13.0",

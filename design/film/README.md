@@ -1,27 +1,59 @@
 # Phim và ảnh của README
 
-Phim dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + GSAP, xuất MP4). Chữ được tách thành đường nét, thân chữ và dấu là hai lớp riêng, nên dấu mới rơi được.
+Phim dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + GSAP, xuất MP4). Chữ được tách thành đường nét, thân chữ và dấu là hai lớp riêng, nên dấu mới rơi được. Từ 100 px trở lên, dấu là một giọt kính: viền sáng, tách màu nhẹ, bóng hồng bên dưới (bộ lọc SVG trong `glyphs.py`).
+
+Mọi chuyển động chạy theo một timeline GSAP, tua đến giây nào cũng ra đúng khung đó: không dùng `Date`, `Math.random` hay animation CSS lặp vô hạn. Hiệu ứng tự viết bằng CSS và SVG, không lấy khối nào từ registry của HyperFrames (các khối liquid glass ở đó cần WebGPU, trình render không chạy được).
+
+## Cách chuyển cảnh
+
+| Chỗ cắt | Hiệu ứng |
+| --- | --- |
+| Tiêu đề → nút bấm | Dấu nặng của chữ "Việt" phồng thành thấu kính kính, mở ra cảnh sau; viền thấu kính bẻ cong cảnh cũ |
+| Bên trong cảnh nút bấm | Chữ cũ mờ đi, bản tiếng Việt rơi dấu vào chỗ |
+| Nút bấm → số chữ | Ba tấm kính chảy vào nhau như chất lỏng, co lại thành nhãn đầu tiên |
+| Bên trong cảnh số chữ | Tấm kính đổi hình liên tục: nhãn, thông báo, email, công văn |
+| Các giọng văn | Mép sóng lỏng quét qua, lần lượt từ dưới, phải, trên, trái, dưới; dòng chữ vào với độ rộng và độ đậm của giọng trước rồi chuyển sang giọng mình |
+| Giọng cuối → lệnh cài | Dấu nặng của chữ "kịp" thành thấu kính, có vòng sóng lan |
+
+## Dựng lại
+
+Cần Node 22.19 trở lên (yêu cầu của HyperFrames), Python 3, ffmpeg có libwebp.
 
 ```bash
 cd design/film
-npm install
+npm install                                # hyperframes 0.10.63, gsap
 pip install fonttools uharfbuzz brotli
-npm run build      # index.src.html -> index.html
-npm run render     # dau.mp4, 1920x1080, 31 giây, không có tiếng
-python3 brand.py   # assets/banner.svg, logo.svg, industries.svg, social.svg
+npm run build                              # gsap.min.js, index.html, banner/social/industries.html, ../../assets/logo.svg
+npm run render                             # dau.mp4: 1920x1080, 30 khung/giây, 35,4 giây, không có tiếng
+npm run render:still                       # dau-still.mp4: như trên nhưng nền đứng yên, để cắt clip WebP nhẹ
+npm run render:brand                       # banner.mp4 và ảnh chụp social/industries trong .hyperframes/
 ```
 
-`assets/social.png` là ảnh chụp `social.svg` ở 1280×640, dùng cho mục Social preview của GitHub.
+`brand.py` kiểm tra từng thuật ngữ trong `industries.json` có trong `skills/vietnamese/glossary/domains/<ngành>.tsv`; thiếu là dừng.
 
-Cắt clip cho README:
+Xuất file cho README:
 
 ```bash
-V="scale=in_color_matrix=bt709,format=bgra,fps=25"; W="-c:v libwebp_anim -quality 84 -compression_level 6 -preset drawing -loop 0"
-ffmpeg -ss 4.95 -to 11.6 -i dau.mp4 -vf "$V,tpad=stop_mode=clone:stop_duration=1" $W ../../assets/fix.webp
-ffmpeg -ss 12.6 -to 19.5 -i dau.mp4 -vf "$V" $W ../../assets/sizes.webp
-ffmpeg -ss 20.5 -to 28.0 -i dau.mp4 -vf "$V" $W ../../assets/voices.webp
-ffmpeg -i dau.mp4 -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -movflags +faststart -an ../../assets/film.mp4
+V="scale=in_color_matrix=bt709,format=bgra"; W="-c:v libwebp_anim -quality 84 -compression_level 6 -preset drawing -loop 0"
+ffmpeg -ss 4.95 -to 11.45 -i dau-still.mp4 -vf "$V,tpad=stop_mode=clone:stop_duration=1" $W ../../assets/fix.webp
+ffmpeg -ss 12.6 -to 19.9 -i dau-still.mp4 -vf "$V" $W ../../assets/sizes.webp
+ffmpeg -ss 20.85 -to 32.28 -i dau-still.mp4 -vf "$V" $W ../../assets/voices.webp
+ffmpeg -i dau.mp4 -c:v libx264 -crf 22 -preset veryslow -pix_fmt yuv420p -movflags +faststart -an ../../assets/film.mp4
+ffmpeg -i banner.mp4 -vf "$V" -c:v libwebp_anim -quality 86 -compression_level 6 -preset picture -loop 0 ../../assets/banner.webp
+ffmpeg -i .hyperframes/industries/frame-00-at-0s.png -c:v libwebp -quality 90 ../../assets/industries.webp
+cp .hyperframes/social/frame-00-at-0s.png ../../assets/social.png
 ```
 
-Màu: `#2b3ff2` nền, `#ff7aa8` dấu, `#eef0fb` nền sáng, `#12103a` chữ, `#0b7a5e` nhấn phụ.
-Font: [Mona Sans](https://github.com/github/mona-sans) (SIL OFL, `assets/MonaSans-OFL.txt`) và [Tinos](https://fonts.google.com/specimen/Tinos) (Apache-2.0).
+- `banner.webp`: 1920×800, lặp 5 giây; khung đầu đã là tiêu đề hoàn chỉnh, dấu nhấc lên rồi đáp lại, cuối vòng trùng khung đầu.
+- `industries.webp`: 3200×2312 (gấp đôi 1600×1156), 21 ngành.
+- `social.png`: 1280×640, dùng cho mục Social preview của GitHub.
+- `logo.svg`: chữ ệ trắng trên nền cobalt, dấu hồng bằng kính.
+
+Màu: `#2b3ff2` cobalt, `#ff7aa8` dấu, `#eef0fb` nền sáng, `#12103a` chữ, `#0b7a5e` lá.
+
+## Giấy phép
+
+- Font [Mona Sans](https://github.com/github/mona-sans): SIL OFL 1.1 (`assets/MonaSans-OFL.txt`).
+- Font [Tinos](https://fonts.google.com/specimen/Tinos): Apache-2.0.
+- [GSAP](https://gsap.com/standard-license): GSAP Standard License, tải qua npm khi build, không nằm trong repo.
+- [HyperFrames](https://github.com/heygen-com/hyperframes): Apache-2.0, công cụ dựng, chỉ cài khi build, không có mã nào của nó trong repo.
