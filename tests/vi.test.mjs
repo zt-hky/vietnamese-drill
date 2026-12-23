@@ -99,9 +99,31 @@ test('document length: a requested word count is a hard requirement, a size buck
   const [lo, hi] = resolveVoice({ format: 'email_transactional', size: 's' }).words;
   const over = n => doc(words(n), { format: 'email_transactional', size: 's' }).findings.find(f => f.code === 'DOC_LONG')?.severity;
   assert.equal(over(hi), undefined);
-  assert.equal(over(hi + 1), 'warning');
+  assert.equal(over(hi + 1), 'info');
+  assert.equal(over(Math.ceil(hi * 1.15)), 'warning');
   assert.equal(over(hi * 2), 'error');
   assert.ok(docCodes(words(Math.floor(lo / 2)), { format: 'email_transactional', size: 's' }).includes('DOC_SHORT'));
+});
+
+test('facts: lost names, numbers and contacts are named; a reworded fact is not', () => {
+  const run = (text, facts) => checkDocs({ docs: [{ id: 'd', text, facts, ctx: { words: [1, 200] } }] }).findings.filter(f => f.code.startsWith('FACT'));
+  const facts = ['Giảm 1.500.000 đồng khi đặt trước 15/01/2027', 'Hỗ trợ: 0909 123 456', 'Người phụ trách: Trần Minh Khoa'];
+  assert.deepEqual(run('Đặt trước ngày 15/01/2027, bạn được giảm 1.500.000 đồng. Cần hỗ trợ, bạn gọi anh Trần Minh Khoa theo số 0909 123 456 nhé.', facts), []);
+  const lost = run('Đặt sớm, bạn được giảm 1.500.000 đồng. Cần hỗ trợ, bạn gọi anh Khoa nhé.', facts);
+  assert.deepEqual(lost.map(f => f.code), ['FACT_MISSING']);
+  assert.match(lost[0].message, /0909 123 456/);
+  assert.ok(run('Đặt trước 15/01/2027, bạn được giảm 1.500.000 đồng. Gọi Trần Minh Khoa, 0909 123 456. Hơn 98.000 khách đã đặt.', facts).some(f => f.code === 'FACT_NEW'));
+});
+
+test('a contact label is flagged where the text talks to someone, not in reference documents', () => {
+  const t = 'Đơn hàng của bạn đã được giao sáng nay. Hỗ trợ: 1900 1234.';
+  assert.ok(docCodes(t, { format: 'email_transactional', size: 's' }).includes('LABEL'));
+  assert.ok(!docCodes(t, { format: 'runbook', size: 's' }).includes('LABEL'));
+  assert.ok(!docCodes('Đơn hàng của bạn đã được giao sáng nay. Cần hỗ trợ, bạn gọi 1900 1234 nhé.', { format: 'email_transactional', size: 's' }).includes('LABEL'));
+});
+
+test('the bundled UI glossary does not bind running text, a project glossary does', () => {
+  assert.ok(!docCodes('Anh chị được miễn phí giao hàng và kích hoạt bảo hành tại cửa hàng.', { words: [1, 60] }).includes('GLOSSARY_AVOID_TARGET'));
 });
 
 test('unknown ids and missing sizes are reported per document, not thrown', () => {

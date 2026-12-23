@@ -1,624 +1,654 @@
 [
- {
-  "id": "d01",
-  "format": "email_transactional",
-  "size": "s",
-  "industry": "fintech",
-  "product": "e_wallet",
-  "audience": "small_shop_owners",
-  "goal": "Xác nhận cho chủ cửa hàng rằng tài khoản ví đã được nâng cấp lên gói Bán hàng Plus và hướng dẫn những việc cần làm tiếp theo",
-  "facts": [
-   "Ví điện tử: VíXanh Pay của Công ty CP Công nghệ Thanh Toán Lam Sơn",
-   "Khách hàng: cửa hàng tạp hóa Cô Hạnh, mã merchant MS-204871",
-   "Gói Bán hàng Plus có hiệu lực từ ngày 05/03/2027",
-   "Phí gói: 99.000 đồng/tháng, trừ tự động vào ngày 05 hằng tháng",
-   "Hạn mức nhận tiền qua QR tăng từ 50 triệu lên 300 triệu đồng/tháng",
-   "Phí giao dịch QR giảm còn 0,3% mỗi giao dịch",
-   "Bước tiếp theo: in mã QR mới trong mục Cửa hàng > Mã QR trước ngày 12/03/2027",
-   "Hỗ trợ: tổng đài 1900 6688 (7h-22h), email hotro@vixanhpay.vn"
-  ]
- },
- {
-  "id": "d02",
-  "format": "email_sales_outreach",
-  "size": "m",
-  "industry": "logistics",
-  "product": "web_saas_b2b",
-  "audience": "procurement",
-  "goal": "Giới thiệu phần mềm quản lý vận tải cho bộ phận mua hàng của doanh nghiệp sản xuất và mời đặt lịch demo",
-  "facts": [
-   "Sản phẩm: TuyếnĐi TMS của Công ty TNHH Giải pháp Vận tải Bắc Hà",
-   "Tính năng chính: so sánh báo giá từ nhiều nhà xe, theo dõi lô hàng theo thời gian thực, đối soát cước tự động",
-   "Giá: 4.500.000 đồng/tháng cho tối đa 20 người dùng",
-   "Khách hàng hiện có: Công ty Nhựa Phú Thịnh giảm 14% chi phí cước sau 6 tháng",
-   "Dùng thử miễn phí 30 ngày, không cần thẻ",
-   "Ưu đãi giảm 20% năm đầu cho hợp đồng ký trước 30/06/2027",
-   "Người liên hệ: Trần Minh Khoa, chuyên viên kinh doanh, 0912 345 678, khoa.tm@tuyendi.vn",
-   "Đặt lịch demo 45 phút qua tuyendi.vn/demo"
-  ]
- },
- {
-  "id": "d03",
-  "format": "landing_hero",
-  "size": "xs",
-  "industry": "education",
-  "product": "e_learning",
-  "audience": "university_students",
-  "goal": "Thuyết phục sinh viên đăng ký khóa luyện IELTS trực tuyến",
-  "facts": [
-   "Nền tảng: HọcNhanh Online của Công ty CP Giáo dục Sao Mai",
-   "Khóa IELTS Target 6.5, 12 tuần, 36 buổi học trực tuyến",
-   "Học phí: 2.900.000 đồng, sinh viên có thẻ được giảm còn 2.400.000 đồng",
-   "Khai giảng ngày 10/09/2027",
-   "Cam kết học lại miễn phí nếu thi thật dưới 6.0",
-   "Nút hành động: Đăng ký học thử miễn phí"
-  ]
- },
- {
-  "id": "d04",
-  "format": "product_description",
-  "size": "m",
-  "industry": "healthcare",
-  "product": "iot_smart_home",
-  "audience": "older_adults",
-  "goal": "Mô tả máy đo huyết áp thông minh để người cao tuổi hiểu cách dùng và quyết định mua",
-  "facts": [
-   "Sản phẩm: Máy đo huyết áp An Tâm BP-20 của Công ty TNHH Thiết bị Y tế Hòa Bình",
-   "Giá: 1.350.000 đồng, bảo hành 24 tháng",
-   "Màn hình chữ số cao 3 cm, đọc kết quả bằng giọng nói tiếng Việt",
-   "Tự gửi kết quả qua Zalo cho tối đa 3 người thân",
-   "Lưu 120 lần đo cho 2 người dùng",
-   "Dùng 4 pin AA, khoảng 300 lần đo mỗi bộ pin",
-   "Vòng bít cỡ 22-42 cm",
-   "Tổng đài hướng dẫn sử dụng: 1800 1234 (miễn phí)"
-  ]
- },
- {
-  "id": "d05",
-  "format": "case_study",
-  "size": "m",
-  "industry": "food",
-  "product": "kiosk_pos",
-  "audience": "sme_owners",
-  "goal": "Kể lại cách một chuỗi quán phở cải thiện vận hành nhờ hệ thống kiosk gọi món",
-  "facts": [
-   "Nhà cung cấp: Công ty CP Công nghệ Bán lẻ Minh Phát, sản phẩm Kiosk GọiMón K2",
-   "Khách hàng: chuỗi Phở Gia Truyền Bà Lan, 5 chi nhánh tại Hà Nội",
-   "Triển khai 12 kiosk từ tháng 01/2027, hoàn tất trong 3 tuần",
-   "Thời gian chờ gọi món giờ cao điểm giảm từ 9 phút xuống 3 phút",
-   "Doanh thu trung bình mỗi đơn tăng 11% nhờ gợi ý món thêm",
-   "Chi phí: 18.000.000 đồng/kiosk, thuê phần mềm 300.000 đồng/kiosk/tháng",
-   "Trích lời chủ chuỗi Nguyễn Thị Lan: 'Nhân viên giờ tập trung vào bếp và phục vụ bàn'"
-  ]
- },
- {
-  "id": "d06",
-  "format": "tiktok_caption",
-  "size": "s",
-  "industry": "gaming",
-  "product": "mobile_game",
-  "audience": "gamers",
-  "goal": "Quảng bá sự kiện mùa giải mới của game di động",
-  "facts": [
-   "Game: Huyền Thoại Lạc Hồng của Studio Rồng Vàng",
-   "Mùa giải 'Thủy Chiến Bạch Đằng' mở ngày 15/07/2027",
-   "Tướng mới: Yết Kiêu, nhận miễn phí khi đăng nhập 7 ngày liên tiếp",
-   "Giải đấu tổng thưởng 200.000.000 đồng, đăng ký đến 31/07/2027",
-   "Hashtag: #HuyenThoaiLacHong #ThuyChienBachDang"
-  ]
- },
- {
-  "id": "d07",
-  "format": "zalo_oa_message",
-  "size": "s",
-  "industry": "telecom",
-  "product": "super_app",
-  "audience": "low_digital_literacy",
-  "goal": "Hướng dẫn người dùng gia hạn gói cước data qua ứng dụng",
-  "facts": [
-   "Nhà mạng: Viễn thông Sóng Việt, ứng dụng Sóng Việt+",
-   "Gói V90: 90.000 đồng/30 ngày, 2GB/ngày",
-   "Gói hiện tại của khách hết hạn ngày 20/04/2027",
-   "Bước 1: mở ứng dụng Sóng Việt+, bấm 'Gói cước'",
-   "Bước 2: chọn V90, bấm 'Gia hạn', nhập mã OTP gửi qua tin nhắn",
-   "Hoặc soạn tin V90 gửi 9123",
-   "Hỗ trợ miễn phí: gọi 18001090"
-  ]
- },
- {
-  "id": "d08",
-  "format": "gov_giay_moi",
-  "size": "s",
-  "industry": "gov",
-  "product": "gov_portal",
-  "audience": "civil_servants",
-  "goal": "Mời cán bộ các phường tham dự buổi tập huấn sử dụng cổng dịch vụ công mới",
-  "facts": [
-   "Đơn vị mời: UBND quận Tây Hồ Mới, thành phố Lạc Thành (giả định)",
-   "Nội dung: tập huấn tiếp nhận hồ sơ trực tuyến trên Cổng Dịch vụ công quận phiên bản 2.0",
-   "Thời gian: 8h00-11h30, thứ Năm, ngày 18/03/2027",
-   "Địa điểm: Hội trường tầng 3, số 12 đường Hoa Sữa",
-   "Thành phần: mỗi phường cử 2 cán bộ một cửa",
-   "Mang theo máy tính xách tay và tài khoản đăng nhập đã cấp",
-   "Đăng ký danh sách trước 16/03/2027 qua email vanphong@taihomoi.gov.vn",
-   "Liên hệ: bà Phạm Thu Hà, Văn phòng UBND, 0243 888 5566"
-  ]
- },
- {
-  "id": "d09",
-  "format": "api_reference",
-  "size": "m",
-  "industry": "security",
-  "product": "developer_tool",
-  "audience": "developers",
-  "goal": "Tài liệu hóa endpoint quét lỗ hổng mã nguồn của dịch vụ bảo mật",
-  "facts": [
-   "Dịch vụ: KhiênCode API của Công ty CP An ninh Mạng Thành Đồng",
-   "Endpoint: POST https://api.khiencode.vn/v1/scans",
-   "Xác thực: header Authorization: Bearer <API_KEY>",
-   "Tham số body: repo_url (bắt buộc, chuỗi), branch (tùy chọn, mặc định 'main'), severity_min (tùy chọn: low|medium|high)",
-   "Trả về 202 kèm scan_id và status 'queued'",
-   "Lỗi: 401 khóa API sai, 422 repo_url không hợp lệ, 429 vượt giới hạn",
-   "Giới hạn: 60 yêu cầu/giờ cho gói Free, 1.000 yêu cầu/giờ cho gói Pro (1.200.000 đồng/tháng)",
-   "Lấy kết quả qua GET /v1/scans/{scan_id}"
-  ]
- },
- {
-  "id": "d10",
-  "format": "email_marketing",
-  "size": "m",
-  "industry": "ecommerce",
-  "product": "marketplace",
-  "audience": "small_shop_owners",
-  "goal": "Mời chủ cửa hàng nhỏ đăng ký bán hàng trên sàn ChợMới trong chương trình ưu đãi mở gian hàng tháng 3/2027.",
-  "facts": [
-   "Sàn ChợMới miễn phí hoa hồng 0% trong 60 ngày đầu cho gian hàng đăng ký từ 01/03/2027 đến 31/03/2027.",
-   "Sau 60 ngày, phí hoa hồng là 4% trên mỗi đơn hàng thành công.",
-   "Đăng ký cần CCCD của chủ shop và tài khoản ngân hàng chính chủ.",
-   "Tặng gói quảng cáo trị giá 500.000 đồng cho 1.000 gian hàng đăng ký đầu tiên.",
-   "Tiền hàng được chuyển về tài khoản sau 3 ngày làm việc kể từ khi khách nhận hàng.",
-   "Đăng ký tại chomoi.vn/banhang hoặc gọi hotline 1900 6868 (8h–20h hằng ngày)."
-  ]
- },
- {
-  "id": "d11",
-  "format": "email_internal",
-  "size": "s",
-  "industry": "hr",
-  "product": "internal_enterprise",
-  "audience": "office_workers",
-  "goal": "Thông báo nhân viên công ty An Phát hoàn thành tự đánh giá hiệu suất nửa đầu năm 2027 trên hệ thống nội bộ.",
-  "facts": [
-   "Hệ thống đánh giá mở trên cổng nội bộ NhanSu360 từ ngày 05/07/2027.",
-   "Hạn hoàn thành tự đánh giá là 17h00 ngày 16/07/2027.",
-   "Mỗi nhân viên chấm 5 tiêu chí theo thang điểm 1–5 và viết tối đa 300 chữ nhận xét.",
-   "Quản lý trực tiếp sẽ phản hồi trước ngày 30/07/2027.",
-   "Kết quả đánh giá dùng để xét thưởng giữa năm chi trả vào kỳ lương tháng 8/2027.",
-   "Hỗ trợ kỹ thuật: chị Trần Thu Hà, phòng Nhân sự, máy lẻ 214, email ha.tt@anphat.vn."
-  ]
- },
- {
-  "id": "d12",
-  "format": "landing_feature",
-  "size": "s",
-  "industry": "accounting",
-  "product": "web_saas_b2b",
-  "audience": "accountants",
-  "goal": "Giới thiệu tính năng tự động đối chiếu hóa đơn điện tử của phần mềm SổXanh.",
-  "facts": [
-   "Tính năng Đối chiếu tự động kết nối với tài khoản hóa đơn điện tử của doanh nghiệp.",
-   "Hệ thống tự tải hóa đơn đầu vào mỗi ngày lúc 6h00.",
-   "Đối chiếu hóa đơn với chứng từ thanh toán và cảnh báo sai lệch trên 1.000 đồng.",
-   "Xử lý tối đa 5.000 hóa đơn mỗi tháng ở gói Tiêu chuẩn.",
-   "Gói Tiêu chuẩn giá 390.000 đồng/tháng, dùng thử miễn phí 14 ngày.",
-   "Xuất báo cáo bảng kê ra Excel chỉ với một lần bấm."
-  ]
- },
- {
-  "id": "d13",
-  "format": "ad_search",
-  "size": "s",
-  "industry": "travel",
-  "product": "travel_booking",
-  "audience": "overseas_vietnamese",
-  "goal": "Thu hút Việt kiều đặt combo vé máy bay và khách sạn về quê dịp Tết Nguyên đán 2028 qua VềNhà.",
-  "facts": [
-   "Combo Tết của VềNhà gồm vé khứ hồi và 3 đêm khách sạn tại TP.HCM, Hà Nội hoặc Đà Nẵng.",
-   "Mở bán từ 01/09/2027 đến 30/11/2027.",
-   "Giảm 1.500.000 đồng cho đơn đặt trước ngày 15/10/2027.",
-   "Thanh toán bằng thẻ quốc tế Visa, Mastercard.",
-   "Hỗ trợ tiếng Việt 24/7 qua WhatsApp +84 909 123 456.",
-   "Website: venha.vn/tet"
-  ]
- },
- {
-  "id": "d14",
-  "format": "instagram_caption",
-  "size": "m",
-  "industry": "realestate",
-  "product": "luxury_brand",
-  "audience": "premium_customers",
-  "goal": "Mời khách hàng cao cấp tham quan căn hộ mẫu dự án The Lumière Thảo Điền.",
-  "facts": [
-   "Dự án The Lumière Thảo Điền do Công ty Ngân Hà Land phát triển.",
-   "Căn hộ mẫu mở cửa từ 10/04/2027, tham quan theo lịch hẹn riêng.",
-   "Diện tích căn hộ từ 120 m² đến 280 m², giá từ 18 tỷ đồng.",
-   "Mỗi tầng chỉ có 2 căn, có thang máy riêng.",
-   "Bàn giao dự kiến quý IV/2028.",
-   "Đặt lịch tham quan qua hotline 0283 888 9999."
-  ]
- },
- {
-  "id": "d15",
-  "format": "zns_message",
-  "size": "s",
-  "industry": "insurance",
-  "product": "mobile_app",
-  "audience": "older_adults",
-  "goal": "Nhắc khách hàng đóng phí gia hạn hợp đồng bảo hiểm sức khỏe sắp đến hạn.",
-  "facts": [
-   "Công ty Bảo hiểm An Tâm gửi tin nhắn.",
-   "Hợp đồng số AT-2027-55812 của khách hàng Nguyễn Văn Bình.",
-   "Phí gia hạn là 4.200.000 đồng.",
-   "Hạn đóng phí là ngày 20/06/2027.",
-   "Có 30 ngày gia hạn sau hạn đóng phí, quyền lợi vẫn giữ nguyên.",
-   "Đóng phí qua ứng dụng An Tâm hoặc tại quầy giao dịch.",
-   "Hotline hỗ trợ: 1800 1234 (miễn phí)."
-  ]
- },
- {
-  "id": "d16",
-  "format": "release_notes",
-  "size": "m",
-  "industry": "dev",
-  "product": "developer_tool",
-  "audience": "developers",
-  "goal": "Công bố phiên bản 3.2.0 của công cụ dòng lệnh triển khai ứng dụng DeployNhanh CLI.",
-  "facts": [
-   "Phiên bản 3.2.0 phát hành ngày 14/05/2027.",
-   "Thêm lệnh dn rollback để quay về bản triển khai trước trong vòng 10 giây.",
-   "Thời gian build trung bình giảm 35% nhờ bộ nhớ đệm mới.",
-   "Hỗ trợ Node.js 22 và Python 3.13.",
-   "Ngừng hỗ trợ Node.js 16.",
-   "Sửa lỗi biến môi trường bị mất khi dùng cờ --env-file.",
-   "Cập nhật bằng lệnh: npm install -g deploynhanh@3.2.0."
-  ]
- },
- {
-  "id": "d17",
-  "format": "voiceover_script",
-  "size": "s",
-  "industry": "transport",
-  "product": "delivery_ride",
-  "audience": "drivers_shippers",
-  "goal": "Hướng dẫn tài xế dùng tính năng nút khẩn cấp mới trong ứng dụng gọi xe ĐiCùng.",
-  "facts": [
-   "Nút khẩn cấp SOS xuất hiện trên màn hình chuyến đi từ ngày 01/08/2027.",
-   "Giữ nút SOS 3 giây để kích hoạt.",
-   "Khi kích hoạt, ứng dụng gửi vị trí cho đội an toàn ĐiCùng và 1 người thân đã đăng ký.",
-   "Đội an toàn gọi lại cho tài xế trong vòng 2 phút.",
-   "Đăng ký người thân tại mục Tài khoản > An toàn.",
-   "Tổng đài an toàn: 1900 3030, hoạt động 24/7."
-  ]
- },
- {
-  "id": "d18",
-  "format": "cover_letter",
-  "size": "m",
-  "industry": "media",
-  "product": "news_magazine",
-  "audience": "hr_professionals",
-  "goal": "Viết thư xin việc ứng tuyển vị trí Biên tập viên nội dung số tại tạp chí điện tử Nhịp Sống Mới.",
-  "facts": [
-   "Ứng viên: Lê Minh Châu, 27 tuổi, tốt nghiệp ngành Báo chí, Đại học Khoa học Xã hội và Nhân văn năm 2021.",
-   "Có 4 năm làm phóng viên mảng đời sống tại báo điện tử Tin Phố.",
-   "Từng biên tập chuyên mục đạt trung bình 1,2 triệu lượt đọc mỗi tháng.",
-   "Thành thạo CMS WordPress, Canva và Google Analytics.",
-   "Vị trí ứng tuyển đăng tuyển ngày 02/03/2027, hạn nộp hồ sơ 31/03/2027.",
-   "Có thể bắt đầu làm việc từ ngày 01/05/2027.",
-   "Liên hệ: 0912 345 678, email chau.leminh@gmail.com."
-  ]
- },
- {
-  "id": "d19",
-  "format": "email_onboarding",
-  "size": "m",
-  "industry": "saas",
-  "product": "web_saas_b2b",
-  "audience": "sme_owners",
-  "goal": "Chào mừng chủ doanh nghiệp vừa đăng ký dùng thử phần mềm quản lý lịch hẹn và hướng dẫn họ hoàn tất 3 bước thiết lập đầu tiên.",
-  "facts": [
-   "Sản phẩm: LịchXanh của Công ty TNHH Phần mềm Mây Sáng",
-   "Thời gian dùng thử miễn phí: 14 ngày, không cần thẻ thanh toán",
-   "Bước 1: thêm thông tin cửa hàng; Bước 2: tạo danh sách dịch vụ; Bước 3: mời nhân viên qua email",
-   "Gói Cơ bản sau dùng thử: 290.000 đồng/tháng, tối đa 5 nhân viên",
-   "Buổi hướng dẫn trực tuyến miễn phí lúc 10:00 thứ Ba hằng tuần qua Google Meet",
-   "Hỗ trợ: hotro@lichxanh.vn, hotline 1900 6868 (8:00–18:00, thứ Hai đến thứ Bảy)",
-   "Đăng ký trước 31/3/2027 được giảm 20% cho 3 tháng đầu"
-  ]
- },
- {
-  "id": "d20",
-  "format": "landing_faq",
-  "size": "s",
-  "industry": "erp",
-  "product": "kiosk_pos",
-  "audience": "small_shop_owners",
-  "goal": "Trả lời các câu hỏi thường gặp của tiểu thương về máy POS bán hàng kết nối kho.",
-  "facts": [
-   "Sản phẩm: máy POS KhoGọn P2 của Công ty Cổ phần Giải pháp Bình An",
-   "Giá máy: 4.900.000 đồng, bảo hành 18 tháng",
-   "Phí phần mềm: 150.000 đồng/tháng, đồng bộ tồn kho theo thời gian thực",
-   "Hoạt động ngoại tuyến tối đa 72 giờ, tự đồng bộ khi có mạng",
-   "Hỗ trợ in hóa đơn điện tử theo quy định từ 1/1/2027",
-   "Giao và lắp đặt miễn phí tại Hà Nội và TP.HCM trong 48 giờ",
-   "Tổng đài kỹ thuật: 1800 2727 (miễn phí, 24/7)"
-  ]
- },
- {
-  "id": "d21",
-  "format": "youtube_description",
-  "size": "s",
-  "industry": "legal",
-  "product": "ai_assistant",
-  "audience": "office_workers",
-  "goal": "Viết tiêu đề và mô tả cho video hướng dẫn dùng trợ lý AI rà soát hợp đồng lao động trước khi ký.",
-  "facts": [
-   "Trợ lý: LuậtBạn AI của Công ty Luật số Minh Chính",
-   "Video dài 8 phút 30 giây, phát hành ngày 15/4/2027",
-   "Mốc thời gian: 0:00 giới thiệu, 1:20 tải hợp đồng, 3:45 đọc cảnh báo điều khoản, 6:10 hỏi đáp với AI",
-   "Miễn phí rà soát 3 hợp đồng/tháng; gói Pro 99.000 đồng/tháng không giới hạn",
-   "Kết quả chỉ mang tính tham khảo, không thay thế tư vấn của luật sư",
-   "Website: luatban.vn"
-  ]
- },
- {
-  "id": "d22",
-  "format": "store_release_notes",
-  "size": "xs",
-  "industry": "media",
-  "product": "streaming_ott",
-  "audience": "gen_z",
-  "goal": "Thông báo các thay đổi trong phiên bản mới của ứng dụng nghe podcast.",
-  "facts": [
-   "Ứng dụng: SóngNghe, phiên bản 4.2.0, phát hành 3/5/2027",
-   "Mới: hẹn giờ tắt từ 5 đến 120 phút",
-   "Mới: tải về nghe ngoại tuyến tối đa 50 tập",
-   "Sửa lỗi mất âm thanh khi kết nối tai nghe Bluetooth",
-   "Giảm 30% dung lượng bộ nhớ đệm"
-  ]
- },
- {
-  "id": "d23",
-  "format": "rfc_spec",
-  "size": "s",
-  "industry": "dev",
-  "product": "developer_tool",
-  "audience": "developers",
-  "goal": "Đặc tả lệnh mới cho phép xoay vòng khóa API qua công cụ dòng lệnh.",
-  "facts": [
-   "Công cụ: CLI 'tramcli' của Công ty Trạm Mã, phiên bản dự kiến 2.5 phát hành 1/6/2027",
-   "Lệnh mới: tramcli keys rotate --project <id> [--grace 24h]",
-   "Khóa cũ vẫn hợp lệ trong thời gian ân hạn mặc định 24 giờ, tối đa 168 giờ",
-   "Giới hạn: 5 lần xoay vòng mỗi dự án trong 24 giờ, vượt quá trả mã lỗi 429",
-   "Khóa mới in ra một lần duy nhất, không lưu trên máy",
-   "Ghi nhật ký kiểm toán: người thực hiện, thời điểm, mã khóa cũ rút gọn 6 ký tự",
-   "Người phụ trách: Trần Quốc Huy, huy.tran@trama.dev"
-  ]
- },
- {
-  "id": "d24",
-  "format": "gov_thong_bao",
-  "size": "m",
-  "industry": "gov",
-  "product": "gov_portal",
-  "audience": "citizens_public_services",
-  "goal": "Thông báo người dân nộp hồ sơ cấp đổi giấy phép kinh doanh hộ cá thể trực tuyến qua cổng dịch vụ công của phường.",
-  "facts": [
-   "Cơ quan: UBND phường Hòa Phú, quận Tân Mỹ (hư cấu)",
-   "Áp dụng từ ngày 1/7/2027",
-   "Nộp hồ sơ tại cổng dichvucong.hoaphu.gov.vn bằng tài khoản định danh điện tử mức 2",
-   "Hồ sơ gồm: đơn đề nghị theo mẫu, ảnh CCCD, giấy phép cũ",
-   "Lệ phí: 100.000 đồng, thanh toán trực tuyến",
-   "Thời hạn giải quyết: 3 ngày làm việc",
-   "Hỗ trợ trực tiếp tại Bộ phận một cửa, số 12 đường Lý Thường, giờ hành chính; điện thoại 028 3812 4455"
-  ]
- },
- {
-  "id": "d25",
-  "format": "performance_review",
-  "size": "s",
-  "industry": "healthcare",
-  "product": "clinic_booking",
-  "audience": "hr_professionals",
-  "goal": "Viết bản đánh giá hiệu suất quý cho nhân viên chăm sóc khách hàng của hệ thống đặt lịch khám.",
-  "facts": [
-   "Nhân viên: Nguyễn Thị Lan, chuyên viên chăm sóc khách hàng, Phòng khám Đa khoa An Tâm",
-   "Kỳ đánh giá: quý 1/2027",
-   "Xử lý 1.240 cuộc gọi, vượt chỉ tiêu 1.000 cuộc",
-   "Điểm hài lòng khách hàng: 4,7/5",
-   "Tỷ lệ lịch hẹn bị hủy do sai thông tin giảm từ 6% xuống 2,5%",
-   "Điểm cần cải thiện: thời gian phản hồi tin nhắn trung bình 9 phút, mục tiêu 5 phút",
-   "Đề xuất: tham gia khóa đào tạo xử lý khiếu nại ngày 20/4/2027"
-  ]
- },
- {
-  "id": "d26",
-  "format": "ad_social",
-  "size": "s",
-  "industry": "insurance",
-  "product": "mobile_app",
-  "audience": "drivers_shippers",
-  "goal": "Quảng cáo gói bảo hiểm tai nạn theo ngày cho tài xế giao hàng.",
-  "facts": [
-   "Ứng dụng: BảoChạy của Công ty Bảo hiểm Phúc Hưng",
-   "Phí: 3.000 đồng/ngày, bật tắt ngay trên ứng dụng",
-   "Quyền lợi tai nạn tối đa 50.000.000 đồng/vụ",
-   "Bồi thường chi phí y tế trong 48 giờ sau khi đủ hồ sơ",
-   "Ưu đãi: miễn phí 7 ngày đầu cho người đăng ký trước 30/6/2027",
-   "Hotline: 1900 5577"
-  ]
- },
- {
-  "id": "d27",
-  "format": "email_incident",
-  "size": "m",
-  "industry": "media",
-  "product": "streaming_ott",
-  "audience": "premium_customers",
-  "goal": "Xin lỗi khách hàng gói Cao cấp vì sự cố gián đoạn phát trực tiếp và thông báo phương án bồi thường.",
-  "facts": [
-   "Dịch vụ: ứng dụng xem phim Sóng Xanh Plus của Công ty TNHH Truyền thông Sóng Xanh.",
-   "Sự cố xảy ra từ 20h15 đến 22h40 ngày 14/03/2027, khiến luồng phát trực tiếp đêm nhạc 'Mùa Hạ Về' bị gián đoạn.",
-   "Nguyên nhân: máy chủ phân phối nội dung khu vực phía Nam bị quá tải.",
-   "Khoảng 18.000 tài khoản gói Cao cấp (giá 189.000 đồng/tháng) bị ảnh hưởng.",
-   "Bồi thường: cộng thêm 7 ngày sử dụng miễn phí vào tài khoản trước ngày 17/03/2027, không cần đăng ký.",
-   "Bản ghi đầy đủ đêm nhạc được mở xem lại miễn phí đến hết ngày 31/03/2027.",
-   "Hỗ trợ: hotline 1900 6868 (8h–22h) hoặc email hotro@songxanhplus.vn."
-  ]
- },
- {
-  "id": "d28",
-  "format": "landing_page",
-  "size": "m",
-  "industry": "saas",
-  "product": "iot_smart_home",
-  "audience": "young_parents",
-  "goal": "Giới thiệu bộ cảm biến nhà thông minh giúp bố mẹ trẻ theo dõi phòng ngủ của em bé và thu hút đặt mua trước.",
-  "facts": [
-   "Sản phẩm: bộ Nôi An của Công ty Cổ phần Công nghệ Mầm Việt.",
-   "Bộ gồm 1 cảm biến nhiệt độ – độ ẩm, 1 camera hồng ngoại và 1 bộ phát Wi-Fi.",
-   "Giá đặt trước: 2.490.000 đồng (giá niêm yết 3.190.000 đồng), áp dụng từ 01/04 đến 30/04/2027.",
-   "Ứng dụng gửi cảnh báo khi nhiệt độ phòng vượt ngưỡng 30°C hoặc dưới 20°C.",
-   "Gói lưu video đám mây 7 ngày: 49.000 đồng/tháng, miễn phí 3 tháng đầu.",
-   "Giao hàng toàn quốc từ ngày 15/05/2027, bảo hành 12 tháng.",
-   "Đặt trước tại noian.vn, hotline 028 3999 1212."
-  ]
- },
- {
-  "id": "d29",
-  "format": "press_release",
-  "size": "m",
-  "industry": "food",
-  "product": "ngo_community",
-  "audience": "investors",
-  "goal": "Công bố việc mở rộng mạng lưới bếp cộng đồng và kêu gọi nguồn vốn tài trợ tác động xã hội.",
-  "facts": [
-   "Tổ chức: Quỹ Bếp Ấm Việt (phi lợi nhuận), thành lập năm 2022.",
-   "Ngày 10/06/2027, quỹ công bố mở thêm 12 bếp cộng đồng tại Cần Thơ, Đồng Tháp và An Giang.",
-   "Mỗi bếp phục vụ trung bình 300 suất ăn/ngày, chi phí 18.000 đồng/suất.",
-   "Tổng ngân sách mở rộng: 9,5 tỷ đồng cho giai đoạn 07/2027–06/2028.",
-   "Đối tác đã cam kết 4 tỷ đồng: Tập đoàn Phú Hòa Agri.",
-   "Báo cáo tác động được kiểm toán độc lập và công bố mỗi quý.",
-   "Liên hệ báo chí: chị Trần Thu Hà, 0909 456 123, ha.tran@bepamviet.org."
-  ]
- },
- {
-  "id": "d30",
-  "format": "tiktok_script",
-  "size": "s",
-  "industry": "gaming",
-  "product": "mobile_game",
-  "audience": "gamers",
-  "goal": "Quảng bá giải đấu mùa hè và hướng dẫn game thủ đăng ký tham gia.",
-  "facts": [
-   "Trò chơi: Huyền Kiếm Mobile của Công ty Cổ phần Game Lạc Long.",
-   "Giải đấu 'Đấu Trường Hè 2027' đăng ký từ 01/07 đến 15/07/2027.",
-   "Thi đấu đội 5 người, mỗi thành viên phải đạt hạng Bạch Kim trở lên.",
-   "Tổng giải thưởng 300.000.000 đồng, đội vô địch nhận 150.000.000 đồng.",
-   "Lệ phí đăng ký: miễn phí.",
-   "Đăng ký trong game: mục Sự kiện > Đấu Trường Hè > Tạo đội.",
-   "Chung kết offline tại Nhà thi đấu Phú Thọ, TP.HCM, ngày 21/08/2027."
-  ]
- },
- {
-  "id": "d31",
-  "format": "howto_article",
-  "size": "m",
-  "industry": "fintech",
-  "product": "e_wallet",
-  "audience": "small_shop_owners",
-  "goal": "Hướng dẫn tiểu thương tạo mã QR nhận tiền và xem báo cáo doanh thu trên ví điện tử.",
-  "facts": [
-   "Ví điện tử: VíSen của Công ty Cổ phần Thanh toán Sen Vàng.",
-   "Bước 1: mở ứng dụng, chọn 'Cửa hàng của tôi', nhập tên cửa hàng và địa chỉ.",
-   "Bước 2: chụp CCCD hai mặt để xác thực, thời gian duyệt tối đa 24 giờ.",
-   "Bước 3: chọn 'Tạo mã QR', tải về và in khổ A5.",
-   "Phí giao dịch 0 đồng với đơn dưới 2.000.000 đồng; từ 2.000.000 đồng trở lên phí 0,5%.",
-   "Báo cáo doanh thu theo ngày/tuần/tháng nằm ở mục 'Thống kê'.",
-   "Hỗ trợ: tổng đài 1900 7272, từ 7h đến 21h hằng ngày."
-  ]
- },
- {
-  "id": "d32",
-  "format": "runbook",
-  "size": "s",
-  "industry": "logistics",
-  "product": "kiosk_pos",
-  "audience": "drivers_shippers",
-  "goal": "Hướng dẫn tài xế xử lý khi tủ nhận hàng tự động không mở ngăn.",
-  "facts": [
-   "Hệ thống: tủ giao hàng thông minh TủNhanh của Công ty TNHH Giao Vận Bình Minh.",
-   "Lỗi thường gặp: màn hình báo mã E07 (ngăn kẹt) hoặc E12 (mất kết nối).",
-   "Với E07: bấm 'Thử lại' tối đa 2 lần, cách nhau 30 giây.",
-   "Với E12: chờ 3 phút để tủ tự kết nối lại, không rút điện.",
-   "Nếu vẫn lỗi: chụp màn hình, quét mã QR bên hông tủ để báo sự cố.",
-   "Kỹ thuật viên có mặt trong 2 giờ tại nội thành Hà Nội.",
-   "Đường dây nóng tài xế: 1800 5599 (miễn phí, 24/7)."
-  ]
- },
- {
-  "id": "d33",
-  "format": "quotation",
-  "size": "s",
-  "industry": "healthcare",
-  "product": "clinic_booking",
-  "audience": "procurement",
-  "goal": "Gửi báo giá phần mềm đặt lịch khám cho bộ phận mua hàng của một chuỗi phòng khám.",
-  "facts": [
-   "Nhà cung cấp: Công ty Cổ phần Phần mềm Y Tâm; khách hàng: Chuỗi Phòng khám Đa khoa An Khang (5 cơ sở).",
-   "Gói 'Lịch Khám Pro': 1.500.000 đồng/cơ sở/tháng, tổng 7.500.000 đồng/tháng.",
-   "Phí triển khai và đào tạo một lần: 12.000.000 đồng.",
-   "Gửi SMS nhắc lịch: 650 đồng/tin.",
-   "Giảm 10% nếu thanh toán trước 12 tháng.",
-   "Báo giá số BG-0427 ngày 05/04/2027, hiệu lực đến 05/05/2027; giá chưa gồm VAT 10%.",
-   "Liên hệ: anh Lê Minh Quân, 0912 333 456."
-  ]
- },
- {
-  "id": "d34",
-  "format": "job_description",
-  "size": "m",
-  "industry": "dev",
-  "product": "developer_tool",
-  "audience": "job_seekers",
-  "goal": "Tuyển kỹ sư backend phát triển công cụ dòng lệnh cho lập trình viên.",
-  "facts": [
-   "Công ty: Công ty TNHH Mã Nguồn Lam Sơn, văn phòng tại Quận 3, TP.HCM.",
-   "Vị trí: Kỹ sư Backend (Go), làm việc trên sản phẩm CLI 'lamctl'.",
-   "Yêu cầu tối thiểu 3 năm kinh nghiệm Go, thành thạo Linux và Git.",
-   "Lương 35.000.000–55.000.000 đồng/tháng, thưởng tháng 13.",
-   "Làm việc hybrid: 3 ngày tại văn phòng, 2 ngày tại nhà.",
-   "Hạn nộp hồ sơ: 30/09/2027.",
-   "Nộp CV qua email tuyendung@lamson.dev, tiêu đề 'Backend Go – Họ tên'."
-  ]
- },
- {
-  "id": "d35",
-  "format": "executive_summary",
-  "size": "s",
-  "industry": "insurance",
-  "product": "ai_assistant",
-  "audience": "enterprise_executives",
-  "goal": "Tóm tắt kết quả thí điểm trợ lý AI xử lý hồ sơ bồi thường và đề xuất triển khai toàn công ty.",
-  "facts": [
-   "Doanh nghiệp: Công ty Cổ phần Bảo hiểm Hòa Bình Xanh.",
-   "Thí điểm trợ lý AI 'Trợ Lý Bồi Thường' từ 01/02 đến 30/04/2027 tại chi nhánh Đà Nẵng.",
-   "Thời gian xử lý trung bình một hồ sơ giảm từ 5 ngày xuống 2 ngày.",
-   "Đã xử lý 4.200 hồ sơ, tỷ lệ sai sót giảm từ 3,1% xuống 1,2%.",
-   "Chi phí thí điểm: 850.000.000 đồng.",
-   "Đề xuất triển khai cho 14 chi nhánh còn lại, ngân sách 6,2 tỷ đồng, hoàn tất trước 31/12/2027.",
-   "Cần Hội đồng quản trị phê duyệt trong cuộc họp ngày 20/05/2027."
-  ]
- }
+  {
+    "id": "h01",
+    "format": "incident_postmortem",
+    "size": "s",
+    "industry": "logistics",
+    "product": "internal_enterprise",
+    "audience": "enterprise_executives",
+    "goal": "Báo cáo sau sự cố hệ thống phân tuyến kho Bình Dương ngừng hoạt động khiến đơn hàng xuất kho bị trễ, nêu nguyên nhân và biện pháp phòng ngừa.",
+    "facts": [
+      "Công ty: Vận Tải Sao Mai, kho tổng tại KCN Mỹ Phước 3, Bình Dương",
+      "Sự cố xảy ra từ 06:10 đến 09:45 ngày 14/03/2027",
+      "Hệ thống phân tuyến nội bộ TuyếnSố ngừng hoạt động do chứng chỉ bảo mật máy chủ hết hạn",
+      "1.240 đơn hàng xuất kho bị trễ trung bình 3 giờ 20 phút",
+      "Đội vận hành chuyển sang phân tuyến thủ công bằng bảng tính từ 07:30",
+      "Chi phí phát sinh do làm thêm giờ và bồi thường trễ hạn: 86.500.000 đồng",
+      "Biện pháp: cảnh báo tự động trước 30 ngày khi chứng chỉ sắp hết hạn, hoàn thành trước 15/04/2027",
+      "Người phụ trách: anh Trịnh Quốc Bảo, Trưởng phòng Công nghệ"
+    ]
+  },
+  {
+    "id": "h02",
+    "format": "gov_giay_moi",
+    "size": "s",
+    "industry": "gov",
+    "product": "gov_portal",
+    "audience": "citizens_public_services",
+    "goal": "Mời các hộ dân trong diện giải phóng mặt bằng dự hội nghị công khai phương án bồi thường và hướng dẫn tra cứu hồ sơ trên cổng thông tin.",
+    "facts": [
+      "Cơ quan mời: UBND xã Tân Hòa, huyện Lương Sơn (hư cấu)",
+      "Dự án: mở rộng đường liên xã Tân Hòa – Hợp Thành",
+      "Thời gian: 8:00 ngày 20/05/2027",
+      "Địa điểm: Hội trường UBND xã Tân Hòa, số 12 đường Trung Tâm",
+      "Mỗi hộ cử 1 đại diện, mang theo CCCD và giấy chứng nhận quyền sử dụng đất (bản photo)",
+      "Tại hội nghị sẽ hướng dẫn tra cứu hồ sơ bồi thường trên Cổng thông tin xã bằng mã hồ sơ cá nhân",
+      "Hộ không dự được gửi ý kiến bằng văn bản trước ngày 27/05/2027",
+      "Liên hệ: ông Lê Văn Thắng, công chức Địa chính, 0912 345 671"
+    ]
+  },
+  {
+    "id": "h03",
+    "format": "cv",
+    "size": "m",
+    "industry": "healthcare",
+    "product": "clinic_booking",
+    "audience": "hr_professionals",
+    "goal": "Viết CV cho điều dưỡng ứng tuyển vị trí Điều phối viên đặt lịch khám tại một chuỗi phòng khám.",
+    "facts": [
+      "Ứng viên: Phạm Thu Hà, sinh năm 1995, Hà Nội",
+      "Cử nhân Điều dưỡng, Đại học Y tế Thăng Long (hư cấu), tốt nghiệp 2017",
+      "2017–2022: Điều dưỡng khoa Nội, Bệnh viện Đa khoa An Bình (hư cấu)",
+      "2022–nay: Nhân viên tiếp nhận và điều phối lịch hẹn tại Phòng khám Gia Đình Việt (hư cấu)",
+      "Thành tích: giảm tỷ lệ bệnh nhân bỏ hẹn từ 18% xuống 9% sau khi áp dụng nhắc lịch qua tin nhắn",
+      "Thành thạo phần mềm đặt lịch LịchKhám Pro, Excel",
+      "Chứng chỉ hành nghề điều dưỡng số 004512/HN; tiếng Anh TOEIC 750",
+      "Liên hệ: thuha.pham@email.vn, 0987 220 415"
+    ]
+  },
+  {
+    "id": "h04",
+    "format": "livestream_script",
+    "size": "s",
+    "industry": "food",
+    "product": "online_shop",
+    "audience": "young_parents",
+    "goal": "Kịch bản livestream bán bộ hộp cơm trưa giữ nhiệt kèm thực đơn ăn dặm cho con đi nhà trẻ.",
+    "facts": [
+      "Thương hiệu: Bếp Nhà Sóc, cửa hàng trực tuyến bepnhasoc.vn",
+      "Livestream lúc 20:00 ngày 05/08/2027, dài 60 phút",
+      "Sản phẩm: bộ hộp giữ nhiệt inox 3 ngăn, giữ ấm 6 giờ, giá 389.000 đồng",
+      "Trong livestream giảm còn 299.000 đồng, giới hạn 300 bộ",
+      "Tặng kèm sổ 30 thực đơn cơm trưa cho bé 1–5 tuổi",
+      "Miễn phí giao hàng đơn từ 2 bộ",
+      "Đổi trả trong 7 ngày nếu lỗi sản xuất",
+      "Người dẫn: chị Minh Anh, chuyên viên dinh dưỡng của Bếp Nhà Sóc"
+    ]
+  },
+  {
+    "id": "h05",
+    "format": "zalo_oa_message",
+    "size": "s",
+    "industry": "education",
+    "product": "e_learning",
+    "audience": "pupil_parents",
+    "goal": "Thông báo cho phụ huynh lịch kiểm tra đầu vào và hướng dẫn xếp lớp cho khóa Toán tư duy hè.",
+    "facts": [
+      "Đơn vị: Trung tâm học trực tuyến Toán Mầm Xanh",
+      "Khóa Toán tư duy hè 2027 cho học sinh lớp 3–5",
+      "Bài kiểm tra đầu vào trực tuyến mở từ 01/06 đến 07/06/2027, làm trong 40 phút",
+      "Đăng nhập bằng mã học sinh đã gửi qua tin nhắn đăng ký",
+      "Kết quả xếp lớp gửi qua Zalo OA trước ngày 10/06/2027",
+      "Khóa học khai giảng 15/06/2027, học phí 1.800.000 đồng/8 tuần",
+      "Hỗ trợ: hotline 1900 6688 (8:00–20:00)"
+    ]
+  },
+  {
+    "id": "h06",
+    "format": "help_faq",
+    "size": "m",
+    "industry": "transport",
+    "product": "mobile_app",
+    "audience": "older_adults",
+    "goal": "Giải đáp thắc mắc của người cao tuổi khi đặt vé xe khách liên tỉnh và đăng ký miễn giảm giá vé qua ứng dụng.",
+    "facts": [
+      "Ứng dụng: XeKháchViệt của Công ty Vận tải Hành khách Phương Nam",
+      "Người từ 60 tuổi được giảm 15% giá vé, tuyến TP.HCM – Đà Lạt giá gốc 300.000 đồng",
+      "Cần chụp ảnh CCCD mặt trước để xác minh tuổi một lần",
+      "Xác minh xong trong tối đa 24 giờ",
+      "Có thể chọn ghế tầng dưới miễn phí cho hành khách cao tuổi",
+      "Hủy vé trước giờ chạy 24 giờ được hoàn 90%",
+      "Thanh toán tiền mặt tại quầy bến xe trong vòng 2 giờ sau khi giữ chỗ",
+      "Tổng đài hỗ trợ: 1900 1234, có nhân viên đặt vé hộ"
+    ]
+  },
+  {
+    "id": "h07",
+    "format": "meeting_minutes",
+    "size": "m",
+    "industry": "realestate",
+    "product": "admin_dashboard",
+    "audience": "office_workers",
+    "goal": "Ghi biên bản họp bàn giao căn hộ đợt 1 giữa ban quản lý dự án và phòng chăm sóc khách hàng.",
+    "facts": [
+      "Dự án: Chung cư Hoa Sen Riverside, Biên Hòa (hư cấu), chủ đầu tư Công ty CP Địa ốc Hoa Sen",
+      "Cuộc họp ngày 12/09/2027, 14:00–15:30, tại văn phòng dự án",
+      "Chủ trì: ông Nguyễn Hữu Phước, Giám đốc dự án",
+      "Đợt 1 bàn giao 220 căn tòa A từ 01/10 đến 31/10/2027",
+      "Lịch hẹn bàn giao quản lý trên bảng điều khiển BànGiao360, mỗi ngày tối đa 12 căn",
+      "Lỗi được ghi nhận phải khắc phục trong 7 ngày làm việc",
+      "Phòng CSKH gửi thư mời bàn giao cho khách trước ngày 20/09/2027",
+      "Phân công: chị Đỗ Lan Hương phụ trách lịch hẹn, anh Vũ Minh Tâm phụ trách đội kỹ thuật"
+    ]
+  },
+  {
+    "id": "h08",
+    "format": "email_sales_outreach",
+    "size": "s",
+    "industry": "security",
+    "product": "web_saas_b2b",
+    "audience": "accountants",
+    "goal": "Chào hàng dịch vụ kiểm tra email lừa đảo giả mạo hóa đơn cho phòng kế toán doanh nghiệp và mời dùng thử.",
+    "facts": [
+      "Công ty: An Ninh Số Lá Chắn, sản phẩm KhiênThư",
+      "KhiênThư quét email đến, cảnh báo hóa đơn giả mạo và thay đổi số tài khoản nhận tiền bất thường",
+      "Dùng thử miễn phí 30 ngày cho tối đa 10 hộp thư",
+      "Giá sau dùng thử: 45.000 đồng/hộp thư/tháng",
+      "Kết nối với Gmail và Outlook trong khoảng 15 phút",
+      "Ưu đãi giảm 20% năm đầu cho đơn đăng ký trước 31/07/2027",
+      "Người liên hệ: Hoàng Thị Mai, chuyên viên tư vấn, 0903 118 226"
+    ]
+  },
+  {
+    "id": "h09",
+    "format": "tiktok_caption",
+    "size": "s",
+    "industry": "hr",
+    "product": "social_network",
+    "audience": "factory_workers",
+    "goal": "Tuyển công nhân may cho đợt mở xưởng mới và hướng dẫn ứng tuyển nhanh qua tin nhắn.",
+    "facts": [
+      "Công ty: May mặc Thành Đạt, xưởng mới tại KCN Hòa Phú, Vĩnh Long (hư cấu)",
+      "Cần 150 công nhân may, nhận cả người chưa có kinh nghiệm, được đào tạo 2 tuần",
+      "Lương khởi điểm 7.200.000 đồng/tháng, chưa gồm tăng ca",
+      "Hỗ trợ ký túc xá miễn phí và bữa trưa",
+      "Nhận hồ sơ đến hết 30/04/2027",
+      "Ứng tuyển: nhắn tin họ tên, năm sinh, số điện thoại qua trang Thành Đạt Tuyển Dụng",
+      "Phỏng vấn trực tiếp sáng thứ Bảy hằng tuần tại cổng xưởng"
+    ]
+  },
+  {
+    "id": "h10",
+    "format": "zns_message",
+    "size": "s",
+    "industry": "travel",
+    "product": "travel_booking",
+    "audience": "premium_customers",
+    "goal": "Xác nhận đặt phòng biệt thự nghỉ dưỡng và thông báo các bước nhận phòng cho khách hàng hạng Kim Cương.",
+    "facts": [
+      "Nền tảng đặt phòng: LữKhách Premium; khách: chị Trần Minh Thư, hạng Kim Cương",
+      "Mã đặt phòng: LKP-270415; biệt thự Hướng Biển 2 phòng ngủ tại khu nghỉ dưỡng Sơn Trà Xanh, Đà Nẵng",
+      "Thời gian lưu trú: nhận phòng 14:00 ngày 15/04/2027, trả phòng 12:00 ngày 18/04/2027",
+      "Tổng tiền đã thanh toán: 38.400.000 đồng (3 đêm, đã gồm bữa sáng)",
+      "Xe đón miễn phí từ sân bay Đà Nẵng; cần báo số hiệu chuyến bay trước 18:00 ngày 13/04/2027",
+      "Hủy miễn phí trước ngày 08/04/2027; sau thời hạn này phí hủy 50% tổng tiền",
+      "Quản gia riêng: anh Lê Quốc Huy, hotline 0905 271 415"
+    ]
+  },
+  {
+    "id": "h11",
+    "format": "email_internal",
+    "size": "m",
+    "industry": "accounting",
+    "product": "web_saas_b2b",
+    "audience": "accountants",
+    "goal": "Hướng dẫn kế toán viên quy trình bàn giao sổ sách và hồ sơ thuế khi chuyển khách hàng sang người phụ trách mới.",
+    "facts": [
+      "Công ty dịch vụ kế toán Minh Bạch Số; phần mềm dùng chung: SổCái Online",
+      "Đợt bàn giao: 12 khách hàng doanh nghiệp chuyển từ chị Nguyễn Thu Hà sang anh Phạm Đức Long",
+      "Hạn hoàn tất bàn giao: 17:00 ngày 26/02/2027",
+      "Hồ sơ phải bàn giao: tờ khai thuế GTGT quý IV/2026, sổ cái năm 2026, chứng từ ngân hàng tháng 1/2027",
+      "Các bước: lập biên bản bàn giao trên SổCái Online, chuyển quyền truy cập khách hàng, người nhận xác nhận đủ hồ sơ",
+      "Không được xóa hoặc sửa chứng từ đã khóa sổ trong quá trình bàn giao",
+      "Người duyệt biên bản: Kế toán trưởng Vũ Thị Lan, email lan.vu@minhbachso.vn"
+    ]
+  },
+  {
+    "id": "h12",
+    "format": "landing_feature",
+    "size": "s",
+    "industry": "legal",
+    "product": "ai_assistant",
+    "audience": "sme_owners",
+    "goal": "Giới thiệu tính năng nhắc hạn và gia hạn hợp đồng tự động của trợ lý AI cho chủ doanh nghiệp vừa và nhỏ.",
+    "facts": [
+      "Sản phẩm: trợ lý AI HợpĐồngXanh của Công ty Pháp lý số Thiên Bình",
+      "Tính năng: tự đọc hợp đồng tải lên và trích xuất ngày hết hạn, điều khoản gia hạn",
+      "Gửi nhắc qua email và Zalo trước 30 ngày và 7 ngày so với ngày hết hạn",
+      "Hỗ trợ file PDF và ảnh chụp, tối đa 50 trang mỗi hợp đồng",
+      "Gói Doanh nghiệp: 490.000 đồng/tháng, quản lý tối đa 300 hợp đồng",
+      "Dùng thử miễn phí 14 ngày, áp dụng từ ngày 01/03/2027"
+    ]
+  },
+  {
+    "id": "h13",
+    "format": "release_notes",
+    "size": "m",
+    "industry": "gaming",
+    "product": "mobile_game",
+    "audience": "gamers",
+    "goal": "Công bố các thay đổi về hệ thống báo cáo gian lận và xử phạt trong bản cập nhật mới của game.",
+    "facts": [
+      "Game: Huyền Thoại Lạc Hồng; phiên bản 4.5.0, phát hành ngày 10/05/2027",
+      "Nút báo cáo gian lận mới ngay trong màn hình kết quả trận đấu",
+      "Mỗi tài khoản được gửi tối đa 10 báo cáo mỗi ngày",
+      "Kết quả xử lý báo cáo gửi về hộp thư trong game trong vòng 72 giờ",
+      "Mức phạt: lần 1 khóa 7 ngày, lần 2 khóa 30 ngày, lần 3 khóa vĩnh viễn",
+      "Người báo cáo đúng nhận 50 Ngọc Rồng mỗi báo cáo được xác nhận",
+      "Kháng nghị qua trang hotro.huyenthoailachong.vn trong 15 ngày kể từ khi bị khóa"
+    ]
+  },
+  {
+    "id": "h14",
+    "format": "tutorial",
+    "size": "s",
+    "industry": "telecom",
+    "product": "mobile_app",
+    "audience": "older_adults",
+    "goal": "Hướng dẫn người cao tuổi đăng ký chặn cuộc gọi rác qua ứng dụng nhà mạng.",
+    "facts": [
+      "Nhà mạng: Sao Việt Mobile; ứng dụng: My SaoViệt",
+      "Tính năng Chặn Cuộc Gọi Rác miễn phí cho mọi thuê bao từ ngày 01/06/2027",
+      "Bước 1: mở ứng dụng, đăng nhập bằng số điện thoại và mã OTP",
+      "Bước 2: chọn mục Tiện ích, rồi chọn Chặn cuộc gọi rác",
+      "Bước 3: bật công tắc Tự động chặn và bấm Xác nhận",
+      "Có thể thêm tối đa 100 số vào danh sách chặn riêng",
+      "Tổng đài hỗ trợ miễn phí: 1800 6688, phục vụ 7:00–21:00 hằng ngày"
+    ]
+  },
+  {
+    "id": "h15",
+    "format": "cover_letter",
+    "size": "m",
+    "industry": "insurance",
+    "product": "internal_enterprise",
+    "audience": "hr_professionals",
+    "goal": "Viết thư xin việc ứng tuyển vị trí Chuyên viên giám định bồi thường bảo hiểm xe cơ giới.",
+    "facts": [
+      "Ứng viên: Đỗ Văn Khang, 29 tuổi, tốt nghiệp kỹ sư ô tô Đại học Bách khoa Hà Nội năm 2020",
+      "Công ty ứng tuyển: Bảo hiểm An Tâm Việt, tin tuyển dụng đăng ngày 05/03/2027",
+      "Kinh nghiệm: 4 năm kỹ thuật viên tại gara Hoàng Phát, 2 năm giám định viên tại một công ty bảo hiểm",
+      "Đã giám định hơn 1.200 hồ sơ tổn thất xe, rút thời gian xử lý trung bình từ 7 xuống 4 ngày",
+      "Thành thạo phần mềm giám định qua ảnh và hệ thống quản lý hồ sơ nội bộ",
+      "Liên hệ: 0912 345 678, khang.dovan@email.vn",
+      "Có thể nhận việc từ ngày 01/05/2027"
+    ]
+  },
+  {
+    "id": "h16",
+    "format": "sop",
+    "size": "s",
+    "industry": "ecommerce",
+    "product": "seller_tool",
+    "audience": "small_shop_owners",
+    "goal": "Quy trình xử lý yêu cầu đổi trả hàng của người mua cho chủ cửa hàng trên công cụ quản lý bán hàng.",
+    "facts": [
+      "Công cụ: ShopTiện Seller Center",
+      "Người mua được yêu cầu đổi trả trong 7 ngày kể từ khi nhận hàng",
+      "Người bán phải phản hồi yêu cầu trong 48 giờ, quá hạn hệ thống tự động chấp nhận",
+      "Bước kiểm tra: đối chiếu ảnh, video người mua gửi với mô tả sản phẩm",
+      "Hàng trả về phải được kiểm tra và xác nhận trên hệ thống trong 3 ngày làm việc",
+      "Phí vận chuyển trả hàng do người bán chịu nếu lỗi từ người bán, tối đa 35.000 đồng/đơn",
+      "Hỗ trợ người bán: hotline 1900 2727, email nguoiban@shoptien.vn"
+    ]
+  },
+  {
+    "id": "h17",
+    "format": "voiceover_script",
+    "size": "s",
+    "industry": "erp",
+    "product": "kiosk_pos",
+    "audience": "factory_workers",
+    "goal": "Hướng dẫn an toàn và cách nhận đồ bảo hộ lao động qua kiosk cấp phát tại nhà máy.",
+    "facts": [
+      "Nhà máy May Thành Công Bình Dương; kiosk cấp phát kết nối hệ thống ERP NhàMáy360",
+      "Áp dụng từ ngày 15/07/2027 tại 4 kiosk đặt ở cổng xưởng A và B",
+      "Quẹt thẻ nhân viên để nhận khẩu trang, găng tay, nút tai chống ồn",
+      "Định mức: 2 khẩu trang/ca, 1 đôi găng tay/tuần, 1 bộ nút tai/tháng",
+      "Bắt buộc đeo nút tai chống ồn khi làm việc trong xưởng cắt",
+      "Kiosk báo lỗi hoặc hết đồ: báo tổ trưởng hoặc gọi nội bộ số 205"
+    ]
+  },
+  {
+    "id": "h18",
+    "format": "email_marketing",
+    "size": "m",
+    "industry": "media",
+    "product": "news_magazine",
+    "audience": "investors",
+    "goal": "Mời nhà đầu tư đăng ký gói thành viên bản tin phân tích thị trường chuyên sâu của tạp chí điện tử.",
+    "facts": [
+      "Tạp chí điện tử: Nhịp Đầu Tư; gói thành viên: Nhịp Đầu Tư Pro",
+      "Nội dung: bản tin phân tích mỗi sáng thứ Hai đến thứ Sáu, báo cáo ngành hằng tháng",
+      "Giá gói năm: 1.990.000 đồng; giá gói tháng: 229.000 đồng",
+      "Ưu đãi: giảm 30% gói năm khi đăng ký từ 01/09/2027 đến 30/09/2027 với mã NDT30",
+      "Thành viên được tham dự 4 buổi hội thảo trực tuyến cùng chuyên gia trong năm",
+      "Hoàn tiền 100% nếu hủy trong 7 ngày đầu",
+      "Đăng ký tại nhipdautu.vn/pro"
+    ]
+  },
+  {
+    "id": "h19",
+    "format": "email_onboarding",
+    "size": "m",
+    "industry": "saas",
+    "product": "web_saas_b2b",
+    "audience": "designers_pms",
+    "goal": "Chào mừng nhóm thiết kế vừa mua gói Nhóm của công cụ cộng tác thiết kế BảnVẽ và hướng dẫn mời thành viên, nhập tệp cũ trong tuần đầu.",
+    "facts": [
+      "Sản phẩm: BảnVẽ của Công ty TNHH Phần mềm Lam Sơn",
+      "Gói Nhóm giá 1.200.000 đồng/tháng cho tối đa 10 thành viên",
+      "Ngày kích hoạt gói: 04/01/2027",
+      "Bước 1: vào Cài đặt > Thành viên > Mời qua email",
+      "Bước 2: nhập tệp .fig hoặc .sketch tại mục Nhập dự án, mỗi tệp tối đa 500 MB",
+      "Buổi hướng dẫn trực tuyến miễn phí lúc 14:00 ngày 08/01/2027",
+      "Hỗ trợ: hotro@banve.vn, 1900 6688"
+    ]
+  },
+  {
+    "id": "h20",
+    "format": "newsletter",
+    "size": "s",
+    "industry": "accounting",
+    "product": "admin_dashboard",
+    "audience": "accountants",
+    "goal": "Bản tin tháng gửi kế toán viên về các tính năng mới của bảng điều khiển quản lý công nợ ThuChi360 trong tháng 2/2027.",
+    "facts": [
+      "Bản tin số 14, phát hành ngày 01/03/2027",
+      "Tính năng mới: nhắc nợ tự động qua email khi quá hạn 7 ngày",
+      "Báo cáo tuổi nợ xuất được ra Excel từ ngày 15/02/2027",
+      "Giới hạn 5.000 khách nợ trên mỗi tài khoản gói Tiêu chuẩn",
+      "Hội thảo trực tuyến về đối chiếu công nợ cuối quý lúc 9:00 ngày 20/03/2027",
+      "Đăng ký hội thảo tại thuchi360.vn/hoithao",
+      "Đơn vị phát hành: Công ty Cổ phần Số Liệu Việt"
+    ]
+  },
+  {
+    "id": "h21",
+    "format": "landing_faq",
+    "size": "s",
+    "industry": "dev",
+    "product": "developer_tool",
+    "audience": "developers",
+    "goal": "Giải đáp câu hỏi thường gặp của lập trình viên về dịch vụ chạy CI trên máy chủ đặt tại Việt Nam MáyChạy.",
+    "facts": [
+      "MáyChạy do Công ty TNHH Hạ Tầng Mã Nguồn vận hành",
+      "Gói miễn phí: 2.000 phút chạy mỗi tháng",
+      "Phút vượt mức tính 150 đồng/phút trên máy Linux 2 nhân",
+      "Hỗ trợ tích hợp GitHub, GitLab và Gitea",
+      "Thời gian chạy tối đa mỗi job: 6 giờ",
+      "Dữ liệu cache được giữ 14 ngày",
+      "Máy chủ đặt tại trung tâm dữ liệu ở Hà Nội và TP.HCM"
+    ]
+  },
+  {
+    "id": "h22",
+    "format": "youtube_description",
+    "size": "m",
+    "industry": "saas",
+    "product": "iot_smart_home",
+    "audience": "older_adults",
+    "goal": "Viết tiêu đề và mô tả video hướng dẫn người cao tuổi bảo hành và đổi mới ổ cắm thông minh bị lỗi.",
+    "facts": [
+      "Sản phẩm: ổ cắm thông minh NhàÊm S2 của Công ty Cổ phần Điện Gia An",
+      "Thời hạn bảo hành 18 tháng kể từ ngày mua",
+      "Đổi mới trong 30 ngày đầu nếu lỗi do nhà sản xuất",
+      "Cần mang theo hóa đơn hoặc mã bảo hành in dưới đáy ổ cắm",
+      "Mốc thời gian video: 00:00 giới thiệu, 01:15 kiểm tra đèn báo lỗi, 03:40 gửi yêu cầu bảo hành",
+      "Tổng đài bảo hành miễn phí: 1800 2468, 7:30–20:00 hằng ngày",
+      "Video đăng ngày 12/04/2027"
+    ]
+  },
+  {
+    "id": "h23",
+    "format": "rfc_spec",
+    "size": "s",
+    "industry": "dev",
+    "product": "marketplace",
+    "audience": "designers_pms",
+    "goal": "Đặc tả kỹ thuật quy trình kiểm duyệt ảnh sản phẩm tự động cho sàn đồ thủ công ChợThủCông để quản lý sản phẩm duyệt.",
+    "facts": [
+      "Mã đặc tả: RFC-027, tác giả Trần Minh Khoa, ngày 10/05/2027",
+      "Ảnh tải lên tối đa 8 ảnh mỗi sản phẩm, mỗi ảnh dưới 5 MB",
+      "Độ phân giải tối thiểu 800x800 pixel",
+      "Ảnh bị chặn nếu điểm vi phạm từ 0,8 trở lên",
+      "Ảnh có điểm 0,5–0,8 chuyển cho người duyệt trong 24 giờ",
+      "Người bán nhận thông báo kết quả qua ứng dụng và email",
+      "Dự kiến áp dụng từ ngày 01/07/2027"
+    ]
+  },
+  {
+    "id": "h24",
+    "format": "proposal",
+    "size": "s",
+    "industry": "ecommerce",
+    "product": "kiosk_pos",
+    "audience": "enterprise_executives",
+    "goal": "Đề xuất ban lãnh đạo chuỗi siêu thị mini triển khai máy POS tự thanh toán tại 20 cửa hàng.",
+    "facts": [
+      "Đơn vị đề xuất: Phòng Vận hành chuỗi Tiện Lợi Xanh, ngày 15/03/2027",
+      "Giá thuê mỗi máy POS tự thanh toán TựTrả: 2.500.000 đồng/tháng",
+      "Số lượng: 40 máy cho 20 cửa hàng",
+      "Thí điểm tại 3 cửa hàng từ 01/05 đến 30/06/2027",
+      "Mục tiêu giảm thời gian chờ thanh toán từ 6 phút xuống 3 phút",
+      "Nhà cung cấp: Công ty TNHH Thiết Bị Bán Lẻ Hòa Bình",
+      "Cần phê duyệt trước ngày 10/04/2027"
+    ]
+  },
+  {
+    "id": "h25",
+    "format": "gov_bien_ban",
+    "size": "s",
+    "industry": "saas",
+    "product": "internal_enterprise",
+    "audience": "office_workers",
+    "goal": "Lập biên bản bàn giao tài khoản và dữ liệu phần mềm quản lý dự án nội bộ khi trưởng nhóm chuyển công tác.",
+    "facts": [
+      "Đơn vị: Công ty Cổ phần Quảng Cáo Mặt Trời",
+      "Thời gian: 9:00 ngày 22/06/2027, tại phòng họp tầng 5",
+      "Bên giao: Nguyễn Thu Hà, trưởng nhóm sáng tạo",
+      "Bên nhận: Lê Quốc Bảo, phó nhóm sáng tạo",
+      "Bàn giao quyền quản trị 12 dự án trên phần mềm ViệcNhóm",
+      "Bàn giao 1 laptop mã TS-0457 và khóa bảo mật USB",
+      "Người chứng kiến: Phạm Thị Lan, phòng Hành chính"
+    ]
+  },
+  {
+    "id": "h26",
+    "format": "performance_review",
+    "size": "s",
+    "industry": "dev",
+    "product": "mobile_app",
+    "audience": "hr_professionals",
+    "goal": "Đánh giá hiệu suất quý 2/2027 của một kỹ sư kiểm thử ứng dụng di động để chuyên viên nhân sự lưu hồ sơ.",
+    "facts": [
+      "Nhân viên: Võ Thanh Tùng, kỹ sư kiểm thử, Công ty TNHH Ứng Dụng Sao Mai",
+      "Kỳ đánh giá: 01/04–30/06/2027",
+      "Người đánh giá: Đỗ Mai Anh, trưởng nhóm chất lượng",
+      "Viết 320 kịch bản kiểm thử tự động, vượt chỉ tiêu 250",
+      "Phát hiện 2 lỗi nghiêm trọng trước phát hành bản 5.1",
+      "Có 1 lần trễ báo cáo kiểm thử 3 ngày",
+      "Xếp loại: Tốt; đề xuất học khóa kiểm thử hiệu năng trong quý 3"
+    ]
+  },
+  {
+    "id": "h27",
+    "format": "gov_don_de_nghi",
+    "size": "m",
+    "industry": "ecommerce",
+    "product": "seller_tool",
+    "audience": "small_shop_owners",
+    "goal": "Mẫu đơn tiểu thương gửi khiếu nại và đề nghị hoàn phí do phần mềm quản lý bán hàng tính phí trùng hai lần.",
+    "facts": [
+      "Người làm đơn: Bùi Văn Lộc, chủ cửa hàng tạp hóa Lộc Phát, Quận 8, TP.HCM",
+      "Gửi: Công ty Cổ phần Công Nghệ Sạp Số",
+      "Phần mềm: SạpSố gói Cơ bản 199.000 đồng/tháng",
+      "Bị trừ phí hai lần ngày 05/08/2027, tổng 398.000 đồng",
+      "Mã giao dịch: SS-0805-7731 và SS-0805-7732",
+      "Đề nghị hoàn 199.000 đồng trong 7 ngày làm việc",
+      "Liên hệ: 0908 112 345"
+    ]
+  },
+  {
+    "id": "h28",
+    "format": "email_incident",
+    "size": "m",
+    "industry": "ecommerce",
+    "product": "online_shop",
+    "audience": "premium_customers",
+    "goal": "Xin lỗi khách hàng thành viên Kim Cương vì bị giao nhầm phiên bản đồng hồ giới hạn và hướng dẫn cách đổi đúng sản phẩm, nhận quà bù đắp.",
+    "facts": [
+      "Cửa hàng trực tuyến Thời Khắc Store (thoikhacstore.vn) giao nhầm 42 đơn đồng hồ Aurora Limited ngày 14/3/2027: khách đặt mặt xanh rêu nhưng nhận mặt xám.",
+      "Nguyên nhân: nhãn mã sản phẩm tại kho Thủ Đức bị dán ngược hai lô hàng.",
+      "Nhân viên sẽ đến tận nhà đổi sản phẩm đúng trong vòng 48 giờ kể từ khi khách xác nhận lịch, khách không phải trả phí.",
+      "Khách xác nhận lịch đổi qua đường dẫn trong email hoặc gọi hotline 1900 6868 nhánh 2, hạn chót 31/3/2027.",
+      "Khách giữ hộp và phụ kiện, chỉ cần giao lại đồng hồ nhầm.",
+      "Quà bù đắp: dây da cá sấu trị giá 2.500.000 đồng và gia hạn bảo hành từ 2 năm lên 3 năm.",
+      "Người ký: bà Trịnh Mai Phương, Giám đốc Trải nghiệm Khách hàng."
+    ]
+  },
+  {
+    "id": "h29",
+    "format": "landing_page",
+    "size": "m",
+    "industry": "education",
+    "product": "kids_app",
+    "audience": "pupil_parents",
+    "goal": "Thuyết phục phụ huynh đăng ký cho con tham gia trại hè lập trình trực tuyến trên ứng dụng BéCode.",
+    "facts": [
+      "Trại hè BéCode 2027 dành cho học sinh 8–12 tuổi, học trực tuyến qua ứng dụng BéCode.",
+      "Thời gian: 5/7/2027 đến 15/8/2027, 3 buổi mỗi tuần (thứ Hai, Tư, Sáu), mỗi buổi 60 phút từ 9h00.",
+      "Mỗi lớp tối đa 12 học sinh, có một giáo viên và một trợ giảng.",
+      "Học phí 2.400.000 đồng cho cả khóa; đăng ký trước 15/6/2027 giảm còn 1.990.000 đồng.",
+      "Cuối khóa mỗi bé tự làm một trò chơi nhỏ bằng Scratch và nhận chứng nhận hoàn thành.",
+      "Phụ huynh xem báo cáo tiến độ hằng tuần trong mục Phụ huynh của ứng dụng.",
+      "Cách đăng ký: tải ứng dụng BéCode, chọn Trại hè 2027, điền thông tin bé và thanh toán; hỗ trợ qua Zalo 0909 456 123."
+    ]
+  },
+  {
+    "id": "h30",
+    "format": "press_release",
+    "size": "m",
+    "industry": "food",
+    "product": "online_shop",
+    "audience": "investors",
+    "goal": "Công bố khánh thành nhà máy chế biến hạt điều sấy của Công ty Hạt Vàng và kế hoạch tăng sản lượng bán qua cửa hàng trực tuyến.",
+    "facts": [
+      "Công ty Cổ phần Hạt Vàng khánh thành nhà máy tại Khu công nghiệp Đồng Xoài, Bình Phước ngày 20/4/2027.",
+      "Tổng vốn đầu tư 180 tỷ đồng, công suất 6.000 tấn hạt điều thành phẩm mỗi năm.",
+      "Nhà máy đạt chứng nhận an toàn thực phẩm ISO 22000 và tạo việc làm cho 320 lao động.",
+      "Doanh thu kênh cửa hàng trực tuyến hatvang.vn năm 2026 đạt 95 tỷ đồng, chiếm 38% tổng doanh thu.",
+      "Mục tiêu năm 2028: nâng doanh thu trực tuyến lên 200 tỷ đồng.",
+      "Phát biểu của ông Lê Quang Thịnh, Tổng Giám đốc: \"Nhà máy mới giúp chúng tôi giao hàng nhanh hơn với nguồn hạt điều truy xuất được đến từng vườn.\"",
+      "Liên hệ báo chí: chị Đỗ Thu Hà, email truyenthong@hatvang.vn, điện thoại 0912 333 789."
+    ]
+  },
+  {
+    "id": "h31",
+    "format": "facebook_post",
+    "size": "s",
+    "industry": "healthcare",
+    "product": "clinic_booking",
+    "audience": "older_adults",
+    "goal": "Mời người cao tuổi đặt lịch tiêm vắc xin cúm mùa tại phòng khám và hướng dẫn cách đặt lịch.",
+    "facts": [
+      "Phòng khám Đa khoa An Khang, 112 Nguyễn Trãi, Quận 5, TP.HCM.",
+      "Đợt tiêm vắc xin cúm mùa từ 1/10/2027 đến 30/11/2027, phục vụ từ 7h30 đến 16h30 hằng ngày.",
+      "Giá mỗi mũi tiêm 320.000 đồng; người từ 60 tuổi trở lên giảm 10%, còn 288.000 đồng.",
+      "Đặt lịch bằng cách gọi 028 3838 1122 hoặc nhắn tin trang Facebook của phòng khám, ghi họ tên, tuổi và ngày muốn tiêm.",
+      "Mỗi khung giờ nhận tối đa 20 người để không phải chờ lâu.",
+      "Mang theo căn cước công dân và sổ tiêm chủng nếu có.",
+      "Bác sĩ khám sàng lọc miễn phí trước khi tiêm."
+    ]
+  },
+  {
+    "id": "h32",
+    "format": "tiktok_script",
+    "size": "s",
+    "industry": "telecom",
+    "product": "online_shop",
+    "audience": "factory_workers",
+    "goal": "Hướng dẫn công nhân kích hoạt bảo hành điện tử cho điện thoại mua qua cửa hàng trực tuyến để không mất quyền lợi bảo hành.",
+    "facts": [
+      "Cửa hàng trực tuyến Di Động Sóng Xanh (songxanhmobile.vn) bán điện thoại giao tận khu công nghiệp.",
+      "Điện thoại phải kích hoạt bảo hành trong 7 ngày kể từ ngày nhận hàng.",
+      "Cách kích hoạt: nhắn tin BH [số IMEI] gửi 8086, phí tin nhắn 500 đồng.",
+      "Số IMEI xem bằng cách bấm *#06# trên máy.",
+      "Tin nhắn xác nhận gửi về trong 5 phút, kèm ngày hết hạn bảo hành.",
+      "Bảo hành 12 tháng, đổi máy mới trong 30 ngày đầu nếu lỗi do nhà sản xuất.",
+      "Áp dụng cho đơn hàng từ 1/2/2027; hotline hỗ trợ 1800 1234 miễn phí."
+    ]
+  },
+  {
+    "id": "h33",
+    "format": "runbook",
+    "size": "m",
+    "industry": "security",
+    "product": "admin_dashboard",
+    "audience": "developers",
+    "goal": "Hướng dẫn đội trực kỹ thuật xử lý cảnh báo đăng nhập bất thường hàng loạt vào trang quản trị KhiênSố.",
+    "facts": [
+      "Cảnh báo KS-AUTH-07 kích hoạt khi một tài khoản quản trị bị đăng nhập sai quá 30 lần trong 5 phút.",
+      "Bước 1: mở bảng điều khiển KhiênSố, mục Sự kiện > Đăng nhập, lọc theo mã KS-AUTH-07.",
+      "Bước 2: nếu các yêu cầu đến từ hơn 10 địa chỉ IP, bật chế độ Chặn tạm thời trong 60 phút.",
+      "Bước 3: khóa tài khoản bị nhắm tới và gửi đường dẫn đặt lại mật khẩu cho chủ tài khoản.",
+      "Bước 4: nếu có lần đăng nhập thành công trong cửa sổ cảnh báo, thu hồi toàn bộ phiên làm việc và báo cấp 2.",
+      "Cấp 2: anh Phạm Đức Long, trưởng nhóm an ninh, số 0987 654 321, phản hồi trong 15 phút.",
+      "Ghi biên bản sự cố vào kênh #suco-khienso trong vòng 2 giờ sau khi xử lý xong."
+    ]
+  },
+  {
+    "id": "h34",
+    "format": "quotation",
+    "size": "s",
+    "industry": "realestate",
+    "product": "iot_smart_home",
+    "audience": "procurement",
+    "goal": "Gửi báo giá lắp đặt khóa cửa thông minh cho bộ phận mua hàng của một chủ đầu tư tòa căn hộ.",
+    "facts": [
+      "Bên báo giá: Công ty TNHH Nhà Thông Minh Lạc Hồng; bên nhận: Ban Mua hàng Công ty CP Địa ốc Bình Minh, dự án Bình Minh Tower (240 căn).",
+      "Khóa vân tay LH-K5: 4.200.000 đồng/bộ, số lượng 240 bộ.",
+      "Bộ điều khiển trung tâm cho mỗi tầng: 6.500.000 đồng/bộ, số lượng 20 bộ.",
+      "Phí lắp đặt và cấu hình: 300.000 đồng/căn.",
+      "Giá chưa gồm VAT 10%; báo giá có hiệu lực đến 30/6/2027.",
+      "Bảo hành 24 tháng, thời gian lắp đặt 25 ngày làm việc kể từ ngày ký hợp đồng.",
+      "Thanh toán: tạm ứng 30% khi ký, 70% sau nghiệm thu; liên hệ chị Ngô Bảo Trâm, 0938 222 456."
+    ]
+  },
+  {
+    "id": "h35",
+    "format": "gov_quyet_dinh",
+    "size": "m",
+    "industry": "gov",
+    "product": "gov_portal",
+    "audience": "civil_servants",
+    "goal": "Ban hành quyết định thành lập đoàn kiểm tra việc niêm yết thủ tục hành chính và xử lý hồ sơ trực tuyến tại các phường.",
+    "facts": [
+      "Cơ quan ban hành: Ủy ban nhân dân quận Hòa Bình (giả định), do Chủ tịch Nguyễn Văn Tâm ký.",
+      "Đoàn kiểm tra gồm 5 thành viên, trưởng đoàn là bà Lý Thị Hồng, Chánh Văn phòng UBND quận.",
+      "Phạm vi kiểm tra: 8 phường thuộc quận, nội dung niêm yết thủ tục và thời hạn xử lý hồ sơ trên Cổng dịch vụ công của quận.",
+      "Thời gian kiểm tra: từ 10/5/2027 đến 24/5/2027.",
+      "Đoàn báo cáo kết quả bằng văn bản cho Chủ tịch UBND quận trước ngày 31/5/2027.",
+      "Đoàn tự giải thể sau khi hoàn thành nhiệm vụ.",
+      "Quyết định có hiệu lực từ ngày ký; Chánh Văn phòng, Chủ tịch UBND các phường và các thành viên đoàn chịu trách nhiệm thi hành."
+    ]
+  },
+  {
+    "id": "h36",
+    "format": "job_description",
+    "size": "m",
+    "industry": "transport",
+    "product": "delivery_ride",
+    "audience": "job_seekers",
+    "goal": "Tuyển chuyên viên kiểm định an toàn xe cho đội xe đối tác của ứng dụng gọi xe XeMây Việt.",
+    "facts": [
+      "Vị trí: Chuyên viên Kiểm định An toàn Xe, làm việc tại trung tâm 45 Phạm Văn Đồng, Hà Nội.",
+      "Nhiệm vụ: kiểm tra phanh, đèn, lốp và giấy tờ của khoảng 40 xe đối tác mỗi ngày trước khi cho phép nhận chuyến.",
+      "Yêu cầu: tốt nghiệp trung cấp cơ khí ô tô hoặc xe máy trở lên, tối thiểu 2 năm kinh nghiệm sửa chữa.",
+      "Giờ làm: 8h00–17h00, thứ Hai đến thứ Bảy.",
+      "Lương 12.000.000–15.000.000 đồng/tháng, thưởng tháng 13, bảo hiểm đầy đủ.",
+      "Số lượng tuyển: 6 người, hạn nộp hồ sơ 15/8/2027.",
+      "Nộp CV qua email tuyendung@xemayviet.vn, tiêu đề \"KDAT - Họ tên\"."
+    ]
+  }
 ]

@@ -1,36 +1,58 @@
 # Evals: what the skill improves, and what it does not
 
-## v3 (2026-12-23): documents
+## v3 (2026-12-23): documents, through the real MCP server
 
-Generator: Claude Sonnet 5.5 (low thinking). Judge: Claude Opus 5.5, then Sonnet 5.5 as a second opinion; blind, every pair judged twice with the sides swapped, a split verdict counts as a tie.
+Writers: Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 (low thinking), each in the same agent (`omp`), once alone and once with this repo's MCP server connected. The second prompt only adds "Dùng MCP vietnamese-drill khi viết."; what the model calls is up to it. Both sides get the same request: format, word range, reader, facts.
+Judges: Opus 5.5 and Sonnet 5.5, blind, every pair judged twice with the sides swapped; a split verdict is a tie.
 
 ```bash
-node evals/docs.mjs write && node evals/docs.mjs score
-node evals/docs.mjs judge                                       # VI_JUDGE=<model> for another judge; "judge B" for the rejected design
+node evals/docs.mjs write && node evals/docs.mjs score      # haiku|sonnet|opus as an argument for one writer
+node evals/docs.mjs judge                                   # VI_JUDGE=<model> for another judge
+VI_TASKS=docs-dev.json VI_TAG=_x node evals/docs.mjs write  # tuning set, tagged output
 ```
 
-`docs.json`: 35 tasks (texts of all three conditions in `results/docs-heldout.json`; A = plain, C = skill) (35 formats, 21 industries, 21 audiences) written by a model that saw only ids and names, never the briefs, limits or phrase lists. Both sides get the same request: format, word range, reader, facts. `docs-dev.json` (36 tasks) was used for tuning.
+`docs.json` is held out: 36 tasks, 36 formats, 20 industries, 19 audiences, written by a model that never saw the briefs. `docs-dev.json` (71 tasks) is for tuning. All held-out texts and verdicts are in `results/docs.json`.
 
-| Held-out, 35 documents | plain | skill |
+**Final version, 36 held-out documents per writer** (wins plain : MCP, rest are ties)
+
+| | Haiku | Sonnet | Opus |
+|---|---|---|---|
+| inside the requested length | 32 → **36** | 22 → **35** | 25 → **35** |
+| `vi_check` findings | 31 → **15** | 38 → **13** | 37 → **12** |
+| natural, Opus judge | 10 : **16** | 14 : 13 | 6 : **17** |
+| natural, Sonnet judge | 6 : **18** | 7 : **15** | 6 : **19** |
+| fits the reader, Opus judge | 12 : 14 | **18** : 8 | 12 : 10 |
+| fits the reader, Sonnet judge | 10 : **15** | **14** : 10 | 11 : 10 |
+| facts, Opus judge | **11** : 7 | 6 : **15** | 8 : 10 |
+| facts, Sonnet judge | **14** : 6 | 5 : **20** | 7 : **16** |
+| would publish, Opus judge | **16** : 12 | 15 : 15 | 10 : 13 |
+| would publish, Sonnet judge | 8 : **14** | 9 : **18** | 8 : **17** |
+
+The held-out set was run twice. After the first run the genre hints were extended, using dev results only; the second run is the table. All writers together, first run then second:
+
+| 108 pairs | Opus judge | Sonnet judge |
 |---|---|---|
-| inside the requested word range | 17 | **29** |
-| findings by `vi_check` | 70 | **12** |
-| documents without findings | 3 | **23** |
-| Opus: would publish (9 ties) | 7 | **19** |
-| Opus: facts (27 ties) | 3 | 5 |
-| Opus: fits the reader (15 ties) | 10 | 10 |
-| Opus: reads more naturally (16 ties) | **16** | 3 |
-| Sonnet: would publish (15 ties) | 5 | **15** |
-| Sonnet: reads more naturally (25 ties) | 6 | 4 |
+| natural | 29 : 40, 30 : 46 | 21 : 45, 19 : 52 |
+| fits the reader | 42 : 30, 42 : 32 | 33 : 32, 35 : 35 |
+| facts | 17 : 31, 25 : 32 | 22 : 49, 26 : 42 |
+| would publish | 33 : 40, 41 : 40 | 27 : 51, 25 : 49 |
 
-The first two rows partly measure the skill against its own rules. The judge rows do not. **Naturalness is a loss with one judge and a near tie with the other**: cutting a text to length costs flow.
+**Still weak.**
+- *Fits the reader*: the Opus judge prefers the plain text, mostly for Sonnet, in both runs. On the dev set the genre hints had turned this around (Sonnet 18 : 26); on new tasks they did not.
+- *Haiku and facts*: to stay inside the length it drops a fact more often than it does alone.
+- *Notes in the text*: 1 of 108 texts still opened with a remark to itself (Sonnet, h22). There is no reliable check for this.
 
-**What failed first.** The obvious design, giving the model the full brief before it writes, lost badly on the development set: 32 : 2 for the plain text. Causes, in the order found:
-1. checklists of what an industry "must" mention made the model pad texts and leave 86 `[cần bổ sung]` placeholders in 36 documents;
-2. sentence limits taken from UI voices gave clipped prose (median 11 chữ per sentence; Vietnamese docs of Kubernetes and React have a median of 18-19);
-3. notes to the editor ended up inside the document.
+**How it got here.** The first v3 design was measured by pasting the brief into a prompt, and lost on naturalness 16 : 3. The advice drawn from that ("write freely first, look at the brief later") did not survive real agents: they read the brief first whatever they are told, and Sonnet skipped `vi_check` in 68 of 71 texts. So the brief itself had to produce good prose. Dev set, naturalness with the Opus judge, plain : MCP:
 
-Fixing those reached 14 : 8, but the first held-out run still lost (17 : 10 overall, 22 : 7 on naturalness). An ablation on the development set showed why: *any* brief before the draft hurt, while a free draft edited against the checker did not. The skill now works that way (write, check, edit), and the table above is the second run on the held-out set. The set was not used for tuning, but it was looked at once before, so treat the result as slightly optimistic.
+| Brief | Haiku | Sonnet | Opus | What happened |
+|---|---|---|---|---|
+| old: list of limits and sections, English | 26 : 21 | 33 : 13 | 24 : 16 | clipped sentences, no check |
+| Vietnamese, a few lines | 17 : 34 | 20 : 31 | 14 : 25 | flows; loses facts (23 : 12) |
+| + five style rules | 19 : 43 | 17 : 37 | 8 : 42 | flows best; loses more facts (36 : 7) |
+| + "use every fact", section order | 33 : 19 | 40 : 10 | 19 : 19 | facts back, prose reads like a form again |
+| final: one line per genre, facts checked afterwards | 17 : 33 | 13 : 34 | 14 : 37 | both hold |
+
+Other causes found on the way: the UI glossary was applied to running text ("kích hoạt" → "bật"), so it no longer binds in documents; models cut to length by shaving small words ("giảm 10% trước 15/01"), so the check now says which idea to drop; contact lines written as labels ("Hỗ trợ: 1900…") are now flagged (`LABEL`); `FACT_MISSING` and `FACT_NEW` compare the text with the given facts.
 
 **UI strings, regression check after the glossary doubled** (Sonnet 5.5, 188 held-out strings, 1 run): industry terms 80.4% → 94.6%, all terms 85.1% → 93.8%, avoid forms 0 and 0.
 
@@ -98,4 +120,4 @@ With context the model writes "Xóa" for a dialog button under "Xóa thẻ này?
 - **Agents skipped the project's length limits even with the MCP tools** (v2.1.0, Claude Code CLI and OMP, Claude Sonnet, 16 insurance/logistics/e-invoice/clinic strings, README limits: buttons ≤16, push titles ≤32, labels ≤24; 3 runs per arm). They called `vi_lookup` and `vi_check` but passed only `surface`, so the check used generic defaults (button 25) and returned "clean"; one run never opened the README and reported "no project limits". Over-limit strings: 9 with the plugin vs 10 without (Claude Code), 6 vs 9 (OMP). Fix in v2.1.2: limits-first step in the router, `vi_lookup` labels surface numbers as generic defaults, `vi_check` returns a "NOT verified against the project's limits" hint when `ctx.max` is missing. Rerun: README read and `ctx.max` passed in 6/6 runs, 0 over-limit strings. Terms were right in every arm (Sonnet already knows these); the one consistent glossary win was parcel → "kiện hàng" (6/6 with the plugin, "đơn hàng" = order in 6/6 without). Cost on Claude Code: about $0.15 vs $0.05 per run, 35 s vs 10 s.
 
 ## Limits
-Generator and judges are LLMs; samples are small (44–297 strings, 1–2 runs); adherence is defined by this repo's own glossary; no native-speaker panel. Industry packs are drafted by a model and cross-reviewed by two other models, not by domain experts: use a project glossary for regulated wording. Codex was not run end-to-end.
+Generator and judges are LLMs; samples are small (44–297 strings, 1–2 runs); adherence is defined by this repo's own glossary; no native-speaker panel. The document judges are from the same model family as the writers. Industry packs are drafted by a model and cross-reviewed by two other models, not by domain experts: use a project glossary for regulated wording. Codex was not run end-to-end.

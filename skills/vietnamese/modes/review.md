@@ -2,7 +2,7 @@
 
 Input: a mode (`translate`, `review` or `rewrite`), audience, surface, domains (ids or `auto`), optional project glossary path, and items `[{id, src, tgt?, ctx?}]` (`ctx` = `{surface, max, near, standalone, screen, action}`, see `modes/ui.md` → Surface and context). `<skill-dir>` is the folder holding the skill's `SKILL.md`.
 
-**Documents (email, article, contract…)**: follow `modes/docs.md` instead of steps 1-3; review order is meaning and facts → address term and register → structure and length → stock phrases → rhythm. Run `vi.mjs check` with `{"docs":[…]}`.
+**Documents (email, article, contract…)**: follow `modes/docs.md` instead of steps 1-3; review order is meaning and facts → address term and register → structure and length → stock phrases → rhythm. When writing one, run `vi.mjs brief` first. Always run `vi.mjs check` with `{"docs":[{id,text,facts,ctx}]}` before returning, and change only the sentences it names or that are wrong.
 
 1. **Load only the relevant glossary entries.** Save the items as JSON to a temp file, then run
    `node <skill-dir>/scripts/vi.mjs lookup [--domains a,b] [--glossary <project.tsv>] < items.json` (omit `--domains` to auto-route)

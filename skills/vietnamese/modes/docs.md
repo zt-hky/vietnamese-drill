@@ -2,23 +2,27 @@
 
 Anything longer than a UI slot. UI strings: `modes/ui.md`. Format data: `glossary/formats.tsv`, read through `vi.mjs` only.
 
-## 1. Draft, check, edit
-Write the draft freely first, then `vi_check` it (§9), then edit only what is flagged, with the brief as reference. A rule list in front of the draft makes it stiff. Contracts, policies and administrative documents are the exception: brief first, their layout is fixed.
-MCP tool `vi_brief`, else `node $SKILL_DIR/scripts/vi.mjs brief --format <id> --size xs|s|m|l|xl --product <p> --industry <id> --audience <a>`: word range (chữ), sentence and paragraph length, register, address term, usual content order, platform limits, phrases to avoid. `vi.mjs formats` and `vi.mjs voices` list the ids.
+## 1. Brief, write, check, edit
+MCP tool `vi_brief`, else `node $SKILL_DIR/scripts/vi.mjs brief --format <id> --size xs|s|m|l|xl --product <p> --industry <id> --audience <a>`: word range (chữ), shape of the format, register, address term, platform limits. Read it once, then write the whole text in one go to that reader; do not work through it line by line. Then check (§9) and edit only what is flagged. `vi.mjs formats` and `vi.mjs voices` list the ids.
 - Format: closest id. Size: the user's word count first, else the format default. One format per document.
 - `locked_formal` (contract, policy, terms, administrative documents): voice, brand tone and audience never change it.
 - `hard_chars`, `title_max` are hard limits.
 - Project style guide beats voice. Unknown product/industry/audience: state the assumption in one line.
 
 ## 2. Plan
-`sections` is the usual order of content, not a list of headings and not a form to fill in: skip a part you have no facts for. Contracts and administrative documents are the exception, their parts are fixed. Over 400 chữ, write `part: ~N chữ` first; total inside the range. Start with the point (answer, decision, result), no warm-up.
+Contracts and administrative documents have fixed parts, listed in the brief. Other formats do not: skip a part you have no facts for, and never print a part's name as a heading just because the format usually has it. Over 400 chữ, write `part: ~N chữ` first; total inside the range. Start with the point (answer, decision, result), no warm-up.
 
-## 3. Rhythm when editing
-Keep the draft's voice and flow; an edit that fixes a number and flattens the prose is a loss. The brief's sentence length is a target for most sentences, not a cap on each one. Readers notice rhythm before length:
+## 3. Flow
+What blind readers call unnatural, in order of frequency:
+- **Labels instead of sentences**: "Hỗ trợ: 1900 1234." → "Cần hỗ trợ, bạn gọi 1900 1234 nhé." (`LABEL`). Fine in tables, forms and reference docs.
+- **Clipped sentences**, usually from cutting to length: "Có mẫu nào?" → "LuậtBạn có những mẫu hợp đồng nào?"; "giảm 10% trước 15/01" → "giảm 10% khi đặt trước 15/01". Drop an idea, keep the small words.
+- **Orders without softening**: "Ông đóng phí qua ứng dụng." → "Ông có thể đóng phí qua ứng dụng."
+- **Company names and codes stuffed mid-sentence**: full legal name once, in the signature or last line.
+- **The sender in the third person**: whoever signs writes "tôi" or "chúng tôi", not "xin liên hệ ông Bình" above their own signature.
 - Join related ideas: "Hết 14 ngày, gói tự dừng nên anh/chị không bị trừ tiền." not "Hết 14 ngày. Gói tự dừng. Anh/chị không bị trừ tiền."
 - After two longer sentences, one short one. Never three clipped sentences in a row (`CHOPPY`).
 - Greeting, transition and closing lines are allowed when the format has them (emails, letters, invitations, speeches); one line each.
-- Split only when a sentence carries two unrelated ideas or passes the brief's upper number.
+- Split only when a sentence carries two unrelated ideas or the check flags it.
 
 ## 4. Shorten, expand
 Cut in order: preamble → repeated ideas → adjectives, superlatives → "để có thể", "một cách", "tiến hành", "thực hiện việc" → hedges → weaker examples. Never cut numbers, dates, conditions, negation, owner, next step.
@@ -48,8 +52,8 @@ No fact for a point → leave the point out, then tell the user in your reply, o
 
 ## 9. Check
 MCP tool `vi_check` with `docs`, else `node $SKILL_DIR/scripts/vi.mjs check < docs.json`, input
-`{"docs":[{"id":"…","text":"…","ctx":{"format":"…","size":"s","product":"…","industry":"…","audience":"…","words":420}}]}`
-(`words`, a target or `[min, max]`, beats `size`). Fix every error; report warnings. `CLICHE` and `VOICE_AVOID` name the phrase to replace; keep one only inside a quotation.
+`{"docs":[{"id":"…","text":"…","facts":["…"],"ctx":{"format":"…","size":"s","product":"…","industry":"…","audience":"…","words":420}}]}`
+(`words`, a target or `[min, max]`, beats `size`). `facts` lists what the user gave: `FACT_MISSING` and `FACT_NEW` compare names, numbers, dates and contacts. Fix every error, then warnings unless the fix sounds worse; `info` needs no action. Check again after editing. `CLICHE` and `VOICE_AVOID` name the phrase to replace; keep one only inside a quotation.
 
 ## Examples
 - "Trong bài viết này, chúng ta sẽ cùng tìm hiểu cách đặt lại mật khẩu." → "Cách đặt lại mật khẩu khi mất email cũ."

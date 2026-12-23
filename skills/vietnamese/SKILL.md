@@ -22,12 +22,12 @@ Pick ONE mode, load only its file, and fetch glossary lines with the script. `$S
 3. Verify UI strings in **items mode**: MCP `vi_check {items:[{id,src,tgt,ctx}]}` or `node $SKILL_DIR/scripts/vi.mjs check < {"items":[…]}` (same result; only items mode checks length, punctuation, context). Fix every error and re-run until none left (CLI exit 0); report remaining warnings. Text mode `{"text","sourceText","mode":"json"}` is for whole-file contracts (keys, placeholders) (CLI exit 0 ok/warnings, 1 contract error, 2 bad request). Run the project's i18n compiler for ICU; check the rendered UI when UI changed.
 4. Never send secrets or customer data to a remote model. No numeric fluency score.
 
-## Workflow for documents: write, check, edit
+## Workflow for documents: brief, write, check, edit
 1. Pick `format`, size (the user's word count wins), and who reads it: `product`, `industry`, `audience`. Take them from the request or repo; state an assumption in one line instead of asking.
-2. **Write the draft first, freely**, as a good Vietnamese writer in that field would, from the facts you have. Do not load the brief yet: in blind tests, drafting from a rule list gave stiff text. Exception: contracts, policies and administrative documents (`gov_*`) have a fixed layout, so call `vi_brief` before drafting.
-3. Check: MCP `vi_check {docs:[{id,text,ctx:{format,size,product,industry,audience,words?}}]}` or `node $SKILL_DIR/scripts/vi.mjs check` with the same JSON.
-4. Edit what it flags, following `modes/docs.md`; get the voice details from MCP `vi_brief` or `vi.mjs brief --format <id> --size xs|s|m|l|xl --product <id> --industry <id> --audience <id>`. Leave unflagged sentences alone. Re-check, at most two rounds, then report remaining warnings.
-Leave out what you have no facts for and list it after the text; never invent, never leave placeholders inside.
+2. MCP `vi_brief` or `node $SKILL_DIR/scripts/vi.mjs brief --format <id> --size xs|s|m|l|xl --product <id> --industry <id> --audience <id>`: a few lines on length, shape and how to address the reader. Then write the text as someone in that field would, to that reader. The brief is a direction, not a form to fill in.
+3. **Always check before delivering**: MCP `vi_check {docs:[{id,text,facts:["…"],ctx:{format,size,product,industry,audience,words?}}]}` or `node $SKILL_DIR/scripts/vi.mjs check` with the same JSON. `facts` = each fact the user gave; the check names those that got lost and numbers nobody gave.
+4. Edit only the sentences named in errors and warnings, in place; copy the others word for word. Too long: drop a whole secondary idea, never the small words (để, nếu, thì, nên, có thể, xin, nhé). Check once more, at most two rounds.
+5. Deliver the text alone, from its first word. Remaining warnings and missing facts go after it, outside the document; never invent, never leave placeholders inside.
 
 ## Voice for UI strings
 When the product or reader is known and the batch has 5+ sentences (onboarding, errors, notifications), run `vi_brief` with only `product`/`industry`/`audience` once and keep that address term and tone for the whole batch. Slot limits still come from `ctx`.

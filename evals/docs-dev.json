@@ -1,6 +1,6 @@
 [
  {
-  "id": "d01",
+  "id": "v01",
   "format": "email_transactional",
   "size": "s",
   "industry": "fintech",
@@ -18,7 +18,7 @@
   ]
  },
  {
-  "id": "d02",
+  "id": "v02",
   "format": "email_sales_outreach",
   "size": "m",
   "industry": "logistics",
@@ -36,7 +36,7 @@
   ]
  },
  {
-  "id": "d03",
+  "id": "v03",
   "format": "landing_hero",
   "size": "xs",
   "industry": "education",
@@ -53,7 +53,7 @@
   ]
  },
  {
-  "id": "d04",
+  "id": "v04",
   "format": "product_description",
   "size": "m",
   "industry": "healthcare",
@@ -71,7 +71,7 @@
   ]
  },
  {
-  "id": "d05",
+  "id": "v05",
   "format": "case_study",
   "size": "m",
   "industry": "food",
@@ -89,7 +89,7 @@
   ]
  },
  {
-  "id": "d06",
+  "id": "v06",
   "format": "tiktok_caption",
   "size": "s",
   "industry": "gaming",
@@ -106,7 +106,7 @@
   ]
  },
  {
-  "id": "d07",
+  "id": "v07",
   "format": "zalo_oa_message",
   "size": "s",
   "industry": "telecom",
@@ -124,7 +124,7 @@
   ]
  },
  {
-  "id": "d08",
+  "id": "v08",
   "format": "api_reference",
   "size": "m",
   "industry": "security",
@@ -143,7 +143,7 @@
   ]
  },
  {
-  "id": "d09",
+  "id": "v09",
   "format": "gov_giay_moi",
   "size": "s",
   "industry": "gov",
@@ -161,7 +161,7 @@
   ]
  },
  {
-  "id": "d10",
+  "id": "v10",
   "format": "email_marketing",
   "size": "m",
   "industry": "ecommerce",
@@ -179,7 +179,7 @@
   ]
  },
  {
-  "id": "d11",
+  "id": "v11",
   "format": "email_internal",
   "size": "s",
   "industry": "hr",
@@ -196,7 +196,7 @@
   ]
  },
  {
-  "id": "d12",
+  "id": "v12",
   "format": "landing_feature",
   "size": "s",
   "industry": "accounting",
@@ -213,7 +213,7 @@
   ]
  },
  {
-  "id": "d13",
+  "id": "v13",
   "format": "ad_search",
   "size": "s",
   "industry": "travel",
@@ -230,7 +230,7 @@
   ]
  },
  {
-  "id": "d14",
+  "id": "v14",
   "format": "instagram_caption",
   "size": "m",
   "industry": "media",
@@ -247,7 +247,7 @@
   ]
  },
  {
-  "id": "d15",
+  "id": "v15",
   "format": "zns_message",
   "size": "s",
   "industry": "insurance",
@@ -264,7 +264,7 @@
   ]
  },
  {
-  "id": "d16",
+  "id": "v16",
   "format": "release_notes",
   "size": "m",
   "industry": "dev",
@@ -282,7 +282,7 @@
   ]
  },
  {
-  "id": "d17",
+  "id": "v17",
   "format": "cover_letter",
   "size": "m",
   "industry": "realestate",
@@ -300,7 +300,7 @@
   ]
  },
  {
-  "id": "d18",
+  "id": "v18",
   "format": "tutorial",
   "size": "s",
   "industry": "transport",
@@ -318,7 +318,7 @@
   ]
  },
  {
-  "id": "d19",
+  "id": "v19",
   "format": "email_onboarding",
   "size": "m",
   "industry": "saas",
@@ -336,7 +336,7 @@
   ]
  },
  {
-  "id": "d20",
+  "id": "v20",
   "format": "rfc_spec",
   "size": "s",
   "industry": "erp",
@@ -354,7 +354,7 @@
   ]
  },
  {
-  "id": "d21",
+  "id": "v21",
   "format": "landing_faq",
   "size": "s",
   "industry": "legal",
@@ -371,7 +371,7 @@
   ]
  },
  {
-  "id": "d22",
+  "id": "v22",
   "format": "ad_social",
   "size": "s",
   "industry": "media",
@@ -388,7 +388,7 @@
   ]
  },
  {
-  "id": "d23",
+  "id": "v23",
   "format": "youtube_description",
   "size": "m",
   "industry": "security",
@@ -405,7 +405,7 @@
   ]
  },
  {
-  "id": "d24",
+  "id": "v24",
   "format": "weekly_report",
   "size": "s",
   "industry": "food",
@@ -423,7 +423,7 @@
   ]
  },
  {
-  "id": "d25",
+  "id": "v25",
   "format": "gov_thong_bao",
   "size": "s",
   "industry": "gov",
@@ -440,7 +440,7 @@
   ]
  },
  {
-  "id": "d26",
+  "id": "v26",
   "format": "performance_review",
   "size": "s",
   "industry": "hr",
@@ -458,7 +458,7 @@
   ]
  },
  {
-  "id": "d27",
+  "id": "v27",
   "format": "store_release_notes",
   "size": "xs",
   "industry": "fintech",
@@ -474,7 +474,7 @@
   ]
  },
  {
-  "id": "d28",
+  "id": "v28",
   "format": "email_incident",
   "size": "s",
   "industry": "fintech",
@@ -492,7 +492,7 @@
   ]
  },
  {
-  "id": "d29",
+  "id": "v29",
   "format": "landing_page",
   "size": "m",
   "industry": "travel",
@@ -510,7 +510,7 @@
   ]
  },
  {
-  "id": "d30",
+  "id": "v30",
   "format": "press_release",
   "size": "m",
   "industry": "healthcare",
@@ -528,7 +528,7 @@
   ]
  },
  {
-  "id": "d31",
+  "id": "v31",
   "format": "facebook_post",
   "size": "s",
   "industry": "food",
@@ -546,7 +546,7 @@
   ]
  },
  {
-  "id": "d32",
+  "id": "v32",
   "format": "tiktok_script",
   "size": "s",
   "industry": "gaming",
@@ -563,7 +563,7 @@
   ]
  },
  {
-  "id": "d33",
+  "id": "v33",
   "format": "readme",
   "size": "s",
   "industry": "dev",
@@ -581,7 +581,7 @@
   ]
  },
  {
-  "id": "d34",
+  "id": "v34",
   "format": "quotation",
   "size": "s",
   "industry": "saas",
@@ -599,7 +599,7 @@
   ]
  },
  {
-  "id": "d35",
+  "id": "v35",
   "format": "gov_quyet_dinh",
   "size": "m",
   "industry": "gov",
@@ -617,7 +617,7 @@
   ]
  },
  {
-  "id": "d36",
+  "id": "v36",
   "format": "job_description",
   "size": "m",
   "industry": "logistics",
@@ -632,6 +632,628 @@
    "Yêu cầu: tốt nghiệp trung cấp trở lên, sử dụng thành thạo Excel, ưu tiên ứng viên có kinh nghiệm điều phối",
    "Nhiệm vụ: phân đơn cho tài xế, xử lý đơn trễ, báo cáo cuối ca",
    "Hạn nộp hồ sơ: 31/08/2027 qua email tuyendung@giaolien.vn"
+  ]
+ },
+ {
+  "id": "d01",
+  "format": "email_transactional",
+  "size": "s",
+  "industry": "fintech",
+  "product": "e_wallet",
+  "audience": "small_shop_owners",
+  "goal": "Xác nhận cho chủ cửa hàng rằng tài khoản ví đã được nâng cấp lên gói Bán hàng Plus và hướng dẫn những việc cần làm tiếp theo",
+  "facts": [
+   "Ví điện tử: VíXanh Pay của Công ty CP Công nghệ Thanh Toán Lam Sơn",
+   "Khách hàng: cửa hàng tạp hóa Cô Hạnh, mã merchant MS-204871",
+   "Gói Bán hàng Plus có hiệu lực từ ngày 05/03/2027",
+   "Phí gói: 99.000 đồng/tháng, trừ tự động vào ngày 05 hằng tháng",
+   "Hạn mức nhận tiền qua QR tăng từ 50 triệu lên 300 triệu đồng/tháng",
+   "Phí giao dịch QR giảm còn 0,3% mỗi giao dịch",
+   "Bước tiếp theo: in mã QR mới trong mục Cửa hàng > Mã QR trước ngày 12/03/2027",
+   "Hỗ trợ: tổng đài 1900 6688 (7h-22h), email hotro@vixanhpay.vn"
+  ]
+ },
+ {
+  "id": "d02",
+  "format": "email_sales_outreach",
+  "size": "m",
+  "industry": "logistics",
+  "product": "web_saas_b2b",
+  "audience": "procurement",
+  "goal": "Giới thiệu phần mềm quản lý vận tải cho bộ phận mua hàng của doanh nghiệp sản xuất và mời đặt lịch demo",
+  "facts": [
+   "Sản phẩm: TuyếnĐi TMS của Công ty TNHH Giải pháp Vận tải Bắc Hà",
+   "Tính năng chính: so sánh báo giá từ nhiều nhà xe, theo dõi lô hàng theo thời gian thực, đối soát cước tự động",
+   "Giá: 4.500.000 đồng/tháng cho tối đa 20 người dùng",
+   "Khách hàng hiện có: Công ty Nhựa Phú Thịnh giảm 14% chi phí cước sau 6 tháng",
+   "Dùng thử miễn phí 30 ngày, không cần thẻ",
+   "Ưu đãi giảm 20% năm đầu cho hợp đồng ký trước 30/06/2027",
+   "Người liên hệ: Trần Minh Khoa, chuyên viên kinh doanh, 0912 345 678, khoa.tm@tuyendi.vn",
+   "Đặt lịch demo 45 phút qua tuyendi.vn/demo"
+  ]
+ },
+ {
+  "id": "d03",
+  "format": "landing_hero",
+  "size": "xs",
+  "industry": "education",
+  "product": "e_learning",
+  "audience": "university_students",
+  "goal": "Thuyết phục sinh viên đăng ký khóa luyện IELTS trực tuyến",
+  "facts": [
+   "Nền tảng: HọcNhanh Online của Công ty CP Giáo dục Sao Mai",
+   "Khóa IELTS Target 6.5, 12 tuần, 36 buổi học trực tuyến",
+   "Học phí: 2.900.000 đồng, sinh viên có thẻ được giảm còn 2.400.000 đồng",
+   "Khai giảng ngày 10/09/2027",
+   "Cam kết học lại miễn phí nếu thi thật dưới 6.0",
+   "Nút hành động: Đăng ký học thử miễn phí"
+  ]
+ },
+ {
+  "id": "d04",
+  "format": "product_description",
+  "size": "m",
+  "industry": "healthcare",
+  "product": "iot_smart_home",
+  "audience": "older_adults",
+  "goal": "Mô tả máy đo huyết áp thông minh để người cao tuổi hiểu cách dùng và quyết định mua",
+  "facts": [
+   "Sản phẩm: Máy đo huyết áp An Tâm BP-20 của Công ty TNHH Thiết bị Y tế Hòa Bình",
+   "Giá: 1.350.000 đồng, bảo hành 24 tháng",
+   "Màn hình chữ số cao 3 cm, đọc kết quả bằng giọng nói tiếng Việt",
+   "Tự gửi kết quả qua Zalo cho tối đa 3 người thân",
+   "Lưu 120 lần đo cho 2 người dùng",
+   "Dùng 4 pin AA, khoảng 300 lần đo mỗi bộ pin",
+   "Vòng bít cỡ 22-42 cm",
+   "Tổng đài hướng dẫn sử dụng: 1800 1234 (miễn phí)"
+  ]
+ },
+ {
+  "id": "d05",
+  "format": "case_study",
+  "size": "m",
+  "industry": "food",
+  "product": "kiosk_pos",
+  "audience": "sme_owners",
+  "goal": "Kể lại cách một chuỗi quán phở cải thiện vận hành nhờ hệ thống kiosk gọi món",
+  "facts": [
+   "Nhà cung cấp: Công ty CP Công nghệ Bán lẻ Minh Phát, sản phẩm Kiosk GọiMón K2",
+   "Khách hàng: chuỗi Phở Gia Truyền Bà Lan, 5 chi nhánh tại Hà Nội",
+   "Triển khai 12 kiosk từ tháng 01/2027, hoàn tất trong 3 tuần",
+   "Thời gian chờ gọi món giờ cao điểm giảm từ 9 phút xuống 3 phút",
+   "Doanh thu trung bình mỗi đơn tăng 11% nhờ gợi ý món thêm",
+   "Chi phí: 18.000.000 đồng/kiosk, thuê phần mềm 300.000 đồng/kiosk/tháng",
+   "Trích lời chủ chuỗi Nguyễn Thị Lan: 'Nhân viên giờ tập trung vào bếp và phục vụ bàn'"
+  ]
+ },
+ {
+  "id": "d06",
+  "format": "tiktok_caption",
+  "size": "s",
+  "industry": "gaming",
+  "product": "mobile_game",
+  "audience": "gamers",
+  "goal": "Quảng bá sự kiện mùa giải mới của game di động",
+  "facts": [
+   "Game: Huyền Thoại Lạc Hồng của Studio Rồng Vàng",
+   "Mùa giải 'Thủy Chiến Bạch Đằng' mở ngày 15/07/2027",
+   "Tướng mới: Yết Kiêu, nhận miễn phí khi đăng nhập 7 ngày liên tiếp",
+   "Giải đấu tổng thưởng 200.000.000 đồng, đăng ký đến 31/07/2027",
+   "Hashtag: #HuyenThoaiLacHong #ThuyChienBachDang"
+  ]
+ },
+ {
+  "id": "d07",
+  "format": "zalo_oa_message",
+  "size": "s",
+  "industry": "telecom",
+  "product": "super_app",
+  "audience": "low_digital_literacy",
+  "goal": "Hướng dẫn người dùng gia hạn gói cước data qua ứng dụng",
+  "facts": [
+   "Nhà mạng: Viễn thông Sóng Việt, ứng dụng Sóng Việt+",
+   "Gói V90: 90.000 đồng/30 ngày, 2GB/ngày",
+   "Gói hiện tại của khách hết hạn ngày 20/04/2027",
+   "Bước 1: mở ứng dụng Sóng Việt+, bấm 'Gói cước'",
+   "Bước 2: chọn V90, bấm 'Gia hạn', nhập mã OTP gửi qua tin nhắn",
+   "Hoặc soạn tin V90 gửi 9123",
+   "Hỗ trợ miễn phí: gọi 18001090"
+  ]
+ },
+ {
+  "id": "d08",
+  "format": "gov_giay_moi",
+  "size": "s",
+  "industry": "gov",
+  "product": "gov_portal",
+  "audience": "civil_servants",
+  "goal": "Mời cán bộ các phường tham dự buổi tập huấn sử dụng cổng dịch vụ công mới",
+  "facts": [
+   "Đơn vị mời: UBND quận Tây Hồ Mới, thành phố Lạc Thành (giả định)",
+   "Nội dung: tập huấn tiếp nhận hồ sơ trực tuyến trên Cổng Dịch vụ công quận phiên bản 2.0",
+   "Thời gian: 8h00-11h30, thứ Năm, ngày 18/03/2027",
+   "Địa điểm: Hội trường tầng 3, số 12 đường Hoa Sữa",
+   "Thành phần: mỗi phường cử 2 cán bộ một cửa",
+   "Mang theo máy tính xách tay và tài khoản đăng nhập đã cấp",
+   "Đăng ký danh sách trước 16/03/2027 qua email vanphong@taihomoi.gov.vn",
+   "Liên hệ: bà Phạm Thu Hà, Văn phòng UBND, 0243 888 5566"
+  ]
+ },
+ {
+  "id": "d09",
+  "format": "api_reference",
+  "size": "m",
+  "industry": "security",
+  "product": "developer_tool",
+  "audience": "developers",
+  "goal": "Tài liệu hóa endpoint quét lỗ hổng mã nguồn của dịch vụ bảo mật",
+  "facts": [
+   "Dịch vụ: KhiênCode API của Công ty CP An ninh Mạng Thành Đồng",
+   "Endpoint: POST https://api.khiencode.vn/v1/scans",
+   "Xác thực: header Authorization: Bearer <API_KEY>",
+   "Tham số body: repo_url (bắt buộc, chuỗi), branch (tùy chọn, mặc định 'main'), severity_min (tùy chọn: low|medium|high)",
+   "Trả về 202 kèm scan_id và status 'queued'",
+   "Lỗi: 401 khóa API sai, 422 repo_url không hợp lệ, 429 vượt giới hạn",
+   "Giới hạn: 60 yêu cầu/giờ cho gói Free, 1.000 yêu cầu/giờ cho gói Pro (1.200.000 đồng/tháng)",
+   "Lấy kết quả qua GET /v1/scans/{scan_id}"
+  ]
+ },
+ {
+  "id": "d10",
+  "format": "email_marketing",
+  "size": "m",
+  "industry": "ecommerce",
+  "product": "marketplace",
+  "audience": "small_shop_owners",
+  "goal": "Mời chủ cửa hàng nhỏ đăng ký bán hàng trên sàn ChợMới trong chương trình ưu đãi mở gian hàng tháng 3/2027.",
+  "facts": [
+   "Sàn ChợMới miễn phí hoa hồng 0% trong 60 ngày đầu cho gian hàng đăng ký từ 01/03/2027 đến 31/03/2027.",
+   "Sau 60 ngày, phí hoa hồng là 4% trên mỗi đơn hàng thành công.",
+   "Đăng ký cần CCCD của chủ shop và tài khoản ngân hàng chính chủ.",
+   "Tặng gói quảng cáo trị giá 500.000 đồng cho 1.000 gian hàng đăng ký đầu tiên.",
+   "Tiền hàng được chuyển về tài khoản sau 3 ngày làm việc kể từ khi khách nhận hàng.",
+   "Đăng ký tại chomoi.vn/banhang hoặc gọi hotline 1900 6868 (8h–20h hằng ngày)."
+  ]
+ },
+ {
+  "id": "d11",
+  "format": "email_internal",
+  "size": "s",
+  "industry": "hr",
+  "product": "internal_enterprise",
+  "audience": "office_workers",
+  "goal": "Thông báo nhân viên công ty An Phát hoàn thành tự đánh giá hiệu suất nửa đầu năm 2027 trên hệ thống nội bộ.",
+  "facts": [
+   "Hệ thống đánh giá mở trên cổng nội bộ NhanSu360 từ ngày 05/07/2027.",
+   "Hạn hoàn thành tự đánh giá là 17h00 ngày 16/07/2027.",
+   "Mỗi nhân viên chấm 5 tiêu chí theo thang điểm 1–5 và viết tối đa 300 chữ nhận xét.",
+   "Quản lý trực tiếp sẽ phản hồi trước ngày 30/07/2027.",
+   "Kết quả đánh giá dùng để xét thưởng giữa năm chi trả vào kỳ lương tháng 8/2027.",
+   "Hỗ trợ kỹ thuật: chị Trần Thu Hà, phòng Nhân sự, máy lẻ 214, email ha.tt@anphat.vn."
+  ]
+ },
+ {
+  "id": "d12",
+  "format": "landing_feature",
+  "size": "s",
+  "industry": "accounting",
+  "product": "web_saas_b2b",
+  "audience": "accountants",
+  "goal": "Giới thiệu tính năng tự động đối chiếu hóa đơn điện tử của phần mềm SổXanh.",
+  "facts": [
+   "Tính năng Đối chiếu tự động kết nối với tài khoản hóa đơn điện tử của doanh nghiệp.",
+   "Hệ thống tự tải hóa đơn đầu vào mỗi ngày lúc 6h00.",
+   "Đối chiếu hóa đơn với chứng từ thanh toán và cảnh báo sai lệch trên 1.000 đồng.",
+   "Xử lý tối đa 5.000 hóa đơn mỗi tháng ở gói Tiêu chuẩn.",
+   "Gói Tiêu chuẩn giá 390.000 đồng/tháng, dùng thử miễn phí 14 ngày.",
+   "Xuất báo cáo bảng kê ra Excel chỉ với một lần bấm."
+  ]
+ },
+ {
+  "id": "d13",
+  "format": "ad_search",
+  "size": "s",
+  "industry": "travel",
+  "product": "travel_booking",
+  "audience": "overseas_vietnamese",
+  "goal": "Thu hút Việt kiều đặt combo vé máy bay và khách sạn về quê dịp Tết Nguyên đán 2028 qua VềNhà.",
+  "facts": [
+   "Combo Tết của VềNhà gồm vé khứ hồi và 3 đêm khách sạn tại TP.HCM, Hà Nội hoặc Đà Nẵng.",
+   "Mở bán từ 01/09/2027 đến 30/11/2027.",
+   "Giảm 1.500.000 đồng cho đơn đặt trước ngày 15/10/2027.",
+   "Thanh toán bằng thẻ quốc tế Visa, Mastercard.",
+   "Hỗ trợ tiếng Việt 24/7 qua WhatsApp +84 909 123 456.",
+   "Website: venha.vn/tet"
+  ]
+ },
+ {
+  "id": "d14",
+  "format": "instagram_caption",
+  "size": "m",
+  "industry": "realestate",
+  "product": "luxury_brand",
+  "audience": "premium_customers",
+  "goal": "Mời khách hàng cao cấp tham quan căn hộ mẫu dự án The Lumière Thảo Điền.",
+  "facts": [
+   "Dự án The Lumière Thảo Điền do Công ty Ngân Hà Land phát triển.",
+   "Căn hộ mẫu mở cửa từ 10/04/2027, tham quan theo lịch hẹn riêng.",
+   "Diện tích căn hộ từ 120 m² đến 280 m², giá từ 18 tỷ đồng.",
+   "Mỗi tầng chỉ có 2 căn, có thang máy riêng.",
+   "Bàn giao dự kiến quý IV/2028.",
+   "Đặt lịch tham quan qua hotline 0283 888 9999."
+  ]
+ },
+ {
+  "id": "d15",
+  "format": "zns_message",
+  "size": "s",
+  "industry": "insurance",
+  "product": "mobile_app",
+  "audience": "older_adults",
+  "goal": "Nhắc khách hàng đóng phí gia hạn hợp đồng bảo hiểm sức khỏe sắp đến hạn.",
+  "facts": [
+   "Công ty Bảo hiểm An Tâm gửi tin nhắn.",
+   "Hợp đồng số AT-2027-55812 của khách hàng Nguyễn Văn Bình.",
+   "Phí gia hạn là 4.200.000 đồng.",
+   "Hạn đóng phí là ngày 20/06/2027.",
+   "Có 30 ngày gia hạn sau hạn đóng phí, quyền lợi vẫn giữ nguyên.",
+   "Đóng phí qua ứng dụng An Tâm hoặc tại quầy giao dịch.",
+   "Hotline hỗ trợ: 1800 1234 (miễn phí)."
+  ]
+ },
+ {
+  "id": "d16",
+  "format": "release_notes",
+  "size": "m",
+  "industry": "dev",
+  "product": "developer_tool",
+  "audience": "developers",
+  "goal": "Công bố phiên bản 3.2.0 của công cụ dòng lệnh triển khai ứng dụng DeployNhanh CLI.",
+  "facts": [
+   "Phiên bản 3.2.0 phát hành ngày 14/05/2027.",
+   "Thêm lệnh dn rollback để quay về bản triển khai trước trong vòng 10 giây.",
+   "Thời gian build trung bình giảm 35% nhờ bộ nhớ đệm mới.",
+   "Hỗ trợ Node.js 22 và Python 3.13.",
+   "Ngừng hỗ trợ Node.js 16.",
+   "Sửa lỗi biến môi trường bị mất khi dùng cờ --env-file.",
+   "Cập nhật bằng lệnh: npm install -g deploynhanh@3.2.0."
+  ]
+ },
+ {
+  "id": "d17",
+  "format": "voiceover_script",
+  "size": "s",
+  "industry": "transport",
+  "product": "delivery_ride",
+  "audience": "drivers_shippers",
+  "goal": "Hướng dẫn tài xế dùng tính năng nút khẩn cấp mới trong ứng dụng gọi xe ĐiCùng.",
+  "facts": [
+   "Nút khẩn cấp SOS xuất hiện trên màn hình chuyến đi từ ngày 01/08/2027.",
+   "Giữ nút SOS 3 giây để kích hoạt.",
+   "Khi kích hoạt, ứng dụng gửi vị trí cho đội an toàn ĐiCùng và 1 người thân đã đăng ký.",
+   "Đội an toàn gọi lại cho tài xế trong vòng 2 phút.",
+   "Đăng ký người thân tại mục Tài khoản > An toàn.",
+   "Tổng đài an toàn: 1900 3030, hoạt động 24/7."
+  ]
+ },
+ {
+  "id": "d18",
+  "format": "cover_letter",
+  "size": "m",
+  "industry": "media",
+  "product": "news_magazine",
+  "audience": "hr_professionals",
+  "goal": "Viết thư xin việc ứng tuyển vị trí Biên tập viên nội dung số tại tạp chí điện tử Nhịp Sống Mới.",
+  "facts": [
+   "Ứng viên: Lê Minh Châu, 27 tuổi, tốt nghiệp ngành Báo chí, Đại học Khoa học Xã hội và Nhân văn năm 2021.",
+   "Có 4 năm làm phóng viên mảng đời sống tại báo điện tử Tin Phố.",
+   "Từng biên tập chuyên mục đạt trung bình 1,2 triệu lượt đọc mỗi tháng.",
+   "Thành thạo CMS WordPress, Canva và Google Analytics.",
+   "Vị trí ứng tuyển đăng tuyển ngày 02/03/2027, hạn nộp hồ sơ 31/03/2027.",
+   "Có thể bắt đầu làm việc từ ngày 01/05/2027.",
+   "Liên hệ: 0912 345 678, email chau.leminh@gmail.com."
+  ]
+ },
+ {
+  "id": "d19",
+  "format": "email_onboarding",
+  "size": "m",
+  "industry": "saas",
+  "product": "web_saas_b2b",
+  "audience": "sme_owners",
+  "goal": "Chào mừng chủ doanh nghiệp vừa đăng ký dùng thử phần mềm quản lý lịch hẹn và hướng dẫn họ hoàn tất 3 bước thiết lập đầu tiên.",
+  "facts": [
+   "Sản phẩm: LịchXanh của Công ty TNHH Phần mềm Mây Sáng",
+   "Thời gian dùng thử miễn phí: 14 ngày, không cần thẻ thanh toán",
+   "Bước 1: thêm thông tin cửa hàng; Bước 2: tạo danh sách dịch vụ; Bước 3: mời nhân viên qua email",
+   "Gói Cơ bản sau dùng thử: 290.000 đồng/tháng, tối đa 5 nhân viên",
+   "Buổi hướng dẫn trực tuyến miễn phí lúc 10:00 thứ Ba hằng tuần qua Google Meet",
+   "Hỗ trợ: hotro@lichxanh.vn, hotline 1900 6868 (8:00–18:00, thứ Hai đến thứ Bảy)",
+   "Đăng ký trước 31/3/2027 được giảm 20% cho 3 tháng đầu"
+  ]
+ },
+ {
+  "id": "d20",
+  "format": "landing_faq",
+  "size": "s",
+  "industry": "erp",
+  "product": "kiosk_pos",
+  "audience": "small_shop_owners",
+  "goal": "Trả lời các câu hỏi thường gặp của tiểu thương về máy POS bán hàng kết nối kho.",
+  "facts": [
+   "Sản phẩm: máy POS KhoGọn P2 của Công ty Cổ phần Giải pháp Bình An",
+   "Giá máy: 4.900.000 đồng, bảo hành 18 tháng",
+   "Phí phần mềm: 150.000 đồng/tháng, đồng bộ tồn kho theo thời gian thực",
+   "Hoạt động ngoại tuyến tối đa 72 giờ, tự đồng bộ khi có mạng",
+   "Hỗ trợ in hóa đơn điện tử theo quy định từ 1/1/2027",
+   "Giao và lắp đặt miễn phí tại Hà Nội và TP.HCM trong 48 giờ",
+   "Tổng đài kỹ thuật: 1800 2727 (miễn phí, 24/7)"
+  ]
+ },
+ {
+  "id": "d21",
+  "format": "youtube_description",
+  "size": "s",
+  "industry": "legal",
+  "product": "ai_assistant",
+  "audience": "office_workers",
+  "goal": "Viết tiêu đề và mô tả cho video hướng dẫn dùng trợ lý AI rà soát hợp đồng lao động trước khi ký.",
+  "facts": [
+   "Trợ lý: LuậtBạn AI của Công ty Luật số Minh Chính",
+   "Video dài 8 phút 30 giây, phát hành ngày 15/4/2027",
+   "Mốc thời gian: 0:00 giới thiệu, 1:20 tải hợp đồng, 3:45 đọc cảnh báo điều khoản, 6:10 hỏi đáp với AI",
+   "Miễn phí rà soát 3 hợp đồng/tháng; gói Pro 99.000 đồng/tháng không giới hạn",
+   "Kết quả chỉ mang tính tham khảo, không thay thế tư vấn của luật sư",
+   "Website: luatban.vn"
+  ]
+ },
+ {
+  "id": "d22",
+  "format": "store_release_notes",
+  "size": "xs",
+  "industry": "media",
+  "product": "streaming_ott",
+  "audience": "gen_z",
+  "goal": "Thông báo các thay đổi trong phiên bản mới của ứng dụng nghe podcast.",
+  "facts": [
+   "Ứng dụng: SóngNghe, phiên bản 4.2.0, phát hành 3/5/2027",
+   "Mới: hẹn giờ tắt từ 5 đến 120 phút",
+   "Mới: tải về nghe ngoại tuyến tối đa 50 tập",
+   "Sửa lỗi mất âm thanh khi kết nối tai nghe Bluetooth",
+   "Giảm 30% dung lượng bộ nhớ đệm"
+  ]
+ },
+ {
+  "id": "d23",
+  "format": "rfc_spec",
+  "size": "s",
+  "industry": "dev",
+  "product": "developer_tool",
+  "audience": "developers",
+  "goal": "Đặc tả lệnh mới cho phép xoay vòng khóa API qua công cụ dòng lệnh.",
+  "facts": [
+   "Công cụ: CLI 'tramcli' của Công ty Trạm Mã, phiên bản dự kiến 2.5 phát hành 1/6/2027",
+   "Lệnh mới: tramcli keys rotate --project <id> [--grace 24h]",
+   "Khóa cũ vẫn hợp lệ trong thời gian ân hạn mặc định 24 giờ, tối đa 168 giờ",
+   "Giới hạn: 5 lần xoay vòng mỗi dự án trong 24 giờ, vượt quá trả mã lỗi 429",
+   "Khóa mới in ra một lần duy nhất, không lưu trên máy",
+   "Ghi nhật ký kiểm toán: người thực hiện, thời điểm, mã khóa cũ rút gọn 6 ký tự",
+   "Người phụ trách: Trần Quốc Huy, huy.tran@trama.dev"
+  ]
+ },
+ {
+  "id": "d24",
+  "format": "gov_thong_bao",
+  "size": "m",
+  "industry": "gov",
+  "product": "gov_portal",
+  "audience": "citizens_public_services",
+  "goal": "Thông báo người dân nộp hồ sơ cấp đổi giấy phép kinh doanh hộ cá thể trực tuyến qua cổng dịch vụ công của phường.",
+  "facts": [
+   "Cơ quan: UBND phường Hòa Phú, quận Tân Mỹ (hư cấu)",
+   "Áp dụng từ ngày 1/7/2027",
+   "Nộp hồ sơ tại cổng dichvucong.hoaphu.gov.vn bằng tài khoản định danh điện tử mức 2",
+   "Hồ sơ gồm: đơn đề nghị theo mẫu, ảnh CCCD, giấy phép cũ",
+   "Lệ phí: 100.000 đồng, thanh toán trực tuyến",
+   "Thời hạn giải quyết: 3 ngày làm việc",
+   "Hỗ trợ trực tiếp tại Bộ phận một cửa, số 12 đường Lý Thường, giờ hành chính; điện thoại 028 3812 4455"
+  ]
+ },
+ {
+  "id": "d25",
+  "format": "performance_review",
+  "size": "s",
+  "industry": "healthcare",
+  "product": "clinic_booking",
+  "audience": "hr_professionals",
+  "goal": "Viết bản đánh giá hiệu suất quý cho nhân viên chăm sóc khách hàng của hệ thống đặt lịch khám.",
+  "facts": [
+   "Nhân viên: Nguyễn Thị Lan, chuyên viên chăm sóc khách hàng, Phòng khám Đa khoa An Tâm",
+   "Kỳ đánh giá: quý 1/2027",
+   "Xử lý 1.240 cuộc gọi, vượt chỉ tiêu 1.000 cuộc",
+   "Điểm hài lòng khách hàng: 4,7/5",
+   "Tỷ lệ lịch hẹn bị hủy do sai thông tin giảm từ 6% xuống 2,5%",
+   "Điểm cần cải thiện: thời gian phản hồi tin nhắn trung bình 9 phút, mục tiêu 5 phút",
+   "Đề xuất: tham gia khóa đào tạo xử lý khiếu nại ngày 20/4/2027"
+  ]
+ },
+ {
+  "id": "d26",
+  "format": "ad_social",
+  "size": "s",
+  "industry": "insurance",
+  "product": "mobile_app",
+  "audience": "drivers_shippers",
+  "goal": "Quảng cáo gói bảo hiểm tai nạn theo ngày cho tài xế giao hàng.",
+  "facts": [
+   "Ứng dụng: BảoChạy của Công ty Bảo hiểm Phúc Hưng",
+   "Phí: 3.000 đồng/ngày, bật tắt ngay trên ứng dụng",
+   "Quyền lợi tai nạn tối đa 50.000.000 đồng/vụ",
+   "Bồi thường chi phí y tế trong 48 giờ sau khi đủ hồ sơ",
+   "Ưu đãi: miễn phí 7 ngày đầu cho người đăng ký trước 30/6/2027",
+   "Hotline: 1900 5577"
+  ]
+ },
+ {
+  "id": "d27",
+  "format": "email_incident",
+  "size": "m",
+  "industry": "media",
+  "product": "streaming_ott",
+  "audience": "premium_customers",
+  "goal": "Xin lỗi khách hàng gói Cao cấp vì sự cố gián đoạn phát trực tiếp và thông báo phương án bồi thường.",
+  "facts": [
+   "Dịch vụ: ứng dụng xem phim Sóng Xanh Plus của Công ty TNHH Truyền thông Sóng Xanh.",
+   "Sự cố xảy ra từ 20h15 đến 22h40 ngày 14/03/2027, khiến luồng phát trực tiếp đêm nhạc 'Mùa Hạ Về' bị gián đoạn.",
+   "Nguyên nhân: máy chủ phân phối nội dung khu vực phía Nam bị quá tải.",
+   "Khoảng 18.000 tài khoản gói Cao cấp (giá 189.000 đồng/tháng) bị ảnh hưởng.",
+   "Bồi thường: cộng thêm 7 ngày sử dụng miễn phí vào tài khoản trước ngày 17/03/2027, không cần đăng ký.",
+   "Bản ghi đầy đủ đêm nhạc được mở xem lại miễn phí đến hết ngày 31/03/2027.",
+   "Hỗ trợ: hotline 1900 6868 (8h–22h) hoặc email hotro@songxanhplus.vn."
+  ]
+ },
+ {
+  "id": "d28",
+  "format": "landing_page",
+  "size": "m",
+  "industry": "saas",
+  "product": "iot_smart_home",
+  "audience": "young_parents",
+  "goal": "Giới thiệu bộ cảm biến nhà thông minh giúp bố mẹ trẻ theo dõi phòng ngủ của em bé và thu hút đặt mua trước.",
+  "facts": [
+   "Sản phẩm: bộ Nôi An của Công ty Cổ phần Công nghệ Mầm Việt.",
+   "Bộ gồm 1 cảm biến nhiệt độ – độ ẩm, 1 camera hồng ngoại và 1 bộ phát Wi-Fi.",
+   "Giá đặt trước: 2.490.000 đồng (giá niêm yết 3.190.000 đồng), áp dụng từ 01/04 đến 30/04/2027.",
+   "Ứng dụng gửi cảnh báo khi nhiệt độ phòng vượt ngưỡng 30°C hoặc dưới 20°C.",
+   "Gói lưu video đám mây 7 ngày: 49.000 đồng/tháng, miễn phí 3 tháng đầu.",
+   "Giao hàng toàn quốc từ ngày 15/05/2027, bảo hành 12 tháng.",
+   "Đặt trước tại noian.vn, hotline 028 3999 1212."
+  ]
+ },
+ {
+  "id": "d29",
+  "format": "press_release",
+  "size": "m",
+  "industry": "food",
+  "product": "ngo_community",
+  "audience": "investors",
+  "goal": "Công bố việc mở rộng mạng lưới bếp cộng đồng và kêu gọi nguồn vốn tài trợ tác động xã hội.",
+  "facts": [
+   "Tổ chức: Quỹ Bếp Ấm Việt (phi lợi nhuận), thành lập năm 2022.",
+   "Ngày 10/06/2027, quỹ công bố mở thêm 12 bếp cộng đồng tại Cần Thơ, Đồng Tháp và An Giang.",
+   "Mỗi bếp phục vụ trung bình 300 suất ăn/ngày, chi phí 18.000 đồng/suất.",
+   "Tổng ngân sách mở rộng: 9,5 tỷ đồng cho giai đoạn 07/2027–06/2028.",
+   "Đối tác đã cam kết 4 tỷ đồng: Tập đoàn Phú Hòa Agri.",
+   "Báo cáo tác động được kiểm toán độc lập và công bố mỗi quý.",
+   "Liên hệ báo chí: chị Trần Thu Hà, 0909 456 123, ha.tran@bepamviet.org."
+  ]
+ },
+ {
+  "id": "d30",
+  "format": "tiktok_script",
+  "size": "s",
+  "industry": "gaming",
+  "product": "mobile_game",
+  "audience": "gamers",
+  "goal": "Quảng bá giải đấu mùa hè và hướng dẫn game thủ đăng ký tham gia.",
+  "facts": [
+   "Trò chơi: Huyền Kiếm Mobile của Công ty Cổ phần Game Lạc Long.",
+   "Giải đấu 'Đấu Trường Hè 2027' đăng ký từ 01/07 đến 15/07/2027.",
+   "Thi đấu đội 5 người, mỗi thành viên phải đạt hạng Bạch Kim trở lên.",
+   "Tổng giải thưởng 300.000.000 đồng, đội vô địch nhận 150.000.000 đồng.",
+   "Lệ phí đăng ký: miễn phí.",
+   "Đăng ký trong game: mục Sự kiện > Đấu Trường Hè > Tạo đội.",
+   "Chung kết offline tại Nhà thi đấu Phú Thọ, TP.HCM, ngày 21/08/2027."
+  ]
+ },
+ {
+  "id": "d31",
+  "format": "howto_article",
+  "size": "m",
+  "industry": "fintech",
+  "product": "e_wallet",
+  "audience": "small_shop_owners",
+  "goal": "Hướng dẫn tiểu thương tạo mã QR nhận tiền và xem báo cáo doanh thu trên ví điện tử.",
+  "facts": [
+   "Ví điện tử: VíSen của Công ty Cổ phần Thanh toán Sen Vàng.",
+   "Bước 1: mở ứng dụng, chọn 'Cửa hàng của tôi', nhập tên cửa hàng và địa chỉ.",
+   "Bước 2: chụp CCCD hai mặt để xác thực, thời gian duyệt tối đa 24 giờ.",
+   "Bước 3: chọn 'Tạo mã QR', tải về và in khổ A5.",
+   "Phí giao dịch 0 đồng với đơn dưới 2.000.000 đồng; từ 2.000.000 đồng trở lên phí 0,5%.",
+   "Báo cáo doanh thu theo ngày/tuần/tháng nằm ở mục 'Thống kê'.",
+   "Hỗ trợ: tổng đài 1900 7272, từ 7h đến 21h hằng ngày."
+  ]
+ },
+ {
+  "id": "d32",
+  "format": "runbook",
+  "size": "s",
+  "industry": "logistics",
+  "product": "kiosk_pos",
+  "audience": "drivers_shippers",
+  "goal": "Hướng dẫn tài xế xử lý khi tủ nhận hàng tự động không mở ngăn.",
+  "facts": [
+   "Hệ thống: tủ giao hàng thông minh TủNhanh của Công ty TNHH Giao Vận Bình Minh.",
+   "Lỗi thường gặp: màn hình báo mã E07 (ngăn kẹt) hoặc E12 (mất kết nối).",
+   "Với E07: bấm 'Thử lại' tối đa 2 lần, cách nhau 30 giây.",
+   "Với E12: chờ 3 phút để tủ tự kết nối lại, không rút điện.",
+   "Nếu vẫn lỗi: chụp màn hình, quét mã QR bên hông tủ để báo sự cố.",
+   "Kỹ thuật viên có mặt trong 2 giờ tại nội thành Hà Nội.",
+   "Đường dây nóng tài xế: 1800 5599 (miễn phí, 24/7)."
+  ]
+ },
+ {
+  "id": "d33",
+  "format": "quotation",
+  "size": "s",
+  "industry": "healthcare",
+  "product": "clinic_booking",
+  "audience": "procurement",
+  "goal": "Gửi báo giá phần mềm đặt lịch khám cho bộ phận mua hàng của một chuỗi phòng khám.",
+  "facts": [
+   "Nhà cung cấp: Công ty Cổ phần Phần mềm Y Tâm; khách hàng: Chuỗi Phòng khám Đa khoa An Khang (5 cơ sở).",
+   "Gói 'Lịch Khám Pro': 1.500.000 đồng/cơ sở/tháng, tổng 7.500.000 đồng/tháng.",
+   "Phí triển khai và đào tạo một lần: 12.000.000 đồng.",
+   "Gửi SMS nhắc lịch: 650 đồng/tin.",
+   "Giảm 10% nếu thanh toán trước 12 tháng.",
+   "Báo giá số BG-0427 ngày 05/04/2027, hiệu lực đến 05/05/2027; giá chưa gồm VAT 10%.",
+   "Liên hệ: anh Lê Minh Quân, 0912 333 456."
+  ]
+ },
+ {
+  "id": "d34",
+  "format": "job_description",
+  "size": "m",
+  "industry": "dev",
+  "product": "developer_tool",
+  "audience": "job_seekers",
+  "goal": "Tuyển kỹ sư backend phát triển công cụ dòng lệnh cho lập trình viên.",
+  "facts": [
+   "Công ty: Công ty TNHH Mã Nguồn Lam Sơn, văn phòng tại Quận 3, TP.HCM.",
+   "Vị trí: Kỹ sư Backend (Go), làm việc trên sản phẩm CLI 'lamctl'.",
+   "Yêu cầu tối thiểu 3 năm kinh nghiệm Go, thành thạo Linux và Git.",
+   "Lương 35.000.000–55.000.000 đồng/tháng, thưởng tháng 13.",
+   "Làm việc hybrid: 3 ngày tại văn phòng, 2 ngày tại nhà.",
+   "Hạn nộp hồ sơ: 30/09/2027.",
+   "Nộp CV qua email tuyendung@lamson.dev, tiêu đề 'Backend Go – Họ tên'."
+  ]
+ },
+ {
+  "id": "d35",
+  "format": "executive_summary",
+  "size": "s",
+  "industry": "insurance",
+  "product": "ai_assistant",
+  "audience": "enterprise_executives",
+  "goal": "Tóm tắt kết quả thí điểm trợ lý AI xử lý hồ sơ bồi thường và đề xuất triển khai toàn công ty.",
+  "facts": [
+   "Doanh nghiệp: Công ty Cổ phần Bảo hiểm Hòa Bình Xanh.",
+   "Thí điểm trợ lý AI 'Trợ Lý Bồi Thường' từ 01/02 đến 30/04/2027 tại chi nhánh Đà Nẵng.",
+   "Thời gian xử lý trung bình một hồ sơ giảm từ 5 ngày xuống 2 ngày.",
+   "Đã xử lý 4.200 hồ sơ, tỷ lệ sai sót giảm từ 3,1% xuống 1,2%.",
+   "Chi phí thí điểm: 850.000.000 đồng.",
+   "Đề xuất triển khai cho 14 chi nhánh còn lại, ngân sách 6,2 tỷ đồng, hoàn tất trước 31/12/2027.",
+   "Cần Hội đồng quản trị phê duyệt trong cuộc họp ngày 20/05/2027."
   ]
  }
 ]

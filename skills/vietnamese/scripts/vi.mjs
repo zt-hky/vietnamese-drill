@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { lintPair, reverseHints, lookup, route, resolvePacks, index, loadPack, domainIds } from './glossary.mjs';
 import { writeFileSync } from 'node:fs';
 import { checkSurface, specLines, surfaceIds, getSurface, graphemes } from './surfaces.mjs';
-import { brief, checkDoc, voiceRows, SIZES } from './voice.mjs';
+import { brief, checkDoc, checkFacts, voiceRows, SIZES } from './voice.mjs';
 import { fileURLToPath } from 'node:url';
 
 // CLI + library: check (lint strings or documents), lookup (glossary slice), brief (format + size + voice), route, packs, formats, voices, build-index.
@@ -49,16 +49,16 @@ export function check(input) {
     if (value !== value.normalize('NFC')) add('NFC', 'warning', path, 'Use NFC; no changes applied');
     if (/[\uFFFD\u200B\uFEFF]/u.test(value)) add('INVISIBLE', 'warning', path, 'Replacement or invisible character; inspect context');
     const complex = s => /\{\s*[^{}\s,]+\s*,/u.test(s);
-    if (complex(value) || (typeof original === 'string' && complex(original))) {
+    if (!isProse && (complex(value) || (typeof original === 'string' && complex(original)))) {
       add('ICU_UNCHECKED', 'warning', path, 'Complex ICU: validate variables, branches and syntax with project compiler; regex check skipped');
     } else if (typeof original === 'string' && !same(tokens(original), tokens(value))) add('PLACEHOLDER', 'error', path, 'Supported placeholder names/types/counts differ from source');
     // Review hints only (Microsoft vi-VN style guide); code examples/quotes may be legitimate.
     const prose = value.replace(/```[\s\S]*?```|`[^`\n]*`/gu, 'x').replace(/\{\{[^{}]*\}\}|\{[^{}]*\}|https?:\/\/\S+/gu, 'x').replace(/<[^>\n]+>/gu, '');
     if (/cam kết (?:các )?thay đổi|triển khai (?:đến|lên) sản xuất/iu.test(value)) add('CALQUE', 'warning', path, 'Possible literal translation of commit/production; inspect software context');
     if (/\S\s+[.,!?;:](?=\s|$)/u.test(prose)) add('PUNCT_SPACE', 'warning', path, 'Space before . , ! ? ; : (vi-VN: none); ignore if intentional French-style/code');
-    if (/,\s*(?:và|hoặc)\s/iu.test(prose)) add('COMMA_BEFORE_CONJ', 'warning', path, 'No comma before và/hoặc in vi-VN (no Oxford comma)');
+    if (!isProse && /,\s*(?:và|hoặc)\s/iu.test(prose)) add('COMMA_BEFORE_CONJ', 'warning', path, 'No comma before và/hoặc in vi-VN (no Oxford comma)');
     if (/\d\s+%/u.test(prose)) add('PERCENT_SPACE', 'warning', path, 'No space between number and %');
-    if (/\b[\p{L}]+ (?:thất bại|không thành công)\b/iu.test(prose)) add('FAILED_PHRASE', 'warning', path, 'Prefer "Không … được" / "Không … thể" over "… thất bại" for UI errors');
+    if (!isProse && /\b[\p{L}]+ (?:thất bại|không thành công)\b/iu.test(prose)) add('FAILED_PHRASE', 'warning', path, 'Prefer "Không … được" / "Không … thể" over "… thất bại" for UI errors');
     if (/\b(?:Vui lòng|Hãy)\s+(?:xin\s+)?vui lòng\b|\bxin vui lòng\b/iu.test(prose)) add('POLITE_DOUBLE', 'warning', path, 'Redundant politeness marker');
     if (/(?:^|[.!?]\s)(?:[A-ZÀ-Ỹ][\p{Ll}]+ ){2,}[A-ZÀ-Ỹ][\p{Ll}]+(?:\s|$)/u.test(prose) && !/[.!?]\s+[A-ZÀ-Ỹ]/u.test(prose)) add('TITLE_CASE', 'warning', path, 'UI strings use sentence case in vi-VN (only first word capitalized, plus proper nouns)');
     if (/\b(?:0?[1-9]|1[0-2])\/(?:1[3-9]|2\d|3[01])\/\d{4}\b/u.test(prose)) add('DATE_US_ORDER', 'warning', path, 'Looks like month/day/year; vi-VN uses day/month/year');
@@ -67,7 +67,9 @@ export function check(input) {
     if (/\b(?:quý khách|quý vị)\b/iu.test(prose) && /\bbạn\b/iu.test(prose)) add('ADDRESS_MIX', 'warning', path, 'Mixed address terms (bạn vs quý khách/quý vị) in one string; follow the product rule');
     if (G) {
       const origText = typeof original === 'string' ? original : undefined;
-      const res = origText !== undefined ? lintPair(origText, prose, G) : reverseHints(prose, G, isProse ? 2 : 1);
+      // Bundled terms are button and label wording. In running text "kích hoạt", "xây dựng" or "miễn phí" are ordinary words, so only a project glossary binds there.
+      const packs = isProse ? G.filter(p => p.id === 'project') : G;
+      const res = origText !== undefined ? lintPair(origText, prose, packs) : reverseHints(prose, packs);
       for (const r of res) add(r.code, r.severity, path, r.message);
     }
   }
@@ -114,10 +116,11 @@ export function checkItems(input) {
   return { status, ...(hint && { hint }), domains, findings: findings.slice(0, limit), total: findings.length, truncated: findings.length > limit, lengths: Object.fromEntries(items.filter(i => typeof i.tgt === 'string').map(i => [i.id, graphemes(i.tgt.trim())])) };
 }
 
-// Documents: [{id, text, src?, ctx:{format,size,words,product,industry,audience,address,max}}]. Length, rhythm, structure, voice, plus the text lint.
+export const EDIT_HINT = 'Edit in place: touch only the sentences named in errors and warnings, copy every other sentence word for word; info lines need no action. Too long: remove explanations or a whole secondary sentence, not facts, and never shave the small words that carry the flow (để, nếu, thì, nên, có thể, của, xin, kính, nhé). Too short: add a detail from the given facts, not filler. If a fix would sound worse than the original, keep the original. Then call vi_check once more with the edited text. Say nothing while editing: a line such as "Fix that sentence." ends up at the top of the delivered text. That message is the text itself, from its first word.';
+// Documents: [{id, text, facts?, src?, ctx:{format,size,words,product,industry,audience,address,max}}]. Length, rhythm, structure, voice, plus the text lint.
 export function checkDocs(input) {
   const { docs } = input;
-  if (!Array.isArray(docs) || !docs.length || docs.length > 200) throw new Error('docs must be 1..200 of {id, text, src?, ctx?}');
+  if (!Array.isArray(docs) || !docs.length || docs.length > 200) throw new Error('docs must be 1..200 of {id, text, facts?, src?, ctx?}');
   const findings = [], stats = {};
   for (const d of docs) {
     if (typeof d.text !== 'string' || !d.text.trim()) { findings.push({ code: 'MISSING_TEXT', severity: 'error', path: d.id, message: 'text missing' }); continue; }
@@ -127,12 +130,18 @@ export function checkDocs(input) {
     for (const f of lint.findings) if (f.code !== 'ADDRESS_MIX' && f.code !== 'TITLE_CASE') findings.push({ ...f, path: d.id });
     try { const r = checkDoc(d.text, d.ctx); stats[d.id] = r.stats; for (const f of r.findings) findings.push({ ...f, path: d.id }); }
     catch (e) { findings.push({ code: 'CTX', severity: 'error', path: d.id, message: e.message }); }
+    if (d.facts !== undefined) {
+      if (!Array.isArray(d.facts) || d.facts.some(x => typeof x !== 'string')) findings.push({ code: 'CTX', severity: 'error', path: d.id, message: 'facts must be an array of strings' });
+      else for (const f of checkFacts(d.text, d.facts, d.src)) findings.push({ ...f, path: d.id });
+    }
   }
   findings.sort((a, b) => SEV[a.severity] - SEV[b.severity]);
   const limit = input.limit ?? 60;
   const status = findings.some(f => f.severity === 'error') ? 'error' : findings.some(f => f.severity === 'warning') ? 'warning' : 'clean';
+  // An agent that gets a bare list of findings rewrites the whole text and loses its flow, so the result says how to edit.
+  const next = status === 'clean' ? 'Nothing to fix. Your next message is the text itself, exactly as checked, from its first word.' : EDIT_HINT;
   const noFormat = docs.filter(d => !d.ctx?.format && !d.ctx?.words).map(d => d.id);
-  return { status, ...(noFormat.length && { hint: `Length and structure NOT checked for ${noFormat.slice(0, 8).join(', ')}: pass ctx.format (and size) or ctx.words.` }), findings: findings.slice(0, limit), total: findings.length, truncated: findings.length > limit, stats };
+  return { status, next, ...(noFormat.length && { hint: `Length and structure NOT checked for ${noFormat.slice(0, 8).join(', ')}: pass ctx.format (and size) or ctx.words.` }), findings: findings.slice(0, limit), total: findings.length, truncated: findings.length > limit, stats };
 }
 
 export function buildIndex() {

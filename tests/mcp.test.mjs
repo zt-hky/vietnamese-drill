@@ -82,7 +82,7 @@ test('vi_brief resolves a format with a voice; vi_check docs mode enforces the l
   const c = client();
   try {
     const b = await call(c, 'vi_brief', { format: 'email_transactional', size: 's', industry: 'fintech', audience: 'older_adults' });
-    assert.match(b.result.content[0].text, /address the reader as "cô\/chú"/);
+    assert.match(b.result.content[0].text, /gọi người đọc là "cô chú"[\s\S]*vi_check[\s\S]*"facts"/);
     const k = await call(c, 'vi_check', { docs: [{ id: 'e', text: 'Chào cô/chú.', ctx: { words: 50 } }] });
     assert.ok(body(k).findings.some(f => f.code === 'DOC_SHORT' && f.severity === 'error'));
     assert.equal((await call(c, 'vi_brief', { format: 'nope' })).result.isError, true);

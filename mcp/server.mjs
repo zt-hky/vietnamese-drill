@@ -15,8 +15,8 @@ const MAX_FILE = 2_000_000;
 const INSTRUCTIONS = [
   'Vietnamese Drill: offline glossary, writing briefs and checker for Vietnamese UI text and documents.',
   'Before writing Vietnamese UI/product strings call vi_lookup (returns only the matching glossary lines and UI-slot limits); never write fixed UI terms from memory.',
-  'For anything longer than a UI slot (email, post, guide…): write the draft freely, call vi_check with docs, then edit what it flags using vi_brief as reference. Contracts and administrative documents: vi_brief first.',
-  'After writing call vi_check with items [{id, src, tgt, ctx}] for UI or docs [{id, text, ctx}] for documents and fix every error; text mode does not check lengths.',
+  'For anything longer than a UI slot (email, post, guide, contract…): vi_brief, write, vi_check with docs and facts, then edit only what it flags.',
+  'After writing UI strings call vi_check with items [{id, src, tgt, ctx}] and fix every error; text mode does not check lengths.',
 ].join(' ');
 
 // Surface and pack ids are listed once (in vi_lookup); vi_check refers to them to keep the always-on schema small.
@@ -68,19 +68,19 @@ const TOOLS = [
   {
     name: 'vi_brief',
     title: 'Vietnamese writing brief',
-    description: 'Return a short writing brief for one piece of Vietnamese content: length in chữ, sentence and paragraph limits, sections, register, address term, what the industry requires, phrases to avoid. Combine format, size, product type, industry and audience. Offline.',
+    description: 'Call before writing any Vietnamese text longer than a UI slot. Returns a short brief in Vietnamese for that piece: length in chữ, how this kind of text is laid out, tone, address term, how to keep sentences natural. Combine format, size, product type, industry and audience. Offline.',
     inputSchema: { type: 'object', properties: voiceSchema(true), additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'vi_check',
     title: 'Vietnamese lint',
-    description: 'Offline Vietnamese lint. For UI strings use items mode [{id, src, tgt, ctx}]: glossary avoid-forms, placeholders, style, per-surface length, punctuation, redundancy and next-step checks. For documents use docs mode [{id, text, ctx}]: word count, long sentences and paragraphs, missing sections, address term, voice. Text mode: whole string or serialized JSON resource file against sourceText, no lengths. Reports findings; never rewrites. A clean result is not a fluency judgement.',
+    description: 'Offline Vietnamese lint. For UI strings use items mode [{id, src, tgt, ctx}]: glossary avoid-forms, placeholders, style, per-surface length, punctuation, redundancy and next-step checks. For documents use docs mode [{id, text, facts, ctx}] before delivering: word count, missing facts and invented numbers, long sentences, address term, voice. Text mode: whole string or serialized JSON resource file against sourceText, no lengths. Reports findings; never rewrites. A clean result is not a fluency judgement.',
     inputSchema: {
       type: 'object',
       properties: {
         items: { type: 'array', minItems: 1, maxItems: 2000, items: { type: 'object', properties: { id: { type: 'string' }, src: { type: 'string' }, tgt: { type: 'string' }, ctx: ctxSchema(false) }, required: ['id', 'tgt'], additionalProperties: false } },
-        docs: { type: 'array', minItems: 1, maxItems: 200, items: { type: 'object', properties: { id: { type: 'string' }, text: { type: 'string', description: 'Finished document, Markdown or plain text' }, src: { type: 'string', description: 'Source text when translating' }, ctx: { type: 'object', properties: { ...voiceSchema(false), max: { type: 'integer', minimum: 1, description: 'Hard limit in characters' } }, additionalProperties: false } }, required: ['id', 'text'], additionalProperties: false } },
+        docs: { type: 'array', minItems: 1, maxItems: 200, items: { type: 'object', properties: { id: { type: 'string' }, text: { type: 'string', description: 'Finished document, Markdown or plain text' }, facts: { type: 'array', items: { type: 'string' }, description: 'What the user gave you to write from, one fact per item. Names, numbers, dates and contacts missing from the text, and numbers you added, are reported' }, src: { type: 'string', description: 'Source text when translating' }, ctx: { type: 'object', properties: { ...voiceSchema(false), max: { type: 'integer', minimum: 1, description: 'Hard limit in characters' } }, additionalProperties: false } }, required: ['id', 'text'], additionalProperties: false } },
         text: { type: 'string', description: 'Target text or serialized JSON (text mode)' },
         sourceText: { type: 'string', description: 'Source text or JSON to compare (text mode)' },
         mode: { type: 'string', enum: ['text', 'json'] },
