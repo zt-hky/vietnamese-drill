@@ -1,0 +1,2 @@
+{"id":"a-627474b4a1","en":"modify network usage accounting","vi":"sửa đổi hạch toán sử dụng mạng","src":"aosp-frameworks","licence":"Apache-2.0","domain":"accounting","kind":"ui","key":"permlab_modifyNetworkAccounting","words":7,"size":"s","split":"train"}
+{"id":"a-f149470791","en":"Carrier data accounting may differ from device accounting","vi":"Cách tính dữ liệu của nhà mạng có thể khác với thiết bị của bạn.","src":"aosp-settings","licence":"Apache-2.0","domain":"accounting","kind":"ui","key":"operator_warning","words":15,"size":"s","split":"train"}

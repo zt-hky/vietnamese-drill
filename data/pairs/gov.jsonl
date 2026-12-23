@@ -1,0 +1,7 @@
+{"id":"fx-00fa8468ca","en":"Add new passport","vi":"Thêm hộ chiếu mới","src":"firefox-l10n","licence":"MPL-2.0","domain":"gov","kind":"ui","key":"autofill-passports-add-button","words":4,"size":"xs","split":"train"}
+{"id":"fx-54a015b185","en":"Passport updated","vi":"Đã cập nhật hộ chiếu","src":"firefox-l10n","licence":"MPL-2.0","domain":"gov","kind":"ui","key":"confirmation-hint-passport-updated","words":5,"size":"s","split":"dev"}
+{"id":"fx-68964b2b9f","en":"Edit passport","vi":"Chỉnh sửa hộ chiếu","src":"firefox-l10n","licence":"MPL-2.0","domain":"gov","kind":"ui","key":"autofill-edit-passport-title","words":4,"size":"xs","split":"train"}
+{"id":"fx-81110d9b86","en":"Add passport","vi":"Thêm hộ chiếu","src":"firefox-l10n","licence":"MPL-2.0","domain":"gov","kind":"ui","key":"autofill-add-passport-title","words":3,"size":"xs","split":"dev"}
+{"id":"fx-9c3b46b138","en":"Save passport?","vi":"Lưu hộ chiếu?","src":"firefox-l10n","licence":"MPL-2.0","domain":"gov","kind":"ui","key":"passport-capture-save-doorhanger-header","words":3,"size":"xs","split":"train"}
+{"id":"fx-b9da83122a","en":"Delete this passport?","vi":"Xóa hộ chiếu này?","src":"firefox-l10n","licence":"MPL-2.0","domain":"gov","kind":"ui","key":"passports-delete-passport-prompt-title","words":4,"size":"xs","split":"train"}
+{"id":"fx-d02e98eb4b","en":"Passport saved","vi":"Đã lưu hộ chiếu","src":"firefox-l10n","licence":"MPL-2.0","domain":"gov","kind":"ui","key":"confirmation-hint-passport-created","words":4,"size":"xs","split":"train"}

@@ -1,0 +1,3758 @@
+{
+ "schema": 1,
+ "note": "tier open: committed; tier local: running text only in data/local (gitignored). licence verified by harvest.mjs against the licence file named in licenceFile (regex licenceRe).",
+ "sources": [
+  {
+   "tier": "open",
+   "id": "firefox-l10n",
+   "key": "FX",
+   "repo": "mozilla-l10n/firefox-l10n",
+   "enRepo": "mozilla-l10n/firefox-l10n-source",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "general",
+    "dev"
+   ],
+   "kind": "ui",
+   "format": "auto",
+   "paths": [
+    {
+     "vi": "^vi/(devtools/.+\\.(?:ftl|properties))$",
+     "en": "$1",
+     "domain": "dev"
+    },
+    {
+     "vi": "^vi/((?:browser|toolkit|security|dom|netwerk|mobile)/.+\\.(?:ftl|properties))$",
+     "en": "$1",
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/mozilla-l10n/firefox-l10n",
+   "licenceEvidence": "LICENSE@33bf7a212d matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "33bf7a212db6e742f82448f2cd25b4feb3bb44e1",
+   "enCommit": "dcdacdad551de185d829ad130aee50d1e1774d88"
+  },
+  {
+   "tier": "open",
+   "id": "www-l10n",
+   "key": "MZ",
+   "repo": "mozilla-l10n/www-l10n",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "general"
+   ],
+   "kind": "sentence",
+   "format": "ftl",
+   "paths": [
+    {
+     "vi": "^vi/(.+\\.ftl)$",
+     "en": "en/$1",
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/mozilla-l10n/www-l10n",
+   "licenceEvidence": "LICENSE@cb6c89d1b8 matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "cb6c89d1b86ff7d2cee78c812306308aa430ae6f"
+  },
+  {
+   "tier": "open",
+   "id": "firefox-android",
+   "key": "FA",
+   "repo": "mozilla-mobile/firefox-android",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/([^/]+\\.xml)$",
+     "en": "$1/values/$2",
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/mozilla-mobile/firefox-android",
+   "licenceEvidence": "LICENSE@fe8a71cd70 matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "fe8a71cd70ad5674abe1824fe11dc78372b736c2"
+  },
+  {
+   "tier": "open",
+   "id": "godot",
+   "key": "GD",
+   "repo": "godotengine/godot",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE.txt",
+   "domains": [
+    "gaming",
+    "dev"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^editor/translations/(?:editor|properties|extractable)/vi\\.po$",
+     "en": null,
+     "domain": "gaming"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/godotengine/godot",
+   "licenceEvidence": "LICENSE.txt@1d0a6fe97e matches /Permission is hereby granted, free of charge/",
+   "commit": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e"
+  },
+  {
+   "tier": "open",
+   "id": "godot-docs-l10n",
+   "key": "GL",
+   "repo": "godotengine/godot-docs-l10n",
+   "licence": "CC-BY-3.0",
+   "licenceRe": "Attribution 3\\.0 Unported",
+   "licenceFile": "LICENSE.txt",
+   "domains": [
+    "gaming",
+    "dev"
+   ],
+   "kind": "paragraph",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^weblate/vi\\.po$",
+     "en": null,
+     "domain": "gaming"
+    }
+   ],
+   "review": {
+    "verdict": "reject",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "about 9 of 30 pairs wrong or misaligned (e.g. \"Scripting the request\" -> \"Tổ chức dự án\", \":ref:\" targets swapped); excluded",
+    "read": 30
+   },
+   "url": "https://github.com/godotengine/godot-docs-l10n",
+   "licenceEvidence": "LICENSE.txt@a6c8724535 matches /Attribution 3\\.0 Unported/",
+   "commit": "a6c8724535f1502558606dc29923f2d645177b50"
+  },
+  {
+   "tier": "open",
+   "id": "zulip",
+   "key": "ZU",
+   "repo": "zulip/zulip",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^locale/vi/LC_MESSAGES/django\\.po$",
+     "en": null,
+     "domain": "saas"
+    },
+    {
+     "vi": "^locale/vi/translations\\.json$",
+     "en": null,
+     "domain": "saas",
+     "format": "json-en-key"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "2 of 30 wrong (October -> \"Tháng 8\"), a few old terms (Streams); human translation",
+    "read": 30
+   },
+   "url": "https://github.com/zulip/zulip",
+   "licenceEvidence": "LICENSE@2912e10881 matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "2912e108818aed6e12e28d45fe17936aeecb0d02"
+  },
+  {
+   "tier": "open",
+   "id": "chatwoot",
+   "key": "CW",
+   "repo": "chatwoot/chatwoot",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "note": "MIT applies outside enterprise/; only app/javascript/dashboard/i18n is used.",
+   "paths": [
+    {
+     "vi": "^(app/javascript/dashboard/i18n/locale)/vi/(.+\\.json)$",
+     "en": "$1/en/$2",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/chatwoot/chatwoot",
+   "licenceEvidence": "LICENSE@49135e8754 matches /Permission is hereby granted, free of charge/",
+   "commit": "49135e87546bb320ca1eb0aebab6a19cf7289bda"
+  },
+  {
+   "tier": "open",
+   "id": "medusa",
+   "key": "MD",
+   "repo": "medusajs/medusa",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "ecommerce"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "note": "MIT applies except Enterprise Edition materials listed in ENTERPRISE-LICENSE.md; admin dashboard translations are not among them.",
+   "paths": [
+    {
+     "vi": "^(packages/admin/dashboard/src/i18n/translations)/vi\\.json$",
+     "en": "$1/en.json",
+     "domain": "ecommerce"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/medusajs/medusa",
+   "licenceEvidence": "LICENSE@d35923a6a1 matches /Permission is hereby granted, free of charge/",
+   "commit": "d35923a6a192db0824861d9986c98db07ec473ab"
+  },
+  {
+   "tier": "open",
+   "id": "saleor-dashboard",
+   "key": "SL",
+   "repo": "saleor/saleor-dashboard",
+   "licence": "BSD-3-Clause",
+   "licenceRe": "Redistribution and use in source and binary forms[\\s\\S]*Neither the name",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "ecommerce"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^locale/vi\\.json$",
+     "en": "locale/defaultMessages.json",
+     "domain": "ecommerce"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "human translation, partly Title Case (filtered); 1-2 of 30 odd",
+    "read": 30
+   },
+   "url": "https://github.com/saleor/saleor-dashboard",
+   "licenceEvidence": "LICENSE@8c99bf172c matches /Redistribution and use in source and binary forms[\\s\\S]*Neit/",
+   "commit": "8c99bf172c21abf86785fa2b9e5829d0deef21ba"
+  },
+  {
+   "tier": "open",
+   "id": "strapi",
+   "key": "SP",
+   "repo": "strapi/strapi",
+   "licence": "MIT",
+   "licenceRe": "MIT Expat License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "note": "MIT (Expat) applies outside ee/ directories; used paths are Community Edition admin/plugin translations.",
+   "paths": [
+    {
+     "vi": "^((?!.*/ee/)(?:packages/(?:core|plugins)/[^/]+/(?:admin/src|admin/admin/src)/translations))/vi\\.json$",
+     "en": "$1/en.json",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/strapi/strapi",
+   "licenceEvidence": "LICENSE@b65e2ad357 matches /MIT Expat License/",
+   "commit": "b65e2ad35730220157b8cd00591c5e1387a54c8d"
+  },
+  {
+   "tier": "open",
+   "id": "cal-diy",
+   "key": "CD",
+   "repo": "calcom/cal.diy",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(packages/i18n/locales)/vi/common\\.json$",
+     "en": "$1/en/common.json",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/calcom/cal.diy",
+   "licenceEvidence": "LICENSE@ae027bb70e matches /Permission is hereby granted, free of charge/",
+   "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1"
+  },
+  {
+   "tier": "open",
+   "id": "rocketchat",
+   "key": "RC",
+   "repo": "RocketChat/Rocket.Chat",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "note": "MIT applies outside ee/ directories; packages/i18n and packages/livechat are outside them.",
+   "paths": [
+    {
+     "vi": "^packages/i18n/src/locales/vi-VN\\.i18n\\.json$",
+     "en": "packages/i18n/src/locales/en.i18n.json",
+     "domain": "saas"
+    },
+    {
+     "vi": "^packages/livechat/src/i18n/vi-VN\\.json$",
+     "en": "packages/livechat/src/i18n/en.json",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "human translation; 2 of 30 odd",
+    "read": 30
+   },
+   "url": "https://github.com/RocketChat/Rocket.Chat",
+   "licenceEvidence": "LICENSE@14671cd005 matches /Permission is hereby granted, free of charge/",
+   "commit": "14671cd005a84cbc9913b5eb268c792734948010"
+  },
+  {
+   "tier": "open",
+   "id": "mattermost",
+   "key": "MM",
+   "repo": "mattermost/mattermost",
+   "licence": "Apache-2.0",
+   "licenceRe": "server\\/i18n\\/[\\s\\S]{0,200}Apache License v2\\.0",
+   "licenceFile": "LICENSE.txt",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "note": "LICENSE.txt: source in server/i18n/ and webapp/ is licensed under Apache-2.0.",
+   "paths": [
+    {
+     "vi": "^server/i18n/vi\\.json$",
+     "en": "server/i18n/en.json",
+     "domain": "saas",
+     "format": "json-id-array"
+    },
+    {
+     "vi": "^webapp/channels/src/i18n/vi\\.json$",
+     "en": "webapp/channels/src/i18n/en.json",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/mattermost/mattermost",
+   "licenceEvidence": "LICENSE.txt@b101e5f9d7 matches /server\\/i18n\\/[\\s\\S]{0,200}Apache License v2\\.0/",
+   "commit": "b101e5f9d779a1dd57635ad7d85f434407fae1db"
+  },
+  {
+   "tier": "open",
+   "id": "keycloak",
+   "key": "KC",
+   "repo": "keycloak/keycloak",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE.txt",
+   "domains": [
+    "security"
+   ],
+   "kind": "ui",
+   "format": "properties",
+   "paths": [
+    {
+     "vi": "^(.+)/resources-community/(.+)/messages_vi\\.properties$",
+     "en": "$1/resources/$2/messages_en.properties",
+     "domain": "security"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/keycloak/keycloak",
+   "licenceEvidence": "LICENSE.txt@7557281e49 matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "7557281e499c75097a37051a31d3b201ce0b3d7d"
+  },
+  {
+   "tier": "open",
+   "id": "django",
+   "key": "DJ",
+   "repo": "django/django",
+   "licence": "BSD-3-Clause",
+   "licenceRe": "Redistribution and use in source and binary forms[\\s\\S]*Neither the name",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "dev"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^django/(?:conf|contrib/[a-z]+)/locale/vi/LC_MESSAGES/django\\.po$",
+     "en": null,
+     "domain": "dev"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/django/django",
+   "licenceEvidence": "LICENSE@bb4be85f88 matches /Redistribution and use in source and binary forms[\\s\\S]*Neit/",
+   "commit": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5"
+  },
+  {
+   "tier": "open",
+   "id": "symfony",
+   "key": "SY",
+   "repo": "symfony/symfony",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "dev"
+   ],
+   "kind": "sentence",
+   "format": "xlf",
+   "paths": [
+    {
+     "vi": "^src/Symfony/Component/[A-Za-z]+/Resources/translations/[a-z_]+\\.vi\\.xlf$",
+     "en": null,
+     "domain": "dev"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/symfony/symfony",
+   "licenceEvidence": "LICENSE@314a453025 matches /Permission is hereby granted, free of charge/",
+   "commit": "314a45302507ba6b20dee0dab70ef772e0443441"
+  },
+  {
+   "tier": "open",
+   "id": "rails-i18n",
+   "key": "RI",
+   "repo": "svenfuchs/rails-i18n",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "MIT-LICENSE.txt",
+   "domains": [
+    "dev"
+   ],
+   "kind": "ui",
+   "format": "yaml",
+   "paths": [
+    {
+     "vi": "^(rails/locale)/vi\\.yml$",
+     "en": "$1/en.yml",
+     "domain": "dev"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/svenfuchs/rails-i18n",
+   "licenceEvidence": "MIT-LICENSE.txt@bd51df532f matches /Permission is hereby granted, free of charge/",
+   "commit": "bd51df532ff1f9bf023e22fef585d6f0cdac4cc6"
+  },
+  {
+   "tier": "open",
+   "id": "ant-design",
+   "key": "AD",
+   "repo": "ant-design/ant-design",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "ts-object",
+   "paths": [
+    {
+     "vi": "^components/locale/vi_VN\\.ts$",
+     "en": "components/locale/en_US.ts",
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/ant-design/ant-design",
+   "licenceEvidence": "LICENSE@eb5e822066 matches /Permission is hereby granted, free of charge/",
+   "commit": "eb5e822066826a9760e03b930d8da8e0a2bfa928"
+  },
+  {
+   "tier": "open",
+   "id": "element-plus",
+   "key": "EP",
+   "repo": "element-plus/element-plus",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "ts-object",
+   "paths": [
+    {
+     "vi": "^packages/locale/lang/vi\\.ts$",
+     "en": "packages/locale/lang/en.ts",
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/element-plus/element-plus",
+   "licenceEvidence": "LICENSE@2d4feb2952 matches /Permission is hereby granted, free of charge/",
+   "commit": "2d4feb2952e68bc07a2a109fdda0ab3f2ff47b07"
+  },
+  {
+   "tier": "open",
+   "id": "iD",
+   "key": "ID",
+   "repo": "openstreetmap/iD",
+   "licence": "ISC",
+   "licenceRe": "Permission to use, copy, modify, and\\/or distribute this software",
+   "licenceFile": "LICENSE.md",
+   "domains": [
+    "general",
+    "travel"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^dist/locales/vi\\.min\\.json$",
+     "en": "data/core.yaml",
+     "domain": "travel",
+     "enFormat": "yaml"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "human translation; sample addresses (Michigan Avenue -> Yên Phong) are noisy, 1 of 30",
+    "read": 30
+   },
+   "url": "https://github.com/openstreetmap/iD",
+   "licenceEvidence": "LICENSE.md@60b1af096c matches /Permission to use, copy, modify, and\\/or distribute this sof/",
+   "commit": "60b1af096c6635c1d23d37a69a6e8d2f43d45e06"
+  },
+  {
+   "tier": "open",
+   "id": "organicmaps",
+   "key": "OM",
+   "repo": "organicmaps/organicmaps",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "travel",
+    "transport"
+   ],
+   "kind": "ui",
+   "format": "organicmaps",
+   "paths": [
+    {
+     "vi": "^data/strings/strings\\.txt$",
+     "en": null,
+     "domain": "travel"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/organicmaps/organicmaps",
+   "licenceEvidence": "NOTICE@563d104079 matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "563d1040792e2e653c4cbdc9ebde258df66ae732"
+  },
+  {
+   "tier": "open",
+   "id": "openmrs-core",
+   "key": "OMC",
+   "repo": "openmrs/openmrs-esm-core",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(.+/translations)/vi\\.json$",
+     "en": "$1/en.json",
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/openmrs/openmrs-esm-core",
+   "licenceEvidence": "LICENSE@7c95f08f7d matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "7c95f08f7d4e793ec7dbaa868697f16a520d5852"
+  },
+  {
+   "tier": "open",
+   "id": "openmrs-patient-management",
+   "key": "OMM",
+   "repo": "openmrs/openmrs-esm-patient-management",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(.+/translations)/vi\\.json$",
+     "en": "$1/en.json",
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/openmrs/openmrs-esm-patient-management",
+   "licenceEvidence": "LICENSE.md@5577619940 matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "5577619940711e583caa8614c1423681354ea97e"
+  },
+  {
+   "tier": "open",
+   "id": "openmrs-patient-chart",
+   "key": "OMP",
+   "repo": "openmrs/openmrs-esm-patient-chart",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(.+/translations)/vi\\.json$",
+     "en": "$1/en.json",
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "about 4 of 30 domain mistranslations (Condition -> \"Điều khoản\", allergy -> \"dự ứng\")",
+    "read": 30
+   },
+   "url": "https://github.com/openmrs/openmrs-esm-patient-chart",
+   "licenceEvidence": "LICENSE@590dadc8db matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "590dadc8db5b415988031ec18c0cf289f1dad057"
+  },
+  {
+   "tier": "open",
+   "id": "dhis2-analytics",
+   "key": "DA",
+   "repo": "dhis2/analytics",
+   "licence": "BSD-3-Clause",
+   "licenceRe": "Redistribution and use in source and binary forms[\\s\\S]*Neither the name",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^i18n/vi\\.po$",
+     "en": null,
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/dhis2/analytics",
+   "licenceEvidence": "LICENSE@4a1b925ae3 matches /Redistribution and use in source and binary forms[\\s\\S]*Neit/",
+   "commit": "4a1b925ae3554cac687e219326d5115dca72c27e"
+  },
+  {
+   "tier": "open",
+   "id": "dhis2-capture-app",
+   "key": "DC",
+   "repo": "dhis2/capture-app",
+   "licence": "BSD-2-Clause",
+   "licenceRe": "Redistribution and use in source and binary forms",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^i18n/vi\\.po$",
+     "en": null,
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/dhis2/capture-app",
+   "licenceEvidence": "LICENSE@2067f0a606 matches /Redistribution and use in source and binary forms/",
+   "commit": "2067f0a606b233be52fe8721c1a86ab785c9b018"
+  },
+  {
+   "tier": "open",
+   "id": "dhis2-user-app",
+   "key": "DU",
+   "repo": "dhis2/user-app",
+   "licence": "BSD-3-Clause",
+   "licenceRe": "Redistribution and use in source and binary forms[\\s\\S]*Neither the name",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^i18n/vi\\.po$",
+     "en": null,
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/dhis2/user-app",
+   "licenceEvidence": "LICENSE.md@1c3afbc721 matches /Redistribution and use in source and binary forms[\\s\\S]*Neit/",
+   "commit": "1c3afbc721fd9906235cd8509ad3ac9ba8b8c84f"
+  },
+  {
+   "tier": "open",
+   "id": "dhis2-android",
+   "key": "DX",
+   "repo": "dhis2/dhis2-android-capture-app",
+   "licence": "BSD-3-Clause",
+   "licenceRe": "Redistribution and use in source and binary forms[\\s\\S]*Neither the name",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/dhis2/dhis2-android-capture-app",
+   "licenceEvidence": "LICENSE@1657a145a1 matches /Redistribution and use in source and binary forms[\\s\\S]*Neit/",
+   "commit": "1657a145a160f29e5a91775fe3bbf57d3c315ae9"
+  },
+  {
+   "tier": "open",
+   "id": "bluewallet",
+   "key": "BW",
+   "repo": "BlueWallet/BlueWallet",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "fintech"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^loc/vi_vn\\.json$",
+     "en": "loc/en.json",
+     "domain": "fintech"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/BlueWallet/BlueWallet",
+   "licenceEvidence": "LICENSE@f6216f99f2 matches /Permission is hereby granted, free of charge/",
+   "commit": "f6216f99f222deae10d4ede01a4e15b6a4cd8dd8"
+  },
+  {
+   "tier": "open",
+   "id": "bitcoin",
+   "key": "BC",
+   "repo": "bitcoin/bitcoin",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "COPYING",
+   "domains": [
+    "fintech"
+   ],
+   "kind": "ui",
+   "format": "qt-ts",
+   "paths": [
+    {
+     "vi": "^src/qt/locale/bitcoin_vi\\.ts$",
+     "en": null,
+     "domain": "fintech"
+    }
+   ],
+   "review": {
+    "verdict": "reject",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "about 9 of 30 pairs half-translated or machine-like (\"S&ubtract fee từ amount\", \"User đặc vụ\"); excluded",
+    "read": 30
+   },
+   "url": "https://github.com/bitcoin/bitcoin",
+   "licenceEvidence": "COPYING@8ad94f37f2 matches /Permission is hereby granted, free of charge/",
+   "commit": "8ad94f37f2cf165440b048b8f535f116488e12dc"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-frameworks",
+   "key": "A",
+   "repo": "aosp-mirror/platform_frameworks_base",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "NOTICE",
+   "domains": [
+    "general",
+    "telecom"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^((?:core|packages|libs)/(?:[A-Za-z]+/)*res(?:/res)?)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_frameworks_base",
+   "licenceEvidence": "NOTICE@1cdfff555f matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "1cdfff555f4a21f71ccc978290e2e212e2f8b168"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-settings",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_settings",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "general"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_settings",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "7c598253ff60f06f8e6fe046f18fd88e9daa72d3"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-contacts",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_contacts",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "telecom"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "telecom"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_contacts",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "c326c157541978c180be4e3432327eceb1e66637"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-mms",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_mms",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "telecom"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "telecom"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_mms",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "7ae6586cfd67ae225316dea84cca6b97cd5bb334"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-calendar",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_calendar",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "saas"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_calendar",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "aaa8ec6e4aeea00708d1637376f04c5b7391ec46"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-email",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_email",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "saas"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_email",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "9822725da07cc150f2410ad5360549018c3fbb1c"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-music",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_music",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "media"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_music",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "4c8ba8ff9a387143194a63bbce9a589cbb29f07f"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-camera",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_camera",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "media"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_camera",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "33c59af04ab44eff0e3806f140d472252300646a"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-calculator",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_calculator",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "general"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_calculator",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "e1bda28f1545111ba7734577f23e194bf3db3f5f"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-browser",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_browser",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "general"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_browser",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "41c050d8ff87c95377a80646b6e6683983be8ab7"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-packageinstaller",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_packageinstaller",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "general"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_packageinstaller",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "15ffe2ed6c01767724301b1a088fcc10e91ad518"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-stk",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_stk",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "telecom"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "telecom"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_stk",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "b9b03fb5bd5ba74421eb5dd42fec2b70e744ab53"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-soundrecorder",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_soundrecorder",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "media"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_soundrecorder",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "3fbb252632df8812584835f1dbe996eec646ed5b"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-htmlviewer",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_apps_htmlviewer",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "general"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 1,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "only 1 pair survives; read in full",
+    "read": 1
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_apps_htmlviewer",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "894f009785d395a9dfa08fa521f941552c509017"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-telephonyprovider",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_providers_telephonyprovider",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "telecom"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "telecom"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 1,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "only 1 pair survives; read in full",
+    "read": 1
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_providers_telephonyprovider",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "bca387f553a4493c88e24455172225fd1049c91f"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-contactsprovider",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_providers_contactsprovider",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "telecom"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "telecom"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_providers_contactsprovider",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "cf86ae5bbdb8082ce1f13e8134702046ae2ab4ff"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-calendarprovider",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_providers_calendarprovider",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "saas"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_providers_calendarprovider",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "38e4d4533220e6e18d314dfb1d777b34c4d45797"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-mediaprovider",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_providers_mediaprovider",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "media"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_providers_mediaprovider",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "a183e2b92c71d86ec7b104c116ef3f4dbcbb523f"
+  },
+  {
+   "tier": "open",
+   "id": "aosp-downloadprovider",
+   "key": "A",
+   "repo": "aosp-mirror/platform_packages_providers_downloadprovider",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "@file",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.*)res/values-vi/([^/]+\\.xml)$",
+     "en": "$1res/values/$2",
+     "domain": "general"
+    }
+   ],
+   "optional": true,
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 14
+   },
+   "url": "https://github.com/aosp-mirror/platform_packages_providers_downloadprovider",
+   "licenceEvidence": "Apache-2.0 header in each strings.xml (Apache License[\\s\\S]{0,40}Version 2\\.0); files without header skipped",
+   "commit": "070cfd74da9f7e650210f0f4fedea1741c66be26"
+  },
+  {
+   "tier": "open",
+   "id": "thunderbird-android",
+   "key": "TB",
+   "repo": "thunderbird/thunderbird-android",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/([^/]+\\.xml)$",
+     "en": "$1/values/$2",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/thunderbird/thunderbird-android",
+   "licenceEvidence": "LICENSE@fb74f0127d matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "fb74f0127de26d34b8ce0ea5897ed500ec32c389"
+  },
+  {
+   "tier": "open",
+   "id": "wikipedia-android",
+   "key": "WA",
+   "repo": "wikimedia/apps-android-wikipedia",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "media",
+    "education"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/([^/]+\\.xml)$",
+     "en": "$1/values/$2",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/wikimedia/apps-android-wikipedia",
+   "licenceEvidence": "COPYING@98140eaa82 matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "98140eaa8236a1653c57269b362803404cb77f77"
+  },
+  {
+   "tier": "open",
+   "id": "wikipedia-ios",
+   "key": "WI",
+   "repo": "wikimedia/wikipedia-ios",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE.md",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "strings",
+   "paths": [
+    {
+     "vi": "^(.+)/vi\\.lproj/Localizable\\.strings$",
+     "en": "$1/en.lproj/Localizable.strings",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/wikimedia/wikipedia-ios",
+   "licenceEvidence": "LICENSE.txt@561e231e87 matches /Permission is hereby granted, free of charge/",
+   "commit": "561e231e872d3cc9f0e9b01dc8a1821a01f9d80d"
+  },
+  {
+   "tier": "open",
+   "id": "syncthing-android",
+   "key": "SA",
+   "repo": "syncthing/syncthing-android",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "human translation; abbreviated forms filtered",
+    "read": 30
+   },
+   "url": "https://github.com/syncthing/syncthing-android",
+   "licenceEvidence": "LICENSE@64d2b8e362 matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "64d2b8e362d45988dfc21dda3b0b494d7e8bb2c1"
+  },
+  {
+   "tier": "open",
+   "id": "syncthing",
+   "key": "SG",
+   "repo": "syncthing/syncthing",
+   "licence": "MPL-2.0",
+   "licenceRe": "Mozilla Public License,? [Vv]ersion 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json-en-key",
+   "paths": [
+    {
+     "vi": "^gui/default/assets/lang/lang-vi\\.json$",
+     "en": null,
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "human translation; abbreviated forms filtered",
+    "read": 30
+   },
+   "url": "https://github.com/syncthing/syncthing",
+   "licenceEvidence": "LICENSE@3875bc4160 matches /Mozilla Public License,? [Vv]ersion 2\\.0/",
+   "commit": "3875bc41607eb4843d7d95deb607ac5fe5d6efde"
+  },
+  {
+   "tier": "open",
+   "id": "jitsi-meet",
+   "key": "JM",
+   "repo": "jitsi/jitsi-meet",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^lang/main-vi\\.json$",
+     "en": "lang/main.json",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/jitsi/jitsi-meet",
+   "licenceEvidence": "LICENSE@1990e3535d matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "1990e3535d79ad3d246db0837dfdb5cb50c2c08c"
+  },
+  {
+   "tier": "open",
+   "id": "blockly",
+   "key": "BL",
+   "repo": "google/blockly",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "education",
+    "dev"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^packages/blockly/msg/json/vi\\.json$",
+     "en": "packages/blockly/msg/json/en.json",
+     "domain": "education"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/google/blockly",
+   "licenceEvidence": "LICENSE@fa61c1f4d9 matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "fa61c1f4d992c2f01a0ee8344cdf3162003f821d"
+  },
+  {
+   "tier": "open",
+   "id": "pdfjs",
+   "key": "PJ",
+   "repo": "mozilla/pdf.js",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "ftl",
+   "paths": [
+    {
+     "vi": "^l10n/vi/(.+\\.ftl)$",
+     "en": "l10n/en-US/$1",
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/mozilla/pdf.js",
+   "licenceEvidence": "LICENSE@fee7cd0a70 matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "fee7cd0a70f98f3b3daed070ea6a3e16596b842d"
+  },
+  {
+   "tier": "open",
+   "id": "ghost",
+   "key": "GH",
+   "repo": "TryGhost/Ghost",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(packages/i18n/locales)/vi/(.+\\.json)$",
+     "en": "$1/en/$2",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "only 6 pairs survive (most strings untranslated)",
+    "read": 30
+   },
+   "url": "https://github.com/TryGhost/Ghost",
+   "licenceEvidence": "LICENSE@90ac444320 matches /Permission is hereby granted, free of charge/",
+   "commit": "90ac444320982b4fa005ec2c3850b87e3460da54"
+  },
+  {
+   "tier": "open",
+   "id": "hoppscotch",
+   "key": "HP",
+   "repo": "hoppscotch/hoppscotch",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "dev"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(packages/[^/]+/locales)/vi\\.json$",
+     "en": "$1/en.json",
+     "domain": "dev"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/hoppscotch/hoppscotch",
+   "licenceEvidence": "LICENSE@f690151d3f matches /Permission is hereby granted, free of charge/",
+   "commit": "f690151d3f262c97305f87ddf141c6c39699b21e"
+  },
+  {
+   "tier": "open",
+   "id": "sylius",
+   "key": "SU",
+   "repo": "sylius/Sylius",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "ecommerce"
+   ],
+   "kind": "ui",
+   "format": "yaml",
+   "paths": [
+    {
+     "vi": "^(.+/translations/[a-z_]+)\\.vi\\.yml$",
+     "en": "$1.en.yml",
+     "domain": "ecommerce"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/sylius/Sylius",
+   "licenceEvidence": "LICENSE@59f48eda11 matches /Permission is hereby granted, free of charge/",
+   "commit": "59f48eda11c0f05ebcb7eae01416fe89ded556b3"
+  },
+  {
+   "tier": "open",
+   "id": "solidus",
+   "key": "SO",
+   "repo": "solidusio/solidus",
+   "licence": "BSD-3-Clause",
+   "licenceRe": "Redistribution and use in source and binary forms[\\s\\S]*Neither the name",
+   "licenceFile": "LICENSE.md",
+   "domains": [
+    "ecommerce"
+   ],
+   "kind": "ui",
+   "format": "yaml",
+   "paths": [
+    {
+     "vi": "^i18n/config/locales/vi\\.yml$",
+     "en": [
+      "api/config/locales/en.yml",
+      "core/config/locales/en.yml",
+      "promotions/config/locales/en.yml",
+      "legacy_promotions/config/locales/en.yml"
+     ],
+     "domain": "ecommerce"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/solidusio/solidus",
+   "licenceEvidence": "LICENSE@5d557534d1 matches /Redistribution and use in source and binary forms[\\s\\S]*Neit/",
+   "commit": "5d557534d13772a819479d9ba3f80fd133e46a00"
+  },
+  {
+   "tier": "open",
+   "id": "kolibri",
+   "key": "KO",
+   "repo": "learningequality/kolibri",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "education"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(kolibri/locale)/vi/LC_MESSAGES/(.+-messages\\.json)$",
+     "en": "$1/en/LC_MESSAGES/$2",
+     "domain": "education"
+    },
+    {
+     "vi": "^kolibri/locale/vi/LC_MESSAGES/django\\.po$",
+     "en": null,
+     "domain": "education",
+     "format": "po"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/learningequality/kolibri",
+   "licenceEvidence": "LICENSE@bc0ebd1d8d matches /Permission is hereby granted, free of charge/",
+   "commit": "bc0ebd1d8d1d9310bc6e7a912893d163ea5d5eeb"
+  },
+  {
+   "tier": "open",
+   "id": "authelia",
+   "key": "AU",
+   "repo": "authelia/authelia",
+   "licence": "Apache-2.0",
+   "licenceRe": "Apache License[\\s\\S]{0,40}Version 2\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "security"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(internal/server/locales)/vi-VN/([a-z]+\\.json)$",
+     "en": "$1/en/$2",
+     "domain": "security"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/authelia/authelia",
+   "licenceEvidence": "LICENSE@1eff3bd4c0 matches /Apache License[\\s\\S]{0,40}Version 2\\.0/",
+   "commit": "1eff3bd4c08ce2df22d5294e2b198d4cc667c0b0"
+  },
+  {
+   "tier": "open",
+   "id": "payload",
+   "key": "PL",
+   "repo": "payloadcms/payload",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "LICENSE.md",
+   "domains": [
+    "saas",
+    "ecommerce"
+   ],
+   "kind": "ui",
+   "format": "ts-object",
+   "paths": [
+    {
+     "vi": "^(packages/payload/src/exports/i18n)/vi\\.ts$",
+     "en": "$1/en.ts",
+     "domain": "saas"
+    },
+    {
+     "vi": "^(packages/plugin-ecommerce/src/translations/languages)/vi\\.ts$",
+     "en": "$1/en.ts",
+     "domain": "ecommerce"
+    },
+    {
+     "vi": "^(packages/plugin-form-builder/src/translations/languages)/vi\\.ts$",
+     "en": "$1/en.ts",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/payloadcms/payload",
+   "licenceEvidence": "LICENSE.md@c3bb921197 matches /Permission is hereby granted, free of charge/",
+   "commit": "c3bb921197a77055b2870b1f63206c935adb3893"
+  },
+  {
+   "tier": "open",
+   "id": "frappe",
+   "key": "FR",
+   "repo": "frappe/frappe",
+   "licence": "MIT",
+   "licenceRe": "Permission is hereby granted, free of charge",
+   "licenceFile": "license.txt",
+   "domains": [
+    "erp"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^frappe/locale/vi\\.po$",
+     "en": null,
+     "domain": "erp"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "about 4 of 30 literal or machine-like (e.g. \"Client Secret Post\" -> \"Bài viết Bí mật của Khách hàng\")",
+    "read": 30
+   },
+   "url": "https://github.com/frappe/frappe",
+   "licenceEvidence": "LICENSE@63e080c971 matches /Permission is hereby granted, free of charge/",
+   "commit": "63e080c9714f513d2aa62260cf81b5659b406f88"
+  },
+  {
+   "tier": "open",
+   "id": "k8s-docs",
+   "key": "K8",
+   "repo": "kubernetes/website",
+   "licence": "CC-BY-4.0",
+   "licenceRe": "Attribution 4\\.0 International",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "dev"
+   ],
+   "kind": "paragraph",
+   "format": "md",
+   "paths": [
+    {
+     "vi": "^content/vi/(.+\\.md)$",
+     "en": "content/en/$1",
+     "domain": "dev"
+    }
+   ],
+   "docs": true,
+   "docUrl": "https://kubernetes.io/vi/docs/",
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/kubernetes/website",
+   "licenceEvidence": "LICENSE@1f2ee10414 matches /Attribution 4\\.0 International/",
+   "commit": "1f2ee10414166b51c494e4a6fb90a74056c2b455"
+  },
+  {
+   "tier": "open",
+   "id": "react-docs",
+   "key": "RD",
+   "repo": "reactjs/vi.react.dev",
+   "enRepo": "reactjs/react.dev",
+   "licence": "CC-BY-4.0",
+   "licenceRe": "Attribution 4\\.0 International",
+   "licenceFile": "LICENSE-DOCS.md",
+   "domains": [
+    "dev"
+   ],
+   "kind": "paragraph",
+   "format": "md",
+   "paths": [
+    {
+     "vi": "^(src/content/.+\\.md)$",
+     "en": "$1",
+     "domain": "dev"
+    }
+   ],
+   "docs": true,
+   "docUrl": "https://vi.react.dev/",
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/reactjs/vi.react.dev",
+   "licenceEvidence": "LICENSE-DOCS.md@b149357cfb matches /Attribution 4\\.0 International/",
+   "commit": "b149357cfb8ae87f02ef108132114e5641d5c16f",
+   "enCommit": "3d9862bce9612a3aefb110d6e1f623e907e8bce2"
+  },
+  {
+   "tier": "open",
+   "id": "vue-docs",
+   "key": "VD",
+   "repo": "vuejs-translations/docs-vi",
+   "enRepo": "vuejs/docs",
+   "licence": "CC-BY-4.0",
+   "licenceRe": "Attribution 4\\.0 International",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "dev"
+   ],
+   "kind": "paragraph",
+   "format": "md",
+   "paths": [
+    {
+     "vi": "^(src/.+\\.md)$",
+     "en": "$1",
+     "domain": "dev"
+    }
+   ],
+   "docs": true,
+   "docUrl": "https://vi.vuejs.org/",
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/vuejs-translations/docs-vi",
+   "licenceEvidence": "LICENSE@0969e056b7 matches /Attribution 4\\.0 International/",
+   "commit": "0969e056b75945999b3c6c0156fdaaee74989150",
+   "enCommit": "f66b5825d64a722ea6abc6eaae9974aa09c0c109"
+  },
+  {
+   "tier": "open",
+   "id": "openedx",
+   "key": "OE",
+   "repo": "openedx/openedx-translations",
+   "licence": "CC-BY-SA-4.0",
+   "licenceRe": "Attribution-ShareAlike 4\\.0",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "education"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^translations/.+/conf/locale/vi/LC_MESSAGES/django(?:js)?\\.po$",
+     "en": null,
+     "domain": "education"
+    },
+    {
+     "vi": "^(translations/[^/]+/src/i18n)/messages/vi\\.json$",
+     "en": "$1/transifex_input.json",
+     "domain": "education",
+     "format": "json"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "url": "https://github.com/openedx/openedx-translations",
+   "licenceEvidence": "LICENSE@a025309427 matches /Attribution-ShareAlike 4\\.0/",
+   "commit": "a0253094272d612e9de9fc4b9c65bc4e385960a0"
+  },
+  {
+   "tier": "local",
+   "id": "odoo",
+   "key": "OD",
+   "repo": "odoo/odoo",
+   "licence": "LGPL-3.0",
+   "licenceRe": "GNU LESSER GENERAL PUBLIC LICENSE",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "erp",
+    "accounting",
+    "hr",
+    "logistics",
+    "ecommerce"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^addons/[^/]+/i18n/vi\\.po$",
+     "en": null,
+     "domain": "general",
+     "odooModules": [
+      [
+       "^(account|l10n_vn|l10n_[a-z]+|analytic|account_[a-z_]+)$",
+       "accounting"
+      ],
+      [
+       "^(hr|hr_[a-z_]+)$",
+       "hr"
+      ],
+      [
+       "^(stock|stock_[a-z_]+|delivery|delivery_[a-z_]+|fleet|fleet_[a-z_]+)$",
+       "logistics"
+      ],
+      [
+       "^(point_of_sale|pos_[a-z_]+|website_sale|website_sale_[a-z_]+|sale|sale_[a-z_]+|payment|payment_[a-z_]+|loyalty|product|coupon|event_sale)$",
+       "ecommerce"
+      ],
+      [
+       "^(mrp|mrp_[a-z_]+|purchase|purchase_[a-z_]+|maintenance|repair|quality[a-z_]*)$",
+       "erp"
+      ],
+      [
+       "^(crm|crm_[a-z_]+|project|project_[a-z_]+|mail|mail_[a-z_]+|helpdesk|im_livechat|calendar|calendar_[a-z_]+|contacts|sms|digest|portal|auth_[a-z_]+)$",
+       "saas"
+      ],
+      [
+       "^(website_slides|website_slides_[a-z_]+|survey|survey_[a-z_]+|gamification|gamification_[a-z_]+)$",
+       "education"
+      ],
+      [
+       "^(lunch|lunch_[a-z_]+)$",
+       "food"
+      ],
+      [
+       "^(website_event|event|event_[a-z_]+|website_blog|website_forum|mass_mailing|mass_mailing_[a-z_]+|social[a-z_]*)$",
+       "media"
+      ],
+      [
+       "^(sms_[a-z_]+|voip|phone_validation)$",
+       "telecom"
+      ],
+      [
+       ".*",
+       "general"
+      ]
+     ]
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/odoo/odoo",
+   "licenceEvidence": "LICENSE@0b75123913 matches /GNU LESSER GENERAL PUBLIC LICENSE/",
+   "commit": "0b7512391325418e9a17905ba6640aab8725f65f"
+  },
+  {
+   "tier": "local",
+   "id": "erpnext",
+   "key": "EN",
+   "repo": "frappe/erpnext",
+   "licence": "GPL-3.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3",
+   "licenceFile": "license.txt",
+   "domains": [
+    "erp",
+    "accounting"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^erpnext/locale/vi\\.po$",
+     "en": null,
+     "domain": "erp"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/frappe/erpnext",
+   "licenceEvidence": "license.txt@baceba368b matches /GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3/",
+   "commit": "baceba368b0d2b872c329c8b2a4f32bc592a0245"
+  },
+  {
+   "tier": "local",
+   "id": "frappe-hrms",
+   "key": "HR",
+   "repo": "frappe/hrms",
+   "licence": "GPL-3.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3",
+   "licenceFile": "license.txt",
+   "domains": [
+    "hr"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^hrms/locale/vi\\.po$",
+     "en": null,
+     "domain": "hr"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/frappe/hrms",
+   "licenceEvidence": "license.txt@9a02f3ebb6 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3/",
+   "commit": "9a02f3ebb6dd0e31628b906ab9b2df8bf2500964"
+  },
+  {
+   "tier": "local",
+   "id": "frappe-lms",
+   "key": "LM",
+   "repo": "frappe/lms",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "license.txt",
+   "domains": [
+    "education"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^lms/locale/vi\\.po$",
+     "en": null,
+     "domain": "education"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/frappe/lms",
+   "licenceEvidence": "license.txt@6de52bf661 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "6de52bf6610c42f8bdfb051876f2e2ebb4197c6a"
+  },
+  {
+   "tier": "local",
+   "id": "frappe-helpdesk",
+   "key": "HD",
+   "repo": "frappe/helpdesk",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^helpdesk/locale/vi\\.po$",
+     "en": null,
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/frappe/helpdesk",
+   "licenceEvidence": "LICENSE@5e1853875e matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "5e1853875e60c480a2758f6d4e96e5170e9ce03d"
+  },
+  {
+   "tier": "local",
+   "id": "nextcloud",
+   "key": "NC",
+   "repo": "nextcloud/server",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "COPYING",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json-en-key",
+   "paths": [
+    {
+     "vi": "^(apps/[^/]+)/l10n/vi\\.json$",
+     "en": null,
+     "domain": "saas"
+    },
+    {
+     "vi": "^(core)/l10n/vi\\.json$",
+     "en": null,
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/nextcloud/server",
+   "licenceEvidence": "COPYING@d4372443a9 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "d4372443a90b294a4adf6827249591dfbcdc96be"
+  },
+  {
+   "tier": "local",
+   "id": "element-web",
+   "key": "EW",
+   "repo": "element-hq/element-web",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE-AGPL-3.0",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json-en-key",
+   "paths": [
+    {
+     "vi": "^apps/web/src/i18n/strings/vi\\.json$",
+     "en": null,
+     "domain": "saas"
+    },
+    {
+     "vi": "^packages/shared-components/src/i18n/strings/vi\\.json$",
+     "en": null,
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/element-hq/element-web",
+   "licenceEvidence": "LICENSE-AGPL-3.0@f77f44d6c5 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "f77f44d6c558d14652a2c9db64b40ee3e44c893a"
+  },
+  {
+   "tier": "local",
+   "id": "plane",
+   "key": "PN",
+   "repo": "makeplane/plane",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE.txt",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^(packages/i18n/src/locales)/vi-VN/(.+\\.json)$",
+     "en": "$1/en/$2",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/makeplane/plane",
+   "licenceEvidence": "LICENSE.txt@2707a6bb43 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "2707a6bb4376a0983621a5f46a46cfabaf0c547b"
+  },
+  {
+   "tier": "local",
+   "id": "discourse",
+   "key": "DS",
+   "repo": "discourse/discourse",
+   "licence": "GPL-2.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?2",
+   "licenceFile": "LICENSE.txt",
+   "domains": [
+    "saas",
+    "media"
+   ],
+   "kind": "ui",
+   "format": "yaml",
+   "paths": [
+    {
+     "vi": "^(config/locales/(?:client|server))\\.vi\\.yml$",
+     "en": "$1.en.yml",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/discourse/discourse",
+   "licenceEvidence": "LICENSE.txt@b393079980 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?2/",
+   "commit": "b3930799808b03a9f8a6a3d24e4f99e11ffdd05f"
+  },
+  {
+   "tier": "local",
+   "id": "mastodon",
+   "key": "MA",
+   "repo": "mastodon/mastodon",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^app/javascript/mastodon/locales/vi\\.json$",
+     "en": "app/javascript/mastodon/locales/en.json",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/mastodon/mastodon",
+   "licenceEvidence": "LICENSE@6e98c31312 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "6e98c3131289330628cf8bc138580be77dadb4f1"
+  },
+  {
+   "tier": "local",
+   "id": "antennapod",
+   "key": "AP",
+   "repo": "AntennaPod/AntennaPod",
+   "licence": "GPL-3.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/AntennaPod/AntennaPod",
+   "licenceEvidence": "LICENSE@d3b8d74434 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3/",
+   "commit": "d3b8d744346cc912f13f45556415b0dbc1e95564"
+  },
+  {
+   "tier": "local",
+   "id": "signal-android",
+   "key": "SI",
+   "repo": "signalapp/Signal-Android",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas",
+    "security"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "security"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/signalapp/Signal-Android",
+   "licenceEvidence": "LICENSE@c05596c69b matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "c05596c69b6af86bd7383ff32c30090f6d80d0d2"
+  },
+  {
+   "tier": "local",
+   "id": "wordpress-android",
+   "key": "WP",
+   "repo": "wordpress-mobile/WordPress-Android",
+   "licence": "GPL-2.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?2",
+   "licenceFile": "LICENSE.md",
+   "domains": [
+    "media",
+    "ecommerce"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(WordPress/src/main/res)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/wordpress-mobile/WordPress-Android",
+   "licenceEvidence": "LICENSE.md@7f0acaee81 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?2/",
+   "commit": "7f0acaee81b3b1c464c660d284a8ceb93f3f59a2"
+  },
+  {
+   "tier": "local",
+   "id": "osmand",
+   "key": "OA",
+   "repo": "osmandapp/OsmAnd",
+   "licence": "GPL-3.0",
+   "licenceRe": "GPLv3",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "travel",
+    "transport"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(OsmAnd/res)/values-vi/(strings|phrases)\\.xml$",
+     "en": "$1/values/$2.xml",
+     "domain": "travel"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/osmandapp/OsmAnd",
+   "licenceEvidence": "LICENSE@b677504367 matches /GPLv3/",
+   "commit": "b677504367025cbc0332a7c3c76e54ca5f9241b9"
+  },
+  {
+   "tier": "local",
+   "id": "kiwix-android",
+   "key": "KW",
+   "repo": "kiwix/kiwix-android",
+   "licence": "GPL-3.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "education"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "education"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/kiwix/kiwix-android",
+   "licenceEvidence": "COPYING@08f5baa3cd matches /GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3/",
+   "commit": "08f5baa3cd6ee7aacc1443358e519951e2eea636"
+  },
+  {
+   "tier": "local",
+   "id": "quran-android",
+   "key": "QA",
+   "repo": "quran/quran_android",
+   "licence": "GPL-3.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/quran/quran_android",
+   "licenceEvidence": "LICENSE@fdd0ef8872 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3/",
+   "commit": "fdd0ef8872fa2238c759afcdba2fde32922fbbdd"
+  },
+  {
+   "tier": "local",
+   "id": "tutanota",
+   "key": "TT",
+   "repo": "tutao/tutanota",
+   "licence": "GPL-3.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3",
+   "licenceFile": "LICENSE.txt",
+   "domains": [
+    "saas",
+    "security"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^(.+)/values-vi/strings\\.xml$",
+     "en": "$1/values/strings.xml",
+     "domain": "security"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/tutao/tutanota",
+   "licenceEvidence": "LICENSE.txt@c1d24b0847 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3/",
+   "commit": "c1d24b0847976561c74850327ae8de137b091e4d"
+  },
+  {
+   "tier": "local",
+   "id": "electrum-locale",
+   "key": "EL",
+   "repo": "spesmilo/electrum-locale",
+   "licence": "NONE",
+   "licenceRe": null,
+   "domains": [
+    "fintech"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "note": "repository has no licence file; treated as all rights reserved",
+   "paths": [
+    {
+     "vi": "^locale/vi_VN/electrum\\.po$",
+     "en": null,
+     "domain": "fintech"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/spesmilo/electrum-locale",
+   "licenceEvidence": "no LICENSE/COPYING file in repository root",
+   "commit": "687a38c82886e400c97ebb73e4c9ad28875f4cbc"
+  },
+  {
+   "tier": "local",
+   "id": "gnucash",
+   "key": "GC",
+   "repo": "gnucash/gnucash",
+   "licence": "GPL-2.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?2",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "accounting"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^po/vi\\.po$",
+     "en": null,
+     "domain": "accounting"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/gnucash/gnucash",
+   "licenceEvidence": "LICENSE@6301106e3a matches /GNU General Public License[,\\s]+(?:Version|v)\\s?2/",
+   "commit": "6301106e3ab787122df64b5b96a0207923d297b0"
+  },
+  {
+   "tier": "local",
+   "id": "pretix",
+   "key": "PX",
+   "repo": "pretix/pretix",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "travel",
+    "media"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^src/pretix/locale/vi/LC_MESSAGES/django(?:js)?\\.po$",
+     "en": null,
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/pretix/pretix",
+   "licenceEvidence": "LICENSE@1b9dbee2bc matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "1b9dbee2bc2272e552bde815e2dc6c8720421d08"
+  },
+  {
+   "tier": "local",
+   "id": "paperless-ngx",
+   "key": "PA",
+   "repo": "paperless-ngx/paperless-ngx",
+   "licence": "GPL-3.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^src/locale/vi_VN/LC_MESSAGES/django\\.po$",
+     "en": null,
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/paperless-ngx/paperless-ngx",
+   "licenceEvidence": "LICENSE@c4b1c264c9 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?3|GPLv3/",
+   "commit": "c4b1c264c9e68609b7550378259f257a07f64c1f"
+  },
+  {
+   "tier": "local",
+   "id": "tandoor",
+   "key": "TD",
+   "repo": "TandoorRecipes/recipes",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE.md",
+   "domains": [
+    "food"
+   ],
+   "kind": "ui",
+   "format": "po",
+   "paths": [
+    {
+     "vi": "^cookbook/locale/vi/LC_MESSAGES/django\\.po$",
+     "en": null,
+     "domain": "food"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/TandoorRecipes/recipes",
+   "licenceEvidence": "LICENSE.md@6f69769277 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "6f69769277c4635fa7cf3986183eb6d2b6caca85"
+  },
+  {
+   "tier": "local",
+   "id": "directus",
+   "key": "DR",
+   "repo": "directus/directus",
+   "licence": "MSCL-1.0-GPL",
+   "licenceRe": "Monospace Sustainable Core License",
+   "licenceFile": "license",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "yaml",
+   "paths": [
+    {
+     "vi": "^app/src/lang/translations/vi-VN\\.yaml$",
+     "en": "app/src/lang/translations/en-US.yaml",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/directus/directus",
+   "licenceEvidence": "license@7ef25318fc matches /Monospace Sustainable Core License/",
+   "commit": "7ef25318fc81c6d713b03e8ba2cc78ee1989facf"
+  },
+  {
+   "tier": "local",
+   "id": "outline",
+   "key": "OU",
+   "repo": "outline/outline",
+   "licence": "BUSL-1.1",
+   "licenceRe": "Business Source License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json-en-key",
+   "paths": [
+    {
+     "vi": "^shared/i18n/locales/vi_VN/translation\\.json$",
+     "en": null,
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/outline/outline",
+   "licenceEvidence": "LICENSE@f13e4e0d8c matches /Business Source License/",
+   "commit": "f13e4e0d8ce420e96b98c559d3a0703ee4b212c2"
+  },
+  {
+   "tier": "local",
+   "id": "immich",
+   "key": "IM",
+   "repo": "immich-app/immich",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^i18n/vi\\.json$",
+     "en": "i18n/en.json",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/immich-app/immich",
+   "licenceEvidence": "LICENSE@c1404a48f3 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "c1404a48f30751361513a640122b3201df9e4852"
+  },
+  {
+   "tier": "local",
+   "id": "mealie",
+   "key": "ME",
+   "repo": "mealie-recipes/mealie",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "food"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^frontend/app/lang/messages/vi-VN\\.json$",
+     "en": "frontend/app/lang/messages/en-US.json",
+     "domain": "food"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/mealie-recipes/mealie",
+   "licenceEvidence": "LICENSE@8dc0bd1c5f matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "8dc0bd1c5f23de0b0d6ac0662f693e2f49197599"
+  },
+  {
+   "tier": "local",
+   "id": "firefly-iii",
+   "key": "FF",
+   "repo": "firefly-iii/firefly-iii",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "fintech",
+    "accounting"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^resources/locales/vi_VN/locales\\.json$",
+     "en": "resources/locales/en_US/locales.json",
+     "domain": "fintech"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/firefly-iii/firefly-iii",
+   "licenceEvidence": "LICENSE@0c0fd18ba9 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "0c0fd18ba9ebe6d32bff54971aa283d72324df7e"
+  },
+  {
+   "tier": "local",
+   "id": "nocodb",
+   "key": "NB",
+   "repo": "nocodb/nocodb",
+   "licence": "LicenseRef-Sustainable-Use",
+   "licenceRe": "Sustainable Use License",
+   "licenceFile": "LICENSE.md",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^packages/nc-gui/lang/vi\\.json$",
+     "en": "packages/nc-gui/lang/en.json",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/nocodb/nocodb",
+   "licenceEvidence": "LICENSE.md@bdf95372ec matches /Sustainable Use License/",
+   "commit": "bdf95372eccb04f77fcba61dc44765f5aa53dec2"
+  },
+  {
+   "tier": "local",
+   "id": "jellyfin-web",
+   "key": "JF",
+   "repo": "jellyfin/jellyfin-web",
+   "licence": "GPL-2.0",
+   "licenceRe": "GNU General Public License[,\\s]+(?:Version|v)\\s?2",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "media"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^src/strings/vi\\.json$",
+     "en": "src/strings/en-us.json",
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/jellyfin/jellyfin-web",
+   "licenceEvidence": "LICENSE@2c55f55bd4 matches /GNU General Public License[,\\s]+(?:Version|v)\\s?2/",
+   "commit": "2c55f55bd4fcaf4ac10819708f63f01e62a2b76d"
+  },
+  {
+   "tier": "local",
+   "id": "appflowy",
+   "key": "AF",
+   "repo": "AppFlowy-IO/AppFlowy",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "saas"
+   ],
+   "kind": "ui",
+   "format": "json",
+   "paths": [
+    {
+     "vi": "^frontend/resources/translations/vi-VN\\.json$",
+     "en": "frontend/resources/translations/en-US.json",
+     "domain": "saas"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/AppFlowy-IO/AppFlowy",
+   "licenceEvidence": "LICENSE@8fcee27d9b matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93"
+  },
+  {
+   "tier": "local",
+   "id": "lichess",
+   "key": "LI",
+   "repo": "lichess-org/lila",
+   "licence": "AGPL-3.0",
+   "licenceRe": "GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public License",
+   "licenceFile": "LICENSE",
+   "domains": [
+    "gaming"
+   ],
+   "kind": "ui",
+   "format": "android",
+   "paths": [
+    {
+     "vi": "^translation/dest/([a-z]+)/vi-VN\\.xml$",
+     "en": "translation/source/$1.xml",
+     "domain": "gaming"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "url": "https://github.com/lichess-org/lila",
+   "licenceEvidence": "LICENSE@a4c507bdc0 matches /GNU AFFERO GENERAL PUBLIC LICENSE|GNU Affero General Public /",
+   "commit": "a4c507bdc016eb3a74fdec4f8d8418fa16cdf0ba"
+  },
+  {
+   "tier": "open",
+   "id": "tatoeba",
+   "key": "TA",
+   "type": "opus",
+   "opusCorpus": "Tatoeba",
+   "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/moses/en-vi.txt.zip",
+   "licence": "CC-BY-2.0-FR",
+   "licenceRe": "CC BY 2\\.0 FR",
+   "domains": [
+    "general"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "note": "Creative Commons Attribution 2.0 France (CC BY 2.0 FR) per the OPUS package README and tatoeba.org terms; not an SPDX id.",
+   "paths": [
+    {
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "licenceEvidence": "CC BY 2.0 FR"
+  },
+  {
+   "tier": "open",
+   "id": "elrc-wikipedia-health",
+   "key": "EH",
+   "type": "opus",
+   "opusCorpus": "ELRC-wikipedia_health",
+   "url": "https://object.pouta.csc.fi/OPUS-ELRC-wikipedia_health/v1/moses/en-vi.txt.zip",
+   "licence": "CC-BY-SA-3.0",
+   "licenceRe": "CC-BY-SA-3\\.0",
+   "domains": [
+    "healthcare"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "paths": [
+    {
+     "domain": "healthcare"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "comparable Wikipedia text; about 4 of 30 pairs have wrong dates or paraphrased sentences",
+    "read": 30
+   },
+   "licenceEvidence": "CC-BY-SA-3.0"
+  },
+  {
+   "tier": "open",
+   "id": "wikimatrix",
+   "key": "WM",
+   "type": "opus",
+   "opusCorpus": "WikiMatrix",
+   "url": "https://object.pouta.csc.fi/OPUS-WikiMatrix/v1/moses/en-vi.txt.zip",
+   "licence": "CC-BY-SA-4.0",
+   "licenceRe": "CC-BY-SA 4\\.0",
+   "domains": [
+    "general"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "maxRaw": 500000,
+   "paths": [
+    {
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "mined alignment; about 6 of 30 mismatched or reference-list lines; fills at most 20% of the budget",
+    "read": 30
+   },
+   "licenceEvidence": "CC-BY-SA 4.0"
+  },
+  {
+   "tier": "open",
+   "id": "wikimedia",
+   "key": "WK",
+   "type": "opus",
+   "opusCorpus": "wikimedia",
+   "url": "https://object.pouta.csc.fi/OPUS-wikimedia/v20260327/moses/en-vi.txt.zip",
+   "licence": "CC-BY-SA-4.0",
+   "licenceRe": "CC-BY-SA 4\\.0",
+   "domains": [
+    "general"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "maxRaw": 500000,
+   "paths": [
+    {
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "content-translation sentences; about 4 of 30 off (garbage tokens, reference lines); fills at most 20% of the budget",
+    "read": 30
+   },
+   "licenceEvidence": "CC-BY-SA 4.0"
+  },
+  {
+   "tier": "local",
+   "id": "kde4",
+   "key": "KD",
+   "type": "opus",
+   "opusCorpus": "KDE4",
+   "url": "https://object.pouta.csc.fi/OPUS-KDE4/v2/moses/en-vi.txt.zip",
+   "licence": "NOASSERTION",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "opus",
+   "note": "OPUS README names no licence; KDE localisations are GPL/LGPL per project.",
+   "paths": [
+    {
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "spacing artifacts around accelerators and placeholders (\"Bán kính% 1\"); local only",
+    "read": 12
+   },
+   "licenceEvidence": "(no licence line in README)"
+  },
+  {
+   "tier": "local",
+   "id": "ubuntu-l10n",
+   "key": "UB",
+   "type": "opus",
+   "opusCorpus": "Ubuntu",
+   "url": "https://object.pouta.csc.fi/OPUS-Ubuntu/v14.10/moses/en-vi.txt.zip",
+   "licence": "NOASSERTION",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "opus",
+   "note": "OPUS README names no licence; Ubuntu translations come from Launchpad (mixed project licences).",
+   "paths": [
+    {
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "licenceEvidence": "(no licence line in README)"
+  },
+  {
+   "tier": "local",
+   "id": "translatewiki",
+   "key": "TW",
+   "type": "opus",
+   "opusCorpus": "translatewiki",
+   "url": "https://object.pouta.csc.fi/OPUS-translatewiki/v2026-07-01/moses/en-vi.txt.zip",
+   "licence": "NOASSERTION",
+   "domains": [
+    "general"
+   ],
+   "kind": "ui",
+   "format": "opus",
+   "note": "OPUS README says CC BY 3.0 but translatewiki messages carry the licence of each project (mostly GPL-2.0+); kept local.",
+   "paths": [
+    {
+     "domain": "general"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "licenceEvidence": "CC BY 3.0"
+  },
+  {
+   "tier": "local",
+   "id": "ted2020",
+   "key": "T2",
+   "type": "opus",
+   "opusCorpus": "TED2020",
+   "url": "https://object.pouta.csc.fi/OPUS-TED2020/v1/moses/en-vi.txt.zip",
+   "licence": "LicenseRef-TED-Usage-Policy",
+   "licenceRe": "TED Talks Usage Policy",
+   "domains": [
+    "media"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "maxRaw": 330000,
+   "paths": [
+    {
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "licenceEvidence": "Please respect the TED Talks Usage Policy"
+  },
+  {
+   "tier": "local",
+   "id": "neulab-ted",
+   "key": "NT",
+   "type": "opus",
+   "opusCorpus": "NeuLab-TedTalks",
+   "url": "https://object.pouta.csc.fi/OPUS-NeuLab-TedTalks/v1/moses/en-vi.txt.zip",
+   "licence": "LicenseRef-TED-Usage-Policy",
+   "licenceRe": "TED Talks Usage Policy",
+   "domains": [
+    "media"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "paths": [
+    {
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 12
+   },
+   "licenceEvidence": "(no licence line in README)"
+  },
+  {
+   "tier": "local",
+   "id": "qed",
+   "key": "QE",
+   "type": "opus",
+   "opusCorpus": "QED",
+   "url": "https://object.pouta.csc.fi/OPUS-QED/v2.0a/moses/en-vi.txt.zip",
+   "licence": "LicenseRef-QED-research-only",
+   "licenceRe": "RESEARCH purpose only",
+   "domains": [
+    "education"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "maxRaw": 330000,
+   "paths": [
+    {
+     "domain": "education"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "volunteer subtitles: free translation, some misaligned lines; local only",
+    "read": 12
+   },
+   "licenceEvidence": "The QED Corpus is made public for RESEARCH purpose only."
+  },
+  {
+   "tier": "local",
+   "id": "opensubtitles",
+   "key": "OS",
+   "type": "opus",
+   "opusCorpus": "OpenSubtitles",
+   "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/moses/en-vi.txt.zip",
+   "licence": "NOASSERTION",
+   "domains": [
+    "media"
+   ],
+   "kind": "sentence",
+   "format": "opus",
+   "maxRaw": 600000,
+   "note": "subtitles; no licence stated",
+   "paths": [
+    {
+     "domain": "media"
+    }
+   ],
+   "review": {
+    "verdict": "weak",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "subtitles: free translation, occasional misalignment; local only",
+    "read": 12
+   },
+   "licenceEvidence": "(no licence line in README)"
+  },
+  {
+   "tier": "open",
+   "id": "wikisource-vn-law",
+   "key": "WS",
+   "type": "wiki",
+   "mode": "wikisource",
+   "api": "https://vi.wikisource.org/w/api.php",
+   "licence": "CC-BY-SA-4.0",
+   "licenceRe": "Attribution-Share Alike 4\\.0",
+   "domains": [
+    "legal",
+    "gov"
+   ],
+   "kind": "doc",
+   "format": "wiki",
+   "prefixes": [
+    "Luật ",
+    "Bộ luật ",
+    "Hiến pháp Nước Cộng hòa Xã hội chủ nghĩa Việt Nam",
+    "Hiến pháp Nước Cộng Hòa Xã Hội Chủ Nghĩa Việt Nam",
+    "Pháp lệnh ",
+    "Nghị định ",
+    "Thông tư "
+   ],
+   "titleRe": "Việt Nam|nước Cộng hòa|Nghị định|Thông tư|Pháp lệnh",
+   "note": "Texts of Vietnamese laws and regulations (legal texts); the wiki platform licence CC-BY-SA-4.0 is applied conservatively.",
+   "paths": [],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "licenceEvidence": "https://vi.wikisource.org/w/api.php rightsinfo: Creative Commons Attribution-Share Alike 4.0 https://creativecommons.org/licenses/by-sa/4.0/deed.vi"
+  },
+  {
+   "tier": "open",
+   "id": "wikipedia-featured",
+   "key": "WP2",
+   "type": "wiki",
+   "mode": "category-extracts",
+   "api": "https://vi.wikipedia.org/w/api.php",
+   "category": "Thể loại:Bài viết chọn lọc",
+   "maxPages": 500,
+   "licence": "CC-BY-SA-4.0",
+   "licenceRe": "Attribution-Share Alike 4\\.0",
+   "domains": [
+    "general"
+   ],
+   "kind": "doc",
+   "format": "wiki",
+   "note": "Vietnamese Wikipedia featured articles (plain-text extracts).",
+   "paths": [],
+   "review": {
+    "verdict": "ok",
+    "sampled": 30,
+    "method": "seeded random sample of kept pairs, read by hand",
+    "date": "2026-12-23",
+    "note": "no machine-translation signs in 30 random pairs",
+    "read": 30
+   },
+   "licenceEvidence": "https://vi.wikipedia.org/w/api.php rightsinfo: Creative Commons Attribution-Share Alike 4.0 https://creativecommons.org/licenses/by-sa/4.0/deed.vi"
+  }
+ ]
+}

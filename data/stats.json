@@ -1,0 +1,2819 @@
+{
+ "generated": "deterministic from data/cache/extract (no timestamp)",
+ "note": "tier=local aggregates only: running text of local sources lives in data/local (gitignored).",
+ "evalExcludedStrings": 795,
+ "pairs": {
+  "committed": {
+   "total": 99724,
+   "byLicence": {
+    "MIT": 25832,
+    "CC-BY-SA-4.0": 20303,
+    "Apache-2.0": 18361,
+    "MPL-2.0": 16006,
+    "CC-BY-2.0-FR": 9827,
+    "CC-BY-SA-3.0": 3266,
+    "CC-BY-4.0": 2292,
+    "BSD-3-Clause": 2077,
+    "ISC": 1447,
+    "BSD-2-Clause": 313
+   },
+   "byDomain": {
+    "general": 40643,
+    "saas": 14959,
+    "education": 12845,
+    "gaming": 6950,
+    "healthcare": 5286,
+    "dev": 5145,
+    "erp": 4867,
+    "ecommerce": 2570,
+    "media": 2194,
+    "travel": 2081,
+    "security": 977,
+    "telecom": 647,
+    "fintech": 497,
+    "transport": 40,
+    "gov": 7,
+    "logistics": 6,
+    "hr": 5,
+    "accounting": 2,
+    "food": 1,
+    "legal": 1,
+    "realestate": 1
+   },
+   "byKind": {
+    "ui": 66379,
+    "sentence": 24806,
+    "paragraph": 8387,
+    "doc": 152
+   },
+   "bySize": {
+    "s": 51250,
+    "xs": 28850,
+    "m": 14969,
+    "l": 4175,
+    "xl": 480
+   },
+   "bySplit": {
+    "train": 89612,
+    "test": 5082,
+    "dev": 5030
+   },
+   "bySource": {
+    "firefox-l10n": 12192,
+    "openedx": 10524,
+    "tatoeba": 9827,
+    "godot": 6948,
+    "wikimedia": 6576,
+    "frappe": 4867,
+    "cal-diy": 4113,
+    "aosp-settings": 3815,
+    "mattermost": 3716,
+    "aosp-frameworks": 3707,
+    "elrc-wikipedia-health": 3266,
+    "wikimatrix": 3203,
+    "rocketchat": 2057,
+    "kolibri": 1968,
+    "medusa": 1883,
+    "www-l10n": 1629,
+    "iD": 1447,
+    "chatwoot": 1341,
+    "k8s-docs": 1290,
+    "wikipedia-android": 1238,
+    "firefox-android": 1177,
+    "jitsi-meet": 1015,
+    "react-docs": 977,
+    "thunderbird-android": 776,
+    "keycloak": 660,
+    "dhis2-android": 659,
+    "strapi": 637,
+    "organicmaps": 634,
+    "wikipedia-ios": 609,
+    "zulip": 563,
+    "bluewallet": 461,
+    "django": 417,
+    "hoppscotch": 411,
+    "blockly": 345,
+    "dhis2-analytics": 335,
+    "solidus": 335,
+    "dhis2-capture-app": 313,
+    "aosp-contacts": 308,
+    "openmrs-patient-chart": 280,
+    "openmrs-patient-management": 273,
+    "aosp-packageinstaller": 271,
+    "syncthing-android": 247,
+    "saleor-dashboard": 238,
+    "aosp-browser": 215,
+    "aosp-mms": 210,
+    "authelia": 189,
+    "symfony": 186,
+    "aosp-email": 163,
+    "syncthing": 147,
+    "aosp-calendar": 124,
+    "aosp-camera": 119,
+    "aosp-mediaprovider": 107,
+    "dhis2-user-app": 93,
+    "sylius": 88,
+    "payload": 79,
+    "aosp-music": 75,
+    "element-plus": 70,
+    "openmrs-core": 61,
+    "ant-design": 60,
+    "rails-i18n": 49,
+    "aosp-downloadprovider": 43,
+    "vue-docs": 25,
+    "aosp-soundrecorder": 17,
+    "aosp-calculator": 16,
+    "aosp-stk": 14,
+    "aosp-contactsprovider": 14,
+    "aosp-calendarprovider": 7,
+    "ghost": 5
+   }
+  },
+  "committedByFile": {
+   "dev.jsonl": {
+    "rows": 5145,
+    "bytes": 1990547
+   },
+   "general.jsonl": {
+    "rows": 30864,
+    "bytes": 8778513
+   },
+   "security.jsonl": {
+    "rows": 977,
+    "bytes": 306905
+   },
+   "transport.jsonl": {
+    "rows": 40,
+    "bytes": 24086
+   },
+   "gov.jsonl": {
+    "rows": 7,
+    "bytes": 1569
+   },
+   "logistics.jsonl": {
+    "rows": 6,
+    "bytes": 2771
+   },
+   "hr.jsonl": {
+    "rows": 5,
+    "bytes": 1784
+   },
+   "education.jsonl": {
+    "rows": 2321,
+    "bytes": 662674
+   },
+   "fintech.jsonl": {
+    "rows": 497,
+    "bytes": 144227
+   },
+   "gaming.jsonl": {
+    "rows": 6950,
+    "bytes": 1542385
+   },
+   "media.jsonl": {
+    "rows": 2194,
+    "bytes": 615422
+   },
+   "food.jsonl": {
+    "rows": 1,
+    "bytes": 360
+   },
+   "healthcare.jsonl": {
+    "rows": 2020,
+    "bytes": 496201
+   },
+   "legal.jsonl": {
+    "rows": 1,
+    "bytes": 1996
+   },
+   "telecom.jsonl": {
+    "rows": 647,
+    "bytes": 167041
+   },
+   "saas.jsonl": {
+    "rows": 14959,
+    "bytes": 4228353
+   },
+   "ecommerce.jsonl": {
+    "rows": 2570,
+    "bytes": 662545
+   },
+   "travel.jsonl": {
+    "rows": 2081,
+    "bytes": 597445
+   },
+   "accounting.jsonl": {
+    "rows": 2,
+    "bytes": 597
+   },
+   "realestate.jsonl": {
+    "rows": 1,
+    "bytes": 304
+   },
+   "erp.jsonl": {
+    "rows": 4867,
+    "bytes": 1044708
+   },
+   "cc-by-sa.jsonl": {
+    "rows": 23569,
+    "bytes": 8524526
+   }
+  },
+  "local": {
+   "total": 966159,
+   "byLicence": {
+    "NOASSERTION": 365360,
+    "LicenseRef-TED-Usage-Policy": 335708,
+    "LicenseRef-QED-research-only": 186880,
+    "LGPL-3.0": 26448,
+    "AGPL-3.0": 17183,
+    "GPL-3.0": 16207,
+    "GPL-2.0": 10404,
+    "LicenseRef-Sustainable-Use": 6401,
+    "BUSL-1.1": 969,
+    "MSCL-1.0-GPL": 505,
+    "NONE": 94
+   },
+   "byDomain": {
+    "media": 648319,
+    "education": 188720,
+    "general": 72416,
+    "saas": 20228,
+    "erp": 11435,
+    "accounting": 5271,
+    "security": 3839,
+    "travel": 3644,
+    "hr": 3623,
+    "ecommerce": 3481,
+    "gaming": 2607,
+    "logistics": 1610,
+    "fintech": 574,
+    "food": 263,
+    "transport": 53,
+    "telecom": 32,
+    "healthcare": 18,
+    "legal": 15,
+    "gov": 6,
+    "realestate": 4,
+    "insurance": 1
+   },
+   "byKind": {
+    "sentence": 737677,
+    "ui": 135846,
+    "paragraph": 92636
+   },
+   "bySize": {
+    "s": 491644,
+    "m": 254631,
+    "xs": 165085,
+    "l": 53663,
+    "xl": 1136
+   },
+   "bySplit": {
+    "train": 870212,
+    "dev": 48063,
+    "test": 47884
+   },
+   "bySource": {
+    "ted2020": 300000,
+    "opensubtitles": 300000,
+    "qed": 186880,
+    "neulab-ted": 35708,
+    "translatewiki": 31154,
+    "kde4": 30561,
+    "odoo": 26448,
+    "erpnext": 9932,
+    "nocodb": 6401,
+    "discourse": 5385,
+    "pretix": 4226,
+    "ubuntu-l10n": 3645,
+    "osmand": 3636,
+    "signal-android": 3608,
+    "lichess": 2597,
+    "gnucash": 1945,
+    "wordpress-android": 1829,
+    "immich": 1770,
+    "frappe-hrms": 1716,
+    "jellyfin-web": 1245,
+    "nextcloud": 1157,
+    "appflowy": 1101,
+    "mastodon": 1018,
+    "outline": 969,
+    "plane": 950,
+    "directus": 505,
+    "firefly-iii": 432,
+    "paperless-ngx": 379,
+    "quran-android": 351,
+    "frappe-helpdesk": 182,
+    "antennapod": 109,
+    "frappe-lms": 99,
+    "electrum-locale": 94,
+    "kiwix-android": 76,
+    "tandoor": 29,
+    "mealie": 14,
+    "tutanota": 8
+   }
+  },
+  "budgetOverflowOpen": 591151
+ },
+ "docs": {
+  "committed": {
+   "total": 964,
+   "byLicence": {
+    "CC-BY-SA-4.0": 716,
+    "CC-BY-4.0": 248
+   },
+   "bySize": {
+    "l": 282,
+    "s": 241,
+    "m": 179,
+    "xs": 137,
+    "xl": 125
+   },
+   "bySplit": {
+    "train": 860,
+    "test": 54,
+    "dev": 50
+   },
+   "bySource": {
+    "wikisource-vn-law": 669,
+    "k8s-docs": 214,
+    "wikipedia-featured": 47,
+    "react-docs": 31,
+    "vue-docs": 3
+   },
+   "byFormat": {
+    "text": 716,
+    "markdown": 248
+   },
+   "words": 1190086
+  },
+  "committedByFile": {
+   "k8s-docs.jsonl": {
+    "rows": 214,
+    "bytes": 703576
+   },
+   "react-docs.jsonl": {
+    "rows": 31,
+    "bytes": 741518
+   },
+   "vue-docs.jsonl": {
+    "rows": 3,
+    "bytes": 37671
+   },
+   "cc-by-sa.jsonl": {
+    "rows": 716,
+    "bytes": 6855791
+   }
+  },
+  "rejected": {
+   "not_vietnamese": 295,
+   "mojibake": 4,
+   "duplicate": 109
+  },
+  "overflowToLocal": 906
+ },
+ "bytes": {
+  "pairsAndDocsCommitted": 38133515,
+  "budget": 41943040,
+  "largestFile": 8778513
+ },
+ "filters": {
+  "raw_in": 2792037,
+  "cap_sampled": 481389,
+  "duplicate": 445302,
+  "vi_equals_en": 59244,
+  "citation_artifact": 37443,
+  "length_ratio": 35134,
+  "no_diacritics": 22481,
+  "vi_foreign_script": 11200,
+  "title_case_vi": 9736,
+  "en_has_vietnamese": 6541,
+  "eval_overlap": 4879,
+  "en_foreign_script": 4444,
+  "placeholder_mismatch": 4181,
+  "empty": 3750,
+  "no_letters": 3433,
+  "html_entities": 1449,
+  "abbrev_dot": 1443,
+  "icu_complex": 649,
+  "vi_looks_english": 628,
+  "html_imbalance": 624,
+  "en_is_key": 333,
+  "infobox": 299,
+  "url_only": 144,
+  "mojibake": 91,
+  "locale_code": 85,
+  "format_string": 66,
+  "code_span_mismatch": 19,
+  "escape_leftover": 15,
+  "too_long": 1
+ },
+ "fixes": {
+  "footnotes_removed": 126330,
+  "nfc_normalised": 28667,
+  "tone_normalised": 17710,
+  "invisible_removed": 4916,
+  "domain_inferred_from_keywords": 987
+ },
+ "perSource": {
+  "firefox-l10n": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 20202,
+   "kept": 12192,
+   "filters": {
+    "duplicate": 4463,
+    "vi_equals_en": 2532,
+    "eval_overlap": 524,
+    "title_case_vi": 290,
+    "no_letters": 50,
+    "no_diacritics": 44,
+    "html_imbalance": 44,
+    "length_ratio": 21,
+    "placeholder_mismatch": 15,
+    "format_string": 10,
+    "locale_code": 7,
+    "empty": 5,
+    "url_only": 2,
+    "en_is_key": 1,
+    "abbrev_dot": 1,
+    "citation_artifact": 1
+   },
+   "fixes": {
+    "tone_normalised": 291,
+    "nfc_normalised": 102,
+    "invisible_removed": 2
+   },
+   "commit": "33bf7a212db6e742f82448f2cd25b4feb3bb44e1",
+   "committed": 12192,
+   "local": 0
+  },
+  "www-l10n": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 2078,
+   "kept": 1629,
+   "filters": {
+    "duplicate": 229,
+    "vi_equals_en": 190,
+    "no_diacritics": 14,
+    "eval_overlap": 10,
+    "title_case_vi": 2,
+    "placeholder_mismatch": 1,
+    "url_only": 1,
+    "length_ratio": 1,
+    "html_entities": 1
+   },
+   "fixes": {
+    "tone_normalised": 3,
+    "invisible_removed": 2,
+    "nfc_normalised": 1
+   },
+   "commit": "cb6c89d1b86ff7d2cee78c812306308aa430ae6f",
+   "committed": 1629,
+   "local": 0
+  },
+  "firefox-android": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 1963,
+   "kept": 1177,
+   "filters": {
+    "duplicate": 610,
+    "eval_overlap": 138,
+    "vi_equals_en": 24,
+    "title_case_vi": 10,
+    "url_only": 1,
+    "format_string": 1,
+    "length_ratio": 1,
+    "no_letters": 1
+   },
+   "fixes": {
+    "nfc_normalised": 24,
+    "tone_normalised": 7,
+    "invisible_removed": 4
+   },
+   "commit": "fe8a71cd70ad5674abe1824fe11dc78372b736c2",
+   "committed": 1177,
+   "local": 0
+  },
+  "godot": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 7627,
+   "kept": 6948,
+   "filters": {
+    "duplicate": 330,
+    "vi_equals_en": 189,
+    "title_case_vi": 76,
+    "length_ratio": 30,
+    "eval_overlap": 22,
+    "no_diacritics": 11,
+    "no_letters": 7,
+    "html_imbalance": 4,
+    "placeholder_mismatch": 3,
+    "abbrev_dot": 2,
+    "format_string": 2,
+    "citation_artifact": 2,
+    "locale_code": 1
+   },
+   "fixes": {
+    "tone_normalised": 76
+   },
+   "commit": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e",
+   "committed": 6948,
+   "local": 0
+  },
+  "zulip": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 2839,
+   "kept": 563,
+   "filters": {
+    "empty": 1742,
+    "vi_equals_en": 429,
+    "duplicate": 75,
+    "eval_overlap": 15,
+    "title_case_vi": 10,
+    "length_ratio": 2,
+    "no_diacritics": 2,
+    "icu_complex": 1
+   },
+   "fixes": {},
+   "commit": "2912e108818aed6e12e28d45fe17936aeecb0d02",
+   "committed": 563,
+   "local": 0
+  },
+  "chatwoot": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 8138,
+   "kept": 1341,
+   "filters": {
+    "vi_equals_en": 5200,
+    "duplicate": 1293,
+    "eval_overlap": 195,
+    "title_case_vi": 46,
+    "no_diacritics": 19,
+    "no_letters": 14,
+    "empty": 10,
+    "url_only": 6,
+    "locale_code": 6,
+    "citation_artifact": 5,
+    "length_ratio": 3
+   },
+   "fixes": {
+    "tone_normalised": 298,
+    "nfc_normalised": 1
+   },
+   "commit": "49135e87546bb320ca1eb0aebab6a19cf7289bda",
+   "committed": 1341,
+   "local": 0
+  },
+  "medusa": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 2634,
+   "kept": 1883,
+   "filters": {
+    "duplicate": 687,
+    "eval_overlap": 36,
+    "vi_equals_en": 19,
+    "title_case_vi": 7,
+    "locale_code": 1,
+    "citation_artifact": 1
+   },
+   "fixes": {},
+   "commit": "d35923a6a192db0824861d9986c98db07ec473ab",
+   "committed": 1883,
+   "local": 0
+  },
+  "saleor-dashboard": {
+   "tier": "open",
+   "licence": "BSD-3-Clause",
+   "raw": 1113,
+   "kept": 238,
+   "filters": {
+    "vi_equals_en": 511,
+    "title_case_vi": 200,
+    "duplicate": 126,
+    "no_diacritics": 20,
+    "eval_overlap": 16,
+    "length_ratio": 1,
+    "locale_code": 1
+   },
+   "fixes": {
+    "tone_normalised": 76
+   },
+   "commit": "8c99bf172c21abf86785fa2b9e5829d0deef21ba",
+   "committed": 238,
+   "local": 0
+  },
+  "strapi": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 903,
+   "kept": 637,
+   "filters": {
+    "duplicate": 194,
+    "vi_equals_en": 23,
+    "eval_overlap": 23,
+    "title_case_vi": 10,
+    "icu_complex": 8,
+    "placeholder_mismatch": 4,
+    "empty": 3,
+    "length_ratio": 1
+   },
+   "fixes": {
+    "tone_normalised": 14
+   },
+   "commit": "b65e2ad35730220157b8cd00591c5e1387a54c8d",
+   "committed": 637,
+   "local": 0
+  },
+  "cal-diy": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 4704,
+   "kept": 4113,
+   "filters": {
+    "duplicate": 456,
+    "vi_equals_en": 41,
+    "title_case_vi": 33,
+    "eval_overlap": 32,
+    "length_ratio": 6,
+    "no_diacritics": 6,
+    "placeholder_mismatch": 6,
+    "no_letters": 5,
+    "url_only": 3,
+    "icu_complex": 2,
+    "html_imbalance": 1
+   },
+   "fixes": {
+    "tone_normalised": 98,
+    "nfc_normalised": 2
+   },
+   "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+   "committed": 4113,
+   "local": 0
+  },
+  "rocketchat": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 2747,
+   "kept": 2057,
+   "filters": {
+    "duplicate": 358,
+    "vi_equals_en": 214,
+    "title_case_vi": 76,
+    "eval_overlap": 16,
+    "no_diacritics": 8,
+    "placeholder_mismatch": 5,
+    "citation_artifact": 4,
+    "length_ratio": 4,
+    "vi_foreign_script": 3,
+    "html_imbalance": 2
+   },
+   "fixes": {
+    "tone_normalised": 30,
+    "nfc_normalised": 5,
+    "invisible_removed": 3
+   },
+   "commit": "14671cd005a84cbc9913b5eb268c792734948010",
+   "committed": 2057,
+   "local": 0
+  },
+  "mattermost": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 4133,
+   "kept": 3716,
+   "filters": {
+    "duplicate": 325,
+    "vi_equals_en": 42,
+    "title_case_vi": 13,
+    "length_ratio": 12,
+    "citation_artifact": 8,
+    "placeholder_mismatch": 5,
+    "eval_overlap": 5,
+    "html_imbalance": 2,
+    "icu_complex": 2,
+    "vi_foreign_script": 1,
+    "vi_looks_english": 1,
+    "no_diacritics": 1
+   },
+   "fixes": {
+    "tone_normalised": 26,
+    "nfc_normalised": 1
+   },
+   "commit": "b101e5f9d779a1dd57635ad7d85f434407fae1db",
+   "committed": 3716,
+   "local": 0
+  },
+  "keycloak": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 997,
+   "kept": 660,
+   "filters": {
+    "duplicate": 287,
+    "vi_equals_en": 24,
+    "eval_overlap": 11,
+    "placeholder_mismatch": 9,
+    "length_ratio": 3,
+    "no_letters": 2,
+    "html_imbalance": 1
+   },
+   "fixes": {},
+   "commit": "7557281e499c75097a37051a31d3b201ce0b3d7d",
+   "committed": 660,
+   "local": 0
+  },
+  "django": {
+   "tier": "open",
+   "licence": "BSD-3-Clause",
+   "raw": 628,
+   "kept": 417,
+   "filters": {
+    "duplicate": 90,
+    "title_case_vi": 56,
+    "vi_equals_en": 43,
+    "eval_overlap": 7,
+    "placeholder_mismatch": 6,
+    "locale_code": 4,
+    "no_letters": 3,
+    "no_diacritics": 2
+   },
+   "fixes": {},
+   "commit": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+   "committed": 417,
+   "local": 0
+  },
+  "symfony": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 197,
+   "kept": 186,
+   "filters": {
+    "duplicate": 11
+   },
+   "fixes": {
+    "nfc_normalised": 6
+   },
+   "commit": "314a45302507ba6b20dee0dab70ef772e0443441",
+   "committed": 186,
+   "local": 0
+  },
+  "rails-i18n": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 117,
+   "kept": 49,
+   "filters": {
+    "duplicate": 33,
+    "format_string": 13,
+    "vi_equals_en": 12,
+    "no_letters": 9,
+    "placeholder_mismatch": 1
+   },
+   "fixes": {},
+   "commit": "bd51df532ff1f9bf023e22fef585d6f0cdac4cc6",
+   "committed": 49,
+   "local": 0
+  },
+  "ant-design": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 92,
+   "kept": 60,
+   "filters": {
+    "duplicate": 25,
+    "eval_overlap": 4,
+    "vi_equals_en": 2,
+    "locale_code": 1
+   },
+   "fixes": {},
+   "commit": "eb5e822066826a9760e03b930d8da8e0a2bfa928",
+   "committed": 60,
+   "local": 0
+  },
+  "element-plus": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 137,
+   "kept": 70,
+   "filters": {
+    "duplicate": 49,
+    "eval_overlap": 9,
+    "vi_equals_en": 5,
+    "empty": 2,
+    "locale_code": 1,
+    "no_diacritics": 1
+   },
+   "fixes": {
+    "tone_normalised": 1
+   },
+   "commit": "2d4feb2952e68bc07a2a109fdda0ab3f2ff47b07",
+   "committed": 70,
+   "local": 0
+  },
+  "iD": {
+   "tier": "open",
+   "licence": "ISC",
+   "raw": 1713,
+   "kept": 1447,
+   "filters": {
+    "duplicate": 143,
+    "vi_equals_en": 70,
+    "title_case_vi": 19,
+    "eval_overlap": 10,
+    "length_ratio": 7,
+    "no_letters": 5,
+    "html_imbalance": 4,
+    "url_only": 2,
+    "locale_code": 2,
+    "no_diacritics": 2,
+    "placeholder_mismatch": 2
+   },
+   "fixes": {},
+   "commit": "60b1af096c6635c1d23d37a69a6e8d2f43d45e06",
+   "committed": 1447,
+   "local": 0
+  },
+  "organicmaps": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 793,
+   "kept": 634,
+   "filters": {
+    "duplicate": 116,
+    "eval_overlap": 16,
+    "vi_equals_en": 11,
+    "title_case_vi": 8,
+    "length_ratio": 3,
+    "no_letters": 2,
+    "locale_code": 2,
+    "no_diacritics": 1
+   },
+   "fixes": {
+    "tone_normalised": 2,
+    "nfc_normalised": 2
+   },
+   "commit": "563d1040792e2e653c4cbdc9ebde258df66ae732",
+   "committed": 634,
+   "local": 0
+  },
+  "openmrs-core": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 128,
+   "kept": 61,
+   "filters": {
+    "duplicate": 34,
+    "vi_equals_en": 13,
+    "empty": 12,
+    "eval_overlap": 8
+   },
+   "fixes": {},
+   "commit": "7c95f08f7d4e793ec7dbaa868697f16a520d5852",
+   "committed": 61,
+   "local": 0
+  },
+  "openmrs-patient-management": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 423,
+   "kept": 273,
+   "filters": {
+    "duplicate": 123,
+    "eval_overlap": 19,
+    "length_ratio": 3,
+    "vi_equals_en": 3,
+    "no_diacritics": 1,
+    "placeholder_mismatch": 1
+   },
+   "fixes": {},
+   "commit": "5577619940711e583caa8614c1423681354ea97e",
+   "committed": 273,
+   "local": 0
+  },
+  "openmrs-patient-chart": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 517,
+   "kept": 282,
+   "filters": {
+    "duplicate": 200,
+    "eval_overlap": 24,
+    "vi_equals_en": 9,
+    "no_diacritics": 1,
+    "placeholder_mismatch": 1
+   },
+   "fixes": {},
+   "commit": "590dadc8db5b415988031ec18c0cf289f1dad057",
+   "committed": 280,
+   "local": 0
+  },
+  "dhis2-analytics": {
+   "tier": "open",
+   "licence": "BSD-3-Clause",
+   "raw": 458,
+   "kept": 335,
+   "filters": {
+    "duplicate": 97,
+    "eval_overlap": 11,
+    "title_case_vi": 7,
+    "vi_equals_en": 5,
+    "no_diacritics": 2,
+    "length_ratio": 1
+   },
+   "fixes": {},
+   "commit": "4a1b925ae3554cac687e219326d5115dca72c27e",
+   "committed": 335,
+   "local": 0
+  },
+  "dhis2-capture-app": {
+   "tier": "open",
+   "licence": "BSD-2-Clause",
+   "raw": 414,
+   "kept": 313,
+   "filters": {
+    "duplicate": 86,
+    "eval_overlap": 11,
+    "title_case_vi": 2,
+    "no_diacritics": 1,
+    "en_is_key": 1
+   },
+   "fixes": {
+    "tone_normalised": 1
+   },
+   "commit": "2067f0a606b233be52fe8721c1a86ab785c9b018",
+   "committed": 313,
+   "local": 0
+  },
+  "dhis2-user-app": {
+   "tier": "open",
+   "licence": "BSD-3-Clause",
+   "raw": 175,
+   "kept": 93,
+   "filters": {
+    "duplicate": 64,
+    "eval_overlap": 6,
+    "title_case_vi": 5,
+    "vi_equals_en": 5,
+    "length_ratio": 2
+   },
+   "fixes": {},
+   "commit": "1c3afbc721fd9906235cd8509ad3ac9ba8b8c84f",
+   "committed": 93,
+   "local": 0
+  },
+  "dhis2-android": {
+   "tier": "open",
+   "licence": "BSD-3-Clause",
+   "raw": 1286,
+   "kept": 659,
+   "filters": {
+    "duplicate": 533,
+    "title_case_vi": 40,
+    "eval_overlap": 35,
+    "vi_equals_en": 16,
+    "length_ratio": 1,
+    "no_diacritics": 1,
+    "format_string": 1
+   },
+   "fixes": {
+    "tone_normalised": 4
+   },
+   "commit": "1657a145a160f29e5a91775fe3bbf57d3c315ae9",
+   "committed": 659,
+   "local": 0
+  },
+  "bluewallet": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 632,
+   "kept": 461,
+   "filters": {
+    "duplicate": 124,
+    "eval_overlap": 23,
+    "vi_equals_en": 20,
+    "no_diacritics": 3,
+    "title_case_vi": 1
+   },
+   "fixes": {
+    "tone_normalised": 50
+   },
+   "commit": "f6216f99f222deae10d4ede01a4e15b6a4cd8dd8",
+   "committed": 461,
+   "local": 0
+  },
+  "aosp-frameworks": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 5134,
+   "kept": 3707,
+   "filters": {
+    "duplicate": 876,
+    "vi_equals_en": 252,
+    "eval_overlap": 176,
+    "title_case_vi": 48,
+    "icu_complex": 28,
+    "length_ratio": 13,
+    "empty": 13,
+    "no_letters": 7,
+    "no_diacritics": 5,
+    "abbrev_dot": 4,
+    "format_string": 3,
+    "html_imbalance": 1,
+    "html_entities": 1
+   },
+   "fixes": {
+    "tone_normalised": 183
+   },
+   "commit": "1cdfff555f4a21f71ccc978290e2e212e2f8b168",
+   "committed": 3707,
+   "local": 0
+  },
+  "aosp-settings": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 5443,
+   "kept": 3815,
+   "filters": {
+    "duplicate": 1120,
+    "eval_overlap": 194,
+    "vi_equals_en": 109,
+    "icu_complex": 88,
+    "empty": 38,
+    "title_case_vi": 29,
+    "length_ratio": 23,
+    "abbrev_dot": 8,
+    "no_letters": 8,
+    "en_is_key": 4,
+    "html_imbalance": 3,
+    "no_diacritics": 2,
+    "citation_artifact": 1,
+    "format_string": 1
+   },
+   "fixes": {
+    "tone_normalised": 305,
+    "invisible_removed": 2
+   },
+   "commit": "7c598253ff60f06f8e6fe046f18fd88e9daa72d3",
+   "committed": 3815,
+   "local": 0
+  },
+  "aosp-contacts": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 478,
+   "kept": 308,
+   "filters": {
+    "duplicate": 121,
+    "eval_overlap": 21,
+    "vi_equals_en": 12,
+    "icu_complex": 7,
+    "title_case_vi": 5,
+    "abbrev_dot": 2,
+    "length_ratio": 1,
+    "no_diacritics": 1
+   },
+   "fixes": {},
+   "commit": "c326c157541978c180be4e3432327eceb1e66637",
+   "committed": 308,
+   "local": 0
+  },
+  "aosp-mms": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 301,
+   "kept": 210,
+   "filters": {
+    "duplicate": 61,
+    "eval_overlap": 16,
+    "vi_equals_en": 9,
+    "no_letters": 2,
+    "html_imbalance": 1,
+    "title_case_vi": 1,
+    "empty": 1
+   },
+   "fixes": {},
+   "commit": "7ae6586cfd67ae225316dea84cca6b97cd5bb334",
+   "committed": 210,
+   "local": 0
+  },
+  "aosp-calendar": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 197,
+   "kept": 124,
+   "filters": {
+    "duplicate": 59,
+    "eval_overlap": 10,
+    "vi_equals_en": 1,
+    "abbrev_dot": 1,
+    "no_letters": 1,
+    "format_string": 1
+   },
+   "fixes": {},
+   "commit": "aaa8ec6e4aeea00708d1637376f04c5b7391ec46",
+   "committed": 124,
+   "local": 0
+  },
+  "aosp-email": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 223,
+   "kept": 163,
+   "filters": {
+    "duplicate": 40,
+    "title_case_vi": 11,
+    "vi_equals_en": 6,
+    "eval_overlap": 2,
+    "abbrev_dot": 1
+   },
+   "fixes": {},
+   "commit": "9822725da07cc150f2410ad5360549018c3fbb1c",
+   "committed": 163,
+   "local": 0
+  },
+  "aosp-music": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 108,
+   "kept": 75,
+   "filters": {
+    "duplicate": 19,
+    "eval_overlap": 9,
+    "vi_equals_en": 4,
+    "abbrev_dot": 1
+   },
+   "fixes": {},
+   "commit": "4c8ba8ff9a387143194a63bbce9a589cbb29f07f",
+   "committed": 75,
+   "local": 0
+  },
+  "aosp-camera": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 162,
+   "kept": 119,
+   "filters": {
+    "duplicate": 33,
+    "vi_equals_en": 5,
+    "eval_overlap": 4,
+    "title_case_vi": 1
+   },
+   "fixes": {
+    "tone_normalised": 1
+   },
+   "commit": "33c59af04ab44eff0e3806f140d472252300646a",
+   "committed": 119,
+   "local": 0
+  },
+  "aosp-calculator": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 30,
+   "kept": 16,
+   "filters": {
+    "vi_equals_en": 6,
+    "duplicate": 4,
+    "locale_code": 2,
+    "title_case_vi": 1,
+    "eval_overlap": 1
+   },
+   "fixes": {},
+   "commit": "e1bda28f1545111ba7734577f23e194bf3db3f5f",
+   "committed": 16,
+   "local": 0
+  },
+  "aosp-browser": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 335,
+   "kept": 215,
+   "filters": {
+    "duplicate": 91,
+    "eval_overlap": 16,
+    "vi_equals_en": 10,
+    "abbrev_dot": 2,
+    "empty": 1
+   },
+   "fixes": {},
+   "commit": "41c050d8ff87c95377a80646b6e6683983be8ab7",
+   "committed": 215,
+   "local": 0
+  },
+  "aosp-packageinstaller": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 348,
+   "kept": 271,
+   "filters": {
+    "duplicate": 67,
+    "eval_overlap": 6,
+    "vi_equals_en": 2,
+    "no_letters": 2
+   },
+   "fixes": {},
+   "commit": "15ffe2ed6c01767724301b1a088fcc10e91ad518",
+   "committed": 271,
+   "local": 0
+  },
+  "aosp-stk": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 27,
+   "kept": 14,
+   "filters": {
+    "duplicate": 10,
+    "eval_overlap": 2,
+    "vi_equals_en": 1
+   },
+   "fixes": {},
+   "commit": "b9b03fb5bd5ba74421eb5dd42fec2b70e744ab53",
+   "committed": 14,
+   "local": 0
+  },
+  "aosp-soundrecorder": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 20,
+   "kept": 17,
+   "filters": {
+    "eval_overlap": 1,
+    "duplicate": 1,
+    "vi_equals_en": 1
+   },
+   "fixes": {},
+   "commit": "3fbb252632df8812584835f1dbe996eec646ed5b",
+   "committed": 17,
+   "local": 0
+  },
+  "aosp-htmlviewer": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 0,
+   "kept": 0,
+   "filters": {},
+   "fixes": {},
+   "commit": "894f009785d395a9dfa08fa521f941552c509017",
+   "committed": 0,
+   "local": 0
+  },
+  "aosp-telephonyprovider": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 1,
+   "kept": 0,
+   "filters": {
+    "abbrev_dot": 1
+   },
+   "fixes": {},
+   "commit": "bca387f553a4493c88e24455172225fd1049c91f",
+   "committed": 0,
+   "local": 0
+  },
+  "aosp-contactsprovider": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 21,
+   "kept": 14,
+   "filters": {
+    "duplicate": 6,
+    "icu_complex": 1
+   },
+   "fixes": {
+    "tone_normalised": 4
+   },
+   "commit": "cf86ae5bbdb8082ce1f13e8134702046ae2ab4ff",
+   "committed": 14,
+   "local": 0
+  },
+  "aosp-calendarprovider": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 14,
+   "kept": 7,
+   "filters": {
+    "duplicate": 7
+   },
+   "fixes": {},
+   "commit": "38e4d4533220e6e18d314dfb1d777b34c4d45797",
+   "committed": 7,
+   "local": 0
+  },
+  "aosp-mediaprovider": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 222,
+   "kept": 107,
+   "filters": {
+    "duplicate": 70,
+    "icu_complex": 34,
+    "eval_overlap": 6,
+    "vi_equals_en": 2,
+    "length_ratio": 2,
+    "title_case_vi": 1
+   },
+   "fixes": {
+    "tone_normalised": 10
+   },
+   "commit": "a183e2b92c71d86ec7b104c116ef3f4dbcbb523f",
+   "committed": 107,
+   "local": 0
+  },
+  "aosp-downloadprovider": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 67,
+   "kept": 43,
+   "filters": {
+    "duplicate": 18,
+    "eval_overlap": 4,
+    "html_imbalance": 2
+   },
+   "fixes": {},
+   "commit": "070cfd74da9f7e650210f0f4fedea1741c66be26",
+   "committed": 43,
+   "local": 0
+  },
+  "thunderbird-android": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 1117,
+   "kept": 776,
+   "filters": {
+    "duplicate": 265,
+    "eval_overlap": 32,
+    "vi_equals_en": 27,
+    "no_letters": 10,
+    "length_ratio": 3,
+    "title_case_vi": 2,
+    "html_imbalance": 2
+   },
+   "fixes": {
+    "tone_normalised": 4,
+    "nfc_normalised": 1
+   },
+   "commit": "fb74f0127de26d34b8ce0ea5897ed500ec32c389",
+   "committed": 776,
+   "local": 0
+  },
+  "wikipedia-android": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 1781,
+   "kept": 1238,
+   "filters": {
+    "duplicate": 406,
+    "eval_overlap": 85,
+    "vi_equals_en": 30,
+    "title_case_vi": 8,
+    "url_only": 7,
+    "html_imbalance": 3,
+    "length_ratio": 3,
+    "no_diacritics": 1
+   },
+   "fixes": {},
+   "commit": "98140eaa8236a1653c57269b362803404cb77f77",
+   "committed": 1238,
+   "local": 0
+  },
+  "wikipedia-ios": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 1022,
+   "kept": 609,
+   "filters": {
+    "duplicate": 312,
+    "placeholder_mismatch": 32,
+    "eval_overlap": 24,
+    "vi_equals_en": 20,
+    "vi_foreign_script": 8,
+    "length_ratio": 7,
+    "title_case_vi": 5,
+    "no_letters": 4,
+    "no_diacritics": 1
+   },
+   "fixes": {},
+   "commit": "561e231e872d3cc9f0e9b01dc8a1821a01f9d80d",
+   "committed": 609,
+   "local": 0
+  },
+  "syncthing-android": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 354,
+   "kept": 247,
+   "filters": {
+    "duplicate": 68,
+    "abbrev_dot": 17,
+    "vi_equals_en": 12,
+    "eval_overlap": 7,
+    "title_case_vi": 3
+   },
+   "fixes": {
+    "tone_normalised": 29
+   },
+   "commit": "64d2b8e362d45988dfc21dda3b0b494d7e8bb2c1",
+   "committed": 247,
+   "local": 0
+  },
+  "syncthing": {
+   "tier": "open",
+   "licence": "MPL-2.0",
+   "raw": 274,
+   "kept": 147,
+   "filters": {
+    "duplicate": 63,
+    "abbrev_dot": 45,
+    "placeholder_mismatch": 11,
+    "eval_overlap": 6,
+    "vi_equals_en": 2
+   },
+   "fixes": {
+    "tone_normalised": 11
+   },
+   "commit": "3875bc41607eb4843d7d95deb607ac5fe5d6efde",
+   "committed": 147,
+   "local": 0
+  },
+  "jitsi-meet": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 1301,
+   "kept": 1015,
+   "filters": {
+    "duplicate": 224,
+    "vi_equals_en": 27,
+    "eval_overlap": 22,
+    "length_ratio": 6,
+    "no_diacritics": 3,
+    "title_case_vi": 2,
+    "placeholder_mismatch": 1,
+    "empty": 1
+   },
+   "fixes": {
+    "nfc_normalised": 4,
+    "tone_normalised": 4
+   },
+   "commit": "1990e3535d79ad3d246db0837dfdb5cb50c2c08c",
+   "committed": 1015,
+   "local": 0
+  },
+  "blockly": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 433,
+   "kept": 345,
+   "filters": {
+    "duplicate": 38,
+    "vi_equals_en": 19,
+    "title_case_vi": 13,
+    "url_only": 10,
+    "length_ratio": 4,
+    "eval_overlap": 2,
+    "locale_code": 1,
+    "no_letters": 1
+   },
+   "fixes": {
+    "tone_normalised": 2
+   },
+   "commit": "fa61c1f4d992c2f01a0ee8344cdf3162003f821d",
+   "committed": 345,
+   "local": 0
+  },
+  "pdfjs": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 353,
+   "kept": 0,
+   "filters": {
+    "duplicate": 323,
+    "eval_overlap": 14,
+    "vi_equals_en": 12,
+    "locale_code": 2,
+    "no_diacritics": 2
+   },
+   "fixes": {
+    "tone_normalised": 9,
+    "nfc_normalised": 1
+   },
+   "commit": "fee7cd0a70f98f3b3daed070ea6a3e16596b842d",
+   "committed": 0,
+   "local": 0
+  },
+  "ghost": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 614,
+   "kept": 5,
+   "filters": {
+    "empty": 607,
+    "vi_equals_en": 1,
+    "duplicate": 1
+   },
+   "fixes": {},
+   "commit": "90ac444320982b4fa005ec2c3850b87e3460da54",
+   "committed": 5,
+   "local": 0
+  },
+  "hoppscotch": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 928,
+   "kept": 411,
+   "filters": {
+    "vi_equals_en": 336,
+    "duplicate": 148,
+    "eval_overlap": 14,
+    "no_diacritics": 14,
+    "title_case_vi": 2,
+    "placeholder_mismatch": 2,
+    "length_ratio": 1
+   },
+   "fixes": {},
+   "commit": "f690151d3f262c97305f87ddf141c6c39699b21e",
+   "committed": 411,
+   "local": 0
+  },
+  "sylius": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 330,
+   "kept": 88,
+   "filters": {
+    "duplicate": 218,
+    "eval_overlap": 14,
+    "vi_equals_en": 6,
+    "title_case_vi": 4
+   },
+   "fixes": {
+    "tone_normalised": 4
+   },
+   "commit": "59f48eda11c0f05ebcb7eae01416fe89ded556b3",
+   "committed": 88,
+   "local": 0
+  },
+  "solidus": {
+   "tier": "open",
+   "licence": "BSD-3-Clause",
+   "raw": 563,
+   "kept": 335,
+   "filters": {
+    "duplicate": 164,
+    "vi_equals_en": 30,
+    "eval_overlap": 21,
+    "title_case_vi": 3,
+    "no_diacritics": 3,
+    "escape_leftover": 3,
+    "length_ratio": 2,
+    "format_string": 1,
+    "placeholder_mismatch": 1
+   },
+   "fixes": {
+    "tone_normalised": 5
+   },
+   "commit": "5d557534d13772a819479d9ba3f80fd133e46a00",
+   "committed": 335,
+   "local": 0
+  },
+  "kolibri": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 4256,
+   "kept": 1968,
+   "filters": {
+    "duplicate": 1606,
+    "empty": 334,
+    "icu_complex": 201,
+    "vi_equals_en": 62,
+    "eval_overlap": 61,
+    "no_diacritics": 9,
+    "title_case_vi": 7,
+    "placeholder_mismatch": 4,
+    "en_is_key": 3,
+    "length_ratio": 1
+   },
+   "fixes": {
+    "nfc_normalised": 399,
+    "tone_normalised": 88
+   },
+   "commit": "bc0ebd1d8d1d9310bc6e7a912893d163ea5d5eeb",
+   "committed": 1968,
+   "local": 0
+  },
+  "authelia": {
+   "tier": "open",
+   "licence": "Apache-2.0",
+   "raw": 262,
+   "kept": 189,
+   "filters": {
+    "duplicate": 63,
+    "eval_overlap": 8,
+    "no_diacritics": 1,
+    "vi_equals_en": 1
+   },
+   "fixes": {},
+   "commit": "1eff3bd4c08ce2df22d5294e2b198d4cc667c0b0",
+   "committed": 189,
+   "local": 0
+  },
+  "payload": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 163,
+   "kept": 79,
+   "filters": {
+    "duplicate": 76,
+    "vi_equals_en": 5,
+    "locale_code": 2,
+    "eval_overlap": 1
+   },
+   "fixes": {},
+   "commit": "c3bb921197a77055b2870b1f63206c935adb3893",
+   "committed": 79,
+   "local": 0
+  },
+  "frappe": {
+   "tier": "open",
+   "licence": "MIT",
+   "raw": 6097,
+   "kept": 4867,
+   "filters": {
+    "duplicate": 913,
+    "vi_equals_en": 139,
+    "title_case_vi": 103,
+    "eval_overlap": 41,
+    "no_letters": 13,
+    "no_diacritics": 9,
+    "en_is_key": 4,
+    "placeholder_mismatch": 3,
+    "citation_artifact": 2,
+    "length_ratio": 1,
+    "html_imbalance": 1,
+    "vi_looks_english": 1
+   },
+   "fixes": {
+    "invisible_removed": 6
+   },
+   "commit": "63e080c9714f513d2aa62260cf81b5659b406f88",
+   "committed": 4867,
+   "local": 0
+  },
+  "k8s-docs": {
+   "tier": "open",
+   "licence": "CC-BY-4.0",
+   "raw": 1709,
+   "kept": 1290,
+   "filters": {
+    "vi_equals_en": 343,
+    "duplicate": 39,
+    "no_letters": 9,
+    "code_span_mismatch": 9,
+    "length_ratio": 7,
+    "no_diacritics": 5,
+    "title_case_vi": 4,
+    "html_imbalance": 2,
+    "eval_overlap": 1
+   },
+   "fixes": {
+    "tone_normalised": 12,
+    "invisible_removed": 4
+   },
+   "commit": "1f2ee10414166b51c494e4a6fb90a74056c2b455",
+   "committed": 1290,
+   "local": 0
+  },
+  "react-docs": {
+   "tier": "open",
+   "licence": "CC-BY-4.0",
+   "raw": 7240,
+   "kept": 977,
+   "filters": {
+    "vi_equals_en": 5817,
+    "no_letters": 304,
+    "no_diacritics": 56,
+    "html_imbalance": 32,
+    "duplicate": 19,
+    "code_span_mismatch": 10,
+    "placeholder_mismatch": 9,
+    "title_case_vi": 8,
+    "vi_foreign_script": 4,
+    "length_ratio": 1,
+    "locale_code": 1,
+    "en_is_key": 1,
+    "vi_looks_english": 1
+   },
+   "fixes": {
+    "tone_normalised": 4
+   },
+   "commit": "b149357cfb8ae87f02ef108132114e5641d5c16f",
+   "committed": 977,
+   "local": 0
+  },
+  "vue-docs": {
+   "tier": "open",
+   "licence": "CC-BY-4.0",
+   "raw": 4345,
+   "kept": 25,
+   "filters": {
+    "vi_equals_en": 4292,
+    "no_diacritics": 13,
+    "no_letters": 11,
+    "length_ratio": 2,
+    "locale_code": 1,
+    "title_case_vi": 1
+   },
+   "fixes": {},
+   "commit": "0969e056b75945999b3c6c0156fdaaee74989150",
+   "committed": 25,
+   "local": 0
+  },
+  "openedx": {
+   "tier": "open",
+   "licence": "CC-BY-SA-4.0",
+   "raw": 16117,
+   "kept": 10524,
+   "filters": {
+    "duplicate": 3930,
+    "empty": 527,
+    "eval_overlap": 433,
+    "html_entities": 327,
+    "vi_equals_en": 138,
+    "title_case_vi": 82,
+    "icu_complex": 77,
+    "no_diacritics": 41,
+    "length_ratio": 9,
+    "citation_artifact": 7,
+    "html_imbalance": 6,
+    "no_letters": 6,
+    "placeholder_mismatch": 5,
+    "en_is_key": 3,
+    "vi_looks_english": 1,
+    "url_only": 1
+   },
+   "fixes": {
+    "nfc_normalised": 107,
+    "tone_normalised": 5,
+    "invisible_removed": 2
+   },
+   "commit": "a0253094272d612e9de9fc4b9c65bc4e385960a0",
+   "committed": 10524,
+   "local": 0
+  },
+  "tatoeba": {
+   "tier": "open",
+   "licence": "CC-BY-2.0-FR",
+   "raw": 9846,
+   "kept": 9827,
+   "filters": {
+    "length_ratio": 9,
+    "no_diacritics": 3,
+    "duplicate": 3,
+    "vi_equals_en": 1,
+    "html_imbalance": 1,
+    "vi_foreign_script": 1,
+    "eval_overlap": 1
+   },
+   "fixes": {
+    "tone_normalised": 94,
+    "nfc_normalised": 2,
+    "invisible_removed": 2
+   },
+   "committed": 9827,
+   "local": 0
+  },
+  "elrc-wikipedia-health": {
+   "tier": "open",
+   "licence": "CC-BY-SA-3.0",
+   "wiki": true,
+   "raw": 4273,
+   "kept": 4194,
+   "filters": {
+    "no_diacritics": 33,
+    "length_ratio": 15,
+    "vi_foreign_script": 11,
+    "en_foreign_script": 5,
+    "en_has_vietnamese": 2,
+    "html_imbalance": 2,
+    "html_entities": 2,
+    "abbrev_dot": 2,
+    "citation_artifact": 2,
+    "en_is_key": 1,
+    "vi_equals_en": 1,
+    "duplicate": 1,
+    "title_case_vi": 1,
+    "vi_looks_english": 1
+   },
+   "fixes": {
+    "invisible_removed": 17,
+    "tone_normalised": 14,
+    "footnotes_removed": 9
+   },
+   "committed": 3266,
+   "local": 0
+  },
+  "wikimatrix": {
+   "tier": "open",
+   "licence": "CC-BY-SA-4.0",
+   "wiki": true,
+   "raw": 500185,
+   "kept": 300000,
+   "filters": {
+    "cap_sampled": 166565,
+    "citation_artifact": 24043,
+    "vi_foreign_script": 5823,
+    "en_has_vietnamese": 1163,
+    "en_foreign_script": 692,
+    "title_case_vi": 399,
+    "vi_looks_english": 376,
+    "placeholder_mismatch": 289,
+    "abbrev_dot": 233,
+    "length_ratio": 178,
+    "duplicate": 133,
+    "html_imbalance": 94,
+    "no_letters": 71,
+    "vi_equals_en": 58,
+    "no_diacritics": 46,
+    "html_entities": 12,
+    "mojibake": 3,
+    "en_is_key": 3,
+    "escape_leftover": 2,
+    "infobox": 2
+   },
+   "fixes": {
+    "tone_normalised": 4483,
+    "invisible_removed": 1848,
+    "nfc_normalised": 2
+   },
+   "committed": 3203,
+   "local": 0
+  },
+  "wikimedia": {
+   "tier": "open",
+   "licence": "CC-BY-SA-4.0",
+   "wiki": true,
+   "raw": 499066,
+   "kept": 300000,
+   "filters": {
+    "cap_sampled": 90809,
+    "duplicate": 55652,
+    "no_diacritics": 15029,
+    "citation_artifact": 13249,
+    "length_ratio": 8209,
+    "vi_foreign_script": 5229,
+    "en_foreign_script": 3718,
+    "en_has_vietnamese": 1663,
+    "title_case_vi": 1410,
+    "vi_equals_en": 1117,
+    "placeholder_mismatch": 745,
+    "no_letters": 565,
+    "abbrev_dot": 536,
+    "empty": 452,
+    "infobox": 297,
+    "html_imbalance": 182,
+    "vi_looks_english": 178,
+    "mojibake": 12,
+    "eval_overlap": 6,
+    "url_only": 5,
+    "en_is_key": 2,
+    "escape_leftover": 1
+   },
+   "fixes": {
+    "footnotes_removed": 126321,
+    "invisible_removed": 2578,
+    "tone_normalised": 1907,
+    "nfc_normalised": 1664
+   },
+   "committed": 6576,
+   "local": 0
+  },
+  "wikisource-vn-law": {
+   "tier": "open",
+   "licence": "CC-BY-SA-4.0",
+   "raw": 0,
+   "kept": 0,
+   "filters": {},
+   "fixes": {},
+   "committed": 0,
+   "local": 0
+  },
+  "wikipedia-featured": {
+   "tier": "open",
+   "licence": "CC-BY-SA-4.0",
+   "raw": 0,
+   "kept": 0,
+   "filters": {},
+   "fixes": {},
+   "committed": 0,
+   "local": 0
+  },
+  "odoo": {
+   "tier": "local",
+   "licence": "LGPL-3.0",
+   "raw": 43319,
+   "kept": 26448,
+   "filters": {
+    "duplicate": 12361,
+    "vi_equals_en": 3679,
+    "eval_overlap": 290,
+    "title_case_vi": 256,
+    "no_diacritics": 85,
+    "citation_artifact": 59,
+    "length_ratio": 55,
+    "locale_code": 30,
+    "html_imbalance": 28,
+    "en_is_key": 10,
+    "placeholder_mismatch": 5,
+    "url_only": 5,
+    "abbrev_dot": 2,
+    "empty": 2,
+    "vi_looks_english": 2,
+    "format_string": 1,
+    "vi_foreign_script": 1
+   },
+   "fixes": {
+    "tone_normalised": 891,
+    "nfc_normalised": 19
+   },
+   "commit": "0b7512391325418e9a17905ba6640aab8725f65f",
+   "committed": 0,
+   "local": 26448
+  },
+  "erpnext": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 11068,
+   "kept": 9932,
+   "filters": {
+    "duplicate": 854,
+    "vi_equals_en": 180,
+    "title_case_vi": 57,
+    "eval_overlap": 14,
+    "no_letters": 14,
+    "en_is_key": 6,
+    "no_diacritics": 3,
+    "length_ratio": 3,
+    "escape_leftover": 2,
+    "html_imbalance": 1,
+    "mojibake": 1,
+    "vi_foreign_script": 1
+   },
+   "fixes": {
+    "tone_normalised": 1
+   },
+   "commit": "baceba368b0d2b872c329c8b2a4f32bc592a0245",
+   "committed": 0,
+   "local": 9932
+  },
+  "frappe-hrms": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 2148,
+   "kept": 1716,
+   "filters": {
+    "title_case_vi": 281,
+    "duplicate": 131,
+    "vi_equals_en": 13,
+    "no_letters": 3,
+    "length_ratio": 2,
+    "no_diacritics": 1,
+    "en_is_key": 1
+   },
+   "fixes": {},
+   "commit": "9a02f3ebb6dd0e31628b906ab9b2df8bf2500964",
+   "committed": 0,
+   "local": 1716
+  },
+  "frappe-lms": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 668,
+   "kept": 99,
+   "filters": {
+    "duplicate": 506,
+    "vi_equals_en": 22,
+    "eval_overlap": 20,
+    "title_case_vi": 19,
+    "length_ratio": 1,
+    "no_diacritics": 1
+   },
+   "fixes": {},
+   "commit": "6de52bf6610c42f8bdfb051876f2e2ebb4197c6a",
+   "committed": 0,
+   "local": 99
+  },
+  "frappe-helpdesk": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 589,
+   "kept": 182,
+   "filters": {
+    "duplicate": 360,
+    "title_case_vi": 20,
+    "eval_overlap": 14,
+    "vi_equals_en": 10,
+    "citation_artifact": 1,
+    "length_ratio": 1,
+    "en_is_key": 1
+   },
+   "fixes": {},
+   "commit": "5e1853875e60c480a2758f6d4e96e5170e9ce03d",
+   "committed": 0,
+   "local": 182
+  },
+  "nextcloud": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 1546,
+   "kept": 1157,
+   "filters": {
+    "duplicate": 319,
+    "eval_overlap": 36,
+    "vi_equals_en": 15,
+    "length_ratio": 7,
+    "title_case_vi": 4,
+    "html_imbalance": 3,
+    "placeholder_mismatch": 2,
+    "no_letters": 1,
+    "no_diacritics": 1,
+    "format_string": 1
+   },
+   "fixes": {
+    "tone_normalised": 21,
+    "nfc_normalised": 2
+   },
+   "commit": "d4372443a90b294a4adf6827249591dfbcdc96be",
+   "committed": 0,
+   "local": 1157
+  },
+  "element-web": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 30,
+   "kept": 0,
+   "filters": {
+    "en_is_key": 29,
+    "no_diacritics": 1
+   },
+   "fixes": {},
+   "commit": "f77f44d6c558d14652a2c9db64b40ee3e44c893a",
+   "committed": 0,
+   "local": 0
+  },
+  "plane": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 1597,
+   "kept": 950,
+   "filters": {
+    "duplicate": 564,
+    "eval_overlap": 42,
+    "vi_equals_en": 17,
+    "icu_complex": 15,
+    "no_letters": 5,
+    "length_ratio": 2,
+    "citation_artifact": 2
+   },
+   "fixes": {},
+   "commit": "2707a6bb4376a0983621a5f46a46cfabaf0c547b",
+   "committed": 0,
+   "local": 950
+  },
+  "discourse": {
+   "tier": "local",
+   "licence": "GPL-2.0",
+   "raw": 8340,
+   "kept": 5385,
+   "filters": {
+    "duplicate": 2259,
+    "vi_equals_en": 279,
+    "eval_overlap": 210,
+    "title_case_vi": 155,
+    "icu_complex": 15,
+    "no_diacritics": 9,
+    "no_letters": 6,
+    "url_only": 6,
+    "format_string": 4,
+    "html_imbalance": 4,
+    "length_ratio": 3,
+    "locale_code": 2,
+    "citation_artifact": 1,
+    "en_is_key": 1,
+    "too_long": 1
+   },
+   "fixes": {
+    "tone_normalised": 4,
+    "nfc_normalised": 3
+   },
+   "commit": "b3930799808b03a9f8a6a3d24e4f99e11ffdd05f",
+   "committed": 0,
+   "local": 5385
+  },
+  "mastodon": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 1451,
+   "kept": 1018,
+   "filters": {
+    "duplicate": 264,
+    "eval_overlap": 67,
+    "icu_complex": 66,
+    "vi_equals_en": 20,
+    "length_ratio": 9,
+    "no_diacritics": 4,
+    "no_letters": 2,
+    "abbrev_dot": 1
+   },
+   "fixes": {
+    "nfc_normalised": 6,
+    "invisible_removed": 1
+   },
+   "commit": "6e98c3131289330628cf8bc138580be77dadb4f1",
+   "committed": 0,
+   "local": 1018
+  },
+  "antennapod": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 173,
+   "kept": 109,
+   "filters": {
+    "duplicate": 54,
+    "eval_overlap": 6,
+    "vi_equals_en": 2,
+    "no_diacritics": 1,
+    "abbrev_dot": 1
+   },
+   "fixes": {
+    "tone_normalised": 8
+   },
+   "commit": "d3b8d744346cc912f13f45556415b0dbc1e95564",
+   "committed": 0,
+   "local": 109
+  },
+  "signal-android": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 5591,
+   "kept": 3608,
+   "filters": {
+    "duplicate": 1571,
+    "eval_overlap": 260,
+    "vi_equals_en": 84,
+    "title_case_vi": 33,
+    "no_letters": 21,
+    "length_ratio": 8,
+    "citation_artifact": 4,
+    "url_only": 1,
+    "no_diacritics": 1
+   },
+   "fixes": {
+    "tone_normalised": 50,
+    "nfc_normalised": 5
+   },
+   "commit": "c05596c69b6af86bd7383ff32c30090f6d80d0d2",
+   "committed": 0,
+   "local": 3608
+  },
+  "wordpress-android": {
+   "tier": "local",
+   "licence": "GPL-2.0",
+   "raw": 2574,
+   "kept": 1829,
+   "filters": {
+    "duplicate": 586,
+    "vi_equals_en": 66,
+    "eval_overlap": 45,
+    "title_case_vi": 24,
+    "length_ratio": 12,
+    "no_diacritics": 5,
+    "html_imbalance": 3,
+    "format_string": 3,
+    "citation_artifact": 1
+   },
+   "fixes": {
+    "nfc_normalised": 4,
+    "tone_normalised": 1
+   },
+   "commit": "7f0acaee81b3b1c464c660d284a8ceb93f3f59a2",
+   "committed": 0,
+   "local": 1829
+  },
+  "osmand": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 4812,
+   "kept": 3636,
+   "filters": {
+    "duplicate": 791,
+    "title_case_vi": 160,
+    "vi_equals_en": 110,
+    "length_ratio": 75,
+    "eval_overlap": 25,
+    "locale_code": 7,
+    "no_diacritics": 3,
+    "no_letters": 2,
+    "vi_looks_english": 1,
+    "en_foreign_script": 1,
+    "format_string": 1
+   },
+   "fixes": {
+    "tone_normalised": 140,
+    "invisible_removed": 1
+   },
+   "commit": "b677504367025cbc0332a7c3c76e54ca5f9241b9",
+   "committed": 0,
+   "local": 3636
+  },
+  "kiwix-android": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 118,
+   "kept": 76,
+   "filters": {
+    "duplicate": 37,
+    "eval_overlap": 4,
+    "length_ratio": 1
+   },
+   "fixes": {
+    "tone_normalised": 4
+   },
+   "commit": "08f5baa3cd6ee7aacc1443358e519951e2eea636",
+   "committed": 0,
+   "local": 76
+  },
+  "quran-android": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 517,
+   "kept": 351,
+   "filters": {
+    "duplicate": 108,
+    "eval_overlap": 23,
+    "vi_equals_en": 22,
+    "title_case_vi": 4,
+    "no_letters": 4,
+    "no_diacritics": 2,
+    "length_ratio": 2,
+    "vi_foreign_script": 1
+   },
+   "fixes": {},
+   "commit": "fdd0ef8872fa2238c759afcdba2fde32922fbbdd",
+   "committed": 0,
+   "local": 351
+  },
+  "tutanota": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 47,
+   "kept": 8,
+   "filters": {
+    "duplicate": 35,
+    "eval_overlap": 4
+   },
+   "fixes": {
+    "tone_normalised": 8
+   },
+   "commit": "c1d24b0847976561c74850327ae8de137b091e4d",
+   "committed": 0,
+   "local": 8
+  },
+  "electrum-locale": {
+   "tier": "local",
+   "licence": "NONE",
+   "raw": 195,
+   "kept": 94,
+   "filters": {
+    "duplicate": 78,
+    "eval_overlap": 20,
+    "vi_equals_en": 1,
+    "title_case_vi": 1,
+    "length_ratio": 1
+   },
+   "fixes": {
+    "tone_normalised": 20
+   },
+   "commit": "687a38c82886e400c97ebb73e4c9ad28875f4cbc",
+   "committed": 0,
+   "local": 94
+  },
+  "gnucash": {
+   "tier": "local",
+   "licence": "GPL-2.0",
+   "raw": 2376,
+   "kept": 1945,
+   "filters": {
+    "duplicate": 253,
+    "en_is_key": 106,
+    "vi_equals_en": 27,
+    "title_case_vi": 15,
+    "eval_overlap": 11,
+    "length_ratio": 6,
+    "no_letters": 6,
+    "no_diacritics": 3,
+    "html_imbalance": 2,
+    "format_string": 2
+   },
+   "fixes": {
+    "tone_normalised": 145,
+    "nfc_normalised": 4
+   },
+   "commit": "6301106e3ab787122df64b5b96a0207923d297b0",
+   "committed": 0,
+   "local": 1945
+  },
+  "pretix": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 5298,
+   "kept": 4226,
+   "filters": {
+    "duplicate": 767,
+    "length_ratio": 190,
+    "title_case_vi": 55,
+    "eval_overlap": 25,
+    "vi_equals_en": 17,
+    "no_diacritics": 6,
+    "no_letters": 5,
+    "abbrev_dot": 3,
+    "placeholder_mismatch": 3,
+    "en_is_key": 1
+   },
+   "fixes": {
+    "tone_normalised": 9
+   },
+   "commit": "1b9dbee2bc2272e552bde815e2dc6c8720421d08",
+   "committed": 0,
+   "local": 4226
+  },
+  "paperless-ngx": {
+   "tier": "local",
+   "licence": "GPL-3.0",
+   "raw": 542,
+   "kept": 379,
+   "filters": {
+    "duplicate": 100,
+    "title_case_vi": 32,
+    "vi_equals_en": 20,
+    "eval_overlap": 5,
+    "length_ratio": 4,
+    "abbrev_dot": 2
+   },
+   "fixes": {
+    "nfc_normalised": 1
+   },
+   "commit": "c4b1c264c9e68609b7550378259f257a07f64c1f",
+   "committed": 0,
+   "local": 379
+  },
+  "tandoor": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 48,
+   "kept": 29,
+   "filters": {
+    "duplicate": 15,
+    "eval_overlap": 2,
+    "vi_equals_en": 2
+   },
+   "fixes": {},
+   "commit": "6f69769277c4635fa7cf3986183eb6d2b6caca85",
+   "committed": 0,
+   "local": 29
+  },
+  "directus": {
+   "tier": "local",
+   "licence": "MSCL-1.0-GPL",
+   "raw": 1141,
+   "kept": 505,
+   "filters": {
+    "duplicate": 513,
+    "title_case_vi": 64,
+    "vi_equals_en": 26,
+    "eval_overlap": 21,
+    "length_ratio": 5,
+    "citation_artifact": 3,
+    "html_imbalance": 3,
+    "placeholder_mismatch": 1
+   },
+   "fixes": {
+    "tone_normalised": 28,
+    "nfc_normalised": 14
+   },
+   "commit": "7ef25318fc81c6d713b03e8ba2cc78ee1989facf",
+   "committed": 0,
+   "local": 505
+  },
+  "outline": {
+   "tier": "local",
+   "licence": "BUSL-1.1",
+   "raw": 2156,
+   "kept": 969,
+   "filters": {
+    "vi_equals_en": 762,
+    "duplicate": 355,
+    "no_diacritics": 30,
+    "eval_overlap": 18,
+    "title_case_vi": 18,
+    "citation_artifact": 3,
+    "locale_code": 1
+   },
+   "fixes": {
+    "tone_normalised": 8,
+    "nfc_normalised": 6
+   },
+   "commit": "f13e4e0d8ce420e96b98c559d3a0703ee4b212c2",
+   "committed": 0,
+   "local": 969
+  },
+  "immich": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 2432,
+   "kept": 1770,
+   "filters": {
+    "duplicate": 491,
+    "icu_complex": 99,
+    "vi_equals_en": 26,
+    "eval_overlap": 22,
+    "length_ratio": 9,
+    "title_case_vi": 6,
+    "no_diacritics": 6,
+    "html_imbalance": 1,
+    "citation_artifact": 1,
+    "url_only": 1
+   },
+   "fixes": {
+    "tone_normalised": 2
+   },
+   "commit": "c1404a48f30751361513a640122b3201df9e4852",
+   "committed": 0,
+   "local": 1770
+  },
+  "mealie": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 1220,
+   "kept": 14,
+   "filters": {
+    "vi_equals_en": 1142,
+    "duplicate": 47,
+    "eval_overlap": 6,
+    "no_diacritics": 6,
+    "title_case_vi": 3,
+    "locale_code": 2
+   },
+   "fixes": {
+    "tone_normalised": 2,
+    "nfc_normalised": 2
+   },
+   "commit": "8dc0bd1c5f23de0b0d6ac0662f693e2f49197599",
+   "committed": 0,
+   "local": 14
+  },
+  "firefly-iii": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 442,
+   "kept": 432,
+   "filters": {
+    "duplicate": 8,
+    "abbrev_dot": 2
+   },
+   "fixes": {},
+   "commit": "0c0fd18ba9ebe6d32bff54971aa283d72324df7e",
+   "committed": 0,
+   "local": 432
+  },
+  "nocodb": {
+   "tier": "local",
+   "licence": "LicenseRef-Sustainable-Use",
+   "raw": 10011,
+   "kept": 6401,
+   "filters": {
+    "duplicate": 1777,
+    "vi_equals_en": 1657,
+    "no_diacritics": 75,
+    "eval_overlap": 59,
+    "title_case_vi": 20,
+    "no_letters": 15,
+    "length_ratio": 2,
+    "url_only": 2,
+    "citation_artifact": 2,
+    "vi_looks_english": 1
+   },
+   "fixes": {
+    "tone_normalised": 2,
+    "invisible_removed": 1,
+    "nfc_normalised": 1
+   },
+   "commit": "bdf95372eccb04f77fcba61dc44765f5aa53dec2",
+   "committed": 0,
+   "local": 6401
+  },
+  "jellyfin-web": {
+   "tier": "local",
+   "licence": "GPL-2.0",
+   "raw": 1949,
+   "kept": 1245,
+   "filters": {
+    "duplicate": 340,
+    "title_case_vi": 328,
+    "vi_equals_en": 21,
+    "eval_overlap": 12,
+    "length_ratio": 1,
+    "html_imbalance": 1,
+    "locale_code": 1
+   },
+   "fixes": {
+    "tone_normalised": 28,
+    "nfc_normalised": 3,
+    "invisible_removed": 3
+   },
+   "commit": "2c55f55bd4fcaf4ac10819708f63f01e62a2b76d",
+   "committed": 0,
+   "local": 1245
+  },
+  "appflowy": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 2001,
+   "kept": 1101,
+   "filters": {
+    "duplicate": 770,
+    "eval_overlap": 61,
+    "vi_equals_en": 34,
+    "no_letters": 10,
+    "title_case_vi": 8,
+    "length_ratio": 5,
+    "placeholder_mismatch": 5,
+    "citation_artifact": 4,
+    "html_entities": 2,
+    "no_diacritics": 1
+   },
+   "fixes": {
+    "tone_normalised": 16,
+    "nfc_normalised": 6
+   },
+   "commit": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93",
+   "committed": 0,
+   "local": 1101
+  },
+  "lichess": {
+   "tier": "local",
+   "licence": "AGPL-3.0",
+   "raw": 2987,
+   "kept": 2597,
+   "filters": {
+    "duplicate": 327,
+    "title_case_vi": 23,
+    "eval_overlap": 21,
+    "vi_equals_en": 7,
+    "no_diacritics": 7,
+    "length_ratio": 3,
+    "html_imbalance": 2
+   },
+   "fixes": {
+    "tone_normalised": 16,
+    "nfc_normalised": 6,
+    "invisible_removed": 2
+   },
+   "commit": "a4c507bdc016eb3a74fdec4f8d8418fa16cdf0ba",
+   "committed": 0,
+   "local": 2597
+  },
+  "kde4": {
+   "tier": "local",
+   "licence": "NOASSERTION",
+   "raw": 42774,
+   "kept": 30561,
+   "filters": {
+    "duplicate": 4297,
+    "length_ratio": 2746,
+    "no_diacritics": 1480,
+    "title_case_vi": 1269,
+    "vi_equals_en": 1235,
+    "no_letters": 665,
+    "eval_overlap": 288,
+    "en_is_key": 114,
+    "placeholder_mismatch": 54,
+    "html_imbalance": 47,
+    "vi_looks_english": 6,
+    "locale_code": 4,
+    "format_string": 3,
+    "mojibake": 3,
+    "citation_artifact": 2
+   },
+   "fixes": {
+    "tone_normalised": 927,
+    "nfc_normalised": 56
+   },
+   "committed": 0,
+   "local": 30561
+  },
+  "ubuntu-l10n": {
+   "tier": "local",
+   "licence": "NOASSERTION",
+   "raw": 5056,
+   "kept": 3645,
+   "filters": {
+    "vi_equals_en": 1075,
+    "duplicate": 192,
+    "length_ratio": 48,
+    "en_is_key": 32,
+    "title_case_vi": 20,
+    "no_letters": 11,
+    "format_string": 9,
+    "eval_overlap": 9,
+    "abbrev_dot": 4,
+    "no_diacritics": 3,
+    "placeholder_mismatch": 3,
+    "locale_code": 2,
+    "escape_leftover": 2,
+    "html_imbalance": 1
+   },
+   "fixes": {
+    "tone_normalised": 127,
+    "nfc_normalised": 1
+   },
+   "committed": 0,
+   "local": 3645
+  },
+  "translatewiki": {
+   "tier": "local",
+   "licence": "NOASSERTION",
+   "raw": 47671,
+   "kept": 31154,
+   "filters": {
+    "duplicate": 11531,
+    "placeholder_mismatch": 2707,
+    "vi_equals_en": 635,
+    "eval_overlap": 604,
+    "title_case_vi": 478,
+    "length_ratio": 205,
+    "html_imbalance": 98,
+    "url_only": 91,
+    "no_diacritics": 63,
+    "no_letters": 61,
+    "abbrev_dot": 9,
+    "vi_foreign_script": 8,
+    "citation_artifact": 7,
+    "format_string": 7,
+    "icu_complex": 5,
+    "html_entities": 3,
+    "en_is_key": 2,
+    "vi_looks_english": 2,
+    "locale_code": 1
+   },
+   "fixes": {
+    "tone_normalised": 62,
+    "invisible_removed": 1
+   },
+   "committed": 0,
+   "local": 31154
+  },
+  "ted2020": {
+   "tier": "local",
+   "licence": "LicenseRef-TED-Usage-Policy",
+   "raw": 323273,
+   "kept": 300000,
+   "filters": {
+    "cap_sampled": 16842,
+    "duplicate": 4258,
+    "length_ratio": 1573,
+    "vi_equals_en": 192,
+    "abbrev_dot": 111,
+    "title_case_vi": 76,
+    "html_entities": 76,
+    "no_diacritics": 67,
+    "html_imbalance": 25,
+    "no_letters": 23,
+    "vi_looks_english": 8,
+    "placeholder_mismatch": 7,
+    "en_foreign_script": 6,
+    "vi_foreign_script": 4,
+    "en_has_vietnamese": 2,
+    "eval_overlap": 2,
+    "escape_leftover": 1
+   },
+   "fixes": {
+    "nfc_normalised": 7244,
+    "tone_normalised": 2882,
+    "invisible_removed": 27
+   },
+   "committed": 0,
+   "local": 300000
+  },
+  "neulab-ted": {
+   "tier": "local",
+   "licence": "LicenseRef-TED-Usage-Policy",
+   "raw": 183099,
+   "kept": 35708,
+   "filters": {
+    "duplicate": 142683,
+    "length_ratio": 4356,
+    "abbrev_dot": 115,
+    "vi_equals_en": 109,
+    "no_diacritics": 51,
+    "title_case_vi": 40,
+    "html_imbalance": 15,
+    "no_letters": 9,
+    "vi_looks_english": 4,
+    "citation_artifact": 4,
+    "escape_leftover": 2,
+    "eval_overlap": 1,
+    "vi_foreign_script": 1,
+    "en_has_vietnamese": 1
+   },
+   "fixes": {
+    "tone_normalised": 1373,
+    "invisible_removed": 17,
+    "nfc_normalised": 6
+   },
+   "committed": 0,
+   "local": 35708
+  },
+  "qed": {
+   "tier": "local",
+   "licence": "LicenseRef-QED-research-only",
+   "raw": 330011,
+   "kept": 186880,
+   "filters": {
+    "duplicate": 123149,
+    "vi_equals_en": 6696,
+    "length_ratio": 5819,
+    "en_has_vietnamese": 3695,
+    "no_diacritics": 1569,
+    "html_entities": 1025,
+    "title_case_vi": 747,
+    "no_letters": 185,
+    "abbrev_dot": 126,
+    "eval_overlap": 35,
+    "citation_artifact": 24,
+    "mojibake": 23,
+    "vi_looks_english": 16,
+    "en_foreign_script": 9,
+    "placeholder_mismatch": 6,
+    "en_is_key": 2,
+    "vi_foreign_script": 2,
+    "format_string": 2,
+    "escape_leftover": 1
+   },
+   "fixes": {
+    "nfc_normalised": 7719,
+    "tone_normalised": 1474,
+    "invisible_removed": 84
+   },
+   "committed": 0,
+   "local": 186880
+  },
+  "opensubtitles": {
+   "tier": "local",
+   "licence": "NOASSERTION",
+   "raw": 599219,
+   "kept": 300000,
+   "filters": {
+    "cap_sampled": 207173,
+    "duplicate": 54122,
+    "vi_equals_en": 18473,
+    "length_ratio": 11381,
+    "no_diacritics": 3580,
+    "title_case_vi": 2455,
+    "no_letters": 1273,
+    "placeholder_mismatch": 227,
+    "abbrev_dot": 211,
+    "eval_overlap": 110,
+    "vi_foreign_script": 102,
+    "mojibake": 49,
+    "vi_looks_english": 29,
+    "en_has_vietnamese": 15,
+    "en_foreign_script": 13,
+    "en_is_key": 5,
+    "escape_leftover": 1
+   },
+   "fixes": {
+    "nfc_normalised": 11235,
+    "tone_normalised": 1306,
+    "invisible_removed": 309
+   },
+   "committed": 0,
+   "local": 300000
+  }
+ },
+ "excludedSources": [
+  {
+   "id": "godot-docs-l10n",
+   "reason": "review reject: about 9 of 30 pairs wrong or misaligned (e.g. \"Scripting the request\" -> \"Tổ chức dự án\", \":ref:\" targets swapped); excluded"
+  },
+  {
+   "id": "bitcoin",
+   "reason": "review reject: about 9 of 30 pairs half-translated or machine-like (\"S&ubtract fee từ amount\", \"User đặc vụ\"); excluded"
+  }
+ ]
+}
