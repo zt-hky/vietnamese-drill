@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1600, height=900" />
+    <title>Kết quả đo</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; src: url("assets/MonaSans.woff2") format("woff2"); }
+      :root { --cobalt: #2b3ff2; --pink: #ff7aa8; --mist: #eef0fb; --ink: #12103a; --leaf: #0b7a5e; --soft: #4d4a78; --plain: #858cbd; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--mist); }
+      #root { position: relative; width: 1600px; height: 900px; overflow: hidden; font-family: "Mona Sans"; color: var(--ink); font-variant-ligatures: none; }
+      .abs { position: absolute; }
+      .sky { position: absolute; inset: 0; background: var(--mist); overflow: hidden; }
+      .sky i { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 62%, transparent) 38%, color-mix(in srgb, var(--c) 24%, transparent) 68%, transparent 100%); }
+
+      /* Glass tiles of the summary, as in brand.py. */
+      .glass { position: absolute; border-radius: 32px; backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);
+        background: linear-gradient(160deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .54));
+        box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), 0 1px 2px rgba(18, 16, 58, .06), 0 12px 24px -10px rgba(18, 16, 58, .14), 0 36px 70px -30px rgba(18, 16, 58, .26); }
+
+      /* Every chart is drawn with these: one pool of round dots that travels from chart to chart. */
+      #dots { position: absolute; inset: 0; z-index: 0; }
+      .d { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; border-radius: 50%;
+        background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 46%); }
+      .pill { position: absolute; border-radius: 999px; background-image: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 52%); }
+
+      .t { position: absolute; white-space: nowrap; line-height: 1; }
+      .h { font-size: 56px; font-weight: 720; font-stretch: 108%; letter-spacing: -.02em; }
+      .sub { font-size: 32px; font-weight: 480; color: var(--soft); }
+      .lab { font-size: 34px; font-weight: 620; letter-spacing: -.005em; }
+      .note { font-size: 30px; font-weight: 480; color: var(--soft); }
+      .fig { font-weight: 760; font-stretch: 112%; letter-spacing: -.035em; }
+      .plain { color: var(--plain); }
+      .drill { color: var(--cobalt); }
+      .r { text-align: right; }
+      .chip { position: absolute; height: 68px; line-height: 68px; padding: 0 28px; border-radius: 34px; font-size: 36px; font-weight: 700; white-space: nowrap; color: var(--ink);
+        background: linear-gradient(160deg, #ff98bc, var(--pink)); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .7), 0 12px 26px -12px rgba(232, 33, 107, .55); }
+      .chip.sm { height: 52px; line-height: 52px; padding: 0 20px; font-size: 30px; }
+      .axis { position: absolute; width: 3px; border-radius: 2px; background: #c9cdea; }
+      .chart { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1600" data-height="900">
+      <div class="sky">
+        <i style="left:-520px;top:-700px;width:1500px;height:1500px;--c:#ffffff"></i>
+        <i style="left:980px;top:-420px;width:1300px;height:1300px;--c:#d3d9ff"></i>
+        <i style="left:-260px;top:520px;width:1200px;height:1200px;--c:#ffe3ec"></i>
+        <i style="left:860px;top:560px;width:1200px;height:1200px;--c:#ffffff"></i>
+      </div>
+
+      <!-- Summary: four glass tiles, the first and the last frame of the loop. -->
+      <div id="sum">
+        <div class="t h" id="s-h" style="left:80px;top:40px">Điểm nổi bật</div>
+        <div class="glass tile" style="left:80px;top:122px;width:710px;height:350px"></div>
+        <div class="glass tile" style="left:810px;top:122px;width:710px;height:350px"></div>
+        <div class="glass tile" style="left:80px;top:492px;width:710px;height:350px"></div>
+        <div class="glass tile" style="left:810px;top:492px;width:710px;height:350px"></div>
+        <div class="st">
+          <div class="t lab" style="left:116px;top:152px">Đúng độ dài yêu cầu</div>
+          <div class="t fig drill" style="left:108px;top:208px;font-size:150px">106</div>
+          <div class="t note" style="left:116px;top:390px">trên 108 bài · không có drill: 79</div>
+        </div>
+        <div class="st">
+          <div class="t lab" style="left:846px;top:152px">Lỗi bộ kiểm tra tìm thấy</div>
+          <div class="t fig drill" style="left:838px;top:208px;font-size:150px">40</div>
+          <div class="chip sm" style="left:1050px;top:262px">giảm 62%</div>
+          <div class="t note" style="left:846px;top:390px">trên 108 bài · không có drill: 106</div>
+        </div>
+        <div class="st">
+          <div class="t lab" style="left:116px;top:522px">Dùng đúng thuật ngữ ngành</div>
+          <div class="t fig drill" style="left:108px;top:578px;font-size:150px">94,6%</div>
+          <div class="t note" style="left:116px;top:760px">188 chuỗi · không có drill: 80,4%</div>
+        </div>
+        <div class="st">
+          <div class="t lab" style="left:846px;top:522px">Đọc tự nhiên hơn</div>
+          <div id="s4"></div>
+        </div>
+      </div>
+
+      <div id="tracks"></div>
+      <div id="dots"></div>
+      <div id="pills"></div>
+
+      <div id="c1" class="chart">
+        <div class="t h" style="left:110px;top:64px">Đúng độ dài yêu cầu</div>
+        <div class="t sub" style="left:110px;top:138px">Số bài đạt, trên 108 bài</div>
+        <div class="t lab plain" id="c1-la" style="left:110px;top:292px">Không có drill</div>
+        <div class="t fig plain" id="c1-a" style="left:100px;top:334px;font-size:170px">0</div>
+        <div class="t lab drill" id="c1-lb" style="left:110px;top:542px">Có drill</div>
+        <div class="t fig drill" id="c1-b" style="left:98px;top:584px;font-size:220px">79</div>
+      </div>
+
+      <div id="c2" class="chart">
+        <div class="t h" style="left:110px;top:64px">Lỗi bộ kiểm tra tìm thấy</div>
+        <div class="t sub" style="left:110px;top:138px">Trên 108 bài, càng ít càng tốt</div>
+        <div class="t lab plain" id="c2-la" style="left:110px;top:292px">Không có drill</div>
+        <div class="t fig plain" id="c2-a" style="left:100px;top:334px;font-size:170px">106</div>
+        <div class="t lab drill" id="c2-lb" style="left:110px;top:542px">Có drill</div>
+        <div class="t fig drill" id="c2-b" style="left:98px;top:584px;font-size:220px">106</div>
+        <div class="chip" id="c2-c" style="left:420px;top:660px">giảm 62%</div>
+      </div>
+
+      <div id="c3" class="chart">
+        <div class="t h" style="left:110px;top:64px">Dùng đúng thuật ngữ ngành</div>
+        <div class="t sub" style="left:110px;top:138px">Trên 188 chuỗi giao diện</div>
+        <div class="t lab plain" id="c3-la" style="left:110px;top:304px">Không có drill</div>
+        <div class="t fig plain r" id="c3-a" style="right:380px;top:212px;font-size:150px">0,0%</div>
+        <div class="t lab drill" id="c3-lb" style="left:110px;top:554px">Có drill</div>
+        <div class="t fig drill r" id="c3-b" style="right:184px;top:462px;font-size:150px">0,0%</div>
+        <div class="t note" id="c3-x0" style="left:110px;top:752px">0%</div>
+        <div class="t note r" id="c3-x1" style="right:110px;top:752px">100%</div>
+      </div>
+
+      <div id="c4" class="chart">
+        <div class="t h" style="left:110px;top:64px">Đọc tự nhiên hơn</div>
+        <div class="t sub" style="left:110px;top:138px">Chấm mù, số lần được chọn</div>
+        <div class="t lab plain r" id="c4-la" style="right:906px;top:222px">Không có drill</div>
+        <div class="t lab drill" id="c4-lb" style="left:726px;top:222px">Có drill</div>
+        <div class="axis" id="c4-ax" style="left:709px;top:272px;height:500px"></div>
+        <div id="c4-rows"></div>
+        <div class="t note" id="c4-n" style="left:110px;top:806px">Giám khảo Sonnet 5.5, 36 bài mỗi model, còn lại hòa</div>
+      </div>
+    </div>
+    <script>
+      // ---------- Data: the only numbers on screen ----------
+      const LEN = { total: 108, plain: 79, drill: 106 };          // đúng độ dài, trên 108 bài
+      const ERR = { plain: 106, drill: 40 };                      // lỗi bộ kiểm tra tìm thấy
+      const TERM = { plain: 80.4, drill: 94.6 };                  // thuật ngữ ngành, 188 chuỗi
+      const VOTE = [["Haiku 5.5", 6, 18], ["Sonnet 5.5", 7, 15], ["Opus 5.5", 6, 19]];  // chấm mù: không drill, có drill
+
+      const COBALT = "#2b3ff2", PLAIN = "#a3aad8", GHOST = "#dfe3f6";
+      const hash = (n) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+      const fmt1 = (v) => v.toFixed(1).replace(".", ",") + "%";
+      gsap.config({ force3D: false });
+      const tl = gsap.timeline({ paused: true });
+      const root = document.getElementById("root");
+
+      // ---------- Layouts: each chart is a list of slots {x, y, d, c} ----------
+      // A grid filled from the bottom row up, left to right.
+      const grid = (x0, y0, cols, rows, sp, d, n, color) => Array.from({ length: n }, (_, k) => ({
+        x: x0 + (k % cols) * sp + d / 2, y: y0 + (rows - 1 - Math.floor(k / cols)) * sp + d / 2, d, c: color(k) }));
+      // Beads of diameter d whose union is a pill from x0 to x0 + len (horizontal) or from y0 up by len (vertical).
+      const beadsH = (x0, y, len, d, n, c) => Array.from({ length: n }, (_, k) => ({ x: x0 + d / 2 + (len - d) * k / (n - 1), y, d, c }));
+      const beadsV = (x, y0, len, d, n, c) => Array.from({ length: n }, (_, k) => ({ x, y: y0 - d / 2 - (len - d) * k / (n - 1), d, c }));
+      const pill = (x, y, w, h, c, o = 1, layer = "pills") => {
+        const p = document.createElement("div"); p.className = "pill";
+        Object.assign(p.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", backgroundColor: c, opacity: o });
+        document.getElementById(layer).appendChild(p); return p;
+      };
+      const text = (parent, cls, css, s) => {
+        const e = document.createElement("div"); e.className = "t " + cls; e.style.cssText = css; e.textContent = s;
+        parent.appendChild(e); return e;
+      };
+
+      // Summary tiles (x, y of each tile's top left).
+      const T = [[80, 122], [810, 122], [80, 492], [810, 492]];
+      const S1 = grid(T[0][0] + 450, T[0][1] + 90, 12, 9, 19, 15, LEN.total, (k) => (k < LEN.drill ? COBALT : GHOST));
+      const S2 = grid(T[1][0] + 450, T[1][1] + 90, 12, 9, 19, 15, ERR.plain, (k) => (k < ERR.drill ? COBALT : GHOST));
+      const SB = 160, sbx = T[2][0] + 556, sby = T[2][1] + 250;     // mini vertical bars: 160 px is 100%
+      const S3 = [...beadsV(sbx, sby, SB * TERM.plain / 100, 36, 8, PLAIN), ...beadsV(sbx + 66, sby, SB * TERM.drill / 100, 36, 10, COBALT)];
+      const s4cx = T[3][0] + 350, s4 = [];
+      VOTE.forEach(([m, a, b], r) => {
+        const y = T[3][1] + 142 + r * 68, box = document.getElementById("s4");
+        text(box, "note", `left:${T[3][0] + 36}px;top:${y - 15}px;color:var(--ink);font-weight:560`, m);
+        text(box, "fig plain r", `right:${1600 - (s4cx - 112)}px;top:${y - 27}px;font-size:54px`, a);
+        text(box, "fig drill", `left:${s4cx + 268}px;top:${y - 27}px;font-size:54px`, b);
+        for (let k = 0; k < a; k++) s4.push({ x: s4cx - 17 - k * 13, y, d: 10, c: PLAIN });
+        for (let k = 0; k < b; k++) s4.push({ x: s4cx + 17 + k * 13, y, d: 10, c: COBALT });
+      });
+      const SUM = [...S1, ...S2, ...S3, ...s4];
+      const N = SUM.length;
+      const sumPills = [
+        pill(sbx - 18, sby - SB, 36, SB, GHOST, 1, "tracks"), pill(sbx + 48, sby - SB, 36, SB, GHOST, 1, "tracks"),
+        pill(sbx - 18, sby - SB * TERM.plain / 100, 36, SB * TERM.plain / 100, PLAIN), pill(sbx + 48, sby - SB * TERM.drill / 100, 36, SB * TERM.drill / 100, COBALT),
+      ];
+      // s4 axis
+      const sAx = document.createElement("div"); sAx.className = "axis";
+      Object.assign(sAx.style, { left: s4cx - 1.5 + "px", top: T[3][1] + 112 + "px", height: 196 + "px" });
+      document.getElementById("s4").appendChild(sAx);
+      text(document.getElementById("s4"), "lab plain r", `right:${1600 - (s4cx - 12)}px;top:${T[3][1] + 80}px;font-size:28px`, "Không có drill");
+      text(document.getElementById("s4"), "lab drill", `left:${s4cx + 12}px;top:${T[3][1] + 80}px;font-size:28px`, "Có drill");
+
+      // Chart 1: 108 places, filled from the bottom up.
+      const G = { cols: 12, rows: 9, sp: 58, d: 46 };
+      const C1 = grid(806, 280, G.cols, G.rows, G.sp, G.d, LEN.total, () => GHOST);
+      // Chart 2: the same grid; 66 errors fall away, the 40 left settle to the bottom.
+      const C2 = grid(806, 280, G.cols, G.rows, G.sp, G.d, ERR.plain, () => PLAIN);
+      const C2b = grid(806, 280, G.cols, G.rows, G.sp, G.d, ERR.drill, () => COBALT);
+      // Chart 3: two bars on a full 0-100 % track, each made of beads.
+      const TX = 110, TW = 1380, TH = 60, B1 = 430, B2 = 680;
+      const L1 = TW * TERM.plain / 100, L2 = TW * TERM.drill / 100;
+      const C3a = beadsH(TX, B1, L1, TH, 34, PLAIN), C3b = beadsH(TX, B2, L2, TH, 40, COBALT);
+      const tracks = [pill(TX, B1 - TH / 2, TW, TH, GHOST, 0, "tracks"), pill(TX, B2 - TH / 2, TW, TH, GHOST, 0, "tracks")];
+      const bars = [pill(TX, B1 - TH / 2, L1, TH, PLAIN, 0), pill(TX, B2 - TH / 2, L2, TH, COBALT, 0)];
+      // Chart 4: votes per model, plain to the left of the zero line, drill to the right.
+      const cx = 710, RY = [340, 510, 680], c4g = [], c4b = [], c4rows = document.getElementById("c4-rows"), c4t = [];
+      VOTE.forEach(([m, a, b], r) => {
+        const y = RY[r];
+        c4t.push([text(c4rows, "lab", `left:110px;top:${y - 22}px;font-size:44px;font-weight:650`, m),
+          text(c4rows, "fig plain r", `right:${1600 - 480}px;top:${y - 75}px;font-size:150px`, a),
+          text(c4rows, "fig drill", `left:1268px;top:${y - 75}px;font-size:150px`, b)]);
+        for (let k = 0; k < a; k++) c4g.push({ x: cx - 18 - k * 28, y, d: 22, c: PLAIN, r });
+        for (let k = 0; k < b; k++) c4b.push({ x: cx + 18 + k * 28, y, d: 22, c: COBALT, r });
+      });
+
+      // ---------- The dot pool and the morph engine ----------
+      const el = [], cur = [];
+      const box = document.getElementById("dots");
+      for (let i = 0; i < N; i++) {
+        const e = document.createElement("i"); e.className = "d"; box.appendChild(e); el.push(e);
+        const s = SUM[i]; cur.push({ ...s, o: 1 });
+        gsap.set(e, { x: s.x, y: s.y, scale: s.d / 100, backgroundColor: s.c, opacity: 1 });
+      }
+      const vis = () => cur.map((s, i) => i).filter((i) => cur[i].o);
+      // Spread items over targets by rank along x, so splits and merges fan out evenly.
+      const spread = (items, targets, key) => {
+        const a = [...items].sort((p, q) => key(p) - key(q)), b = [...targets].sort((p, q) => p.x - q.x), out = new Map();
+        a.forEach((it, j) => out.set(it, b[Math.floor((j * b.length) / a.length)]));
+        return out;
+      };
+      // next: Map pool index -> slot. Dots not in it hide: they merge into a dot of the next chart, or with leave "fade" shrink away where they are.
+      // Dots that were hidden fly out of a dot on screen, or with enter "pop" grow in place.
+      function morph(next, t0, { dur = 0.9, ease = "power3.inOut", delay = () => 0, from = new Map(), rest = true, leave = "sink", enter = "fly" } = {}) {
+        const leaving = rest ? vis().filter((i) => !next.has(i)) : [];
+        const sinks = spread(leaving, [...next.values()], (i) => cur[i].x);
+        const arriving = [...next.keys()].filter((i) => !cur[i].o && !from.has(i));
+        const srcs = spread(arriving, vis().map((i) => cur[i]), (i) => next.get(i).x);
+        for (const i of [...next.keys(), ...leaving]) {
+          const b = next.get(i), s = b || sinks.get(i), t = t0 + delay(i, s), e = el[i];
+          if (!b && leave === "fade") {
+            tl.to(e, { scale: cur[i].d * 0.3 / 100, opacity: 0, duration: 0.2, ease: "power2.in" }, t0 + 0.05 * hash(i));
+            cur[i] = { ...cur[i], o: 0 };
+            continue;
+          }
+          if (!cur[i].o && enter === "pop") {
+            tl.set(e, { x: s.x, y: s.y, scale: 0, backgroundColor: s.c, opacity: 1, immediateRender: false }, t);
+            tl.to(e, { scale: s.d / 100, duration: 0.25, ease: "back.out(1.8)" }, t);
+            cur[i] = { ...s, o: 1 };
+            continue;
+          }
+          if (!cur[i].o) {
+            const a = from.get(i) || srcs.get(i);
+            tl.set(e, { x: a.x, y: a.y, scale: a.d / 100, backgroundColor: a.c, opacity: 0, immediateRender: false }, t);
+            tl.to(e, { opacity: 1, duration: dur * 0.25, ease: "none" }, t);
+          }
+          tl.to(e, { x: s.x, y: s.y, scale: s.d / 100, backgroundColor: s.c, duration: dur, ease }, t);
+          if (!b) tl.to(e, { opacity: 0, duration: dur * 0.3, ease: "none" }, t + dur * 0.7);
+          cur[i] = { ...s, o: b ? 1 : 0 };
+        }
+      }
+      const show = (els, t, gap = 0.07) => [els].flat().forEach((e, k) =>
+        tl.fromTo(e, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out", immediateRender: false, clearProps: "filter" }, t + k * gap));
+      const hide = (els, t) => tl.to(els, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, t);
+      // Counts tick 12.5 times a second: every other frame, which reads as fast and keeps the WebP small.
+      const count = (e, a, b, t, dur, f = (v) => String(Math.round(v))) => {
+        const o = { p: 0 }, n = Math.max(1, Math.round(dur * 12.5));
+        tl.fromTo(o, { p: 0 }, { p: 1, duration: dur, ease: "none", immediateRender: false, onUpdate: () => (e.textContent = f(a + ((b - a) * Math.round(o.p * n)) / n)) }, t);
+      };
+      const $ = (id) => document.getElementById(id);
+      const kids = (id) => [...$(id).children];
+      const sumText = [$("s-h"), ...document.querySelectorAll("#sum .st > *")];
+      const tiles = [...document.querySelectorAll(".tile")];
+      const map = (idx, slots) => new Map(idx.map((i, k) => [i, slots[k]]));
+      const range = (a, n) => Array.from({ length: n }, (_, k) => a + k);
+      const pop = (i, c, t) => {
+        tl.to(el[i], { backgroundColor: c, duration: 0.22, ease: "none" }, t);
+        tl.fromTo(el[i], { scale: cur[i].d * 0.62 / 100 }, { scale: cur[i].d / 100, duration: 0.32, ease: "back.out(2)", immediateRender: false }, t);
+        cur[i].c = c;
+      };
+
+      // ---------- Timeline ----------
+      let t = 1.0;   // the loop opens on the finished summary
+
+      // Summary -> chart 1: the first tile's dots grow into 108 empty places, all the others pour in after them.
+      hide(sumText, t);
+      tl.to(sumPills, { opacity: 0, duration: 0.2 }, t);
+      tl.to(tiles, { opacity: 0, duration: 0.25, ease: "power2.in" }, t);
+      const P1 = range(0, LEN.total);
+      morph(map(P1, C1), t, { dur: 0.7, leave: "fade", delay: (i, s) => (s.x - 806) / 684 * 0.16 + (790 - s.y) / 510 * 0.08 });
+      show(kids("c1").slice(0, 2), t + 0.7);
+      tl.set("#c1", { opacity: 1 }, t + 0.7);
+      gsap.set(kids("c1"), { opacity: 0 });
+      t += 1.05;
+
+      // 79 places fill, plain.
+      show([$("c1-la"), $("c1-a")], t - 0.1);
+      for (let k = 0; k < LEN.plain; k++) pop(P1[k], PLAIN, t + k * 0.01);
+      count($("c1-a"), 0, LEN.plain, t, LEN.plain * 0.01 + 0.08);
+      t += 0.9;
+      // With drill: the same 79 turn cobalt, then 27 more fill: 106.
+      show([$("c1-lb"), $("c1-b")], t - 0.2);
+      for (let k = 0; k < LEN.plain; k++) tl.to(el[P1[k]], { backgroundColor: COBALT, duration: 0.15, ease: "none" }, t + k * 0.002);
+      for (let k = 0; k < LEN.plain; k++) cur[P1[k]].c = COBALT;
+      t += 0.25;
+      const more = LEN.drill - LEN.plain;
+      for (let k = 0; k < more; k++) pop(P1[LEN.plain + k], COBALT, t + k * 0.02);
+      count($("c1-b"), LEN.plain, LEN.drill, t, more * 0.02 + 0.08);
+      t += more * 0.02 + 0.95;
+
+      // Chart 1 -> chart 2: the same 106 dots grey out and become the 106 errors found without drill.
+      hide(kids("c1"), t);
+      const P2 = range(0, ERR.plain);
+      morph(map(P2, C2), t, { dur: 0.3, ease: "none", leave: "fade", delay: (i, s) => (s.x - 806) / 684 * 0.12 });
+      tl.set("#c2", { opacity: 1 }, t + 0.2);
+      gsap.set(kids("c2"), { opacity: 0 });
+      show(kids("c2").slice(0, 2), t + 0.2);
+      show([$("c2-la"), $("c2-a")], t + 0.35);
+      t += 1.0;
+
+      // 66 fall away; the 40 left settle down and turn cobalt.
+      show([$("c2-lb"), $("c2-b")], t - 0.2);
+      const keep = [], fall = [];
+      for (let c = 0; c < G.cols; c++) {
+        const col = P2.filter((k) => k % G.cols === c), n = c < ERR.drill % G.cols ? Math.ceil(ERR.drill / G.cols) : Math.floor(ERR.drill / G.cols);
+        const order = [...col].sort((a, b) => hash(a) - hash(b));
+        const kept = order.slice(0, n).sort((a, b) => a - b);
+        kept.forEach((i, j) => keep.push([i, c + j * G.cols]));
+        fall.push(...order.slice(n));
+      }
+      fall.sort((a, b) => hash(a + 300) - hash(b + 300));
+      // Each fallen error leaves its place behind, pale, so 40 reads against the 106 it was.
+      const ghosts = range(0, N).filter((i) => !cur[i].o && !P2.includes(i)).slice(0, ERR.plain);
+      ghosts.forEach((i, k) => {
+        const s = C2[k];
+        tl.set(el[i], { x: s.x, y: s.y, scale: s.d / 100, backgroundColor: GHOST, zIndex: -1, opacity: 0, immediateRender: false }, t);
+        tl.to(el[i], { opacity: 1, duration: 0.5, ease: "none" }, t + 0.1);
+        cur[i] = { ...s, c: GHOST, o: 0 };
+      });
+      const FALL = 0.6;
+      fall.forEach((i, k) => {
+        const t1 = t + (k / fall.length) * FALL, s = cur[i];
+        tl.to(el[i], { y: s.y + 340 + hash(i + 7) * 160, x: s.x + (hash(i + 11) - 0.5) * 60, duration: 0.5, ease: "power2.in" }, t1);
+        tl.to(el[i], { scale: s.d * 0.6 / 100, opacity: 0, duration: 0.5, ease: "power3.in" }, t1);
+        cur[i] = { ...s, y: s.y + 300, o: 0 };
+      });
+      count($("c2-b"), ERR.plain, ERR.drill, t, FALL + 0.1);
+      t += FALL + 0.3;
+      keep.forEach(([i, k]) => {
+        const s = C2b[k], d = Math.abs(s.y - cur[i].y);
+        tl.to(el[i], { y: s.y, duration: 0.2 + Math.sqrt(d) * 0.018, ease: "power2.in" }, t + (k % G.cols) * 0.02);
+        tl.to(el[i], { backgroundColor: COBALT, duration: 0.3, ease: "none" }, t + 0.15 + (k % G.cols) * 0.02);
+        cur[i] = { ...s, o: 1 };
+      });
+      show($("c2-c"), t + 0.3);
+      t += 1.25;
+
+      // Chart 2 -> chart 3: plain beads stream in from the left edge into the first bar; the 40 cobalt dots become the second bar.
+      hide(kids("c2"), t);
+      tl.to(ghosts.map((i) => el[i]), { opacity: 0, duration: 0.3, ease: "none" }, t);
+      tl.to(tracks, { opacity: 1, duration: 0.4, ease: "power2.out" }, t + 0.2);
+      tl.set("#c3", { opacity: 1 }, t + 0.3);
+      gsap.set(kids("c3"), { opacity: 0 });
+      show(kids("c3").slice(0, 2), t + 0.3);
+      show([$("c3-x0"), $("c3-x1")], t + 0.5);
+      const grey3 = fall.slice(0, C3a.length);
+      const from3 = new Map(grey3.map((i) => [i, { x: -40, y: B1, d: TH, c: PLAIN }]));
+      morph(map(grey3, C3a), t + 0.2, { rest: false, dur: 0.6, ease: "power3.out", delay: (i, s) => (s.x / 1400) * 0.3, from: from3 });
+      show([$("c3-la"), $("c3-a")], t + 0.3);
+      count($("c3-a"), 0, TERM.plain, t + 0.25, 0.95, fmt1);
+      const blue3 = keep.map(([i]) => i).sort((a, b) => cur[a].x - cur[b].x || cur[b].y - cur[a].y);
+      morph(map(blue3, C3b), t + 0.55, { rest: false, dur: 0.65, delay: (i, s) => (s.x / 1500) * 0.25 });
+      show([$("c3-lb"), $("c3-b")], t + 0.6);
+      count($("c3-b"), 0, TERM.drill, t + 0.65, 1.1, fmt1);
+      tl.to(bars[0], { opacity: 1, duration: 0.3, ease: "none" }, t + 1.5);
+      tl.to(bars[1], { opacity: 1, duration: 0.3, ease: "none" }, t + 1.85);
+      t += 2.55;
+
+      // Chart 3 -> chart 4: the bars break back into beads that sort into votes, one row per model.
+      hide(kids("c3"), t);
+      tl.to([...bars, ...tracks], { opacity: 0, duration: 0.2, ease: "none" }, t);
+      tl.set("#c4", { opacity: 1 }, t + 0.4);
+      gsap.set([...kids("c4").filter((e) => e !== c4rows), ...c4t.flat()], { opacity: 0 });
+      show(kids("c4").slice(0, 2), t + 0.4);
+      const g4 = [...grey3].sort((a, b) => cur[a].x - cur[b].x), b4 = [...blue3];
+      const extra = range(0, N).filter((i) => !cur[i].o).slice(0, c4b.length - b4.length);
+      const from4 = spread(extra, b4.map((i) => cur[i]), (i) => i);
+      const next4 = new Map([...map(g4.slice(0, c4g.length), c4g), ...map([...b4, ...extra], c4b)]);
+      morph(next4, t + 0.1, { dur: 0.6, delay: (i, s) => (next4.has(i) ? s.r * 0.12 : 0.1) + 0.06 * hash(i), from: from4 });
+      VOTE.forEach((_, r) => show(c4t[r], t + 0.6 + r * 0.14, 0.06));
+      show([$("c4-la"), $("c4-lb"), $("c4-ax")], t + 0.5);
+      show($("c4-n"), t + 1.0);
+      t += 2.45;
+
+      // Chart 4 -> summary: the votes shrink into the last tile and every other dot splits off them to fill the rest.
+      hide([...kids("c4").filter((e) => e !== c4rows), ...c4t.flat()], t);
+      const keep4 = [...next4.keys()];
+      const sumNext = new Map(map(keep4, s4));
+      const rest = range(0, N).filter((i) => !sumNext.has(i));
+      const restSlots = [...S1, ...S2, ...S3];
+      rest.forEach((i, k) => sumNext.set(i, restSlots[k]));
+      morph(sumNext, t + 0.1, { dur: 0.7, enter: "pop", delay: (i, s) => (keep4.includes(i) ? 0 : 0.25 + (s.y - 150) / 700 * 0.15 + (s.x / 1600) * 0.15) });
+      tl.fromTo(tiles, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, t + 0.2);
+      tl.to(sumPills, { opacity: 1, duration: 0.3, ease: "none" }, t + 1.15);
+      show(sumText, t + 0.6, 0.025);
+      tl.set({}, {}, 16);
+
+      tl.seek(0, false);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

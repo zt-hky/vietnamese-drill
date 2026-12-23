@@ -1,0 +1,15 @@
+{
+  "name": "vietnamese-drill-intro",
+  "private": true,
+  "scripts": {
+    "build": "esbuild kit/kit.src.js --bundle --minify --format=iife --outfile=assets/kit.js && cp kit/kit.css assets/kit.css && cp node_modules/gsap/dist/gsap.min.js assets/gsap.min.js",
+    "mix": "python3 mix.py cues.json -o assets/audio/mix.wav",
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "gsap": "^3.13.0",
+    "hyperframes": "0.10.63",
+    "three": "^0.180.0"
+  }
+}

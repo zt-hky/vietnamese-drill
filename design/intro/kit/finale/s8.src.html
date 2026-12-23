@@ -1,0 +1,197 @@
+<template>
+  <style>
+    #s8-many-root { position: absolute; inset: 0; overflow: hidden; background: #141f9c; }
+    #s8-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .s8-p { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; visibility: hidden; }
+    .s8-p img { position: absolute; display: block; }
+    .s8-tag { position: absolute; left: 120px; top: 92px; height: 56px; padding: 0 28px; border-radius: 28px; font-size: 32px; font-weight: 650; line-height: 56px; letter-spacing: .005em; white-space: nowrap; }
+    .s8-h { position: absolute; white-space: nowrap; letter-spacing: -.03em; }
+    .s8-h .w { display: inline-block; }
+    /* 1 · tin tuyển dụng */
+    #s8-p1 { background: radial-gradient(90% 90% at 75% 40%, #fbeccc 0%, #f3e1bb 55%, #e8cf9f 100%); }
+    #s8-p1 .s8-tag { background: #2a1608; color: #f3e1bb; }
+    #s8-p1 .s8-h { left: 112px; top: 232px; font-size: 236px; font-weight: 900; font-stretch: 75%; line-height: .94; color: #2a1608; }
+    #s8-p1 .s8-h em { font-style: normal; color: #d6263c; }
+    #s8-p1-pic { left: 1250px; top: 470px; width: 540px; filter: drop-shadow(0 40px 40px rgba(90, 50, 10, .35)); }
+    /* 2 · nhiệm vụ game */
+    #s8-p2 { background: linear-gradient(180deg, #160b45 0%, #3a1a78 46%, #9a3d97 78%, #ff7aa8 100%); }
+    #s8-p2 .s8-tag { background: #ffd84a; color: #12103a; }
+    #s8-p2 .s8-h { left: 0; width: 1920px; text-align: center; font-size: 128px; font-weight: 800; font-stretch: 125%; line-height: 1.1; color: #fff; top: 520px; }
+    #s8-p2-stars img { width: 170px; top: 0; }
+    #s8-p2-stars { position: absolute; left: 0; top: 260px; width: 1920px; height: 200px; }
+    /* 3 · bài blog */
+    #s8-p3 { background: #fbfaf6; }
+    #s8-p3 .s8-tag { left: 1010px; top: 250px; padding: 0; height: auto; line-height: 1; color: #2b3ff2; font-weight: 700; border-radius: 0; }
+    #s8-p3 .s8-h { left: 1004px; top: 330px; font-size: 128px; font-weight: 300; line-height: 1.04; color: #12103a; }
+    #s8-p3-pic { left: 150px; top: -100px; width: 520px; filter: drop-shadow(0 50px 50px rgba(60, 40, 10, .28)); }
+    #s8-p3-rule { position: absolute; left: 1010px; top: 306px; width: 96px; height: 6px; background: #2b3ff2; }
+    /* 4 · hỏi đáp */
+    #s8-p4 { background: radial-gradient(100% 120% at 20% 0%, #13946f 0%, #0b7a5e 55%, #075a45 100%); perspective: 1400px; }
+    #s8-p4 .s8-tag { background: #c9f5df; color: #0b3d2f; }
+    #s8-p4 .s8-h { left: 116px; top: 330px; font-size: 156px; font-weight: 750; line-height: 1.05; color: #fff; transform-origin: 50% 0; }
+    #s8-p4-a { position: absolute; left: 122px; top: 600px; font-size: 92px; font-weight: 500; letter-spacing: -.02em; color: #c9f5df; white-space: nowrap; }
+    #s8-p4-pic { left: 1560px; top: 70px; width: 250px; filter: drop-shadow(0 30px 30px rgba(0, 30, 20, .4)); }
+    /* 5 · sổ tay sự cố */
+    #s8-p5 { background: #12103a; }
+    #s8-p5 .s8-tag { background: transparent; color: #ff6b7d; box-shadow: inset 0 0 0 3px #ff6b7d; }
+    #s8-p5 .s8-h { left: 120px; top: 250px; font-size: 168px; font-weight: 750; font-stretch: 75%; line-height: 1; color: #ff6b7d; }
+    #s8-p5-b { position: absolute; left: 124px; top: 470px; font-size: 128px; font-weight: 600; font-stretch: 75%; letter-spacing: -.02em; line-height: 1.06; color: #fff; white-space: nowrap; }
+    #s8-p5-pic { left: 1330px; top: 380px; width: 460px; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .5)); }
+    /* 6 · kịch bản TikTok */
+    #s8-p6 { background: #1a1410; }
+    #s8-p6-photo { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s8-p6-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 6, 4, .25) 0%, rgba(10, 6, 4, 0) 30%, rgba(10, 6, 4, .1) 50%, rgba(10, 6, 4, .82) 100%); }
+    #s8-p6 .s8-tag { background: #fff; color: #12103a; }
+    #s8-p6-k { position: absolute; left: 120px; top: 640px; padding: 0 30px; background: #ff7aa8; color: #12103a; font-size: 96px; font-weight: 900; font-stretch: 125%; line-height: 128px; letter-spacing: -.03em; white-space: nowrap; }
+    #s8-p6 .s8-h { left: 116px; top: 786px; font-size: 148px; font-weight: 900; font-stretch: 125%; line-height: 1; color: #fff; text-shadow: 0 8px 40px rgba(0, 0, 0, .45); }
+    /* 7 · biển báo */
+    #s8-p7 { background: #ffd21f; }
+    #s8-p7-in { position: absolute; inset: 0; transform-origin: 50% -20%; }
+    #s8-p7 .s8-tag { background: #111; color: #ffd21f; }
+    #s8-p7 .s8-h { left: 820px; top: 248px; font-size: 248px; font-weight: 900; font-stretch: 75%; line-height: .96; color: #111; }
+    #s8-p7-sign { position: absolute; left: 120px; top: 250px; width: 600px; height: 540px; }
+    #s8-p7-stripe { position: absolute; left: 0; bottom: 0; width: 1920px; height: 110px; background: repeating-linear-gradient(-45deg, #111 0 60px, #ffd21f 60px 120px); }
+    /* 10 · bài Facebook (pinned on the page that opens the tunnel) */
+    #s8-p10 { width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(90% 100% at 80% 30%, #ff9cbf 0%, #ff7aa8 60%, #f0628f 100%); }
+    #s8-p10 .s8-tag { background: #12103a; color: #fff; }
+    #s8-p10 .s8-h { left: 112px; top: 300px; font-size: 176px; font-weight: 800; font-stretch: 112%; line-height: 1.04; color: #12103a; }
+    #s8-p10-pic { left: 1330px; top: 470px; width: 470px; filter: drop-shadow(0 40px 40px rgba(110, 10, 50, .35)); }
+    #s8-p10-pic2 { left: 1560px; top: 150px; width: 250px; filter: drop-shadow(0 30px 30px rgba(110, 10, 50, .3)); }
+    #s8-p10-shade { position: absolute; inset: 0; background: linear-gradient(270deg, rgba(18, 16, 58, 0) 0%, rgba(18, 16, 58, .5) 100%); opacity: 0; }
+    /* the three counts */
+    #s8-counts { position: absolute; inset: 0; visibility: hidden; }
+  </style>
+  <style>
+    /*@COUNTS_CSS@*/
+  </style>
+  <div id="s8-many-root" data-composition-id="s8-many" data-width="1920" data-height="1080">
+    <canvas id="s8-gl" width="1920" height="1080"></canvas>
+    <div id="s8-counts" data-layout-allow-overflow>
+      <!--@COUNTS_HTML@-->
+    </div>
+    <div id="s8-p10wrap" class="s8-p" data-layout-allow-overflow>
+      <div id="s8-p10">
+        <div class="s8-tag">bài Facebook</div>
+        <div class="s8-h"><span class="w">Mình</span> <span class="w">mở</span> <span class="w">lớp</span> <span class="w">vẽ</span><br /><span class="w">cho</span> <span class="w">bé</span> <span class="w">6</span> <span class="w">tuổi</span></div>
+        <img id="s8-p10-pic2" src="assets/img/emoji/crayon.png" alt="" />
+        <img id="s8-p10-pic" src="assets/img/emoji/artist-palette.png" alt="" />
+        <div id="s8-p10-shade"></div>
+      </div>
+    </div>
+    <div id="s8-p1" class="s8-p">
+      <div class="s8-tag">tin tuyển dụng</div>
+      <div class="s8-h"><span class="w">Tuyển</span> <span class="w">thợ</span> <span class="w">bánh</span><br /><em class="w">ca sáng</em></div>
+      <img id="s8-p1-pic" src="assets/img/emoji/croissant.png" alt="" />
+    </div>
+    <div id="s8-p2" class="s8-p">
+      <div class="s8-tag">nhiệm vụ game</div>
+      <div id="s8-p2-stars"><img src="assets/img/emoji/glowing-star.png" alt="" /><img src="assets/img/emoji/glowing-star.png" alt="" /><img src="assets/img/emoji/glowing-star.png" alt="" /><img src="assets/img/emoji/glowing-star.png" alt="" /><img src="assets/img/emoji/glowing-star.png" alt="" /></div>
+      <div class="s8-h"><span class="w">Nhặt</span> <span class="w">5</span> <span class="w">ngôi</span> <span class="w">sao</span><br /><span class="w">trước</span> <span class="w">khi</span> <span class="w">trời</span> <span class="w">tối</span></div>
+    </div>
+    <div id="s8-p3" class="s8-p">
+      <img id="s8-p3-pic" src="assets/img/banh-mi.webp" alt="" />
+      <div id="s8-p3-rule"></div>
+      <div class="s8-tag">bài blog</div>
+      <div class="s8-h"><span class="w">Vì</span> <span class="w">sao</span> <span class="w">bánh</span> <span class="w">mì</span><br /><span class="w">để</span> <span class="w">nguội</span><br /><span class="w">thì</span> <span class="w">dai?</span></div>
+    </div>
+    <div id="s8-p4" class="s8-p">
+      <div class="s8-tag">hỏi đáp</div>
+      <div class="s8-h">Đổi hàng trong bao lâu?</div>
+      <div id="s8-p4-a">Trong 7 ngày, còn nguyên tem mác.</div>
+      <img id="s8-p4-pic" src="assets/img/emoji/speech-balloon.png" alt="" />
+    </div>
+    <div id="s8-p5" class="s8-p">
+      <div class="s8-tag">sổ tay sự cố</div>
+      <div class="s8-h">API trả lỗi 503:</div>
+      <div id="s8-p5-b">kiểm tra kết nối<br />cơ sở dữ liệu trước.</div>
+      <img id="s8-p5-pic" src="assets/img/emoji/hammer-and-wrench.png" alt="" />
+    </div>
+    <div id="s8-p6" class="s8-p">
+      <img id="s8-p6-photo" src="assets/img/banh-mi-photo.jpg" alt="" />
+      <div id="s8-p6-shade"></div>
+      <div class="s8-tag">kịch bản TikTok</div>
+      <div id="s8-p6-k">3 giây đầu:</div>
+      <div class="s8-h">mở lò, khói bay ra</div>
+    </div>
+    <div id="s8-p7" class="s8-p">
+      <div id="s8-p7-in">
+        <div class="s8-tag">biển báo</div>
+        <svg id="s8-p7-sign" viewBox="0 0 600 540"><path d="M300 30 L575 505 L25 505 Z" fill="#111" stroke="#111" stroke-width="40" stroke-linejoin="round" /><path d="M300 120 L500 465 L100 465 Z" fill="#ffd21f" /><rect x="276" y="220" width="48" height="150" rx="24" fill="#111" /><circle cx="300" cy="415" r="27" fill="#111" /></svg>
+        <div class="s8-h">Sàn ướt,<br />đi chậm nhé</div>
+        <div id="s8-p7-stripe"></div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (() => {
+/*@TUNNEL@*/
+      // the build waits on fonts and pictures: tell the runtime to wait for it
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["s8-many-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const $ = (s) => document.querySelector(s);
+        await Promise.all([
+          document.fonts.load('900 236px "Mona Sans"', "Tuyển thợ bánh ca sáng"), document.fonts.load('300 128px "Mona Sans"', "Vì sao"),
+          document.fonts.load('700 150px Tinos', "Điều 3."), document.fonts.load('400 120px Tinos', "Thời hạn thuê"),
+        ]);
+        const pics = await tunImages(TUN_PICS);
+        await Promise.all([...document.querySelectorAll("#s8-many-root img")].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const start = (window.FILM_START || {})["s8-many"] ?? 45;
+        let T;
+        const S = KIT.stage($("#s8-gl"), { start, end: start + 7, fov: 28, env: null, shadows: false, render: (t) => T.frame(45 + t) });
+        T = makeTunnel(S, pics);
+        S.pin($("#s8-p10"), T.hinge, 1.92, 1.08, { offset: [-0.96, 0, 0] });
+        S.ready();
+
+        // Eight posters, a hard cut every half beat; each poster's text is complete and still 0.17 s after its cut.
+        const CUT = [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5];
+        const P = [1, 2, 3, 4, 5, 6, 7].map((i) => $("#s8-p" + i));
+        const tl = gsap.timeline({ paused: true });
+        const W = (sel) => [...document.querySelectorAll(sel)];
+        // 1 · words slam in from big and blurred (frame 0 is already mid-move); the croissant spins in
+        tl.fromTo(W("#s8-p1 .w"), { scale: 1.5, filter: "blur(18px)", opacity: 0.2 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.13, stagger: 0.012, ease: "expo.out", transformOrigin: "0% 60%" }, 0);
+        tl.fromTo("#s8-p1-pic", { rotate: -40, scale: 0.55, x: 260 }, { rotate: -12, scale: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.02);
+        // 2 · stars pop left to right, then the line sharpens word by word
+        W("#s8-p2-stars img").forEach((im, i) => { im.style.left = 960 + (i - 2) * 230 - 85 + "px"; im.style.top = Math.abs(i - 2) * 26 + "px"; });
+        tl.fromTo(W("#s8-p2-stars img"), { scale: 0.35, rotate: -60 }, { scale: 1, rotate: 0, duration: 0.3, stagger: 0.03, ease: "back.out(2)" }, 0.5);
+        tl.fromTo(W("#s8-p2 .w"), { opacity: 0.3, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.006, ease: "power2.out" }, 0.5);
+        // 3 · the bread slides in from the left edge, the headline goes from grey to ink
+        tl.fromTo("#s8-p3-pic", { x: -520, rotate: 150 }, { x: 0, rotate: 124, duration: 0.4, ease: "expo.out" }, 1.0);
+        tl.fromTo(W("#s8-p3 .w"), { color: "#c9c8d6" }, { color: "#12103a", duration: 0.06, stagger: 0.015, ease: "none" }, 1.0);
+        tl.fromTo("#s8-p3-rule", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.25, ease: "expo.out" }, 1.0);
+        // 4 · the question flips down out of the top of the frame, the answer wipes in under it
+        tl.fromTo("#s8-p4 .s8-h", { rotateX: -82, opacity: 0.3 }, { rotateX: 0, opacity: 1, duration: 0.15, ease: "expo.out" }, 1.5);
+        tl.fromTo("#s8-p4-a", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.12, ease: "power3.out" }, 1.55);
+        tl.fromTo("#s8-p4-pic", { scale: 0.3, rotate: 25 }, { scale: 1, rotate: -6, duration: 0.3, ease: "back.out(1.8)" }, 1.56);
+        // 5 · whip in from the right
+        tl.fromTo(["#s8-p5 .s8-h", "#s8-p5-b"], { x: 520, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.15, stagger: 0.02, ease: "expo.out" }, 2.0);
+        tl.fromTo("#s8-p5-pic", { x: 700, rotate: 30 }, { x: 0, rotate: 0, duration: 0.3, ease: "expo.out" }, 2.02);
+        // 6 · punch in on the photo, the hook cuts in
+        tl.fromTo("#s8-p6-photo", { scale: 1.4 }, { scale: 1.06, duration: 0.5, ease: "expo.out" }, 2.5);
+        tl.fromTo("#s8-p6-k", { scale: 1.3, transformOrigin: "0 50%" }, { scale: 1, duration: 0.13, ease: "expo.out" }, 2.5);
+        tl.fromTo("#s8-p6 .s8-h", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.13, ease: "expo.out" }, 2.54);
+        // 7 · the sign swings in on its hook
+        tl.fromTo("#s8-p7-in", { rotate: 9 }, { rotate: 0, duration: 0.17, ease: "expo.out" }, 3.0);
+        // 10 · the palette spins in, words sharpen; then the page swings open onto the tunnel (WebGL hinge)
+        tl.fromTo("#s8-p10-pic", { rotate: 120, scale: 0.4 }, { rotate: -8, scale: 1, duration: 0.3, ease: "expo.out" }, 3.5);
+        tl.fromTo("#s8-p10-pic2", { rotate: -70, scale: 0.3, x: 200 }, { rotate: 24, scale: 1, x: 0, duration: 0.3, ease: "expo.out" }, 3.53);
+        tl.fromTo(W("#s8-p10 .w"), { opacity: 0.15, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.006, ease: "power2.out" }, 3.5);
+
+        /*@COUNTS_JS@*/
+
+        const clock = { t: 0 };
+        function render(t) {
+          P.forEach((el, i) => { el.style.visibility = t >= CUT[i] && t < CUT[i + 1] ? "inherit" : "hidden"; });
+          $("#s8-p10wrap").style.visibility = t >= 3.5 && t < 4.65 ? "inherit" : "hidden";
+          counts(45 + t, "#s8");
+          $("#s8-p10-shade").style.opacity = (Math.abs(Math.sin((T.open(45 + t) * Math.PI) / 180)) * 0.9).toFixed(3);
+        }
+        tl.to(clock, { t: 7, duration: 7, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        render(0);
+        (window.__timelines = window.__timelines || {})["s8-many"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

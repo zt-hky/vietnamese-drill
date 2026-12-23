@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>vietnamese-drill</title>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <script>
+      window.FILM_START = {"s0-hook":0,"s1-title":4,"s2-ui":8,"s3-content":15.5,"s4-push":21,"s5-letter":27,"s6-menu":33,"s7-about":40,"s8-many":45,"s9-mark":52};
+    </script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="64" data-width="1920" data-height="1080" data-motion-blur="on" data-motion-blur-events="on" style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #2b3ff2">
+      <div id="s0-hook" data-composition-id="s0-hook" data-composition-src="compositions/s0-hook.html" data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s1-title" data-composition-id="s1-title" data-composition-src="compositions/s1-title.html" data-start="4" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s2-ui" data-composition-id="s2-ui" data-composition-src="compositions/s2-ui.html" data-start="8" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s3-content" data-composition-id="s3-content" data-composition-src="compositions/s3-content.html" data-start="15.5" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s4-push" data-composition-id="s4-push" data-composition-src="compositions/s4-push.html" data-start="21" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s5-letter" data-composition-id="s5-letter" data-composition-src="compositions/s5-letter.html" data-start="27" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s6-menu" data-composition-id="s6-menu" data-composition-src="compositions/s6-menu.html" data-start="33" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s7-about" data-composition-id="s7-about" data-composition-src="compositions/s7-about.html" data-start="40" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s8-many" data-composition-id="s8-many" data-composition-src="compositions/s8-many.html" data-start="45" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s9-mark" data-composition-id="s9-mark" data-composition-src="compositions/s9-mark.html" data-start="52" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="64" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines.main = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

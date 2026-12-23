@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #s0-hook-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; color: #fff; }
+    #s0-bg { position: absolute; inset: -10%; background: radial-gradient(60% 70% at 38% 30%, #4a60ff 0%, #3247f6 45%, #2b3ff2 70%), #2b3ff2; }
+    #s0-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .38) 100%); }
+    #s0-cam { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 960px 540px; }
+    #s0-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+    #s0-line { position: absolute; left: 0; top: -170px; height: 340px; display: flex; gap: 0 76px; align-items: center; white-space: nowrap; font-size: 300px; font-weight: 800; font-stretch: 100%; letter-spacing: -.035em; line-height: 340px; transform-style: preserve-3d; }
+    #s0-line b { display: block; font-weight: inherit; text-shadow: 0 34px 60px rgba(9, 8, 70, .34); will-change: transform; }
+    #s0-pill { position: absolute; left: 0; top: 0; height: 220px; width: 220px; border-radius: 110px; background: #fff; overflow: hidden; visibility: hidden;
+      box-shadow: inset 0 -6px 14px rgba(43, 63, 242, .10), 0 2px 4px rgba(9, 8, 70, .12), 0 40px 90px -24px rgba(9, 8, 70, .55); }
+    #s0-pk { position: absolute; inset: 0; border-radius: 50%; background: #ff7aa8; transform: scale(0); }
+    #s0-say { position: absolute; left: 254px; top: 0; height: 264px; line-height: 264px; font-size: 158px; font-weight: 760; letter-spacing: -.03em; color: #2b3ff2; white-space: nowrap; }
+    #s0-ci { position: absolute; left: 38px; top: 38px; width: 188px; height: 188px; border-radius: 50%; background: #2b3ff2; }
+    #s0-ci svg { position: absolute; inset: 0; width: 188px; height: 188px; }
+    #s0-chk { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; background: #2b3ff2; visibility: hidden; }
+    #s0-chk svg { position: absolute; left: 50%; top: 50%; width: 188px; height: 188px; margin: -94px 0 0 -94px; }
+    #s0-seam { position: absolute; left: 896px; top: 476px; width: 128px; height: 128px; border-radius: 50%; background: #ff7aa8; visibility: hidden; }
+  </style>
+  <div id="s0-hook-root" data-composition-id="s0-hook" data-width="1920" data-height="1080">
+    <div id="s0-bg"></div>
+    <div id="s0-cam" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="s0-world">
+        <div id="s0-line" aria-label="Thao tác lưu đã được thực hiện thành công!"><b>Thao</b><b>tác</b><b>lưu</b><b>đã</b><b>được</b><b>thực</b><b>hiện</b><b>thành</b><b>công!</b></div>
+        <div id="s0-pill"><div id="s0-ci"><svg viewBox="-11 -11 172 172"><path id="s0-tick2" d="M46 77 L66 97 L105 56" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 200" /></svg></div><div id="s0-say">Đã lưu</div></div>
+        <div id="s0-chk"><svg viewBox="-11 -11 172 172"><path id="s0-tick" d="M46 77 L66 97 L105 56" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 200" /></svg><i id="s0-pk"></i></div>
+      </div>
+    </div>
+    <div id="s0-seam"></div>
+  </div>
+  <script>
+    (async () => {
+      await document.fonts.load('800 300px "Mona Sans"', "Thao tác lưu đã được thực hiện thành công!");
+      await document.fonts.load('760 158px "Mona Sans"', "Đã lưu");
+      const { track, clamp, mix, spring } = KIT;
+      const $ = (s) => document.querySelector(s);
+      const world = $("#s0-world"), line = $("#s0-line"), pill = $("#s0-pill"), say = $("#s0-say"), chk = $("#s0-chk"), tick = $("#s0-tick"), bg = $("#s0-bg"), seam = $("#s0-seam"), pk = $("#s0-pk"), ci = $("#s0-ci"), tick2 = $("#s0-tick2");
+      const words = [...line.children].map((el) => ({ el, c: el.offsetLeft + el.offsetWidth / 2 }));
+      const L = line.offsetWidth;
+      // Where everything collapses to: the middle of the sentence, in line coordinates.
+      const P = words[4].c;
+      const H = 264, C = 188, PAD = (H - C) / 2, TX = PAD + C + 40;
+      const SAYW = say.offsetWidth, PW = TX + SAYW + 92; // final pill width
+      const PL = P - PW / 2; // pill left edge in line coordinates
+      const CHK = PL + H / 2; // check centre
+      say.style.left = TX + "px";
+
+      // Camera: where on the line the frame centre is (x), how far the line plane is pushed back (z), yaw and pitch.
+      // Frame 0 is already travelling at full speed along a sentence that runs off into the distance.
+      const camX = track([[0, 430], [1.5, L - 1250, "none"], [1.9, L - 1130, "power2.out"], [2.22, P, "expo.inOut"], [3.3, P], [3.72, CHK, "power3.inOut"]]);
+      const camZ = track([[0, 440], [1.5, -300, "power1.out"], [1.9, -1250, "power2.inOut"], [2.22, 0, "expo.inOut"]]);
+      const camY = track([[0, 56], [1.5, 26, "power1.out"], [1.9, 5, "power2.inOut"], [2.22, 0, "expo.inOut"]]);
+      const camP = track([[0, -9], [1.5, -3, "power1.out"], [1.9, 0, "power2.inOut"]]);
+      // The sentence loads up like a spring (stretches a touch), then snaps shut into its middle.
+      const squeeze = track([[0, 1], [1.72, 1], [1.94, 1.045, "sine.inOut"], [2.16, 0.02, "power4.in"]]);
+      const E = (n) => gsap.parseEase(n);
+
+      function render(t) {
+        world.style.transform = `translate3d(960px, 540px, ${camZ(t).toFixed(2)}px) rotateX(${camP(t).toFixed(3)}deg) rotateY(${camY(t).toFixed(3)}deg) translate3d(${(-camX(t)).toFixed(2)}px, 0, 0)`;
+        const s = squeeze(t), shut = t >= 2.16;
+        line.style.visibility = shut ? "hidden" : "inherit";
+        if (!shut)
+          for (const w of words) {
+            const dx = (P - w.c) * (1 - s), k = clamp(s < 1 ? Math.pow(s, 0.65) : s, 0.04, 1.2);
+            w.el.style.transform = `translate3d(${dx.toFixed(2)}px, 0, 0) scale(${k.toFixed(4)}, ${(1 + (1 - Math.min(s, 1)) * 0.14).toFixed(4)})`;
+            w.el.style.filter = s < 0.9 ? `blur(${((1 - s) * 10).toFixed(1)}px)` : "none";
+          }
+        // The pill: born as the compressed white bar, released like a spring, held, then closes round the check.
+        const open = t < 2.16 ? 0 : spring(t - 2.16, { zeta: 0.55, freq: 2.0 });
+        const cE = E("power3.inOut")(clamp((t - 3.3) / 0.32)), hug = E("power2.inOut")(clamp((t - 3.62) / 0.23));
+        let w = mix(170, PW, open), h = H, left = P - w / 2;
+        if (t >= 3.3) { w = mix(PW, H, cE); left = PL; }
+        if (t >= 3.62) { w = h = mix(H, C, hug); left = CHK - w / 2; }
+        pill.style.visibility = t >= 2.16 && t < 3.85 ? "inherit" : "hidden";
+        pill.style.width = w.toFixed(2) + "px"; pill.style.height = h.toFixed(2) + "px"; pill.style.borderRadius = h / 2 + "px";
+        pill.style.transform = `translate3d(${left.toFixed(2)}px, ${(-h / 2).toFixed(2)}px, 0)`;
+        // the text sits still in its final place; the pill is a window that opens over it
+        // the pill opens empty; then the check pops in and the words arrive out of a slight blur
+        const fo = clamp((t - 3.3) / 0.2), ain = E("power2.out")(clamp((t - 2.37) / 0.16)), cin = t < 2.33 ? 0 : spring(t - 2.33, { zeta: 0.7, freq: 3 });
+        say.style.transform = `translateX(${(PL - left).toFixed(2)}px)`;
+        ci.style.transform = `translateX(${(PL - left).toFixed(2)}px) scale(${mix(0.4, 1, cin).toFixed(4)})`;
+        ci.style.opacity = clamp((t - 2.33) / 0.08).toFixed(3);
+        say.style.opacity = (ain * (1 - fo)).toFixed(3);
+        say.style.filter = fo > 0 ? `blur(${(fo * 8).toFixed(1)}px)` : ain < 1 ? `blur(${((1 - ain) * 9).toFixed(1)}px)` : "none";
+        // The check: drawn in as the pill opens; a pink drop then fills it and it becomes the dot.
+        chk.style.visibility = t >= 3.3 && t < 3.86 ? "inherit" : "hidden";
+        ci.style.visibility = t < 3.3 ? "inherit" : "hidden";
+        const d = t < 3.62 ? C : mix(C, 128, hug), sc = 1;
+        chk.style.width = chk.style.height = d.toFixed(2) + "px";
+        chk.style.transform = `translate3d(${(CHK - d / 2).toFixed(2)}px, ${(-d / 2).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+        tick2.style.strokeDashoffset = (100 * (1 - E("power2.out")(clamp((t - 2.38) / 0.28)))).toFixed(2);
+        tick.style.opacity = (1 - clamp((t - 3.34) / 0.1)).toFixed(3);
+        pk.style.transform = `scale(${E("power2.inOut")(clamp((t - 3.4) / 0.3)).toFixed(4)})`;
+        bg.style.opacity = (1 - E("power2.inOut")(clamp((t - 3.35) / 0.45))).toFixed(3);
+        seam.style.visibility = t >= 3.86 ? "inherit" : "hidden";
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 4, duration: 4, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+      (window.__timelines = window.__timelines || {})["s0-hook"] = tl;
+    })();
+  </script>
+</template>

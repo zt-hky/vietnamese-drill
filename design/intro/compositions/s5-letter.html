@@ -1,0 +1,331 @@
+<template>
+  <style>
+    #s5-letter-root { position: absolute; inset: 0; overflow: hidden; background: #fbfaf6; }
+    #s5-shake { position: absolute; inset: 0; }
+    #s5-gl, #s5-gl2 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s5-pins { position: absolute; inset: 0; overflow: hidden; }
+    /* The letter, authored at 12 px per millimetre: only the top 150 mm of the A4 sheet carry text. */
+    #s5-page { width: 2520px; height: 1800px; font-family: "Tinos"; color: #17161c; mix-blend-mode: multiply; font-variant-ligatures: none; }
+    #s5-page .l { position: absolute; white-space: nowrap; line-height: 1.2; }
+    #s5-page .c { transform: translateX(-50%); }
+    #s5-page .b { font-weight: 700; }
+    #s5-page .rule { position: absolute; height: 4px; background: #17161c; transform-origin: 50% 50%; }
+    #s5-body { position: absolute; left: 300px; top: 684px; width: 2040px; font-size: 57px; line-height: 74px; text-align: justify; text-align-last: left; hyphens: none; }
+    #s5-body p { margin-bottom: 18px; text-indent: 120px; }
+    #s5-body span { display: inline-block; }
+    #s5-sign { position: absolute; left: 1580px; top: 1404px; width: 330px; height: 190px; }
+    /* Callouts live on the desk beside the sheet, in the same plane. */
+    #s5-calls { width: 2520px; height: 1800px; }
+    #s5-ink { width: 1024px; height: 1024px; mix-blend-mode: multiply; opacity: .94; }
+    .s5-co { position: absolute; height: 2px; }
+    .s5-co i { position: absolute; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ff7aa8; }
+    .s5-co em { position: absolute; top: 0; height: 4px; background: #ff7aa8; transform-origin: 0 50%; }
+    .s5-co b { position: absolute; top: -40px; font-family: "Mona Sans"; font-weight: 650; font-stretch: 100%; font-size: 64px; letter-spacing: -.02em; line-height: 80px; color: #17161c; white-space: nowrap; }
+    #s5-ask { color: #17161c; }
+    #s5-chap { position: absolute; left: 120px; top: 120px; font-family: "Mona Sans"; font-size: 116px; font-weight: 760; font-stretch: 100%; letter-spacing: -.035em; line-height: 132px; color: #17161c; white-space: nowrap; }
+    #s5-chap b { display: inline-block; font-weight: inherit; }
+    #s5-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 960px 540px, rgba(70, 34, 10, 0) 434px, rgba(70, 34, 10, .6) 444px, rgba(52, 26, 9, .74) 700px, rgba(30, 15, 6, .88) 1100px); opacity: 0; }
+    #s5-flat { position: absolute; inset: 0; background: #fbfaf6; }
+  </style>
+  <div id="s5-letter-root" data-composition-id="s5-letter" data-width="1920" data-height="1080">
+    <div id="s5-shake" data-layout-allow-overflow data-layout-allow-overlap>
+      <canvas id="s5-gl" width="1920" height="1080"></canvas>
+      <div id="s5-pins" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="s5-page" lang="vi">
+          <div class="l b c s5-h" style="left: 720px; top: 144px; font-size: 53px">CÔNG TY TNHH MAI LAN</div>
+          <div class="rule s5-r" style="left: 540px; top: 214px; width: 360px"></div>
+          <div class="l c s5-h" style="left: 720px; top: 244px; font-size: 55px">Số: 24/CV-ML</div>
+          <div class="l c s5-h" style="left: 720px; top: 318px; font-size: 51px">V/v mời dự lễ bàn giao thư viện</div>
+          <div class="l b c s5-q" style="left: 1740px; top: 144px; font-size: 53px">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+          <div class="l b c s5-q" id="s5-motto" style="left: 1740px; top: 208px; font-size: 57px">Độc lập - Tự do - Hạnh phúc</div>
+          <div class="rule s5-qr" id="s5-mrule" style="top: 280px"></div>
+          <div class="l c s5-q" style="left: 1740px; top: 314px; font-size: 57px; font-style: italic">Đà Lạt, ngày 04 tháng 01 năm 2027</div>
+          <div class="l c s5-k" style="left: 1320px; top: 548px; font-size: 57px">Kính gửi: Trường Tiểu học Hoa Sen.</div>
+          <div id="s5-body">
+            <p>Công ty TNHH Mai Lan trân trọng kính mời đại diện Quý trường dự lễ bàn giao thư viện mới cho học sinh.</p>
+            <p>Thời gian: 8 giờ 30, thứ Bảy, ngày 16 tháng 01 năm 2027.</p>
+            <p>Địa điểm: Sân Trường Tiểu học Hoa Sen.</p>
+            <p>Đề nghị Quý trường xác nhận số người tham dự trước ngày 10 tháng 01 năm 2027 để chúng tôi chuẩn bị chu đáo.</p>
+            <p>Trân trọng./.</p>
+          </div>
+          <div class="l b s5-f" style="left: 300px; top: 1332px; font-size: 51px; font-style: italic">Nơi nhận:</div>
+          <div class="l s5-f" style="left: 300px; top: 1398px; font-size: 51px">- Như trên;</div>
+          <div class="l s5-f" style="left: 300px; top: 1462px; font-size: 51px">- Lưu: VT.</div>
+          <div class="l b c s5-f s5-g" style="left: 1740px; top: 1332px; font-size: 57px">GIÁM ĐỐC</div>
+          <svg id="s5-sign" viewBox="0 0 330 190"><path id="s5-sig" pathLength="100" d="M30 128 C 52 70, 78 40, 86 62 C 94 86, 64 150, 70 146 C 82 136, 104 82, 122 86 C 136 90, 118 132, 132 128 C 150 122, 160 96, 176 98 C 188 100, 178 124, 192 122 C 214 118, 236 84, 262 92 C 280 98, 300 104, 316 92" fill="none" stroke="#1f2f8f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 100 120; stroke-dashoffset: 110" /></svg>
+          <div class="l b c s5-f s5-g" style="left: 1740px; top: 1604px; font-size: 57px">Nguyễn Mai Lan</div>
+        </div>
+        <canvas id="s5-ink" width="1024" height="1024"></canvas>
+        <div id="s5-calls">
+          <div class="s5-co" id="s5-co1" data-y="174"><i></i><em></em><b>Quốc hiệu</b></div>
+          <div class="s5-co" id="s5-co2" data-y="348"><i></i><em></em><b>Trích yếu</b></div>
+          <div class="s5-co" id="s5-co3" data-y="1362"><i></i><em></em><b>Nơi nhận</b></div>
+        </div>
+      </div>
+      <canvas id="s5-gl2" width="1920" height="1080"></canvas>
+    </div>
+    <div id="s5-vig"></div>
+    <div class="k-ask" id="s5-ask"><i></i><span>Viết công văn mời, đúng thể thức</span></div>
+    <div id="s5-chap"><b>Đúng</b> <b>thể</b> <b>thức,</b> <b>từng</b> <b>dòng</b></div>
+    <div id="s5-flat"></div>
+  </div>
+  <script>
+    (async () => {
+      await Promise.all([
+        document.fonts.load('400 57px "Tinos"', "Đà Lạt ngày"), document.fonts.load('700 57px "Tinos"', "CỘNG HÒA"),
+        document.fonts.load('650 58px "Mona Sans"', "Quốc hiệu"), document.fonts.load('800 90px "Mona Sans"', "ĐÃ KIỂM TRA"),
+      ]);
+      const THREE = window.THREE, { track, clamp, mix, rng } = KIT;
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+      const START = (window.FILM_START || {})["s5-letter"] || 0, DUR = 6;
+      const E = (n) => gsap.parseEase(n);
+
+      // ---------- world: 1 unit = 100 mm, the sheet lies on the XZ plane, page top towards -z ----------
+      const PW = 2.1, PH = 2.97, TH = 0.0045, LIFT = 0.002, TOP = LIFT + TH;
+      const W = (mx, my) => [mx / 100 - PW / 2, TOP, my / 100 - PH / 2];
+      const SR = 0.18, SC = W(98, 124), SROT = -9; // stamp: radius 18 mm, centre on the page, turn in degrees
+      const T = 2 * Math.tan((14 * Math.PI) / 180); // fov 28
+      const distFor = (pxPerUnit) => 1080 / (T * pxPerUnit);
+
+      // ---------- textures drawn here (no files) ----------
+      const R = rng(5);
+      function paperCanvas() {
+        const c = document.createElement("canvas"); c.width = 2048; c.height = 2896;
+        const g = c.getContext("2d");
+        g.fillStyle = "#fbfaf6"; g.fillRect(0, 0, c.width, c.height);
+        // soft cloudiness of the pulp: drawn small, scaled up smooth
+        const cl = document.createElement("canvas"); cl.width = 128; cl.height = 181;
+        const gc = cl.getContext("2d");
+        for (let i = 0; i < 900; i++) { const v = R(); gc.fillStyle = v < 0.5 ? `rgba(226,220,204,${0.05 + R() * 0.06})` : `rgba(255,255,255,${0.05 + R() * 0.08})`; gc.beginPath(); gc.arc(R() * 128, R() * 181, 1.2 + R() * 5.5, 0, 7); gc.fill(); }
+        g.imageSmoothingQuality = "high"; g.drawImage(cl, 0, 0, 2048, 2896);
+        // fibres: short curling hairs, warm grey and white
+        for (let i = 0; i < 16000; i++) {
+          const x = R() * 2048, y = R() * 2896, a = R() * Math.PI * 2, L = 6 + R() * 34, bend = (R() - 0.5) * 0.9;
+          g.strokeStyle = R() < 0.62 ? `rgba(150,138,112,${0.05 + R() * 0.1})` : `rgba(255,255,255,${0.25 + R() * 0.3})`;
+          g.lineWidth = 0.6 + R() * 1.2;
+          g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + bend) * L * 0.5, y + Math.sin(a + bend) * L * 0.5, x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
+        }
+        const im = g.getImageData(0, 0, c.width, c.height), d = im.data;
+        for (let i = 0; i < d.length; i += 4) { const n = (R() - 0.5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+        g.putImageData(im, 0, 0);
+        return c;
+      }
+      function deskCanvas() {
+        const c = document.createElement("canvas"); c.width = c.height = 1024;
+        const g = c.getContext("2d");
+        g.fillStyle = "#c4c8df"; g.fillRect(0, 0, 1024, 1024);
+        const im = g.getImageData(0, 0, 1024, 1024), d = im.data;
+        for (let i = 0; i < d.length; i += 4) { const n = (R() - 0.5) * 9; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+        g.putImageData(im, 0, 0);
+        return c;
+      }
+      // Rubber-stamp ink: double ring, the words, a check; ink starved in specks and heavier at the rims.
+      function stampCanvas() {
+        const S = 1024, c = $("#s5-ink");
+        const g = c.getContext("2d"), o = S / 2, RR = 500; // outer edge of the ring at 500 px
+        g.fillStyle = "#d6263c"; g.strokeStyle = "#d6263c";
+        const P2 = Math.PI * 2;
+        g.beginPath(); g.arc(o, o, RR, 0, P2); g.moveTo(o + RR - 40, o); g.arc(o, o, RR - 40, 0, P2, true); g.fill();
+        g.beginPath(); g.arc(o, o, RR - 64, 0, P2); g.moveTo(o + RR - 76, o); g.arc(o, o, RR - 76, 0, P2, true); g.fill();
+        g.textAlign = "center"; g.textBaseline = "alphabetic";
+        g.font = '800 168px "Mona Sans"'; g.fontStretch = "condensed";
+        g.fillText("ĐÃ", o, o - 46);
+        g.font = '800 150px "Mona Sans"';
+        g.fillText("KIỂM TRA", o, o + 150);
+        g.fillRect(o - 330, o + 2, 660, 14);
+        // small ticks round the inner band
+        for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2; g.save(); g.translate(o + Math.cos(a) * (RR - 52), o + Math.sin(a) * (RR - 52)); g.rotate(a); g.fillRect(-5, -2.5, 10, 5); g.restore(); }
+        // ink texture: multiply alpha by noise, leave voids
+        const r2 = rng(9);
+        g.globalCompositeOperation = "destination-out";
+        for (let i = 0; i < 220; i++) {
+          const x = r2() * S, y = r2() * S, r = 6 + r2() * 40, gr = g.createRadialGradient(x, y, 0, x, y, r);
+          gr.addColorStop(0, `rgba(0,0,0,${0.2 + r2() * 0.3})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+        }
+        g.globalCompositeOperation = "source-over";
+        const im = g.getImageData(0, 0, S, S), d = im.data;
+        for (let i = 3; i < d.length; i += 4) if (d[i]) d[i] *= r2() < 0.025 ? 0.2 : 0.86 + r2() * 0.14;
+        g.putImageData(im, 0, 0);
+        return c;
+      }
+      function softCanvas(round) {
+        const c = document.createElement("canvas"); c.width = c.height = 512;
+        const g = c.getContext("2d"), gr = g.createRadialGradient(256, 256, 0, 256, 256, 256);
+        if (round) { gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(0.55, "rgba(0,0,0,.55)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); }
+        else { g.filter = "blur(28px)"; g.fillStyle = "#000"; g.fillRect(70, 70, 372, 372); }
+        return c;
+      }
+
+      // ---------- stage A: desk, sheet, shadows ----------
+      const A = KIT.stage($("#s5-gl"), { start: START, end: START + DUR, fov: 28, exposure: 1.0, env: { ground: "#b9bcd6", floor: "#3a3850", strips: 0.9 }, render: (t, S) => drawA(t, S) });
+      const B = KIT.stage($("#s5-gl2"), { start: START, end: START + DUR, fov: 28, exposure: 1.0, shadows: false, env: { ground: "#c9cce6", floor: "#2a2946", strips: 1 }, render: (t, S) => drawB(t, S) });
+      A.renderer.setClearColor("#c4c8df", 1);
+      const tex = (c, srgb = true) => KIT.texture(c, { color: srgb });
+      const desk = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: tex(deskCanvas()), roughness: 0.92, metalness: 0 }));
+      desk.material.map.wrapS = desk.material.map.wrapT = THREE.RepeatWrapping; desk.material.map.repeat.set(10, 10);
+      desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; A.scene.add(desk);
+      // soft contact shadow under the sheet (ambient occlusion the key light cannot give)
+      const ao = new THREE.Mesh(new THREE.PlaneGeometry(PW * 1.4, PH * 1.4), new THREE.MeshBasicMaterial({ map: tex(softCanvas(false)), transparent: true, opacity: 0.34, depthWrite: false, color: "#1a1840" }));
+      ao.rotation.x = -Math.PI / 2; ao.position.set(0.035, 0.0005, 0.06); A.scene.add(ao);
+
+      // sheet: a thin card for the cut edges, a dense top surface that can dent
+      const paperC = paperCanvas(), paperTex = tex(paperC), paperBump = tex(paperC, false);
+      const paperMat = new THREE.MeshStandardMaterial({ map: paperTex, bumpMap: paperBump, bumpScale: 0.6, roughness: 0.9, metalness: 0, color: "#ffffff" });
+      const edge = new THREE.Mesh(KIT.card(PW, PH, { r: 0.004, depth: TH, bevel: 0 }), new THREE.MeshStandardMaterial({ color: "#efece2", roughness: 0.95 }));
+      edge.rotation.x = -Math.PI / 2; edge.position.y = TOP - 0.0003; edge.castShadow = true; edge.receiveShadow = true; A.scene.add(edge);
+      const topGeo = new THREE.PlaneGeometry(PW, PH, 210, 297);
+      const sheet = new THREE.Mesh(topGeo, paperMat);
+      sheet.rotation.x = -Math.PI / 2; sheet.position.y = TOP; sheet.receiveShadow = true; A.scene.add(sheet);
+      const base = topGeo.attributes.position.array.slice();
+      const key = KIT.key({ pos: [-3.2, 6.5, -2.2], intensity: 2.2, size: 2.4, color: "#fff4e6" });
+      A.scene.add(key, key.target);
+      A.scene.add(new THREE.HemisphereLight("#f2f0ff", "#2a2840", 0.35));
+
+      // live HTML letter pinned on the sheet
+      const page = $("#s5-page"), pageObj = new THREE.Object3D();
+      pageObj.rotation.x = -Math.PI / 2; pageObj.position.set(0, TOP + 0.0002, 1.5 / 2 - PH / 2); A.scene.add(pageObj);
+      // the motto's rule is as long as the motto
+      const motto = $("#s5-motto"), mr = $("#s5-mrule"); mr.style.width = motto.offsetWidth + "px"; mr.style.left = 1740 - motto.offsetWidth / 2 + "px";
+      // callouts: a pink dot on the part, a leader to the desk, the name
+      const co = [["#s5-co1", 1740, 1, 2560], ["#s5-co2", 720, -1, -40], ["#s5-co3", 300, -1, -40]];
+      {
+        const q = $("#s5-page .s5-q"), qx = 1740 + q.offsetWidth / 2 + 24; co[0][1] = qx;
+        const v = $$("#s5-page .s5-h")[2], vx = 720 - v.offsetWidth / 2 - 24; co[1][1] = vx; co[2][1] = 276;
+        for (const [sel, x, dir, end] of co) {
+          const el = $(sel), y = +el.dataset.y, len = Math.abs(end - x), lab = el.querySelector("b");
+          el.style.left = x + "px"; el.style.top = y + "px";
+          el.querySelector("i").style.left = "-8px";
+          const em = el.querySelector("em"); em.style.width = len + "px"; em.style.left = dir > 0 ? "0px" : -len + "px"; em.style.transformOrigin = dir > 0 ? "0 50%" : "100% 50%";
+          lab.style.left = dir > 0 ? len + 28 + "px" : -len - 28 - lab.offsetWidth + "px";
+        }
+      }
+      A.pin(page, pageObj, 2.1, 1.5, { cull: false });
+      A.pin($("#s5-calls"), pageObj, 2.1, 1.5, { cull: false });
+
+      // ---------- stage B: stamp body and its ink (above the printed text) ----------
+      // the ink is live canvas pinned on the sheet and multiplied, so the printed words show through it
+      stampCanvas();
+      const inkSize = SR * 2 * (512 / 500), inkEl = $("#s5-ink"), inkObj = new THREE.Object3D();
+      inkObj.rotation.set(-Math.PI / 2, 0, (SROT * Math.PI) / 180); inkObj.position.set(SC[0], TOP + 0.0004, SC[2]); A.scene.add(inkObj);
+      A.pin(inkEl, inkObj, inkSize, inkSize, { cull: false });
+      const stamp = new THREE.Group();
+      {
+        const rub = new THREE.Mesh(new THREE.CylinderGeometry(SR * 1.02, SR * 1.02, 0.012, 96), new THREE.MeshStandardMaterial({ color: "#a51f30", roughness: 0.75 }));
+        rub.position.y = 0.006;
+        const baseM = new THREE.MeshPhysicalMaterial({ color: "#26232b", roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.14 });
+        // turned base with a rounded shoulder, so light runs round it
+        const bp = [[0, 0], [SR * 1.1, 0], [SR * 1.1, 0.03], [SR * 1.09, 0.04], [SR * 1.05, 0.05], [SR * 0.9, 0.055], [0, 0.055]].map(([x, y]) => new THREE.Vector2(x, y));
+        const plate = new THREE.Mesh(new THREE.LatheGeometry(bp, 96), baseM); plate.position.y = 0.012;
+        const brass = new THREE.Mesh(new THREE.TorusGeometry(SR * 1.102, 0.0035, 12, 96), new THREE.MeshStandardMaterial({ color: "#c9a35a", metalness: 1, roughness: 0.28 }));
+        brass.rotation.x = Math.PI / 2; brass.position.y = 0.012 + 0.012; stamp.add(brass);
+        const prof = [[0, 0], [0.07, 0], [0.075, 0.01], [0.042, 0.05], [0.036, 0.16], [0.05, 0.22], [0.085, 0.27], [0.09, 0.3], [0.07, 0.335], [0, 0.345]].map(([x, y]) => new THREE.Vector2(x, y));
+        const knob = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), new THREE.MeshPhysicalMaterial({ color: "#5a3420", roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.18, sheen: 0.3 }));
+        knob.position.y = 0.067;
+        stamp.add(rub, plate, knob);
+      }
+      stamp.rotation.y = (-SROT * Math.PI) / 180;
+      B.scene.add(stamp);
+      const keyB = new THREE.DirectionalLight("#fff4e6", 2.2); keyB.position.set(-3.2, 6.5, -2.2); B.scene.add(keyB, new THREE.HemisphereLight("#f2f0ff", "#2a2840", 0.5));
+      // the stamp's shadow on the sheet: a caster in stage A plus a soft pool that tightens as it comes down
+      const caster = new THREE.Mesh(new THREE.CylinderGeometry(SR * 1.08, SR * 1.1, 0.07, 64), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+      caster.castShadow = true; A.scene.add(caster);
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(SR * 4, SR * 4), new THREE.MeshBasicMaterial({ map: tex(softCanvas(true)), transparent: true, depthWrite: false, color: "#120a10" }));
+      pool.rotation.x = -Math.PI / 2; A.scene.add(pool);
+
+      // ---------- camera ----------
+      const tgt = (mx, my) => { const w = W(mx, my); return [w[0], 0, w[2]]; };
+      const dTop = distFor(660), dEnd = distFor(430 / SR) * (432.5 / 430); // measured on the frame: ink spreads a touch past the ring
+      // the macro holds longer on the header (x1.2); the time comes out of the top-down still
+      const camT = track([[0, tgt(150, 70)], [1.02, tgt(148, 30), "power2.out"], [1.8, tgt(62, 34), "sine.inOut"], [2.55, tgt(105, 73.8), "expo.inOut"], [3.05, tgt(105, 73.8)], [3.65, tgt(108, 52), "power2.inOut"], [4.7, tgt(108, 52)], [5.85, tgt(98, 124), "expo.inOut"]]);
+      const camYaw = track([[0, -8], [1.02, -12, "power2.out"], [1.8, 10, "sine.inOut"], [2.55, 0, "expo.inOut"], [3.05, 0], [3.65, -14, "power2.inOut"], [4.7, -14], [5.85, 0, "expo.inOut"]]);
+      const camPitch = track([[0, 56], [1.02, 30, "power2.out"], [1.8, 32, "sine.inOut"], [2.55, 89.4, "expo.inOut"], [3.05, 89.4], [3.65, 44, "power2.inOut"], [4.7, 44], [5.85, 89.4, "expo.inOut"]]);
+      const camDist = track([[0, 0.7], [1.02, 1.3, "power2.out"], [1.8, 1.3, "sine.inOut"], [2.55, dTop, "expo.inOut"], [3.05, dTop], [3.65, 3.15, "power2.inOut"], [4.7, 3.15], [5.85, dEnd, "expo.inOut"]]);
+      const HIT = 4.0;
+      // the shake: 2 px once, gone in four frames
+      const shakeY = (t) => (t < HIT || t > HIT + 0.16 ? 0 : 2 * Math.cos((t - HIT) * 60) * Math.exp(-(t - HIT) * 18));
+      const view = (t) => ({ target: camT(t), yaw: camYaw(t), pitch: camPitch(t), dist: camDist(t), fov: 28 });
+      // stamp height above the sheet: hangs out of frame, drops hard, rests, lifts away
+      const stampY = track([[3.25, 1.3], [3.72, 0.4, "power2.out"], [HIT, 0, "power4.in"], [HIT + 0.12, 0], [HIT + 0.5, 1.7, "power2.in"]]);
+      // it is carried in from the right, as a hand would, and leaves the same way
+      const stampX = track([[3.25, 1.3], [3.72, 0, "power2.out"], [HIT + 0.12, 0], [HIT + 0.5, 0.9, "power2.in"]]);
+      const press = (t) => (t < HIT ? 0 : t < HIT + 0.14 ? Math.sin(clamp((t - HIT) / 0.05) * Math.PI * 0.5) : 1 - E("power2.out")(clamp((t - HIT - 0.14) / 0.5)) * 0.72);
+
+      function dent(k) {
+        const p = topGeo.attributes.position.array;
+        // local plane coords: x right, y up (= -z world)
+        const cx = SC[0], cy = -SC[2];
+        for (let i = 0; i < p.length; i += 3) {
+          const dx = base[i] - cx, dy = base[i + 1] - cy, r = Math.sqrt(dx * dx + dy * dy);
+          const inside = 1 - clamp((r - SR) / 0.05), z = -0.0016 * k * inside * inside * (3 - 2 * inside);
+          // a raised lip just outside the rim
+          p[i + 2] = z + 0.0004 * k * Math.exp(-(((r - SR - 0.02) / 0.012) ** 2));
+        }
+        topGeo.attributes.position.needsUpdate = true; topGeo.computeVertexNormals();
+      }
+      let dented = -1;
+      function drawA(t, S) {
+        S.look(view(t));
+        const k = press(t), kq = Math.round(k * 50) / 50;
+        if (kq !== dented) { dent(kq); dented = kq; }
+        const h = stampY(t);
+        const hx = stampX(t);
+        caster.visible = t > 3.25 && t < HIT + 0.5; caster.position.set(SC[0] + hx, TOP + h + 0.045, SC[2]);
+        const n = clamp(1 - h / 1.4);
+        pool.visible = caster.visible; pool.position.set(SC[0] + hx + h * 0.18, TOP + 0.0003, SC[2] + h * 0.1);
+        pool.scale.setScalar(mix(2.2, 0.66, n)); pool.material.opacity = mix(0.05, 0.55, n * n) * (t < HIT + 0.5 ? 1 : 0);
+        sheet.position.y = TOP - 0.0008 * (t >= HIT && t < HIT + 0.12 ? 1 : 0);
+      }
+      function drawB(t, S) {
+        S.look(view(t));
+        const h = stampY(t);
+        const hx = stampX(t), squash = t >= HIT && t < HIT + 0.12 ? 1 - 0.05 * Math.exp(-(t - HIT) * 30) : 1;
+        stamp.visible = t > 3.25 && t < HIT + 0.5; stamp.position.set(SC[0] + hx, TOP + h, SC[2]);
+        stamp.scale.set(1, squash, 1); stamp.rotation.z = h * 0.16 + hx * 0.12; stamp.rotation.x = -h * 0.05;
+        inkEl.style.opacity = t >= HIT ? "" : "0";
+      }
+
+      // ---------- timeline: DOM pieces ----------
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s5-flat", { opacity: 1 }, { opacity: 0, duration: 0.34, ease: "power1.inOut" }, 0);
+      KIT.ask(tl, "#s5-ask", 0.08);
+      tl.to("#s5-ask", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 1.75);
+      const setIn = (els, at, gap = 0.16) => tl.fromTo(els, { opacity: 0, filter: "blur(7px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out", stagger: gap }, at);
+      // Quốc hiệu first (right), then the company's block (left) as the camera glides across
+      setIn($$("#s5-page .s5-q"), 0.3, 0.24);
+      tl.fromTo("#s5-mrule", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 0.68);
+      setIn($$("#s5-page .s5-h").slice(0, 1), 1.2);
+      tl.fromTo(".s5-r", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.out" }, 1.34);
+      setIn($$("#s5-page .s5-h").slice(1), 1.44, 0.17);
+      // the rest of the letter sets as the camera rises
+      setIn($$("#s5-page .s5-k"), 1.9);
+      setIn($$("#s5-body p"), 2.0, 0.08);
+      setIn($$("#s5-page .s5-f"), 2.28, 0.05);
+      tl.to("#s5-sig", { strokeDashoffset: 0, duration: 0.35, ease: "power1.inOut", autoRound: false }, 2.33);
+      // callouts
+      co.forEach(([sel], i) => {
+        const at = 2.58 + i * 0.08;
+        tl.fromTo(`${sel} i`, { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, at);
+        tl.fromTo(`${sel} em`, { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, at + 0.04);
+        tl.fromTo(`${sel} b`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, at + 0.16);
+        tl.to(`${sel} b`, { opacity: 0, filter: "blur(6px)", duration: 0.12, ease: "power2.in" }, 3.1);
+        tl.to(`${sel} em`, { scaleX: 0, duration: 0.14, ease: "power2.in" }, 3.1);
+        tl.to(`${sel} i`, { scale: 0, duration: 0.12, ease: "power2.in" }, 3.16);
+      });
+      // chapter line, word by word out of blur, on the desk beside the sheet
+      const cw = $$("#s5-chap b");
+      tl.fromTo(cw, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out", stagger: 0.07 }, 3.3);
+      tl.to(cw, { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in", stagger: 0.03 }, 4.72);
+      tl.fromTo("#s5-vig", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 5.35);
+      // the signature at the frame edge sinks into the falling shade, so nothing is left cut off at the cut
+      tl.to(["#s5-sign", ...$$("#s5-page .s5-g")], { opacity: 0, duration: 0.4, ease: "power2.in" }, 5.4);
+      // shake is applied to the whole picture, once
+      const clock = { t: 0 };
+      tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: () => { $("#s5-shake").style.transform = `translateY(${shakeY(clock.t).toFixed(2)}px)`; } }, 0);
+      A.ready(); B.ready();
+      // after each seek, wait for the GPU to finish both stages so a capture never shows the frame before
+      const px1 = new Uint8Array(4), glA = A.renderer.getContext(), glB = B.renderer.getContext();
+      window.addEventListener("hf-seek", () => { glA.readPixels(0, 0, 1, 1, glA.RGBA, glA.UNSIGNED_BYTE, px1); glB.readPixels(0, 0, 1, 1, glB.RGBA, glB.UNSIGNED_BYTE, px1); });
+      (window.__timelines = window.__timelines || {})["s5-letter"] = tl;
+    })();
+  </script>
+</template>

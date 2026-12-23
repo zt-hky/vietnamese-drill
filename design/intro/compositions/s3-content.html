@@ -1,0 +1,293 @@
+<template>
+  <style>
+    #s3-content-root { position: absolute; inset: 0; overflow: hidden; background: #eef0fb; }
+    #s3-world { position: absolute; inset: 0; }
+    #s3-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s3-pins { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #s3-pins > div { white-space: nowrap; text-align: center; }
+    #s3-h { width: 1500px; font-size: 104px; line-height: 124px; font-weight: 720; letter-spacing: -.035em; color: #12103a; }
+    #s3-sub { width: 1200px; font-size: 50px; line-height: 64px; font-weight: 480; letter-spacing: -.015em; color: #5b587f; }
+    #s3-btn { width: 540px; height: 130px; line-height: 130px; font-size: 46px; font-weight: 650; letter-spacing: -.015em; color: #fff; }
+    #s3-emo { width: 220px; height: 220px; }
+    #s3-emo img { width: 220px; height: 220px; display: block; }
+    #s3-ask { color: #12103a; }
+    #s3-open { position: absolute; left: 0; top: 0; width: 0; height: 0; visibility: hidden; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; }
+  </style>
+  <div id="s3-content-root" data-composition-id="s3-content" data-width="1920" data-height="1080">
+    <svg width="0" height="0" style="position: absolute">
+      <filter id="s3-whip" x="-10%" y="0" width="120%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="s3-whip-b" stdDeviation="0 0" /></filter>
+    </svg>
+    <div id="s3-world">
+      <canvas id="s3-gl" width="1920" height="1080"></canvas>
+      <div id="s3-pins">
+        <div id="s3-emo"><img id="s3-emo-img" alt="" /></div>
+        <div id="s3-h">Chưa có chuyến đi nào</div>
+        <div id="s3-sub">Cuối tuần này mình đi đâu?</div>
+        <div id="s3-btn">Tìm điểm đến</div>
+      </div>
+    </div>
+    <div class="k-ask" id="s3-ask"><i></i><span>Viết nội dung cho app du lịch</span></div>
+    <div id="s3-open"></div>
+  </div>
+  <script>
+    // Hold the renderer until the pictures are decoded and the stage is compiled.
+    let built;
+    ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["s3-content-build"] = new Promise((r) => (built = r));
+    (async () => {
+      const ID = "s3-content";
+      const start = (window.FILM_START || {})[ID] ?? 15.5;
+      const { THREE, track, clamp, mix } = { THREE: window.THREE, ...KIT };
+      const $ = (s) => document.querySelector(s);
+      await Promise.all(["720 104px", "480 50px", "650 46px", "760 128px", "450 76px"].map((f) => document.fonts.load(`${f} "Mona Sans"`, "Đà Lạt ệ")));
+
+      // ---------- pictures (fall back to a drawn stand-in until the real file exists) ----------
+      const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(null)); i.onerror = () => ok(null); i.src = src; });
+      const stand = (kind) => {
+        const c = document.createElement("canvas"); c.width = 1600; c.height = 1800; const g = c.getContext("2d"), r = KIT.rng(kind.length * 7);
+        const sky = g.createLinearGradient(0, 0, 0, 1800);
+        if (kind === "hoian") { sky.addColorStop(0, "#1a0d14"); sky.addColorStop(1, "#3b1a12"); g.fillStyle = sky; g.fillRect(0, 0, 1600, 1800);
+          for (let i = 0; i < 70; i++) { const x = r() * 1600, y = r() * 1500, s = 30 + r() * 70; g.fillStyle = ["#ffb347", "#ff6a3d", "#ffd36e", "#e8384f", "#ffe9a8"][i % 5]; g.beginPath(); g.ellipse(x, y, s, s * 1.15, 0, 0, 7); g.fill(); } }
+        else if (kind === "dalat") { sky.addColorStop(0, "#f6d6b8"); sky.addColorStop(1, "#b9c9b0"); g.fillStyle = sky; g.fillRect(0, 0, 1600, 1800);
+          for (let k = 0; k < 5; k++) { g.fillStyle = `rgba(${40 + k * 10},${90 + k * 18},${60 + k * 10},${0.35 + k * 0.15})`; g.beginPath(); g.moveTo(0, 1800); for (let x = 0; x <= 1600; x += 40) g.lineTo(x, 700 + k * 230 + Math.sin(x / 260 + k) * 90); g.lineTo(1600, 1800); g.fill(); } }
+        else { sky.addColorStop(0, "#9fc3c9"); sky.addColorStop(1, "#2f5d52"); g.fillStyle = sky; g.fillRect(0, 0, 1600, 1800);
+          for (let k = 0; k < 6; k++) { g.fillStyle = `rgba(20,${60 + k * 10},50,${0.5 + k * 0.08})`; const x = r() * 1600; g.beginPath(); g.ellipse(x, 1100, 160 + r() * 140, 600 + r() * 300, 0, Math.PI, 0); g.fill(); } }
+        return c;
+      };
+      const pics = {};
+      for (const [k, f] of [["dalat", "longcoc-sunrise.jpg"], ["ninh", "ninhbinh.jpg"], ["hoian", "hoian.jpg"]]) pics[k] = (await load("assets/img/" + f)) || stand(k);
+      const emo = await load("assets/img/emoji/luggage.png");
+      if (emo) $("#s3-emo-img").src = emo.src; else $("#s3-emo").style.display = "none";
+      const hoianURL = pics.hoian.src || pics.hoian.toDataURL("image/jpeg", 0.9);
+      $("#s3-open").style.backgroundImage = `url("${hoianURL}")`;
+
+      // ---------- page textures: every page is drawn at 2x the size it is read at ----------
+      const W = 3.6, H = 4.0, PX = 1500, PY = Math.round((PX * H) / W), U = PX / W; // canvas px per world unit
+      const INK = [18, 16, 58];
+      const mkCanvas = () => { const c = document.createElement("canvas"); c.width = PX; c.height = PY; return c; };
+      const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+      const cover = (g, img, x, y, w, h) => { const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.max(w / iw, h / ih), sw = w / k, sh = h / k; g.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h); };
+      const R = 0.07 * U; // page corner radius
+      // gutter shade: the side of the page that meets the spine
+      const gutter = (g, side) => { const x0 = side < 0 ? 0 : PX, gr = g.createLinearGradient(x0, 0, x0 - side * 150, 0); gr.addColorStop(0, "rgba(40,36,90,.16)"); gr.addColorStop(1, "rgba(40,36,90,0)"); g.fillStyle = gr; g.fillRect(0, 0, PX, PY); };
+      function photoPage(img) {
+        const c = mkCanvas(), g = c.getContext("2d");
+        rr(g, 0, 0, PX, PY, R); g.save(); g.clip(); cover(g, img, 0, 0, PX, PY); gutter(g, -1); g.restore();
+        return c;
+      }
+      function coverPage() {
+        const c = mkCanvas(), g = c.getContext("2d");
+        rr(g, 0, 0, PX, PY, R); g.save(); g.clip();
+        const gr = g.createLinearGradient(0, 0, PX, PY); gr.addColorStop(0, "#3247f5"); gr.addColorStop(1, "#2637ec"); g.fillStyle = gr; g.fillRect(0, 0, PX, PY); gutter(g, -1); g.restore();
+        g.fillStyle = "#fff"; g.font = `650 ${0.46 * U}px "Mona Sans"`; g.letterSpacing = `${-0.015 * 0.46 * U}px`; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText("Tìm điểm đến", PX / 2, PY / 2 + 2);
+        return c;
+      }
+      // Text page: title top-left, body at the foot. Words ink in one by one (grey -> ink, slight blur), reading order.
+      function textPage(title, body) {
+        const c = mkCanvas(), g = c.getContext("2d"), M = 130, words = [];
+        const TS = 144, BS = 118, TL = TS * 1.06, BL = BS * 1.38;
+        const lay = (text, font, size, lh, x, y, maxW, ls) => {
+          g.font = font; g.letterSpacing = ls + "px"; const sp = g.measureText(" ").width; let cx = x, cy = y; const out = [];
+          for (const part of text.split("\n")) {
+            for (const w of part.split(" ")) { const ww = g.measureText(w).width; if (cx > x && cx + ww > x + maxW) { cx = x; cy += lh; } out.push({ w, x: cx, y: cy, font, ls }); cx += ww + sp; }
+            cx = x; cy += lh;
+          }
+          return { out, bottom: cy };
+        };
+        const t = lay(title, `760 ${TS}px "Mona Sans"`, TS, TL, M, M + TS * 0.82, PX - 2 * M, -0.035 * TS);
+        // body measured first to anchor it to the foot
+        const bf = `450 ${BS}px "Mona Sans"`, bw0 = PX - 2 * M + 30;
+        const b0 = lay(body, bf, BS, BL, M, 0, bw0, -0.01 * BS), by = PY - M - (b0.bottom - BL) - 10;
+        // balanced wrap: the narrowest measure that keeps the same number of lines (no orphan word)
+        let lo = bw0 * 0.4, hi = bw0;
+        for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (lay(body, bf, BS, BL, M, 0, mid, -0.01 * BS).bottom > b0.bottom) lo = mid; else hi = mid; }
+        const b = lay(body, bf, BS, BL, M, by, hi + 1, -0.01 * BS);
+        words.push(...t.out, ...b.out.map((o) => ({ ...o, body: 1 })));
+        let last = -1;
+        const draw = (k) => { // k: seconds since the ink-in started
+          const key = Math.round(clamp(k, -1, 3) * 60); if (key === last) return false; last = key;
+          g.clearRect(0, 0, PX, PY); rr(g, 0, 0, PX, PY, R); g.save(); g.clip();
+          g.fillStyle = "#fbfaf6"; g.fillRect(0, 0, PX, PY); if (paper) { g.globalAlpha = 0.55; cover(g, paper, 0, 0, PX, PY); g.globalAlpha = 1; }
+          gutter(g, 1); g.restore();
+          // a short pink rule above the body: the film's dot, stretched
+          g.fillStyle = "#ff7aa8"; rr(g, M, by - BS * 1.25, 74, 12, 6); g.fill();
+          g.textBaseline = "alphabetic"; g.textAlign = "left";
+          words.forEach((o, i) => {
+            const p = clamp((k - (o.body ? 0.2 + (i - t.out.length) * 0.026 : i * 0.06)) / 0.16);
+            const e = 1 - Math.pow(1 - p, 3);
+            g.font = o.font; g.letterSpacing = o.ls + "px";
+            g.filter = e < 1 ? `blur(${(1 - e) * 7}px)` : "none";
+            const a = mix(0.13, o.body ? 0.86 : 1, e);
+            g.fillStyle = `rgba(${INK},${a})`; g.fillText(o.w, o.x, o.y);
+          });
+          g.filter = "none";
+          return true;
+        };
+        return { c, draw };
+      }
+      const paper = await load("assets/img/paper-white.jpg");
+
+      // ---------- stage ----------
+      const S = KIT.stage($("#s3-gl"), { start, end: start + 5.5, fov: 28, env: { ground: "#ffffff", floor: "#b8bde0" }, exposure: 1.0,
+        render: (t, S) => draw(t, S) });
+      const scene = S.scene;
+      scene.add(new THREE.AmbientLight("#eef0ff", 0.2));
+      const key = KIT.key({ pos: [-4, 6, 12], intensity: 2.5, size: 7, soft: 8 }); key.shadow.radius = 22; key.shadow.blurSamples = 24; scene.add(key);
+      S.renderer.shadowMap.type = THREE.VSMShadowMap;
+      // Soft, wide, blue-violet shadows on a wall behind: one ambient layer and one closer contact layer.
+      const softTex = (blur) => { const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d"); g.filter = `blur(${blur}px)`; g.fillStyle = "#fff"; g.beginPath(); g.roundRect(128, 128, 256, 256, 40); g.fill(); const t = new THREE.CanvasTexture(c); return t; };
+      const shade = (blur, opacity) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: softTex(blur), color: "#3a2fb4", transparent: true, opacity, depthWrite: false, toneMapped: false })); m.renderOrder = -5; scene.add(m); return m; };
+      const shWide = shade(46, 0.34), shNear = shade(22, 0.26);
+      // the texture's rect fills the middle half of the canvas, so the mesh is twice the shadow's size
+      const placeShadow = (x, y, w, h, z) => { // shadow of an object with half-size w x h centred at (x, y), lit from above-front
+        shWide.position.set(x + 0.1, y - 0.42, -1.3); shWide.scale.set((w * 2 + 0.9) * 2, (h * 2 + 0.9) * 2, 1);
+        shNear.position.set(x + 0.04, y - 0.16 - z * 0.2, -1.25); shNear.scale.set((w * 2 + 0.15) * 2, (h * 2 + 0.15) * 2, 1); };
+      // Colour fields far behind (the same world as s2), seen through this camera with parallax.
+      const fieldTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+        r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.42, "rgba(255,255,255,.55)"); r.addColorStop(0.72, "rgba(255,255,255,.18)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+      const fields = [[-22, 9, -30, 15, "#2b3ff2", 0.62], [16, -10, -34, 14, "#ff7aa8", 0.6], [-6, -14, -28, 10, "#0b7a5e", 0.34], [9, 12, -30, 11, "#ff7aa8", 0.55], [26, 8, -30, 13, "#2b3ff2", 0.6], [-30, -8, -32, 13, "#ff7aa8", 0.5], [2, -2, -40, 16, "#2b3ff2", 0.4]].map(([x, y, z, r, c, o]) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * r, 2 * r), new THREE.MeshBasicMaterial({ map: fieldTex, color: c, transparent: true, opacity: o, depthWrite: false, toneMapped: false }));
+        m.position.set(x, y, z); m.renderOrder = -20; m.o = o; scene.add(m); return m; });
+      const fieldIn = track([[0.38, 0], [0.95, 1, "power2.inOut"]]);
+
+      const tex = (c) => { const t = KIT.texture(c); t.generateMipmaps = true; return t; };
+      const NX = 64, NY = 16;
+      function Sheet(front, back, { rough = 0.8, tint = "#ffffff", emis = 0 } = {}) {
+        const g = new THREE.PlaneGeometry(W, H, NX, NY); g.translate(W / 2, 0, 0);
+        const ft = tex(front), bt = tex(back); bt.wrapS = THREE.RepeatWrapping; bt.repeat.x = -1;
+        const mf = new THREE.MeshPhysicalMaterial({ specularIntensity: emis ? 0.22 : 1, map: ft, color: tint, emissive: emis ? "#ffffff" : "#000000", emissiveMap: emis ? ft : null, emissiveIntensity: emis, toneMapped: !emis, roughness: rough, metalness: 0, alphaTest: 0.5, side: THREE.FrontSide, shadowSide: THREE.DoubleSide, envMapIntensity: emis ? 0.3 : 0.75 });
+        const mb = new THREE.MeshStandardMaterial({ map: bt, roughness: 0.85, metalness: 0, alphaTest: 0.5, side: THREE.BackSide, shadowSide: THREE.DoubleSide, envMapIntensity: 0.7 });
+        const grp = new THREE.Group(), a = new THREE.Mesh(g, mf), b = new THREE.Mesh(g, mb);
+        a.castShadow = true; a.receiveShadow = true; b.receiveShadow = true; grp.add(a, b); scene.add(grp);
+        const base = Float32Array.from(g.attributes.position.array);
+        let lastT = -1;
+        // theta 0 = lying on the right, PI = landed on the left. The bottom corner leads (the hand), the free edge trails.
+        grp.bend = (th, lag = 0.55, lead = 0.42) => {
+          if (th === lastT) return; lastT = th;
+          const p = g.attributes.position, ds = W / NX;
+          for (let j = 0; j <= NY; j++) {
+            const y = base[(j * (NX + 1)) * 3 + 1], low = (H / 2 - y) / H;
+            const rt = clamp(th + lead * Math.sin(th) * Math.pow(low, 1.4) - lead * Math.sin(th) * 0.35, 0, Math.PI);
+            let x = 0, z = 0;
+            p.setXYZ(j * (NX + 1), 0, y, 0);
+            for (let i = 1; i <= NX; i++) {
+              const s = (i - 0.5) / NX, al = rt - lag * Math.sin(rt) * s * s;
+              x += Math.cos(al) * ds; z += Math.sin(al) * ds; p.setXYZ(j * (NX + 1) + i, x, y, z);
+            }
+          }
+          p.needsUpdate = true; g.computeVertexNormals();
+        };
+        grp.texF = ft; grp.texB = bt;
+        return grp;
+      }
+      const P = {
+        dalat: textPage("Long Cốc,\nsáng có sương", "Dậy sớm một hôm, lên đồi chè đón mặt trời."),
+        ninh: textPage("Ninh Bình,\nđi thuyền giữa núi", "Chuyến đi chừng hai tiếng, bạn nhớ mang nón."),
+        hoian: textPage("Hội An,\nđèn vừa lên", "Đi bộ qua Chùa Cầu lúc cả phố thắp đèn lồng."),
+      };
+      Object.values(P).forEach((p) => p.draw(-1));
+      const blank = mkCanvas();
+      const sheets = [
+        Sheet(coverPage(), P.dalat.c, { rough: 0.45, tint: "#141414", emis: 0.94 }),
+        Sheet(photoPage(pics.dalat), P.ninh.c, { rough: 0.55 }),
+        Sheet(photoPage(pics.ninh), P.hoian.c, { rough: 0.55 }),
+        Sheet(photoPage(pics.hoian), blank, { rough: 0.55 }),
+      ];
+      const inkOf = [P.dalat, P.ninh, P.hoian];
+      sheets.forEach((s, k) => { s.zR = -0.016 * k; s.zL = -0.048 + 0.016 * k; s.bend(0); s.position.z = s.zR; });
+
+      // ---------- the button: a cobalt slab that unfolds into the book's cover ----------
+      const pillMat = new THREE.MeshPhysicalMaterial({ specularIntensity: 0.22, color: "#000000", emissive: "#2b3ff2", emissiveIntensity: 1, roughness: 0.38, metalness: 0, envMapIntensity: 0.3, toneMapped: false });
+      const pill = new THREE.Mesh(KIT.card(5.4, 1.3, { r: 0.65, depth: 0.1, bevel: 0.02 }), pillMat); pill.castShadow = true; scene.add(pill);
+      let pillKey = "";
+      const shapePill = (w, h, r) => { const k = [w, h, r].map((v) => v.toFixed(3)).join(); if (k === pillKey) return; pillKey = k; pill.geometry.dispose(); pill.geometry = KIT.card(w, h, { r, depth: 0.1, bevel: 0.02 }); };
+
+      // ---------- empty state: live type pinned to planes in depth ----------
+      const node = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); return o; };
+      const pinPx = (el, o) => S.pin(el, o, el.offsetWidth / 100, el.offsetHeight / 100);
+      const oEmo = node(0, 3.05, -0.35), oH = node(0, 1.02, 0), oSub = node(0, -0.12, 0.05), oBtn = node(0, -1.95, 0.56);
+      pinPx($("#s3-emo"), oEmo); pinPx($("#s3-h"), oH); pinPx($("#s3-sub"), oSub); S.pin($("#s3-btn"), oBtn, 5.4, 1.3);
+      const stateEls = [$("#s3-emo"), $("#s3-h"), $("#s3-sub")];
+
+      // ---------- tracks (scene seconds) ----------
+      const cam = track([
+        [0, [-13.5, 0, 0, -5, 0, 21.66]],
+        [0.45, [0, 0, 0, 0, 0, 21.66], "power3.out"],
+        [1.12, [0, 0, 0, 0, 0, 21.66]],
+        [1.72, [0.7, 0.32, 0, 17, 8, 10.9], "power3.inOut"],
+        [1.98, [-0.5, 0.2, 0, -26, -14, 9.4], "power1.in"],
+        [2.4, [0, 0.32, 0, 0, 2, 10.8], "power2.out"],
+        [2.9, [0, 0.32, 0, 0, 2, 10.8]],
+        [3.15, [0, 0.4, 0.3, 3, 34, 8.4], "power2.in"],
+        [3.58, [0, 0.32, 0, 2, 0, 10.8], "power2.out"],
+        [3.98, [0, 0.32, 0, 2, 0, 10.8]],
+        [4.22, [0.5, 0.2, 0, 24, -11, 9.4], "power2.in"],
+        [4.64, [0, 0.32, 0, 0, 0, 10.8], "power2.out"],
+      ]);
+      const press = track([[1.02, 0], [1.1, 1, "power2.in"], [1.2, 0.6, "power2.out"]]);
+      const morph = track([[1.12, 0], [1.64, 1, "power3.inOut"]]);
+      const turns = [
+        track([[1.64, 0], [2.22, Math.PI, "power2.inOut"]]),
+        track([[2.9, 0], [3.38, Math.PI, "power2.inOut"]]),
+        track([[3.98, 0], [4.44, Math.PI, "power2.inOut"]]),
+      ];
+      const inkAt = [1.98, 3.18, 4.22];
+      const open = track([[5.0, 0], [5.45, 1, "expo.inOut"]]);
+      const fadeState = track([[1.14, 0], [1.4, 1, "power2.in"]]);
+      const whip = $("#s3-whip-b"), world = $("#s3-world"), openEl = $("#s3-open");
+
+      function draw(t, S) {
+        const c = cam(t);
+        S.look({ target: [c[0], c[1], c[2]], yaw: c[3], pitch: c[4], dist: c[5] });
+        // horizontal smear while the whip lands (speed of the pan: power3.out derivative)
+        const v = t < 0.45 ? 3 * 1350 * Math.pow(1 - t / 0.45, 2) / 0.45 : 0, sd = Math.min(42, v / 220);
+        whip.setAttribute("stdDeviation", `${sd.toFixed(2)} 0`); world.style.filter = sd > 0.3 ? "url(#s3-whip)" : "none";
+
+        // button press, then unfold into the cover
+        const m = morph(t), pr = press(t);
+        const w = mix(5.4, W, m), h = mix(1.3, H, m), r = mix(0.65, 0.07, m);
+        shapePill(w, h, r);
+        pill.position.set(mix(0, W / 2, m), mix(-1.95, 0, m), mix(0.56 - pr * 0.14, sheets[0].zR + 0.1, m));
+        pill.visible = t < 1.64;
+        oBtn.position.copy(pill.position); oBtn.position.z += 0.012;
+        const lab = $("#s3-btn"); lab.style.opacity = t < 1.64 ? 1 : 0;
+        // the rest of the empty state blurs out as the button becomes the world
+        const f = fadeState(t);
+        stateEls.forEach((el) => { el.style.opacity = 1 - f; el.style.filter = f > 0 ? `blur(${f * 14}px)` : "none"; });
+        // sweep the studio light once across the cover as it opens
+        scene.environmentRotation.y = mix(-0.6, 0.5, clamp((t - 1.3) / 1.2));
+
+        const fo = fieldIn(t); fields.forEach((f) => { f.material.opacity = f.o * fo; f.visible = fo > 0; });
+        if (t < 1.64) placeShadow(pill.position.x, pill.position.y, w / 2, h / 2, pill.position.z);
+        else { const f0 = turns[0](t) / Math.PI; placeShadow(mix(W / 2, 0, f0), 0, mix(W / 2, W, f0), H / 2, 0); }
+        // pages
+        const show = t >= 1.64;
+        sheets.forEach((s, k) => {
+          s.visible = show;
+          const th = k < 3 ? turns[k](t) : 0;
+          s.bend(th);
+          s.position.z = mix(s.zR, s.zL, th / Math.PI) + Math.sin(th) * 0.04;
+        });
+        inkOf.forEach((p, k) => { if (p.draw(t - inkAt[k])) sheets[k].texB.needsUpdate = true; });
+
+        // Hội An photo opens to the full frame: from its page rectangle (camera square) to cover
+        const o = open(t);
+        if (o > 0) {
+          const a = S.project([0, H / 2, sheets[3].position.z]), b = S.project([W, -H / 2, sheets[3].position.z]);
+          const x0 = mix(a[0], 0, o), y0 = mix(a[1], 0, o), x1 = mix(b[0], 1920, o), y1 = mix(b[1], 1080, o);
+          Object.assign(openEl.style, { visibility: "inherit", left: x0 + "px", top: y0 + "px", width: x1 - x0 + "px", height: y1 - y0 + "px", borderRadius: ((1 - o) * 0.07 * (b[0] - a[0]) / W) + "px",
+            boxShadow: `0 ${40 * (1 - o)}px ${90 * (1 - o)}px rgba(18,16,58,${0.35 * (1 - o)})` });
+          world.style.filter = `blur(${(o * 16).toFixed(2)}px)`;
+        } else openEl.style.visibility = "hidden";
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      KIT.ask(tl, "#s3-ask", 0.08);
+      S.ready();
+      S.draw(0);
+      await window.__hf.buildReady["kit" + start + S.renderer.domElement.id];
+      (window.__timelines = window.__timelines || {})[ID] = tl;
+      built();
+    })();
+  </script>
+</template>

@@ -1,0 +1,46 @@
+{
+ "music": {
+  "title": "Turbo Signal (house-03)",
+  "author": "Kainotomic (Kaino.dev Library)",
+  "licence": "CC0 1.0 Universal",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "url": "https://kaino.dev/library/music?page=18",
+  "download": "https://kaino.dev/api/library/music/house-03/download?format=wav",
+  "attribution_required": false,
+  "suggested_credit": "Music: \"Turbo Signal\" by Kainotomic (kaino.dev), CC0",
+  "modifications": "time-stretched 123 -> 120 BPM, re-edited to 64 s, synthetic hats/claps added 45-52 s"
+ },
+ "sfx": [
+  {
+   "files": [
+    "ui_pop",
+    "ui_tick",
+    "whoosh_short",
+    "whoosh_long",
+    "whoosh_reverse",
+    "riser_2s"
+   ],
+   "source": "Pixabay sound effects via the HyperFrames media-use skill bundle (pop, click-soft, whoosh-short, whoosh-cinematic, riser)",
+   "licence": "Pixabay Content Licence",
+   "licence_url": "https://pixabay.com/service/license-summary/",
+   "attribution_required": false
+  },
+  {
+   "files": [
+    "stamp",
+    "impact_deep",
+    "paper_slide",
+    "paper_page_turn",
+    "bowl_wood",
+    "notify_1",
+    "notify_2",
+    "notify_3",
+    "shutter",
+    "glass_ting"
+   ],
+   "source": "synthesised by tools/make_sfx.py",
+   "licence": "CC0 1.0 (original work)",
+   "attribution_required": false
+  }
+ ]
+}

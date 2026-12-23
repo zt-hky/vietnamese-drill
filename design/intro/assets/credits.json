@@ -1,0 +1,339 @@
+{
+ "photos": [
+  {
+   "file": "img/pho-bo-1.webp",
+   "description": "CUTOUT hero: phở bò seen straight down, white bowl, rare beef, scallion, herbs; rim = perfect circle touching all 4 edges (ellipse-corrected, 2048 px)",
+   "title": "white noodle soup with green leaf vegetable in white ceramic bowl",
+   "author": "Markus Winkler",
+   "page": "https://unsplash.com/photos/08aic3qPcag",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/pho-bo-2.webp",
+   "description": "CUTOUT hero #2: phở bò straight down, rare beef + lime + onion + herbs, chopsticks entering from left; circle rim (2048 px)",
+   "title": "A bowl of food with chopsticks on a table",
+   "author": "Sergei Mironov",
+   "page": "https://unsplash.com/photos/LdMOXLJWfQ4",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/coffee-top.webp",
+   "description": "CUTOUT: round white cup of coffee with golden crema from directly above, cup rim = circle (handle removed) - coffee-to-sun match",
+   "title": "white ceramic mug with brown liquid",
+   "author": "Mockup Graphics",
+   "page": "https://unsplash.com/photos/AIkFaeX9ILc",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/coffee-top-2.webp",
+   "description": "CUTOUT: round white cup of black coffee with crema bubbles from above, circle rim (handle removed)",
+   "title": "white ceramic mug filled with coffee",
+   "author": "Nathan Dumlao",
+   "page": "https://unsplash.com/photos/nBJHO6wmRWw",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/banh-mi.webp",
+   "description": "CUTOUT: bánh mì baguette sandwich from above (tall, 656x1600)",
+   "title": "two hotdogs with different toppings sitting on a piece of wax paper",
+   "author": "Nadya Spetnitskaya",
+   "page": "https://unsplash.com/photos/PGerVkBA4WM",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/ca-phe-sua-da.webp",
+   "description": "CUTOUT: cà phê sữa glass with milk layers and ice, front view",
+   "title": "a glass filled with ice cream and a drink",
+   "author": "Aneta Voborilova",
+   "page": "https://unsplash.com/photos/AM5WbYLL3E4",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/banh-beo.webp",
+   "description": "CUTOUT: bánh bèo Huế small plates (6 plates) from above; skewer tip top-left",
+   "title": "a plate of food on a table",
+   "author": "Trình Minh Thư",
+   "page": "https://unsplash.com/photos/It_JopcjKN0",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/goi-cuon.webp",
+   "description": "CUTOUT: three gỏi cuốn rolls on a black plate with two dipping sauces and a mint leaf",
+   "title": "white and green vegetable on brown wooden table",
+   "author": "Alexander Sinn",
+   "page": "https://unsplash.com/photos/mFhGgUWNWVg",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/coffee-branch.webp",
+   "description": "CUTOUT: coffee branch, ripe red/yellow cherries + three big glossy leaves, strong side light (soft smudgy edge on top-right leaf)",
+   "title": "a branch with red berries and green leaves",
+   "author": "Allec Gomes",
+   "page": "https://unsplash.com/photos/6GzV9uNUDS8",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/banh-mi-photo.jpg",
+   "description": "PHOTO: two bánh mì sandwiches on a wooden board, teal ground, mayo dip, shrimp-cracker basket top-right",
+   "title": "a couple of sandwiches sitting on top of a cutting board",
+   "author": "Maria Klichik",
+   "page": "https://unsplash.com/photos/smv9xho-dnE",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Portland, OR, USA"
+  },
+  {
+   "file": "img/longcoc-sunrise.jpg",
+   "description": "PHOTO wide: sun disc over misty rolling tea hills, warm orange sky. NOTE real location Long Cốc tea hills, Phú Thọ (north Vietnam), not Đà Lạt",
+   "title": "Misty rolling hills bathed in warm sunrise light",
+   "author": "Hieu Do Quang",
+   "page": "https://unsplash.com/photos/9nKwGQkQr28",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Long Coc Tea Hill, Long Coc, Phu Tho, Vietnam"
+  },
+  {
+   "file": "img/longcoc-fog.jpg",
+   "description": "PHOTO portrait: golden morning mist over green tea hills (Long Cốc style tea hills; author gives no location)",
+   "title": "Rolling green tea hills in the mist under a warm golden sky",
+   "author": "Nguyễn Đức",
+   "page": "https://unsplash.com/photos/kg5NFtCwMtA",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/dalat-sunset.jpg",
+   "description": "PHOTO portrait, Lâm Đồng: low sun disc right of centre between dark mountain ridges, pink sky, greenhouse",
+   "title": "Low sun over dark mountain silhouettes and a greenhouse in a valley",
+   "author": "Thinh Pham",
+   "page": "https://unsplash.com/photos/pQ5q-p_IAiE",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Lam Dong, Vietnam"
+  },
+  {
+   "file": "img/coffee-harvest-hand.jpg",
+   "description": "PHOTO portrait: hand holding ripe red coffee cherries over a pile of cherries (hand only, no face)",
+   "title": "a person holding a handful of berries in their hand",
+   "author": "George Dagerotip",
+   "page": "https://unsplash.com/photos/XRY4giMaDoA",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/coffee-pour.jpg",
+   "description": "PHOTO: Đà Lạt street coffee stall, man (face masked/shadowed) pouring from a steel pot into glasses",
+   "title": "a man pouring a drink into a cup",
+   "author": "Jimmy Art Devier",
+   "page": "https://unsplash.com/photos/RHCfWk-4Nfw",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Da Lat, Lâm Đồng, Vietnam"
+  },
+  {
+   "file": "img/hoian.jpg",
+   "description": "PHOTO portrait: glowing silk lanterns hanging against a black night sky (best for text/bokeh)",
+   "title": "a bunch of lights that are hanging in the air",
+   "author": "Hai Nguyen",
+   "page": "https://unsplash.com/photos/Kxh4slxcp18",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/hoian-red.jpg",
+   "description": "PHOTO portrait: close-up of red paper lanterns at night (location not stated by author)",
+   "title": "red and white paper lantern",
+   "author": "Glenn Villas",
+   "page": "https://unsplash.com/photos/-7iPBzxwslQ",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/eatery-night.jpg",
+   "description": "PHOTO: Hanoi night street eatery, orange plastic stools, crowd, lanterns. CAUTION: legible Halida beer brand sign on the right, crop it out if \"no logos\" matters",
+   "title": "A group of people sitting at tables in a restaurant",
+   "author": "Michael Lock",
+   "page": "https://unsplash.com/photos/WrjXO5ejQ4A",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Hà Nội, Hanoi, Vietnam"
+  },
+  {
+   "file": "img/feast-overhead.jpg",
+   "description": "PHOTO: top-down table full of Northern Vietnamese dishes in bowls on banana leaves",
+   "title": "a table topped with lots of bowls of food",
+   "author": "椿 雨林",
+   "page": "https://unsplash.com/photos/JtbOHAEz-_o",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/homestay-veranda.jpg",
+   "description": "PHOTO: woman from behind on a wooden veranda looking at misty hills, Huế (no face)",
+   "title": "A woman standing in a doorway looking out into a yard",
+   "author": "Tu Tran Anh",
+   "page": "https://unsplash.com/photos/rEyvJNj6hNE",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Hue, Thua Thien Hue, Vietnam"
+  },
+  {
+   "file": "img/classroom.jpg",
+   "description": "PHOTO: Vietnamese classroom, rows of wooden desks, ceiling fans, chalkboard, Huế (empty, no people)",
+   "title": "A room filled with lots of tables and chairs",
+   "author": "Khang Nguyen",
+   "page": "https://unsplash.com/photos/T1Y9W3ogL9A",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Quoc Hoc - Hue High School For The Gifted, Lê Lợi, Vĩnh Ninh, Huế, Thua Thien Hue, Vietnam"
+  },
+  {
+   "file": "img/vaccination.jpg",
+   "description": "PHOTO: gloved hands giving an injection in an upper arm (no faces). Location Indonesia (hands only, nothing identifiable)",
+   "title": "a person in a red shirt and white gloves",
+   "author": "Ed Us",
+   "page": "https://unsplash.com/photos/K0DMl4NmOPo",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "SMA Negeri 1 Pekalongan, Jl. R.A. Kartini, Keputran, Pekalongan City, Central Java, Indonesia"
+  },
+  {
+   "file": "img/rider-box.jpg",
+   "description": "PHOTO: Hanoi delivery rider (masked) carrying huge cardboard boxes on a scooter",
+   "title": "Man on a scooter carrying large boxes",
+   "author": "Bernd 📷 Dittrich",
+   "page": "https://unsplash.com/photos/vgmljrkbdAg",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Hanoi, Vietnam"
+  },
+  {
+   "file": "img/sewing.jpg",
+   "description": "PHOTO portrait: industrial sewing machine and hands at work on white table (not Vietnam-specific)",
+   "title": "Sewing machine and hands at work",
+   "author": "alex jhonson",
+   "page": "https://unsplash.com/photos/5zg-ZDesJAk",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/halong.jpg",
+   "description": "PHOTO: Hạ Long Bay karsts and boats, aerial, sunset pink/blue sky",
+   "title": "Karst islands in the ocean at sunset",
+   "author": "Vivu Vietnam",
+   "page": "https://unsplash.com/photos/wTJQjCQm90k",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Hạ Long Bay, Vietnam"
+  },
+  {
+   "file": "img/ninhbinh.jpg",
+   "description": "PHOTO: Ninh Bình river between green karsts with rowing boats (aerial, Tràng An)",
+   "title": "a group of people in a river",
+   "author": "Hoang Vu Tuyen",
+   "page": "https://unsplash.com/photos/E2jYY1GxAzE",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Ninh Bình, Vietnam"
+  },
+  {
+   "file": "img/child-running.jpg",
+   "description": "PHOTO portrait: child in pink running away from camera on a pale plaza (back view)",
+   "title": "girl in pink jacket and black pants running on white concrete floor during daytime",
+   "author": "Dat Nguyen",
+   "page": "https://unsplash.com/photos/nwj8zfUL1BI",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/dog-corgi.jpg",
+   "description": "PHOTO portrait: happy corgi in a white harness walking, flowers behind",
+   "title": "A happy corgi wearing a white shirt walks outside",
+   "author": "Alvan Nee",
+   "page": "https://unsplash.com/photos/9MHUrNo0qcM",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/pet-shop.jpg",
+   "description": "PHOTO: pet-shop wall full of pet clothes, collars and toys, no people",
+   "title": "assorted clothes on white steel rack",
+   "author": "Egor Komarov",
+   "page": "https://unsplash.com/photos/naIUWj9HoZg",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/paper-white.jpg",
+   "description": "TEXTURE portrait: fine white paper",
+   "title": "plain white textured plaster surface",
+   "author": "NordWood Themes",
+   "page": "https://unsplash.com/photos/R53t-Tg6J4c",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/wood-table.jpg",
+   "description": "TEXTURE: warm brown wooden table top planks from above",
+   "title": "brown wooden surface",
+   "author": "Jon Moore",
+   "page": "https://unsplash.com/photos/5fIoyoKlz7A",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Broad Ripple, Indianapolis, United States"
+  }
+ ],
+ "emoji": {
+  "author": "Microsoft",
+  "licence": "MIT",
+  "repo": "https://github.com/microsoft/fluentui-emoji",
+  "style": "3D",
+  "size": "256x256",
+  "files": [
+   "img/emoji/airplane.png",
+   "img/emoji/artist-palette.png",
+   "img/emoji/baguette-bread.png",
+   "img/emoji/bell.png",
+   "img/emoji/books.png",
+   "img/emoji/bread.png",
+   "img/emoji/calendar.png",
+   "img/emoji/cloud.png",
+   "img/emoji/crayon.png",
+   "img/emoji/croissant.png",
+   "img/emoji/envelope.png",
+   "img/emoji/gear.png",
+   "img/emoji/giraffe.png",
+   "img/emoji/glowing-star.png",
+   "img/emoji/graduation-cap.png",
+   "img/emoji/hammer-and-wrench.png",
+   "img/emoji/hot-beverage.png",
+   "img/emoji/house-with-garden.png",
+   "img/emoji/key.png",
+   "img/emoji/lotus.png",
+   "img/emoji/luggage.png",
+   "img/emoji/megaphone.png",
+   "img/emoji/memo.png",
+   "img/emoji/motor-scooter.png",
+   "img/emoji/package.png",
+   "img/emoji/rocket.png",
+   "img/emoji/scroll.png",
+   "img/emoji/speech-balloon.png",
+   "img/emoji/star.png",
+   "img/emoji/steaming-bowl.png",
+   "img/emoji/stethoscope.png",
+   "img/emoji/sun.png",
+   "img/emoji/ticket.png",
+   "img/emoji/warning.png",
+   "img/emoji/wrapped-gift.png"
+  ]
+ }
+}

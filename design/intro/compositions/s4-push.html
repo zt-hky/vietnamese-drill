@@ -1,0 +1,275 @@
+<template>
+  <style>
+    #s4-push-root { position: absolute; inset: 0; overflow: hidden; background: #140b10; }
+    #s4-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s4-seam { position: absolute; inset: 0; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; }
+    #s4-ask { color: #fff; text-shadow: 0 2px 6px rgba(20, 8, 16, .5), 0 4px 30px rgba(20, 8, 16, .7); }
+    #s4-ask i { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    #s4-chap { position: absolute; left: 0; width: 1920px; top: 250px; text-align: center; font-size: 132px; line-height: 150px; font-weight: 760; letter-spacing: -.04em; color: #fff; white-space: nowrap; text-shadow: 0 6px 40px rgba(20, 8, 16, .45); }
+    #s4-chap b { display: inline-block; font-weight: inherit; }
+    #s4-shade { position: absolute; inset: 0; background: radial-gradient(80% 90% at 80% 100%, rgba(10, 6, 20, .75), rgba(10, 6, 20, .25)); opacity: 0; }
+    #s4-cam { position: absolute; inset: 0; perspective: 1600px; perspective-origin: 960px 540px; }
+    #s4-sheet { position: absolute; left: -120px; top: -140px; width: 2160px; height: 1360px; background: #fbfaf6; transform-origin: 50% 100%; visibility: hidden; overflow: hidden;
+      box-shadow: 0 -30px 120px rgba(10, 6, 20, .45); }
+    #s4-sheet i { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .0), rgba(60, 50, 90, .5)); }
+    #s4-paper { position: absolute; inset: 0; background: #fbfaf6; visibility: hidden; }
+  </style>
+  <div id="s4-push-root" data-composition-id="s4-push" data-width="1920" data-height="1080">
+    <canvas id="s4-gl" width="1920" height="1080"></canvas>
+    <div id="s4-seam"></div>
+    <div class="k-ask" id="s4-ask"><i></i><span>Viết thông báo, mỗi nơi một giọng</span></div>
+    <div id="s4-chap"><b>Đúng</b> <b>người,</b> <b>đúng</b> <b>giọng</b></div>
+    <div id="s4-shade"></div>
+    <div id="s4-cam"><div id="s4-sheet"><i></i></div></div>
+    <div id="s4-paper"></div>
+  </div>
+  <script>
+    // Hold the renderer until the pictures are decoded and the stage is compiled.
+    let built;
+    ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["s4-push-build"] = new Promise((r) => (built = r));
+    (async () => {
+      const ID = "s4-push";
+      const start = (window.FILM_START || {})[ID] ?? 21;
+      const THREE = window.THREE, { track, clamp, mix } = KIT;
+      const $ = (s) => document.querySelector(s);
+      await Promise.all(["400", "560", "600", "760", "800", "900"].map((w) => document.fonts.load(`${w} 60px "Mona Sans"`, "Đúng người ệ")));
+      const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(null)); i.onerror = () => ok(null); i.src = src; });
+
+      // The Hội An photo (stand-in drawn until the real file exists)
+      let photo = await load("assets/img/hoian.jpg");
+      if (!photo) {
+        const c = document.createElement("canvas"); c.width = 1600; c.height = 1800; const g = c.getContext("2d"), r = KIT.rng(5 * 7);
+        const sky = g.createLinearGradient(0, 0, 0, 1800); sky.addColorStop(0, "#1a0d14"); sky.addColorStop(1, "#3b1a12"); g.fillStyle = sky; g.fillRect(0, 0, 1600, 1800);
+        for (let i = 0; i < 70; i++) { const x = r() * 1600, y = r() * 1500, s = 30 + r() * 70; g.fillStyle = ["#ffb347", "#ff6a3d", "#ffd36e", "#e8384f", "#ffe9a8"][i % 5]; g.beginPath(); g.ellipse(x, y, s, s * 1.15, 0, 0, 7); g.fill(); }
+        photo = c;
+      }
+      $("#s4-seam").style.backgroundImage = `url("${photo.src || photo.toDataURL("image/jpeg", 0.9)}")`;
+
+      // ---------- notifications: drawn at 2x their reading size ----------
+      const NOTES = [
+        { app: "Mầm non Hoa Sen", title: "Mai lớp Lá đi vườn thú", body: "Ba mẹ cho con mang mũ và bình nước, có mặt trước 7:15 nhé.", emo: "giraffe", tile: ["#ffe07a", "#ffb93d"], tint: [1.0, 0.95, 0.8], tw: 800, ts: "expanded", tsz: 54 },
+        { app: "Phòng khám An Bình", title: "Mai bác tái khám ạ", body: "Bác Hòa nhớ nhịn ăn sáng, 8:00 có mặt ở phòng 204.", emo: "stethoscope", tile: ["#dff5ec", "#b6e6d3"], tint: [0.88, 0.98, 0.95], tw: 560, ts: "normal", tsz: 56 },
+        { app: "Đảo Mây", title: "Đến lượt bạn!", body: "Minh vừa vượt bạn 40 điểm.", emo: "cloud", tile: ["#5b6dff", "#2b3ff2"], tint: [0.88, 0.9, 1.0], tw: 900, ts: "expanded", tsz: 64 },
+        { app: "Nhanh Tay", title: "Shipper đang ở dưới nhà", body: "Đơn A1024, anh Tuấn chờ bạn ở sảnh.", emo: "motor-scooter", tile: ["#ffb072", "#ff7a2f"], tint: [1.0, 0.92, 0.85], tw: 780, ts: "condensed", tsz: 58 },
+      ];
+      const CW = 6.4, K = 2, PPU = 200 * K; // card width in world units; canvas px per unit (2x the 200 px/unit it is read at)
+      for (const n of NOTES) n.img = await load(`assets/img/emoji/${n.emo}.png`);
+      function noteCanvas(n) {
+        const pad = 34 * K, icon = 96 * K, x0 = pad + icon + 28 * K, maxW = CW * PPU - x0 - pad;
+        const g0 = document.createElement("canvas").getContext("2d");
+        const font = (w, s, st = "normal") => { g0.font = `${w} ${s * K}px "Mona Sans"`; g0.fontStretch = st; };
+        // wrap body
+        font(450, 42); g0.letterSpacing = `${-0.2 * K}px`;
+        const wrap = (mw) => { const out = []; let cur = ""; for (const w of n.body.split(" ")) { const t = cur ? cur + " " + w : w; if (g0.measureText(t).width > mw && cur) { out.push(cur); cur = w; } else cur = t; } out.push(cur); return out; };
+        // balanced: the narrowest measure that keeps the same number of lines (no lone last word)
+        let lines = wrap(maxW), lo = maxW * 0.4, hi = maxW;
+        for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (wrap(m).length > lines.length) lo = m; else hi = m; }
+        lines = wrap(hi);
+        const appY = pad + 30 * K, titleY = appY + 18 * K + n.tsz * K, bodyY0 = titleY + 58 * K, H = bodyY0 + (lines.length - 1) * 54 * K + pad + 14 * K;
+        const c = document.createElement("canvas"); c.width = CW * PPU; c.height = Math.round(H); const g = c.getContext("2d");
+        g.fontStretch = "normal";
+        // icon tile
+        const gr = g.createLinearGradient(0, pad, 0, pad + icon); gr.addColorStop(0, n.tile[0]); gr.addColorStop(1, n.tile[1]);
+        g.fillStyle = gr; g.beginPath(); g.roundRect(pad, pad, icon, icon, 24 * K); g.fill();
+        if (n.img) { const s = icon * 0.78; g.drawImage(n.img, pad + (icon - s) / 2, pad + (icon - s) / 2 + 2 * K, s, s); }
+        const ink = "#12103a";
+        g.fillStyle = "#3d3a63"; g.font = `600 ${30 * K}px "Mona Sans"`; g.letterSpacing = `${-0.1 * K}px`; g.fillText(n.app, x0, appY);
+        g.fillStyle = ink; g.font = `${n.tw} ${n.tsz * K}px "Mona Sans"`; g.fontStretch = n.ts; g.letterSpacing = `${-0.025 * n.tsz * K}px`; g.fillText(n.title, x0, titleY);
+        g.fontStretch = "normal"; g.fillStyle = "#1e1c47"; g.font = `450 ${42 * K}px "Mona Sans"`; g.letterSpacing = `${-0.2 * K}px`;
+        lines.forEach((l, i) => g.fillText(l, x0, bodyY0 + i * 54 * K));
+        return c;
+      }
+
+      // ---------- stage ----------
+      const FOV = 32, TAN = Math.tan((FOV / 2) * Math.PI / 180);
+      const S = KIT.stage($("#s4-gl"), { start, end: start + 6, fov: FOV, env: null, shadows: false, render: (t, S) => draw(t, S) });
+      const R = S.renderer;
+      const ptex = KIT.texture(photo, { color: false }); ptex.generateMipmaps = true; ptex.minFilter = THREE.LinearMipmapLinearFilter;
+      const iw = photo.naturalWidth || photo.width, ih = photo.naturalHeight || photo.height;
+      const rt = new THREE.WebGLRenderTarget(1920, 1080, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
+      const fsVert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }`;
+      // Lens defocus by gathering over the aperture: golden-angle taps on a disc, highlights carry more energy (so lanterns
+      // become hard-edged discs, not a smear), a slightly brighter rim, and a cat's-eye clip toward the corners.
+      const bokeh = new THREE.ShaderMaterial({
+        uniforms: { img: { value: ptex }, isz: { value: new THREE.Vector2(iw, ih) }, rad: { value: 0 }, zoom: { value: 1 }, pan: { value: new THREE.Vector2() }, gain: { value: 0 } },
+        vertexShader: fsVert, depthTest: false, depthWrite: false,
+        fragmentShader: `
+          precision highp float;
+          uniform sampler2D img; uniform vec2 isz, pan; uniform float rad, zoom, gain; varying vec2 vUv;
+          const float SA = 1920.0 / 1080.0;
+          vec2 cuv(vec2 uv) { float ia = isz.x / isz.y; vec2 s = SA > ia ? vec2(1.0, ia / SA) : vec2(SA / ia, 1.0); return (uv - 0.5) * s / zoom + 0.5 + pan; }
+          void main() {
+            if (rad < 0.25) { gl_FragColor = vec4(texture2D(img, cuv(vUv)).rgb, 1.0); return; }
+            float ia = isz.x / isz.y, tpp = (SA > ia ? isz.x / 1920.0 : isz.y / 1080.0) / zoom;
+            const int N = 240;
+            float sp = rad * 1.8 / sqrt(float(N));
+            float lod = log2(max(1.0, sp * tpp * 0.8));
+            vec2 eye = (vUv - 0.5) * vec2(SA, 1.0) * 0.62;
+            vec3 acc = vec3(0.0); float ws = 0.0;
+            for (int i = 0; i < N; i++) {
+              float r = sqrt((float(i) + 0.5) / float(N)), a = float(i) * 2.3999632;
+              vec2 d = vec2(cos(a), sin(a)) * r;
+              if (length(d + eye) > 1.0) continue;
+              vec3 c = pow(textureLod(img, cuv(vUv + d * rad / vec2(1920.0, 1080.0)), lod).rgb, vec3(2.2));
+              float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+              c *= 1.0 + gain * smoothstep(0.5, 0.95, l);
+              float r4 = r * r * r * r; float w = 1.0 + 1.3 * r4 * r4;
+              acc += c * w; ws += w;
+            }
+            vec3 col = acc / ws;
+            float m = max(col.r, max(col.g, col.b));
+            col = m > 0.8 ? col * (0.8 + (1.0 - exp(-(m - 0.8) * 2.0)) * 0.2) / m : col;
+            col *= mix(vec3(1.0), vec3(1.06, 0.96, 0.84), clamp(rad / 40.0, 0.0, 1.0));
+            gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);
+          }`,
+      });
+      const bgScene = new THREE.Scene(), ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const fsq = (mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); m.frustumCulled = false; return m; };
+      bgScene.add(fsq(bokeh));
+      const show = new THREE.ShaderMaterial({
+        uniforms: { bg: { value: rt.texture }, dk: { value: 0 } }, vertexShader: fsVert, depthTest: false, depthWrite: false,
+        fragmentShader: `uniform sampler2D bg; uniform float dk; varying vec2 vUv;
+          void main(){ vec3 c = texture2D(bg, vUv).rgb; float v = smoothstep(1.25, 0.3, length((vUv - 0.5) * vec2(1.6, 1.0)));
+            gl_FragColor = vec4(c * mix(1.0, 0.55 + 0.45 * v, dk) * (1.0 - 0.35 * dk), 1.0); }`,
+      });
+      const bgq = fsq(show); bgq.renderOrder = -10; S.scene.add(bgq);
+
+      // Glass card: analytic rounded-rect edge softened by the card's circle of confusion, frosted refraction of the lens
+      // image behind it, a lit rim, a soft shadow, and the printed content blurred by the same circle of confusion.
+      const cardFrag = `
+        precision highp float;
+        uniform sampler2D bg, tex; uniform vec2 size; uniform vec3 tint; uniform float coc, opa, tpu;
+        varying vec2 vP;
+        float box(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+        void main() {
+          float rr = 0.36, c = max(coc, 0.006);
+          float sd = box(vP, size * 0.5, rr);
+          float A = 1.0 - smoothstep(-c, c, sd);
+          float sh = 0.5 * (1.0 - smoothstep(-0.25, 0.55 + c, box(vP - vec2(0.0, -0.16), size * 0.5, rr)));
+          vec2 suv = gl_FragCoord.xy / vec2(1920.0, 1080.0);
+          float edge = 1.0 - clamp(-sd / 0.5, 0.0, 1.0);
+          vec2 dir = normalize(vP / size + 1e-5);
+          vec3 back = textureLod(bg, suv - dir * edge * edge * 0.035, 5.0).rgb;
+          vec3 backN = mix(vec3(dot(back, vec3(0.3, 0.55, 0.15))), back, 0.3);
+          vec3 glass = mix(backN * 1.3, vec3(1.0), 0.9) * mix(vec3(1.0), tint, 0.5);
+          glass *= 0.97 + 0.05 * clamp(vP.y / size.y + 0.5, 0.0, 1.0);
+          float rim = (1.0 - smoothstep(0.0, 0.01 + c, abs(sd + 0.012)));
+          float lit = 0.35 + 0.65 * clamp(dot(dir, normalize(vec2(-0.6, 1.0))), 0.0, 1.0);
+          glass = mix(glass, vec3(1.0), rim * (0.55 + 0.45 * lit));
+          glass *= 1.0 - 0.07 * (1.0 - smoothstep(0.0, 0.006 + c, abs(sd))) * (1.0 - lit);
+          glass += (1.0 - smoothstep(-0.9, 0.0, sd)) * 0.0;
+          vec2 uv = vP / size + 0.5;
+          vec4 ct;
+          float ctx = coc * tpu;
+          if (ctx < 0.75) ct = texture2D(tex, uv);
+          else {
+            float lod = log2(max(1.0, ctx / 3.0)); ct = vec4(0.0);
+            for (int i = 0; i < 24; i++) { float r = sqrt((float(i) + 0.5) / 24.0), a = float(i) * 2.3999632;
+              ct += textureLod(tex, uv + vec2(cos(a), sin(a)) * r * coc / size, lod); }
+            ct /= 24.0;
+          }
+          vec3 col = glass * (1.0 - ct.a) + ct.rgb;
+          float alpha = A * 0.97 + sh * (1.0 - A);
+          gl_FragColor = vec4(mix(vec3(0.03, 0.01, 0.04), col, A / max(alpha, 1e-4)), alpha * opa);
+        }`;
+      const cardVert = `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+      const cards = NOTES.map((n, i) => {
+        const c = noteCanvas(n), H = c.height / PPU, t = KIT.texture(c, { color: false });
+        t.premultiplyAlpha = true; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
+        const M = 0.9, mat = new THREE.ShaderMaterial({
+          uniforms: { bg: { value: rt.texture }, tex: { value: t }, size: { value: new THREE.Vector2(CW, H) }, tint: { value: new THREE.Vector3(...n.tint) }, coc: { value: 0 }, opa: { value: 1 }, tpu: { value: PPU } },
+          vertexShader: cardVert, fragmentShader: cardFrag, transparent: true, depthWrite: false, depthTest: false,
+        });
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(CW + 2 * M, H + 2 * M), mat); m.frustumCulled = false; S.scene.add(m);
+        return { m, mat, H };
+      });
+
+      // ---------- the stream: cards along a path in depth, the camera flies past each and holds to read ----------
+      const N = cards.length, L = N - 1, GAP = 10.6, DR = 9.2;
+      // alternate sides; each card is framed off-centre toward its own side, the next one waits on the other side, further back
+      const SIDE = [-1, 1, -1, 1];
+      const P = [[-2.4, 0.2], [2.4, -0.3], [-2.4, 0.35], [2.4, -0.2]].map(([x, y], i) => new THREE.Vector3(x, y, -GAP * i));
+      const YAW = [10, -10, 9, -9], PIT = [2, -3, 3, -2];
+      const A = [0.95, 1.72, 2.49, 3.26], TRV = 0.34;
+      const pose = (i) => [P[i].x - SIDE[i] * 1.1, P[i].y, P[i].z, YAW[i] * 0.6, PIT[i], DR];
+      const camKeys = [[0, [P[0].x * 0.3, 0.6, 0, 0, 3, DR + 17]], [A[0] - TRV - 0.05, [P[0].x * 0.35, 0.55, 0, 0, 3, DR + 15.5], "none"]];
+      A.forEach((a, i) => { camKeys.push([a, pose(i), "power3.inOut"]); if (i < L) camKeys.push([A[i + 1] - TRV, pose(i), "none"]); });
+      camKeys.push([3.7, pose(L)]);
+      const Q = new THREE.Vector3(0, 0, -GAP * 1.5);
+      const OVER = [0, 0, Q.z, -8, 18, 24], END = [0, 0.95, Q.z, 0, 4, 11.5];
+      camKeys.push([4.02, OVER, "power3.inOut"]);
+      camKeys.push([4.34, END, "power3.inOut"]);
+      const cam = track(camKeys);
+      // focus: which card is sharp (fractional index), pulled during the last part of each travel
+      const fk = [[0, -1]]; A.forEach((a, i) => { fk.push([a - TRV + 0.08, i - 1]); fk.push([a + 0.06, i, "power2.inOut"]); });
+      fk.push([3.72, L]); fk.push([4.02, N, "power2.inOut"]);
+      const focusIdx = track(fk);
+      const cardsIn = track([[0.5, 0], [0.8, 1, "power2.out"]]);
+
+      // the pile: one neat stack facing the end camera, the last card on top
+      const camQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.03, 0, 0));
+      const pile = cards.map((c, k) => { const d = L - k; return new THREE.Vector3(Q.x, Q.y + d * 0.24 - (c.H - cards[L].H) / 2, Q.z - d * 0.5); });
+      const rest = cards.map((c, i) => new THREE.Quaternion().setFromEuler(new THREE.Euler(PIT[i] * Math.PI / 180 * 0.4, YAW[i] * Math.PI / 180, (i % 2 ? 1 : -1) * 0.012)));
+      const pileT = cards.map((c, k) => track([[3.8 + k * 0.04, 0], [4.16 + k * 0.04, 1, "power3.inOut"]]));
+      const chapIn = [...$("#s4-chap").children];
+      const swing = track([[5.36, 0], [5.95, 1, "power2.inOut"]]);
+      const rad = track([[0, 0], [0.72, 62, "power2.inOut"], [3.7, 66], [4.2, 80, "power2.inOut"]]);
+      const zoom = track([[0, 1], [0.7, 1.07, "power2.inOut"], [3.6, 1.12], [4.3, 1.16, "power2.inOut"]]);
+      const dk = track([[0.5, 0], [1.0, 0.5, "power2.inOut"], [3.8, 0.5], [4.2, 0.8, "power2.inOut"]]);
+      const askOut = track([[0.72, 0], [0.98, 1, "power3.in"]]);
+      const tmp = new THREE.Vector3(), c0 = cam(0);
+
+      function draw(t, S) {
+        $("#s4-seam").style.visibility = t < 0.02 ? "inherit" : "hidden";
+        const c = cam(t);
+        S.look({ target: [c[0], c[1], c[2]], yaw: c[3], pitch: c[4], dist: c[5] });
+        bokeh.uniforms.rad.value = rad(t); bokeh.uniforms.zoom.value = zoom(t); bokeh.uniforms.gain.value = clamp(rad(t) / 20) * 7;
+        bokeh.uniforms.pan.value.set(-(c[0] - c0[0]) * 0.012, -(c[1] - c0[1]) * 0.008);
+        show.uniforms.dk.value = dk(t);
+        R.setRenderTarget(rt); R.render(bgScene, ortho); R.setRenderTarget(null);
+
+        const fi = focusIdx(t), camPos = S.camera.position, fwd = S.camera.getWorldDirection(new THREE.Vector3());
+        const depth = (p) => tmp.copy(p).sub(camPos).dot(fwd);
+        const lo = Math.max(0, Math.floor(fi)), hi = Math.min(L, Math.ceil(fi));
+        let fd;
+        if (fi < 0) fd = mix(60, depth(P[0]), fi + 1);
+        else if (fi > L) fd = mix(depth(P[L]), depth(Q), fi - L);
+        else fd = mix(depth(P[lo]), depth(P[hi]), fi - lo);
+        const opIn = cardsIn(t);
+        cards.forEach((cd, i) => {
+          const k = pileT[i](t);
+          cd.m.position.copy(P[i]).lerp(pile[i], k);
+          cd.m.quaternion.copy(rest[i]).slerp(camQ, k);
+          cd.m.updateMatrixWorld();
+          const d = depth(cd.m.position);
+          const fdi = fi > L ? mix(fd, depth(Q), clamp((t - 4.1) / 0.2)) : fd;
+          const cocPx = Math.min(110, 64 * Math.abs(1 - fdi / Math.max(d, 0.3)));
+          const ppu = 540 / (Math.max(d, 0.3) * TAN);
+          cd.mat.uniforms.coc.value = cocPx / ppu;
+          cd.mat.uniforms.opa.value = opIn * clamp((d - 0.6) / 1.2);
+          cd.m.visible = d > 0.6;
+          cd.m.renderOrder = -d;
+        });
+
+        const a = askOut(t), ask = $("#s4-ask");
+        ask.style.opacity = 1 - a; ask.style.filter = a > 0 ? `blur(${a * 10}px)` : "none"; ask.style.transform = `scale(${1 + a * 0.25})`; ask.style.transformOrigin = "120px 120px";
+        chapIn.forEach((w, i) => { const p = clamp((t - 4.2 - i * 0.08) / 0.16); w.style.opacity = p; w.style.filter = p < 1 ? `blur(${(1 - p) * 8}px)` : "none"; });
+
+        const s = swing(t), sheet = $("#s4-sheet");
+        sheet.style.visibility = s > 0 && t < 5.96 ? "inherit" : "hidden";
+        sheet.style.transform = `translate3d(${(1 - s) * 980}px, ${(1 - s) * 700}px, 0px) rotateZ(${(1 - s) * 34}deg) rotateX(${(1 - s) * 70}deg)`;
+        sheet.firstElementChild.style.opacity = (1 - s) * 0.9;
+        $("#s4-shade").style.opacity = s * 0.9;
+        $("#s4-paper").style.visibility = t >= 5.96 ? "inherit" : "hidden";
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      KIT.ask(tl, "#s4-ask", 0.3);
+      S.ready();
+      S.draw(0);
+      await window.__hf.buildReady["kit" + start + S.renderer.domElement.id];
+      (window.__timelines = window.__timelines || {})[ID] = tl;
+      built();
+    })();
+  </script>
+</template>

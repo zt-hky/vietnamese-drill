@@ -1,0 +1,388 @@
+<template>
+  <style>
+    #s9-mark-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; color: #fff; }
+    #s9-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s9-counts { position: absolute; inset: 0; visibility: hidden; }
+    #s9-vig { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%); }
+    #s9-ring { position: absolute; left: 0; top: 0; width: 2600px; height: 2600px; border-radius: 50%; visibility: hidden;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0) 0 60%, rgba(150, 170, 255, .16) 66%, rgba(255, 255, 255, .5) 69.5%, rgba(255, 200, 225, .22) 71%, rgba(255, 255, 255, 0) 74%); }
+    .s9-svg { position: absolute; left: 0; top: 0; width: 241px; height: 475px; overflow: visible; transform-origin: 0 0; }
+    #s9-ewrap { position: absolute; inset: 0; opacity: 0; }
+    #s9-word { position: absolute; left: 0; top: 0; font-size: 128px; font-weight: 800; font-stretch: 100%; letter-spacing: -.04em; line-height: 150px; white-space: nowrap; }
+    #s9-tag { position: absolute; left: 0; top: 0; font-size: 50px; font-weight: 500; letter-spacing: -.015em; line-height: 64px; white-space: nowrap; color: rgba(255, 255, 255, .86); }
+    #s9-tag .w { display: inline-block; }
+    #s9-cmd { position: absolute; left: 0; top: 0; height: 96px; padding: 0 42px 0 36px; border-radius: 28px; display: flex; align-items: center; gap: 24px; white-space: nowrap;
+      background: rgba(12, 14, 96, .30); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .20), inset 0 2px 0 rgba(255, 255, 255, .14), 0 24px 60px -20px rgba(8, 8, 60, .55);
+      font-size: 44px; font-weight: 520; letter-spacing: -.005em; transform-origin: 0 50%; }
+    #s9-cmd b { font-weight: inherit; }
+    #s9-cmd em { font-style: normal; color: rgba(255, 255, 255, .6); }
+    #s9-cmd i { width: 20px; height: 20px; border-radius: 50%; background: #ff7aa8; flex: none; }
+    #s9-cmd span { position: relative; }
+    #s9-cmd u { position: absolute; top: 3px; width: 4px; height: 52px; border-radius: 2px; background: #ff7aa8; }
+  </style>
+  <style>
+    
+    .s9-cnts { position: absolute; inset: 0; transform-origin: 960px 540px; }
+    .s9-scrim { position: absolute; left: 160px; top: 120px; width: 1600px; height: 840px; background: radial-gradient(50% 50% at 50% 50%, rgba(8, 10, 60, .78) 0%, rgba(8, 10, 60, .55) 50%, rgba(8, 10, 70, 0) 100%); }
+    .s9-row { position: absolute; left: 0; top: 0; width: 1920px; height: 230px; transform-origin: 960px 115px; color: #fff; }
+    .s9-row b { position: absolute; right: 1110px; top: 0; font-size: 220px; line-height: 230px; font-weight: 800; letter-spacing: -.04em; }
+    .s9-row span { position: absolute; left: 850px; top: 0; font-size: 84px; line-height: 230px; padding-top: 34px; font-weight: 560; letter-spacing: -.02em; white-space: nowrap; }
+
+  </style>
+  <div id="s9-mark-root" data-composition-id="s9-mark" data-width="1920" data-height="1080">
+    <canvas id="s9-gl" width="1920" height="1080"></canvas>
+    <div id="s9-vig"></div>
+    <div id="s9-counts" data-layout-allow-overflow>
+      <div class="s9-cnts" id="s9-cnts"><div class="s9-scrim" id="s9-scrim"></div>
+        <div class="s9-row" id="s9-c0" style="top: 200px"><b>70</b><span>loại văn bản</span></div>
+        <div class="s9-row" id="s9-c1" style="top: 425px"><b>21</b><span>ngành</span></div>
+        <div class="s9-row" id="s9-c2" style="top: 650px"><b>31</b><span>nhóm người đọc</span></div></div>
+    </div>
+    <div id="s9-ring"></div>
+    <!-- the dot sits behind the e so its fall passes behind the letter and lands below it -->
+    <svg id="s9-dot" class="s9-svg" viewBox="0 0 241 475"><defs><filter id="s9-glb" x="-80%" y="-80%" width="260%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="18.94" result="sb"/><feOffset in="sb" dy="45.47" result="so"/><feFlood flood-color="#0a0930" flood-opacity=".09"/><feComposite in2="so" operator="in" result="shadow"/><feMorphology in="SourceAlpha" operator="erode" radius="7.58" result="e0"/><feGaussianBlur in="e0" stdDeviation="8.34" result="cb"/><feOffset in="cb" dx="7.58" dy="41.68" result="co"/><feFlood flood-color="#ff7aa8" flood-opacity=".22"/><feComposite in2="co" operator="in" result="caustic"/><feOffset in="SourceAlpha" dx="-3.41" dy="-1.89" result="l1"/><feComposite in="l1" in2="SourceAlpha" operator="out" result="l2"/><feFlood flood-color="#bcc6ff" flood-opacity=".75"/><feComposite in2="l2" operator="in" result="fl"/><feOffset in="SourceAlpha" dx="3.41" dy="1.89" result="r1"/><feComposite in="r1" in2="SourceAlpha" operator="out" result="r2"/><feFlood flood-color="#ff2f7d" flood-opacity=".6"/><feComposite in2="r2" operator="in" result="fr"/><feMerge result="fringe"><feMergeNode in="fl"/><feMergeNode in="fr"/></feMerge><feGaussianBlur in="fringe" stdDeviation="1.33" result="fringeb"/><feGaussianBlur in="SourceAlpha" stdDeviation="9.85" result="bump"/><feDiffuseLighting in="bump" surfaceScale="18.94" diffuseConstant="1.5" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting><feComponentTransfer in="dif" result="dif2"><feFuncR type="linear" slope=".16" intercept=".82"/><feFuncG type="linear" slope=".16" intercept=".82"/><feFuncB type="linear" slope=".16" intercept=".82"/></feComponentTransfer><feBlend in="SourceGraphic" in2="dif2" mode="multiply" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="body"/><feOffset in="e0" dx="9.09" dy="9.09" result="g1"/><feComposite in="e0" in2="g1" operator="out" result="g2"/><feGaussianBlur in="g2" stdDeviation="3.79" result="g3"/><feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="g3" operator="in" result="glow"/><feSpecularLighting in="bump" surfaceScale="22.73" specularConstant="1.3" specularExponent="38" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="spec" in2="SourceAlpha" operator="in" result="lit"/><feMerge result="m1"><feMergeNode in="shadow"/><feMergeNode in="caustic"/><feMergeNode in="fringeb"/><feMergeNode in="body"/><feMergeNode in="glow"/></feMerge><feComposite in="lit" in2="m1" operator="arithmetic" k2="1" k3="1"/></filter><linearGradient id="s9-sw2" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient><clipPath id="s9-dclip"><path d="M120.8 461.2Q105.6 461.2 95.9 453.3Q86.1 445.4 86.1 432.0Q86.1 417.9 96.1 410.4Q106.1 402.9 120.8 402.9Q136.2 402.9 145.8 410.6Q155.5 418.3 155.5 432.0Q155.5 445.8 145.6 453.5Q135.7 461.2 120.8 461.2Z" /></clipPath></defs>
+      <path d="M120.8 461.2Q105.6 461.2 95.9 453.3Q86.1 445.4 86.1 432.0Q86.1 417.9 96.1 410.4Q106.1 402.9 120.8 402.9Q136.2 402.9 145.8 410.6Q155.5 418.3 155.5 432.0Q155.5 445.8 145.6 453.5Q135.7 461.2 120.8 461.2Z" fill="#ff7aa8" filter="url(#s9-glb)" />
+      <g clip-path="url(#s9-dclip)" style="mix-blend-mode: screen"><rect id="s9-sw-d" x="170" y="380" width="90" height="120" fill="url(#s9-sw2)" transform="skewX(-24)" /></g>
+    </svg>
+    <div id="s9-ewrap">
+      <svg id="s9-e" class="s9-svg" viewBox="0 0 241 475" aria-label="ệ"><defs><filter id="s9-gla" x="-80%" y="-80%" width="260%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="18.94" result="sb"/><feOffset in="sb" dy="45.47" result="so"/><feFlood flood-color="#0a0930" flood-opacity=".09"/><feComposite in2="so" operator="in" result="shadow"/><feMorphology in="SourceAlpha" operator="erode" radius="7.58" result="e0"/><feGaussianBlur in="e0" stdDeviation="8.34" result="cb"/><feOffset in="cb" dx="7.58" dy="41.68" result="co"/><feFlood flood-color="#ff7aa8" flood-opacity=".22"/><feComposite in2="co" operator="in" result="caustic"/><feOffset in="SourceAlpha" dx="-3.41" dy="-1.89" result="l1"/><feComposite in="l1" in2="SourceAlpha" operator="out" result="l2"/><feFlood flood-color="#bcc6ff" flood-opacity=".75"/><feComposite in2="l2" operator="in" result="fl"/><feOffset in="SourceAlpha" dx="3.41" dy="1.89" result="r1"/><feComposite in="r1" in2="SourceAlpha" operator="out" result="r2"/><feFlood flood-color="#ff2f7d" flood-opacity=".6"/><feComposite in2="r2" operator="in" result="fr"/><feMerge result="fringe"><feMergeNode in="fl"/><feMergeNode in="fr"/></feMerge><feGaussianBlur in="fringe" stdDeviation="1.33" result="fringeb"/><feGaussianBlur in="SourceAlpha" stdDeviation="9.85" result="bump"/><feDiffuseLighting in="bump" surfaceScale="18.94" diffuseConstant="1.5" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting><feComponentTransfer in="dif" result="dif2"><feFuncR type="linear" slope=".16" intercept=".82"/><feFuncG type="linear" slope=".16" intercept=".82"/><feFuncB type="linear" slope=".16" intercept=".82"/></feComponentTransfer><feBlend in="SourceGraphic" in2="dif2" mode="multiply" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="body"/><feOffset in="e0" dx="9.09" dy="9.09" result="g1"/><feComposite in="e0" in2="g1" operator="out" result="g2"/><feGaussianBlur in="g2" stdDeviation="3.79" result="g3"/><feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="g3" operator="in" result="glow"/><feSpecularLighting in="bump" surfaceScale="22.73" specularConstant="1.3" specularExponent="38" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="spec" in2="SourceAlpha" operator="in" result="lit"/><feMerge result="m1"><feMergeNode in="shadow"/><feMergeNode in="caustic"/><feMergeNode in="fringeb"/><feMergeNode in="body"/><feMergeNode in="glow"/></feMerge><feComposite in="lit" in2="m1" operator="arithmetic" k2="1" k3="1"/></filter><linearGradient id="s9-sw1" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient><clipPath id="s9-hclip"><path d="M36.6 159.2 82.4 103.1H155.9L201.7 159.2H142.5L119.2 131.4L95.8 159.2Z" /></clipPath></defs>
+        <path d="M120.6 390.2Q84.9 390.2 59.7 377.1Q34.5 364 21.2 340.4Q7.9 316.8 7.9 285.4Q7.9 251.6 21.7 227.5Q35.6 203.3 60.8 190.4Q85.9 177.5 119.7 177.5Q159.2 177.5 184.9 193.3Q210.5 209 221.9 236.8Q233.3 264.6 229.3 300.8H81.3Q81.3 312.8 86.5 321.2Q91.6 329.5 100.9 333.7Q110.2 338 122.5 338Q136.3 338 145.6 333.2Q154.9 328.4 157.9 320.9H227.6Q224.3 342.4 209.9 357.8Q195.5 373.3 172.6 381.8Q149.7 390.2 120.6 390.2ZM80.4 264.6 76 259.5H162.4L157.6 264.3Q157.9 252.6 153.4 244.7Q148.9 236.7 140.4 232.6Q131.8 228.4 119.7 228.4Q107.5 228.4 98.8 232.8Q90 237.2 85.3 245.3Q80.5 253.5 80.4 264.6Z" fill="#fff" />
+        <path d="M36.6 159.2 82.4 103.1H155.9L201.7 159.2H142.5L119.2 131.4L95.8 159.2Z" fill="#ff7aa8" filter="url(#s9-gla)" />
+        <g clip-path="url(#s9-hclip)" style="mix-blend-mode: screen"><rect id="s9-sw-h" x="-10" y="60" width="90" height="140" fill="url(#s9-sw1)" transform="skewX(-24)" /></g>
+      </svg>
+    </div>
+    <div id="s9-word">vietnamese-drill</div>
+    <div id="s9-tag"><span class="w">Tiếng</span> <span class="w">Việt</span> <span class="w">tự</span> <span class="w">nhiên</span> <span class="w">cho</span> <span class="w">Claude</span></div>
+    <div id="s9-cmd"><i></i><span><b id="s9-cmdt">npx skills add zt-hky/vietnamese-drill</b><u id="s9-caret"></u></span></div>
+  </div>
+  <script>
+    (() => {
+      // ===== Shared tunnel: the SAME code is in s8-many and s9-mark, so the cut at 52.0 s is seamless. Everything is a function of film time f. =====
+      const CARDS = [["f", "Email giao dịch", "Đơn hàng #A1024 đã được xác nhận và sẽ giao trước 18/12."], ["f", "Email marketing", "Giảm 20% gói Pro đến hết 31/12, áp dụng cho khách đăng ký năm đầu."], ["f", "Email chào mừng và hướng dẫn bắt đầu", "Chào Lan, tài khoản của bạn đã sẵn sàng."], ["f", "Email xin lỗi và báo sự cố", "Từ 09:10 đến 10:25 ngày 14/12, bạn không thể thanh toán trên…"], ["f", "Email chào hàng", "Chào chị Hà, em thấy cửa hàng chị vừa mở thêm chi nhánh ở Đà Nẵng."], ["f", "Email nội bộ", "Từ thứ Hai 16/12, team Hỗ trợ trực theo ca mới."], ["f", "Bản tin định kỳ", "Tuần này có một thay đổi nhỏ nhưng ảnh hưởng đến cách bạn tính…"], ["f", "Trang đích", "Quản lý kho cho cửa hàng nhỏ: biết hàng nào sắp hết ngay trên…"], ["f", "Khối hero của trang đích", "Hóa đơn điện tử xong trong 30 giây."], ["f", "Khối tính năng", "Nhắc đơn tự động: khách quên thanh toán, hệ thống nhắn lại sau…"], ["f", "Mục câu hỏi thường gặp", "Tôi có thể hủy bất cứ lúc nào không?"], ["f", "Khối kêu gọi hành động cuối trang", "Sẵn sàng thử? Tạo tài khoản miễn phí, không cần thẻ."], ["f", "Mô tả sản phẩm", "Áo thun cotton 100%, dày vừa, hợp đi làm hằng ngày."], ["f", "Bài giới thiệu", "Nhà mình trồng cà phê ở Cầu Đất từ năm 1998."], ["f", "Bài blog", "Tháng trước, ba khách hàng cùng hỏi một câu: vì sao đơn hoàn…"], ["f", "Bài viết chuẩn SEO", "Phí chuyển khoản liên ngân hàng là bao nhiêu?"], ["f", "Thông cáo báo chí", "Hà Nội, ngày 12/12/2025 - Công ty ABC công bố mở thêm hai trung…"], ["f", "Câu chuyện khách hàng", "Sau ba tháng, cửa hàng giảm đơn giao nhầm từ 6% xuống 1,5%."], ["f", "Thực đơn", "Phở bò tái: nước dùng ninh xương 12 tiếng, thịt bò thái mỏng…"], ["f", "Quảng cáo tìm kiếm", "Phần mềm kế toán SME | Dùng thử 14 ngày, không cần thẻ"], ["f", "Quảng cáo mạng xã hội", "Ship hỏa tốc trong 2 giờ cho đơn nội thành."], ["f", "Bài đăng Facebook", "Tuần này shop đổi giờ giao hàng: nhận đơn trước 15h, giao trong…"], ["f", "Caption TikTok", "Cách gấp áo không nhăn trong 10 giây #meovat"], ["f", "Caption Instagram", "Cà phê muối mới ra mắt hôm nay, có ở cả ba chi nhánh."], ["f", "Bài đăng Threads", "Có ai ở đây từng chuyển hệ thống kho giữa chừng mùa sale chưa?"], ["f", "Bài đăng trên X", "Bản 2.3 đã sửa lỗi mất đồng bộ khi mở app sau nhiều ngày."], ["f", "Tin nhắn Zalo OA", "Chào chị Lan, đơn 2418 đã giao thành công lúc 14:20."], ["f", "Tin nhắn ZNS", "Đơn hàng A1024 của bạn đã được giao thành công lúc…"], ["f", "Tiêu đề và mô tả video YouTube", "Hướng dẫn lập báo cáo thuế theo quý trong 10 phút."], ["f", "Kịch bản video ngắn", "Mỗi tháng bạn mất 300 nghìn vì một thói quen này."], ["f", "Kịch bản livestream", "Chào cả nhà, ai mới vào thì xem nhanh: hôm nay mình giới thiệu…"], ["f", "Lời bình video", "Mỗi sáng, lúc sáu giờ, kho đã mở cửa."], ["f", "Hướng dẫn sử dụng", "Để thêm nhân viên: vào Cài đặt > Nhân sự, chọn Thêm nhân viên."], ["f", "Bài hướng dẫn cách làm", "Cách đặt lại mật khẩu khi không còn truy cập email cũ."], ["f", "Câu hỏi thường gặp trong trung tâm trợ giúp", "Hoàn tiền mất bao lâu? Thông thường 3 đến 5 ngày làm việc sau…"], ["f", "Ghi chú phát hành", "Đã sửa: ứng dụng không mở được hóa đơn có hơn 100 dòng."], ["f", "Ghi chú cập nhật trên cửa hàng ứng dụng", "Mới: quét mã vạch để thêm sản phẩm."], ["f", "README dự án", "vi-drill kiểm tra chuỗi giao diện tiếng Việt: dấu thanh, giọng…"], ["f", "Tài liệu tham chiếu API", "Tạo đơn hàng mới. Trả về mã đơn và trạng thái ban đầu."], ["f", "Bài hướng dẫn thực hành", "Cuối bài này bạn có một API đặt hàng chạy được trên máy, kèm…"], ["f", "RFC hoặc đặc tả kỹ thuật", "Đề xuất chuyển hàng đợi tin nhắn sang cơ chế giao ít nhất một…"], ["f", "Sổ tay xử lý sự cố", "Khi cảnh báo `queue_lag` vượt 5 phút: kiểm tra số consumer đang…"], ["f", "Báo cáo sau sự cố", "Từ 09:10 đến 10:25 (UTC+7) thanh toán thất bại với khoảng một…"], ["f", "Quy trình vận hành chuẩn", "Bước 3. Kế toán đối chiếu hóa đơn với phiếu nhập kho trong vòng…"], ["f", "Bản đề xuất", "Đề xuất triển khai hệ thống đặt lịch cho 12 chi nhánh trong 10…"], ["f", "Báo giá", "Báo giá số BG-012 có hiệu lực đến hết 31/12/2025."], ["f", "Kế hoạch kinh doanh", "Chúng tôi bán phần mềm quản lý kho cho cửa hàng bán lẻ từ 1 đến…"], ["f", "Biên bản họp", "Quyết định: chuyển kho Bình Dương sang hệ thống mới trước 31/12."], ["f", "Bài thuyết trình", "Mất 18% đơn vì giao chậm: chúng ta cần rút thời gian xử lý…"], ["f", "Báo cáo tuần", "Tuần 50: hoàn thành 8/10 đầu việc."], ["f", "Báo cáo nghiên cứu", "Khảo sát 1.200 chủ cửa hàng nhỏ tháng 10/2025 cho thấy tồn kho…"], ["f", "Tóm tắt điều hành", "Đề nghị phê duyệt ngân sách 450 triệu đồng để nâng cấp kho…"], ["f", "Hợp đồng", "Điều 1. Bên A đồng ý bán và Bên B đồng ý mua hàng hóa theo Phụ…"], ["f", "Chính sách bảo mật", "Chúng tôi thu thập họ tên, số điện thoại và địa chỉ giao hàng…"], ["f", "Điều khoản dịch vụ", "1.1. Bằng việc tạo tài khoản, bạn xác nhận đã đọc và đồng ý với…"], ["f", "Thông báo gửi khách hàng", "Từ 01/01/2026, phí chuyển khoản ngoài hệ thống là 5.500 đồng…"], ["f", "Công văn", "Kính gửi: Sở Tài chính. Thực hiện Kế hoạch số 15/KH-UBND ngày…"], ["f", "Thông báo", "THÔNG BÁO. Về việc tạm ngừng cấp điện để bảo trì lưới điện khu…"], ["f", "Quyết định", "Điều 1. Phê duyệt Kế hoạch tổ chức Hội nghị khách hàng năm 2026…"], ["f", "Tờ trình", "Kính gửi: Ủy ban nhân dân thành phố."], ["f", "Báo cáo", "I. KẾT QUẢ THỰC HIỆN NHIỆM VỤ NĂM 2025."], ["f", "Biên bản", "Thời gian bắt đầu: 08 giờ 30 phút, ngày 12/12/2025."], ["f", "Kế hoạch", "I. MỤC ĐÍCH, YÊU CẦU. 1. Mục đích: ..."], ["f", "Giấy mời", "Sở Công Thương trân trọng kính mời: Ông Nguyễn Văn An, Giám đốc…"], ["f", "Đơn xin nghỉ phép", "Kính gửi: Giám đốc Công ty ABC."], ["f", "Đơn đề nghị", "Tôi làm đơn này đề nghị Phòng Nhân sự cấp bản sao hợp đồng lao…"], ["f", "Mô tả công việc", "Bạn sẽ chịu trách nhiệm kế hoạch giao hàng cho hai kho ở TP.HCM…"], ["f", "Sơ yếu lý lịch nghề nghiệp", "Giảm 30% thời gian đối soát công nợ bằng cách tự động hóa báo…"], ["f", "Thư xin việc", "Kính gửi anh Nam, tôi ứng tuyển vị trí điều phối kho."], ["f", "Đánh giá hiệu suất nhân viên", "Trong quý 3, chị Hà hoàn thành 9/10 mục tiêu và rút thời gian…"], ["a", "Gen Z", "Đặt xong trong 30 giây. Thử luôn nhé!"], ["a", "Thiếu niên và Gen Alpha", "Chỉ bạn bè được xem ảnh này."], ["a", "Sinh viên đại học", "Ưu đãi sinh viên giảm 30% trong 12 tháng."], ["a", "Nhân viên văn phòng", "Lịch họp đã đồng bộ. Bạn sẽ nhận nhắc trước 15 phút."], ["a", "Bố mẹ trẻ", "Món này phù hợp cho bé từ 12 tháng."], ["a", "Người cao tuổi", "Cô/chú bấm nút Gọi màu xanh để gặp nhân viên."], ["a", "Công nhân nhà máy", "Lương tháng 12 sẽ chuyển ngày 5/1."], ["a", "Nông dân", "Giá lúa tại Cần Thơ hôm nay: 8.200 ₫/kg (cập nhật 07:00)."], ["a", "Tài xế và người giao hàng", "Đơn mới cách 1,2 km. Thu hộ 250.000 ₫."], ["a", "Tiểu thương và chủ cửa hàng nhỏ", "Hôm nay anh/chị bán được 38 đơn, lời khoảng 1.240.000 ₫ sau khi…"], ["a", "Chủ doanh nghiệp vừa và nhỏ", "Anh/chị theo dõi dòng tiền từng ngày, xuất hóa đơn trong 1 phút."], ["a", "Lãnh đạo doanh nghiệp", "Doanh thu quý III đạt 42 tỷ đồng, tăng 8% so với quý II."], ["a", "Bộ phận mua hàng", "Báo giá có hiệu lực đến 15/1, chưa gồm VAT."], ["a", "Lập trình viên", "Hàm `parse()` trả về `null` khi chuỗi rỗng."], ["a", "Nhà thiết kế và quản lý sản phẩm", "Thử nghiệm A/B trên 2.000 người dùng cho thấy luồng mới ít bỏ…"], ["a", "Kế toán viên", "Bút toán 211/112 đã ghi nhận ngày 20/12."], ["a", "Chuyên viên nhân sự", "Có 3 ứng viên đã xác nhận lịch phỏng vấn ngày 26/12."], ["a", "Bác sĩ và điều dưỡng", "Cảnh báo dị ứng: bệnh nhân dị ứng penicillin."], ["a", "Bệnh nhân và người chăm sóc", "Kết quả xét nghiệm đã có. Anh/chị xem kết quả cùng bác sĩ tại…"], ["a", "Giáo viên", "Thầy/cô có thể chấm bài trắc nghiệm tự động."], ["a", "Phụ huynh học sinh", "Lớp 5A có buổi họp phụ huynh lúc 18:00 thứ Sáu, 27/12 tại phòng…"], ["a", "Người tìm việc", "Bạn đã ứng tuyển vị trí Kế toán."], ["a", "Nhà đầu tư", "Giá trị quỹ có thể biến động; ông/bà có thể mất một phần hoặc…"], ["a", "Cán bộ, công chức", "Văn bản đã gửi phê duyệt. Sau khi ký số, hệ thống tự động lưu trữ."], ["a", "Người dân khi làm thủ tục", "Ông/bà mang theo căn cước và một ảnh 4×6."], ["a", "Người Việt ở nước ngoài", "Giờ hỗ trợ: 9:00–17:00 giờ Việt Nam (GMT+7)."], ["a", "Người nước ngoài học tiếng Việt", "Từ mới: “cảm ơn” (thank you)."], ["a", "Người ít quen công nghệ", "Bấm nút Tiếp theo màu xanh ở dưới cùng."], ["a", "Người dùng trình đọc màn hình", "Tải hóa đơn tháng 12 (PDF, 120 KB)."], ["a", "Khách hàng cao cấp", "Chuyên viên Lan sẽ liên hệ quý khách trong ngày để sắp xếp lịch…"], ["a", "Game thủ", "Mùa 5 bắt đầu. Leo hạng để nhận skin giới hạn trước 31/1."], ["i", "Tài chính và công nghệ tài chính", "Vay tối đa 50 triệu đồng, kỳ hạn 12 tháng, lãi suất 1,5%/tháng…"], ["i", "Thương mại điện tử", "Đơn #2381 đã giao cho đơn vị vận chuyển, dự kiến đến ngày 24/12."], ["i", "Y tế và chăm sóc sức khỏe", "Thuốc này dùng theo chỉ định của bác sĩ."], ["i", "Giáo dục và đào tạo", "Khóa học gồm 12 buổi, mỗi buổi 90 phút."], ["i", "Logistics và vận chuyển", "Vận đơn VD123 đang ở kho Tân Bình."], ["i", "Nhân sự và tuyển dụng", "Cảm ơn bạn đã ứng tuyển. Lần này chúng tôi chưa chọn hồ sơ của…"], ["i", "Kế toán và thuế", "Số dư cuối kỳ 31/12: 128.400.000 ₫."], ["i", "Bảo hiểm", "Quyền lợi nằm viện tối đa 1 triệu đồng/ngày, tối đa 60 ngày."], ["i", "Pháp lý và hợp đồng", "Bên B thanh toán cho Bên A trong 15 ngày kể từ ngày nhận hóa…"], ["i", "Bất động sản", "Căn hộ 68 m², 2 phòng ngủ, giá 3,2 tỷ đồng chưa gồm phí bảo trì."], ["i", "Du lịch và lưu trú", "Tour Hà Giang 3 ngày 2 đêm, giá 3.900.000 ₫."], ["i", "Ẩm thực và thực phẩm", "Phở bò tái nạm, nước dùng hầm 8 tiếng."], ["i", "Viễn thông", "Gói 5G 120.000 ₫/30 ngày, 4 GB mỗi ngày."], ["i", "Phần mềm dịch vụ", "Kết nối với kế toán, xuất báo cáo theo tháng."], ["i", "Lập trình và phát triển phần mềm", "Tạo nhánh mới từ `main`, commit thay đổi rồi mở pull request."], ["i", "Trò chơi điện tử", "Bản cập nhật 2.4 thêm bản đồ mới."], ["i", "Giao thông và vận tải hành khách", "Tuyến số 1 chậm khoảng 10 phút."], ["i", "Hệ thống quản lý doanh nghiệp", "Phiếu nhập kho PN-0045 chưa thể ghi sổ: thiếu số lượng ở dòng 3."], ["i", "Truyền thông và nội dung", "Ban tổ chức cho biết lễ hội kéo dài đến ngày 28/12, theo thông…"], ["i", "Cơ quan nhà nước và hành chính công", "Để đăng ký tạm trú, ông/bà nộp tờ khai và giấy tờ chứng minh…"], ["i", "Bảo mật và an ninh mạng", "Có đăng nhập lạ vào tài khoản của bạn lúc 21:05."]];
+      const TUN_PICS = {
+        croissant: "assets/img/emoji/croissant.png", baguette: "assets/img/emoji/baguette-bread.png", star: "assets/img/emoji/glowing-star.png",
+        warning: "assets/img/emoji/warning.png", pack: "assets/img/emoji/package.png", palette: "assets/img/emoji/artist-palette.png",
+        crayon: "assets/img/emoji/crayon.png", tools: "assets/img/emoji/hammer-and-wrench.png", talk: "assets/img/emoji/speech-balloon.png",
+        banhmi: "assets/img/banh-mi.webp",
+        ph0: "assets/img/classroom.jpg",
+        ph1: "assets/img/coffee-pour.jpg",
+        ph2: "assets/img/longcoc-fog.jpg",
+        ph3: "assets/img/eatery-night.jpg",
+        ph4: "assets/img/rider-box.jpg",
+        ph5: "assets/img/vaccination.jpg",
+        ph6: "assets/img/sewing.jpg",
+        ph7: "assets/img/halong.jpg",
+        ph8: "assets/img/hoian-red.jpg",
+        ph9: "assets/img/child-running.jpg",
+        ph10: "assets/img/feast-overhead.jpg",
+        ph11: "assets/img/dog-corgi.jpg",
+        ph12: "assets/img/pet-shop.jpg",
+        ph13: "assets/img/homestay-veranda.jpg",
+        ph14: "assets/img/coffee-harvest-hand.jpg",
+        i0: "assets/img/emoji/bell.png", i1: "assets/img/emoji/calendar.png", i2: "assets/img/emoji/books.png", i3: "assets/img/emoji/ticket.png", i4: "assets/img/emoji/graduation-cap.png",
+        i5: "assets/img/emoji/wrapped-gift.png", i6: "assets/img/emoji/steaming-bowl.png", i7: "assets/img/emoji/hot-beverage.png", i8: "assets/img/emoji/house-with-garden.png", i9: "assets/img/emoji/stethoscope.png",
+        i10: "assets/img/emoji/motor-scooter.png", i11: "assets/img/emoji/airplane.png", i12: "assets/img/emoji/megaphone.png", i13: "assets/img/emoji/envelope.png", i14: "assets/img/emoji/key.png",
+        i15: "assets/img/emoji/rocket.png", i16: "assets/img/emoji/gear.png", i17: "assets/img/emoji/lotus.png", i18: "assets/img/emoji/memo.png", i19: "assets/img/emoji/scroll.png", bakery: "assets/img/banh-mi-photo.jpg", paper: "assets/img/paper-white.jpg",
+      };
+      // The ten posters of s8, as the tunnel shows them (drawn small, same ground, line and picture as the full-frame version).
+      const POSTERS = [
+        { tag: "tin tuyển dụng", bg: "#f3e1bb", ink: "#2a1608", tagBg: "#2a1608", tagInk: "#f3e1bb", font: "900 condensed", lines: ["Tuyển thợ bánh", "ca sáng"], pic: "croissant", pr: [0.62, 0.36, 0.42] },
+        { tag: "nhiệm vụ game", bg: ["#1d0f52", "#6a2d8f", "#ff7aa8"], ink: "#ffffff", tagBg: "#ffd84a", tagInk: "#12103a", font: "800 expanded", lines: ["Nhặt 5 ngôi sao", "trước khi trời tối"], pic: "star", pr: [0.5, 0.08, 0.2], center: 1 },
+        { tag: "bài blog", bg: "#fbfaf6", ink: "#12103a", tagBg: "#2b3ff2", tagInk: "#ffffff", font: "300 normal", lines: ["Vì sao bánh mì", "để nguội", "thì dai?"], pic: "banhmi", pr: [0.02, 0.22, 0.5], right: 0.52 },
+        { tag: "hỏi đáp", bg: "#0b7a5e", ink: "#ffffff", tagBg: "#c9f5df", tagInk: "#0b3d2f", font: "700 normal", lines: ["Đổi hàng trong bao lâu?", "Trong 7 ngày, còn nguyên tem mác."], pic: "talk", pr: [0.72, 0.55, 0.26] },
+        { tag: "sổ tay sự cố", bg: "#12103a", ink: "#ffffff", tagBg: "#ff6b7d", tagInk: "#12103a", font: "700 condensed", lines: ["API trả lỗi 503:", "kiểm tra kết nối", "cơ sở dữ liệu trước."], pic: "tools", pr: [0.72, 0.5, 0.24] },
+        { tag: "kịch bản TikTok", bg: "#1a1410", ink: "#ffffff", tagBg: "#ffffff", tagInk: "#12103a", font: "900 expanded", lines: ["3 giây đầu:", "mở lò, khói bay ra"], photo: "bakery" },
+        { tag: "biển báo", bg: "#ffd21f", ink: "#111111", tagBg: "#111111", tagInk: "#ffd21f", font: "900 condensed", lines: ["Sàn ướt,", "đi chậm nhé"], pic: "warning", pr: [0.05, 0.25, 0.34], right: 0.42 },
+        { tag: "hợp đồng", bg: "#f7f4ec", ink: "#1b1a2e", tagBg: "#1b1a2e", tagInk: "#f7f4ec", font: "tinos", lines: ["Điều 3.", "Thời hạn thuê: 12 tháng"], photo: "paper", center: 1 },
+        { tag: "email", bg: "#eef0fb", ink: "#2b3ff2", tagBg: "#2b3ff2", tagInk: "#ffffff", font: "800 normal", lines: ["Đơn A1024", "đã đóng gói xong"], pic: "pack", pr: [0.66, 0.3, 0.32] },
+        { tag: "bài Facebook", bg: "#ff7aa8", ink: "#12103a", tagBg: "#12103a", tagInk: "#ffffff", font: "800 semi-expanded", lines: ["Mình mở lớp vẽ", "cho bé 6 tuổi"], pic: "palette", pr: [0.66, 0.34, 0.3] },
+      ];
+      const CARD_GROUNDS = {
+        f: [["#fbfaf6", "#12103a", "#2b3ff2"], ["#2b3ff2", "#ffffff", "#ffd84a"], ["#ffe3ec", "#12103a", "#c2185b"], ["#12103a", "#ffffff", "#ff7aa8"], ["#f3e1bb", "#2a1608", "#9a4a12"], ["#ffffff", "#12103a", "#d6263c"], ["#0b7a5e", "#ffffff", "#c9f5df"]],
+        a: [["#ffd84a", "#12103a", "#12103a"], ["#eef0fb", "#12103a", "#2b3ff2"], ["#ff7aa8", "#12103a", "#12103a"], ["#12103a", "#ffffff", "#ff7aa8"]],
+        i: [["#0b7a5e", "#ffffff", "#c9f5df"], ["#12103a", "#ffffff", "#ff7aa8"], ["#2b3ff2", "#ffffff", "#ffd84a"], ["#d6263c", "#ffffff", "#ffe3ec"], ["#ffd84a", "#12103a", "#12103a"]],
+      };
+      const TUN = { T0: 49, VMAX: 6.5, D0: 0.54 / Math.tan((14 * Math.PI) / 180) };
+
+      // load pictures with onload (img.decode() can stall under the render clock)
+      const tunImages = (map) => Promise.all(Object.entries(map).map(([k, src]) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res([k, i]); i.onerror = () => rej(new Error("missing " + src)); i.src = src; }))).then(Object.fromEntries);
+      function tunWrap(ctx, text, maxW) {
+        const out = []; let cur = "";
+        for (const w of text.split(" ")) { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; }
+        if (cur) out.push(cur);
+        return out;
+      }
+      function tunRound(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+      function tunFont(ctx, spec, px) {
+        if (spec === "tinos") { ctx.font = `700 ${px}px Tinos`; ctx.fontStretch = "normal"; return; }
+        const [wt, st] = spec.split(" "); ctx.font = `${wt} ${px}px "Mona Sans"`; ctx.fontStretch = st;
+      }
+      function tunTag(ctx, x, y, text, bg, ink, px) {
+        ctx.font = `650 ${px}px "Mona Sans"`; ctx.fontStretch = "normal";
+        const w = ctx.measureText(text).width + px * 1.3;
+        ctx.fillStyle = bg; tunRound(ctx, x, y, w, px * 1.6, px * 0.8); ctx.fill();
+        ctx.fillStyle = ink; ctx.textBaseline = "middle"; ctx.fillText(text, x + px * 0.65, y + px * 0.82); ctx.textBaseline = "alphabetic";
+      }
+      function tunCover(ctx, img, W, H) { const k = Math.max(W / img.width, H / img.height); ctx.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k); }
+      // A poster at 768 x 432.
+      function tunPoster(p, pics) {
+        const W = 768, H = 432, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d");
+        if (Array.isArray(p.bg)) { const g = x.createLinearGradient(0, 0, 0, H); p.bg.forEach((col, i) => g.addColorStop(i / (p.bg.length - 1), col)); x.fillStyle = g; } else x.fillStyle = p.bg;
+        x.fillRect(0, 0, W, H);
+        if (p.photo) { tunCover(x, pics[p.photo], W, H); if (p.photo === "bakery") { const g = x.createLinearGradient(0, H * 0.3, 0, H); g.addColorStop(0, "rgba(10,6,4,0)"); g.addColorStop(1, "rgba(10,6,4,.78)"); x.fillStyle = g; x.fillRect(0, 0, W, H); } }
+        if (p.pic === "star") { const im = pics.star; for (let i = 0; i < 5; i++) x.drawImage(im, W / 2 + (i - 2) * 92 - 40, 50 + Math.abs(i - 2) * 14, 80, 80); }
+        else if (p.pic) { const im = pics[p.pic], s = p.pr[2] * W; x.drawImage(im, p.pr[0] * W, p.pr[1] * H, s, (s * im.height) / im.width); }
+        tunTag(x, 40, 34, p.tag, p.tagBg, p.tagInk, 20);
+        const n = p.lines.length, px = n > 2 ? 54 : p.lines[0].length > 18 ? 52 : 70;
+        x.fillStyle = p.ink; tunFont(x, p.font, px);
+        const left = p.right ? p.right * W : 40;
+        p.lines.forEach((ln, i) => {
+          if (i > 0 && p.font === "700 normal") { x.font = `500 ${px * 0.62}px "Mona Sans"`; x.fillStyle = "#c9f5df"; }
+          const y = (p.photo === "bakery" ? H - 60 - (n - 1 - i) * px * 1.05 : H * 0.42 + (i - (n - 1) / 2) * px * 1.05 + px * 0.35 + (p.center ? 24 : 0));
+          const w = x.measureText(ln).width;
+          x.fillText(ln, p.center ? (W - w) / 2 : left, y);
+        });
+        return c;
+      }
+      // A card at 640 x 400: the kind of text, then one real line from the glossary.
+      function tunCard(card, k, pics) {
+        const W = 640, H = 400, c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"), set = CARD_GROUNDS[card[0]], [bg, ink, acc] = set[k % set.length];
+        x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        const photo = k % 4 === 2 ? pics["ph" + ((k >> 2) % 15)] : null;
+        if (photo) {
+          // a picture card: the photo on top, the line below it
+          x.save(); x.beginPath(); x.rect(0, 0, W, 214); x.clip();
+          const s = Math.max(W / photo.width, 214 / photo.height); x.drawImage(photo, (W - photo.width * s) / 2, (214 - photo.height * s) / 2, photo.width * s, photo.height * s); x.restore();
+          x.font = `650 22px "Mona Sans"`; x.fontStretch = "normal"; const tw = x.measureText(card[1]).width;
+          x.fillStyle = bg; tunRound(x, 30, 166, tw + 30, 34, 17); x.fill(); x.fillStyle = acc; x.fillText(card[1], 45, 190);
+          let px = 34, lines;
+          for (;;) { x.font = `650 ${px}px "Mona Sans"`; lines = tunWrap(x, card[2], W - 80); if (lines.length <= 3 || px < 24) break; px -= 3; }
+          x.fillStyle = ink; lines.forEach((ln, i) => x.fillText(ln, 36, 214 + 22 + px + i * px * 1.14));
+          return c;
+        }
+        x.fillStyle = acc; x.beginPath(); x.arc(52, 58, 10, 0, 7); x.fill();
+        x.font = `650 26px "Mona Sans"`; x.fontStretch = "normal"; x.fillText(card[1], 74, 67);
+        const st = ["normal", "semi-condensed", "condensed", "semi-expanded"][k % 4], wt = [650, 700, 800, 560][(k >> 1) % 4];
+        let px = 48, lines;
+        for (;;) { x.font = `${wt} ${px}px "Mona Sans"`; x.fontStretch = st; lines = tunWrap(x, card[2], W - 92); if (lines.length <= 4 || px < 30) break; px -= 4; }
+        x.fillStyle = ink;
+        if (k % 3 === 0) { const im = pics["i" + ((k / 3) % 20)]; x.drawImage(im, W - 150, 26, 116, 116); }
+        lines.forEach((ln, i) => x.fillText(ln, 42, H - 44 - (lines.length - 1 - i) * px * 1.12));
+        return c;
+      }
+
+      // Cards sharpen near the camera and soften with distance: the texture is sampled with a mip bias that grows with depth.
+      function dofMat(tex) {
+        const m = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+        m.onBeforeCompile = (sh) => {
+          sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vDepth;").replace("#include <project_vertex>", "#include <project_vertex>\nvDepth = -mvPosition.z;");
+          sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vDepth;")
+            .replace("#include <map_fragment>", "diffuseColor *= texture2D( map, vMapUv, clamp( ( vDepth - 7.5 ) / 3.5, 0.0, 3.5 ) );");
+        };
+        m.customProgramCacheKey = () => "vd-dof";
+        return m;
+      }
+      function makeTunnel(S, pics) {
+        const { THREE, scene, camera, renderer } = S, { clamp, mix, rng } = KIT, E = (n) => gsap.parseEase(n);
+        const { T0, VMAX, D0 } = TUN;
+        const easeIn = E("power2.in"), easeSine = E("sine.inOut"), p3in = E("power3.in"), p2in = E("power2.in");
+        const speed = (f) => (f < T0 ? 0 : f < T0 + 0.6 ? VMAX * easeIn((f - T0) / 0.6) : f < 52 ? VMAX : f < 54.6 ? VMAX * (1 - easeSine((f - 52) / 2.6)) : 0);
+        const DT = 1 / 1200, ZT = [];
+        for (let i = 0, z = D0; i <= 1200 * 8; i++) { ZT.push(z); z -= ((speed(T0 + i * DT) + speed(T0 + (i + 1) * DT)) / 2) * DT; }
+        const camZ = (f) => { const u = clamp((f - T0) / DT, 0, ZT.length - 1.001), i = Math.floor(u); return mix(ZT[i], ZT[i + 1], u - i); };
+        // entry: the camera turns ~32 degrees off axis to look along the wall through the opening page, then swings square onto the axis
+        // as the first count lands (49.5); small banks between the counts; the collapse spins it
+        const yaw = KIT.track([[T0, 0], [49.2, 28, "power2.inOut"], [49.55, 0, "power2.inOut"]]);
+        const pitch = KIT.track([[T0, 0], [49.2, -5, "power2.inOut"], [49.55, 0, "power2.inOut"]]);
+        const camX = KIT.track([[T0, 0], [49.26, -1.15, "power2.inOut"], [49.6, 0, "power2.inOut"]]);
+        const roll = KIT.track([[T0, 0], [49.26, -7, "power2.inOut"], [49.55, 0, "power2.inOut"], [49.95, 3.5], [50.65, -3.5], [51.4, 3], [52, 0], [55.2, -32, "power2.in"]]);
+        const ZP = camZ(56) - 7.5; // where everything is pulled to
+        const ground = new THREE.Color("#141f9c"), groundEnd = new THREE.Color("#2b3ff2");
+        scene.background = ground.clone();
+        scene.fog = new THREE.Fog(ground.clone(), 7, 26);
+        const world = new THREE.Group(); scene.add(world); scene.add(camera);
+
+        // Rings of six cards that twist into a helix; textures: the ten posters first, then the 122 glossary cards, repeating down the tunnel.
+        const R = rng(7), items = [], N = POSTERS.length + CARDS.length, SLOTS = 252, PER = 6, GAP = 1.3;
+        const order = []; let pi = 0;
+        for (let i = 0, ci = 0; i < N; i++) order.push(i % 3 === 1 && pi < POSTERS.length ? ["p", pi++] : ci < CARDS.length ? ["c", ci++] : ["p", pi++]);
+        const geoP = KIT.card(1.92 * 0.82, 1.08 * 0.82, { r: 0.05, depth: 0.03, bevel: 0 }), geoC = KIT.card(1.6, 1.0, { r: 0.05, depth: 0.03, bevel: 0 });
+        const side = new THREE.MeshBasicMaterial({ color: "#c9d0ff", toneMapped: false });
+        const mats = order.map(([kind, j]) => {
+          const tex = new THREE.CanvasTexture(kind === "p" ? tunPoster(POSTERS[j], pics) : tunCard(CARDS[j], j, pics)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+          return [kind, [dofMat(tex), side]];
+        });
+        for (let i = 0; i < SLOTS; i++) {
+          const [kind, mat] = mats[i % N], ring = Math.floor(i / PER);
+          const m = new THREE.Mesh(kind === "p" ? geoP : geoC, mat);
+          m.rotation.order = "YXZ";
+          const close = i % 11 === 4, th = ((i % PER) / PER) * 2 * Math.PI + ring * 0.34 + (R() - 0.5) * 0.12, r = close ? 2.35 : 3.25 + (R() - 0.5) * 0.3, z = 1.0 - ring * GAP - (R() - 0.5) * 0.3;
+          items.push({ m, th, r, z, d: R() * 0.7, tilt: close ? 0.45 : 0.95 });
+          world.add(m);
+        }
+
+        // the page that opens the tunnel: poster 10, hinged on its right edge at the tunnel mouth (its HTML is pinned on it by s8)
+        const hinge = new THREE.Object3D(); hinge.position.set(0.96, 0, 0); world.add(hinge);
+        const open = KIT.track([[T0, 0], [49.38, -100, "power2.in"]]);
+
+        // motion blur: average sub-frames across a 180 degree shutter
+        const rt = new THREE.WebGLRenderTarget(1920, 1080, { type: THREE.HalfFloatType, samples: 4 });
+        const acc = new THREE.WebGLRenderTarget(1920, 1080, { type: THREE.HalfFloatType });
+        const qScene = new THREE.Scene(), qCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const qMat = new THREE.MeshBasicMaterial({ map: rt.texture, blending: THREE.AdditiveBlending, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+        qScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), qMat));
+        const th14 = Math.tan((14 * Math.PI) / 180);
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(2 * th14 * (16 / 9), 2 * th14), new THREE.MeshBasicMaterial({ map: acc.texture, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
+        screen.position.z = -1; screen.renderOrder = 999; camera.add(screen);
+
+        function pose(f) {
+          camera.fov = 28; camera.near = 0.05; camera.far = 200; camera.aspect = 16 / 9;
+          const cx = camX(f), rad = Math.PI / 180;
+          camera.position.set(cx, 0, camZ(f)); camera.up.set(0, 1, 0); camera.lookAt(cx, 0, camZ(f) - 10);
+          camera.rotateY(yaw(f) * rad); camera.rotateX(pitch(f) * rad); camera.rotateZ(roll(f) * rad);
+          camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+          hinge.rotation.y = (open(f) * Math.PI) / 180; hinge.visible = f < 49.6;
+          const cz = camZ(52) - 0.5; // what is still in front at the cut takes part in the pull
+          const su = clamp((f - 52) / 3.2), spin = 2.4 * su * su * su;
+          for (const it of items) {
+            let k = 0;
+            if (f > 52) k = p2in(clamp((f - 52 - it.d * 0.6) / (3.1 - it.d * 0.6)));
+            const a = it.th + spin + k * k * 3, r = it.r * (1 - k), z = mix(it.z, ZP, Math.pow(k, 0.85)), s = Math.pow(1 - k, 1.7);
+            it.m.visible = (f <= 52 || it.z < cz) && s > 0.004;
+            it.m.position.set(r * Math.cos(a), r * Math.sin(a), z);
+            it.m.rotation.set(Math.sin(a) * it.tilt * (1 - k), -Math.cos(a) * it.tilt * (1 - k), k * 4);
+            it.m.scale.setScalar(Math.max(s, 0.001));
+          }
+          const g = E("power2.inOut")(clamp((f - 53.6) / 1.6));
+          scene.background.copy(ground).lerp(groundEnd, g); scene.fog.color.copy(scene.background);
+          scene.fog.far = mix(26, 60, g);
+        }
+        const blurOn = (f) => f > T0 + 0.05 && f < 55.3;
+        function frame(f) {
+          if (blurOn(f)) {
+            const n = 12;
+            world.visible = true; screen.visible = false;
+            renderer.autoClear = false; qMat.opacity = 1 / n;
+            renderer.setRenderTarget(acc); renderer.setClearColor(0x000000, 0); renderer.clear();
+            for (let k = 0; k < n; k++) {
+              pose(f + (k / (n - 1) - 0.5) / 60);
+              renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera);
+              renderer.setRenderTarget(acc); renderer.render(qScene, qCam);
+            }
+            renderer.setRenderTarget(null); renderer.autoClear = true;
+            world.visible = false; screen.visible = true;
+          } else { world.visible = true; screen.visible = false; }
+          pose(f);
+        }
+        return { frame, hinge, camZ, ZP, D0, items, open };
+      }
+      // ===== end shared tunnel =====
+
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["s9-mark-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const $ = (s) => document.querySelector(s);
+        await Promise.all([document.fonts.load('800 128px "Mona Sans"', "vietnamese-drill"), document.fonts.load('500 50px "Mona Sans"', "Tiếng Việt tự nhiên cho Claude"), document.fonts.load('520 44px "Mona Sans"', "npx skills add")]);
+        const pics = await tunImages(TUN_PICS);
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const start = (window.FILM_START || {})["s9-mark"] ?? 52;
+        let T;
+        const S = KIT.stage($("#s9-gl"), { start, end: start + 12, fov: 28, env: null, shadows: false, render: (t) => T.frame(52 + t) });
+        T = makeTunnel(S, pics);
+        S.ready();
+
+        // ---- the mark: glyph units of ../../assets/logo.svg (bbox x 7.9–233.3, y 103.1–461.2; dot centre 120.8, 432) ----
+        const GX = 120.6, GY = 282.2, DX = 120.8, DY = 432, DOTW = 69.4;
+        const BIG = 1.56, LOCK = 1.0, GAP = 80;
+        const word = $("#s9-word"), tag = $("#s9-tag"), cmd = $("#s9-cmd"), cmdt = $("#s9-cmdt"), caret = $("#s9-caret");
+        // lock-up: mark | column (word, tagline, command), the whole group centred on the frame
+        const colW = Math.max(word.offsetWidth, tag.offsetWidth, cmd.offsetWidth), markW = (233.3 - 7.9) * LOCK;
+        const left = Math.round((1920 - (markW + GAP + colW)) / 2), colX = Math.round(left + markW + GAP);
+        // column: word 150 line box, tagline 64, command 84; cap-to-baseline optics tuned by eye
+        const colTop = Math.round(540 - (150 + 14 + 64 + 44 + 96) / 2) - 6;
+        Object.assign(word.style, { left: colX - 6 + "px", top: colTop + "px" });
+        Object.assign(tag.style, { left: colX + "px", top: colTop + 150 + 14 + "px" });
+        Object.assign(cmd.style, { left: colX + "px", top: colTop + 150 + 14 + 64 + 44 + "px" });
+        const LX = left - 7.9 * LOCK, LY = 540 - GY * LOCK; // mark origin at lock-up
+        const BX = 960 - GX * BIG, BY = 540 - GY * BIG;     // mark origin, big and centred
+        const full = cmdt.textContent, cw = [];
+        cmd.style.width = cmd.offsetWidth + "px";
+        for (let i = 0; i <= full.length; i++) { cmdt.textContent = full.slice(0, i); cw.push(cmdt.offsetWidth); }
+        cmdt.textContent = "";
+
+        const k3in = E("power3.in"), eo = E("expo.out"), eio = E("expo.inOut"), p2io = E("power2.inOut"), p3o = E("power3.out");
+        function render(t) {
+          const f = 52 + t;
+          counts(f, "#s9");
+          $("#s9-vig").style.opacity = p2io(clamp((f - 53.8) / 1.4)).toFixed(3);
+          // where the mark is: big in the middle, then moved left into the lock-up
+          const mv = eio(clamp((f - 57.0) / 0.75)), s = mix(BIG, LOCK, mv), X = mix(BX, LX, mv), Y = mix(BY, LY, mv);
+          // e and hat: arrive out of focus behind the dot, focus racks to them as the dot falls
+          const ew = $("#s9-ewrap"), eIn = E("power2.out")(clamp((f - 55.6) / 0.3)), rack = p2io(clamp((f - 55.6) / 0.4));
+          ew.style.opacity = eIn.toFixed(3);
+          ew.style.filter = rack < 1 ? `blur(${mix(28, 0, rack).toFixed(2)}px)` : "none";
+          const shake = f >= 56 && f < 56.12 ? Math.sin((f - 56) * 90) * 3 * (1 - (f - 56) / 0.12) : 0;
+          $("#s9-e").style.transform = `translate(${X.toFixed(2)}px, ${(Y + shake).toFixed(2)}px) scale(${s.toFixed(5)})`;
+          // the dot: grows where the tunnel collapses to exactly the size of the logo's dot, holds still, then falls under the e (56.0 = the hit)
+          const dot = $("#s9-dot");
+          let cx, cy, sc, sq = 1;
+          if (f < 55.85) { cx = 960; cy = 540; sc = BIG * E("power2.out")(clamp((f - 53.9) / 1.35)); }
+          else if (f < 56) { const u = k3in((f - 55.85) / 0.15); cx = 960; cy = mix(540, BY + DY * BIG, u); sc = BIG; }
+          else { cx = X + DX * s; cy = Y + DY * s + shake; sc = s; }
+          if (f >= 56 && f < 56.6) sq = 1 - 0.2 * Math.exp(-(f - 56) * 9) * Math.cos((f - 56) * 26);
+          dot.style.visibility = sc > 0.01 ? "inherit" : "hidden";
+          dot.style.transform = `translate(${(cx - DX * sc).toFixed(2)}px, ${(cy - DY * sc).toFixed(2)}px) scale(${sc.toFixed(5)}) translate(${DX}px, 461.2px) scale(${(2 - sq).toFixed(4)}, ${sq.toFixed(4)}) translate(${-DX}px, -461.2px)`;
+          dot.style.filter = f < 55.85 && f > 53.9 ? `blur(${(Math.max(0, 1 - (f - 53.9) / 1.2) * 6).toFixed(2)}px)` : "none";
+          // one light sweep across hat and dot
+          const sw = mix(-10, 340, E("power2.inOut")(clamp((f - 56.02) / 0.62)));
+          $("#s9-sw-h").setAttribute("x", sw.toFixed(2)); $("#s9-sw-d").setAttribute("x", (sw + 180).toFixed(2));
+          // the ground answers: one ring of light from the landing point
+          const ring = $("#s9-ring"), ru = clamp((f - 56) / 1.25);
+          ring.style.visibility = ru > 0 && ru < 1 ? "inherit" : "hidden";
+          ring.style.transform = `translate(${(960 - 1300).toFixed(1)}px, ${(BY + DY * BIG - 1300).toFixed(1)}px) scale(${mix(0.04, 1, eo(ru)).toFixed(4)})`;
+          ring.style.opacity = (Math.min(1, ru * 8) * (1 - E("power2.in")(ru))).toFixed(3);
+          // lock-up: the word wipes out from behind the mark, then the tagline, then the command is typed
+          const wv = p3o(clamp((f - 57.48) / 0.6));
+          word.style.clipPath = `inset(-20% ${(100 - wv * 100).toFixed(2)}% -20% 0)`;
+          word.style.transform = `translateX(${mix(-40, 0, wv).toFixed(2)}px)`;
+          word.style.visibility = wv > 0 ? "inherit" : "hidden";
+          [...tag.children].forEach((w, i) => { const u = clamp((f - 58.0 - i * 0.07) / 0.16); w.style.opacity = u.toFixed(3); w.style.filter = u < 1 ? `blur(${((1 - u) * 8).toFixed(1)}px)` : "none"; });
+          const cu = E("power3.out")(clamp((f - 58.6) / 0.3));
+          cmd.style.opacity = cu.toFixed(3); cmd.style.transform = `scaleX(${mix(0.86, 1, cu).toFixed(4)})`;
+          const n = Math.round(full.length * clamp((f - 58.8) / 0.8));
+          if (cmdt.dataset.n !== String(n)) { cmdt.dataset.n = n; const a = full.slice(0, Math.min(n, 15)), b = full.slice(15, Math.max(15, n)); cmdt.innerHTML = `<em>${a}</em>${b}`; }
+          caret.style.left = cw[n] + 6 + "px";
+          caret.style.visibility = f >= 58.75 && f < 59.85 ? "inherit" : "hidden";
+        }
+
+        // The three counts land on beats 49.5, 50.25, 51.0 (film time), rolling up as they arrive out of depth; s9 pulls them into the point.
+        const CNT = [[49.5, 70], [50.25, 21], [51.0, 31]], cntEl = (p) => ({ box: $(p + "-counts"), wrap: $(p + "-cnts"), scrim: $(p + "-scrim"), rows: CNT.map((_, i) => $(p + "-c" + i)) });
+        const cntCache = {};
+        function counts(f, p) {
+          const c = cntCache[p] || (cntCache[p] = cntEl(p)), eo = E("expo.out"), p3 = E("power3.in");
+          c.box.style.visibility = f >= CNT[0][0] - 0.34 && f < 53.5 ? "inherit" : "hidden";
+          const k = p3(clamp((f - 52.1) / 1.25));
+          c.wrap.style.transform = k > 0 ? `rotate(${(-k * 50).toFixed(2)}deg) scale(${Math.max(0.001, 1 - k).toFixed(4)})` : "none";
+          c.wrap.style.filter = k > 0 ? `blur(${(k * 12).toFixed(1)}px)` : "none";
+          c.wrap.style.opacity = (1 - k * k).toFixed(3);
+          c.scrim.style.opacity = clamp((f - 49.1) / 0.4).toFixed(3);
+          CNT.forEach(([b, n], i) => {
+            const u = clamp((f - (b - 0.34)) / 0.34), e = eo(u), el = c.rows[i];
+            el.style.visibility = f >= b - 0.34 ? "inherit" : "hidden";
+            el.firstChild.textContent = String(Math.round(n * E("power2.out")(u)));
+            el.style.transform = `scale(${mix(1.9, 1, e).toFixed(4)})`;
+            el.style.filter = u < 1 ? `blur(${((1 - e) * 18).toFixed(1)}px)` : "none";
+            el.style.opacity = Math.min(1, u * 2.5).toFixed(3);
+          });
+        }
+
+        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tl.to(clock, { t: 12, duration: 12, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        render(0);
+        (window.__timelines = window.__timelines || {})["s9-mark"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

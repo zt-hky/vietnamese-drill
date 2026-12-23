@@ -1,0 +1,243 @@
+<template>
+  <style>
+    #s2-ui-root { position: absolute; inset: 0; overflow: hidden; background: #eef0fb; color: #12103a; }
+    #s2-sky { position: absolute; inset: 0; background: radial-gradient(70% 80% at 30% 18%, #ffffff 0%, rgba(255, 255, 255, 0) 60%), radial-gradient(60% 70% at 86% 92%, #dfe2fb 0%, rgba(223, 226, 251, 0) 70%), #eef0fb; }
+    #s2-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s2-pins { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+    #s2-pins > div { will-change: transform; }
+    .s2-wrap { display: flex; align-items: center; justify-content: center; }
+    .s2-face { position: relative; display: flex; align-items: center; white-space: nowrap; flex: none; overflow: hidden; }
+    .s2-sw { position: relative; display: block; flex: none; }
+    .s2-sw > span { display: block; white-space: nowrap; }
+    .s2-sw > span + span { position: absolute; left: 0; top: 0; }
+    .s2-sw b { display: inline-block; font-weight: inherit; }
+    .s2-hl { position: absolute; left: -10px; right: -10px; top: 8%; bottom: 8%; border-radius: 12px; background: rgba(255, 122, 168, .34); transform-origin: 0 50%; transform: scaleX(0); }
+    /* frosted card */
+    /* frosted glass: the colour fields behind show through, blurred */
+    .s2-frost { background: linear-gradient(160deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .56)); -webkit-backdrop-filter: blur(30px) saturate(1.7); backdrop-filter: blur(30px) saturate(1.7);
+      box-shadow: inset 0 2px 0 #fff, inset 0 0 0 1.5px rgba(255, 255, 255, .95), inset 0 -22px 44px -26px rgba(43, 63, 242, .22), inset 18px 0 40px -30px rgba(255, 122, 168, .25); }
+    .s2-sweep { position: absolute; top: -30%; bottom: -30%; left: 0; width: 34%; z-index: 4; pointer-events: none; opacity: 0; visibility: hidden;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(214, 222, 255, .55) 30%, rgba(255, 255, 255, .95) 50%, rgba(255, 214, 230, .55) 70%, rgba(255, 255, 255, 0)); }
+    #s2-fields { position: absolute; inset: 0; overflow: hidden; }
+    #s2-fields i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 18%, transparent) 72%, transparent 100%); }
+    #s2-a1 .s2-face { height: 232px; border-radius: 46px; padding: 0 64px; font-size: 116px; font-weight: 760; letter-spacing: -.035em; }
+    #s2-a2 .s2-face { height: 150px; border-radius: 75px; padding: 0 52px 0 34px; gap: 26px; font-size: 60px; font-weight: 650; letter-spacing: -.02em; }
+    #s2-a3 .s2-face { height: 150px; border-radius: 75px; padding: 0 64px; font-size: 64px; font-weight: 700; letter-spacing: -.02em; color: #fff; background: linear-gradient(180deg, #4459ff, #2b3ff2); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -3px 0 rgba(10, 20, 140, .25); }
+    .s2-cal { position: relative; width: 84px; height: 84px; border-radius: 24px; background: #2b3ff2; flex: none; }
+    .s2-cal::before { content: ""; position: absolute; left: 14px; right: 14px; top: 30px; bottom: 14px; border-radius: 8px; background: #fff; }
+    .s2-cal::after { content: ""; position: absolute; left: 24px; top: 12px; width: 8px; height: 14px; border-radius: 4px; background: #fff; box-shadow: 28px 0 0 #fff; }
+    #s2-ch { font-size: 108px; font-weight: 760; letter-spacing: -.035em; white-space: nowrap; color: #12103a; }
+    #s2-ch b { display: inline-block; font-weight: inherit; }
+    #s2-ch em { font-style: normal; color: #2b3ff2; }
+    #s2-b1 .s2-face { height: 170px; border-radius: 85px; padding: 0 80px; font-size: 72px; font-weight: 700; letter-spacing: -.02em; color: #fff; background: linear-gradient(180deg, #e8435a, #d6263c); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(90, 0, 20, .25); }
+    #s2-b2 .s2-face { width: 1040px; height: 300px; border-radius: 40px; padding: 0 64px; gap: 44px; font-size: 54px; font-weight: 620; line-height: 1.22; letter-spacing: -.015em; }
+    .s2-warn { position: relative; width: 112px; height: 112px; border-radius: 50%; background: #d6263c; flex: none; }
+    .s2-warn::before { content: ""; position: absolute; left: 50px; top: 24px; width: 12px; height: 44px; border-radius: 6px; background: #fff; }
+    .s2-warn::after { content: ""; position: absolute; left: 49px; top: 76px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+    #s2-ask { z-index: 5; }
+    #s2-iris { position: absolute; left: 0; top: 0; border-radius: 50%; background: #ff7aa8; z-index: 6; }
+  </style>
+  <div id="s2-ui-root" data-composition-id="s2-ui" data-width="1920" data-height="1080">
+    <div id="s2-sky"></div>
+    <div id="s2-fields"><i style="--c: rgba(43, 63, 242, .62)"></i><i style="--c: rgba(255, 122, 168, .6)"></i><i style="--c: rgba(11, 122, 94, .34)"></i><i style="--c: rgba(255, 122, 168, .55)"></i><i style="--c: rgba(43, 63, 242, .6)"></i><i style="--c: rgba(255, 122, 168, .6)"></i><i style="--c: rgba(11, 122, 94, .32)"></i><i style="--c: rgba(43, 63, 242, .62)"></i></div>
+    <canvas id="s2-gl" width="1920" height="1080"></canvas>
+    <div id="s2-pins" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="s2-a1" class="s2-wrap"><div class="s2-face s2-frost"><div class="s2-sw"><i class="s2-hl"></i><span>Cuộc hẹn</span><span>Lịch khám</span></div></div></div>
+      <div id="s2-a2" class="s2-wrap"><div class="s2-face s2-frost"><i class="s2-cal"></i><div class="s2-sw"><i class="s2-hl"></i><span>Buổi hẹn</span><span>Lịch khám</span></div></div></div>
+      <div id="s2-a3" class="s2-wrap"><div class="s2-face"><div class="s2-sw"><i class="s2-hl"></i><span>Đặt hẹn</span><span>Lịch khám</span></div></div></div>
+      <div id="s2-chw" class="s2-wrap"><div id="s2-ch"><b>Một</b> <b>khái</b> <b>niệm,</b> <b>một</b> <b>cách</b> <b>gọi</b></div></div>
+      <div id="s2-b1" class="s2-wrap"><div class="s2-face"><div class="s2-sw"><i class="s2-hl"></i><span>Hủy bỏ cuộc hẹn</span><span>Hủy lịch khám</span></div></div></div>
+      <div id="s2-b2" class="s2-wrap"><div class="s2-face s2-frost"><i class="s2-warn"></i><div class="s2-sw"><i class="s2-hl"></i><span>Đã xảy ra lỗi.<br />Vui lòng thử lại sau.</span><span>Chưa đặt được lịch.<br />Kiểm tra mạng rồi thử lại.</span></div></div></div>
+    </div>
+    <div class="k-ask" id="s2-ask"><i></i><span>Chuẩn hóa chữ trong app đặt lịch khám</span></div>
+    <div id="s2-iris"></div>
+  </div>
+  <script>
+    (async () => {
+      await Promise.all(["760 116px", "650 60px", "700 64px", "620 54px", "600 68px", "600 44px"].map((f) => document.fonts.load(`${f} "Mona Sans"`, "Lịch khám ộẹổặủỗạợểđạố")));
+      const { THREE, track, clamp, mix, spring } = { THREE: window.THREE, ...KIT };
+      const E = (n) => gsap.parseEase(n);
+      const $ = (s) => document.querySelector(s);
+      const T0 = (window.FILM_START || {})["s2-ui"] || 0;
+      const PX = 0.01; // world units per CSS px
+
+      // ---------- pieces ----------
+      // Each piece: a wrapper big enough for both texts, a face whose width morphs, a slab mesh under the face.
+      const BEV = 0.02;
+      function slabGeo(p, w) {
+        // the bevel grows outward, so the shape is inset by it: the slab outline then equals the face outline exactly
+        return KIT.card(w * PX - 2 * BEV, p.h * PX - 2 * BEV, { r: p.rr * PX - BEV, depth: p.depth, bevel: BEV, segments: 32 });
+      }
+      function piece(id, { depth = 0.16, edge = "#f2f4ff", phys = {} }) {
+        const wrap = $("#" + id), face = wrap.querySelector(".s2-face"), sw = wrap.querySelector(".s2-sw");
+        const spans = sw ? [...sw.querySelectorAll(":scope > span")] : [];
+        const extra = face.offsetWidth - sw.offsetWidth, a = spans[0].offsetWidth, b = spans[1].offsetWidth;
+        const w0 = extra + a, w1 = extra + b;
+        sw.style.width = Math.max(a, b) + "px";
+        sw.style.height = Math.max(spans[0].offsetHeight, spans[1].offsetHeight) + "px";
+        const h = face.offsetHeight, W = Math.max(w0, w1) + 40, H = h + 40;
+        wrap.style.width = W + "px"; wrap.style.height = H + "px";
+        face.style.width = w0 + "px";
+        const sweep = document.createElement("i"); sweep.className = "s2-sweep"; face.appendChild(sweep);
+        const rr = Math.min(parseFloat(getComputedStyle(face).borderTopLeftRadius), h / 2);
+        // caps are drawn by the HTML face (they only cast the shadow); the bevel and walls catch the light
+        const cap = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+        const side = new THREE.MeshPhysicalMaterial({ color: edge, roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.9, iridescence: 0.35, iridescenceIOR: 1.3, ...phys });
+        const p = { id, wrap, face, sw, spans, sweep, w0, w1, h, W, H, rr, depth, gw: w0 };
+        p.mesh = new THREE.Mesh(slabGeo(p, w0), [cap, side]);
+        p.mesh.castShadow = true;
+        p.obj = new THREE.Group(); p.obj.add(p.mesh);
+        return p;
+      }
+
+      const canvas = $("#s2-gl");
+      const S = KIT.stage(canvas, { start: T0, end: T0 + 7.5, fov: 28, env: { ground: "#ffffff", floor: "#b9bfe6" }, exposure: 1.02, render });
+      const { scene } = S;
+      scene.add(new THREE.HemisphereLight("#ffffff", "#c9cdf0", 1.1));
+      // coloured light from the fields behind, so the slab edges pick them up
+      const rimC = new THREE.DirectionalLight("#7f8dff", 1.6); rimC.position.set(-8, -3, -6); scene.add(rimC);
+      const rimP = new THREE.DirectionalLight("#ff8fb6", 1.4); rimP.position.set(8, 4, -6); scene.add(rimP);
+      S.renderer.shadowMap.type = THREE.VSMShadowMap;
+      const key = KIT.key({ pos: [-2.5, 3.5, 16], intensity: 2.0, size: 12, soft: 40 });
+      key.shadow.blurSamples = 25;
+      scene.add(key, key.target);
+      const wall = KIT.shadowPlane(160, 0.2); wall.material.color.set("#3b22c9"); wall.position.set(0, 0, -2.6); scene.add(wall);
+
+      const A1 = piece("s2-a1", {});
+      const A2 = piece("s2-a2", {});
+      const A3 = piece("s2-a3", { depth: 0.3, edge: "#3a4ff8", phys: { iridescence: 0.2 } });
+      const B1 = piece("s2-b1", { depth: 0.3, edge: "#e2384f", phys: { iridescence: 0.2 } });
+      const B2 = piece("s2-b2", {});
+      const CH = { wrap: $("#s2-chw"), obj: new THREE.Group() };
+      CH.W = $("#s2-ch").offsetWidth + 40; CH.H = $("#s2-ch").offsetHeight + 20;
+      CH.wrap.style.width = CH.W + "px"; CH.wrap.style.height = CH.H + "px";
+      for (const p of [A1, A2, A3, B1, B2]) { scene.add(p.obj); S.pin(p.wrap, p.obj, p.W * PX, p.H * PX, { offset: [0, 0, 0.004] }); }
+      scene.add(CH.obj); S.pin(CH.wrap, CH.obj, CH.W * PX, CH.H * PX);
+
+      // ---------- layout ----------
+      // A: three names for one thing, scattered in depth; they lock into one line as the camera comes square.
+      const gap = 64, rowW = A1.w1 + A2.w1 + A3.w1 + 2 * gap;
+      const rowX = [-rowW / 2 + A1.w1 / 2, -rowW / 2 + A1.w1 + gap + A2.w1 / 2, rowW / 2 - A3.w1 / 2].map((v) => v * PX);
+      const ROWY = 1.2; // group (row + line) centred on y 0, 90+ px between them
+      const scatter = {
+        "s2-a1": { p: [-3.7, 1.5, -2.6], r: [4, 26, -2] },
+        "s2-a2": { p: [rowX[1] + 1.8, -1.9, 4.0], r: [-12, 16, -4] },
+        "s2-a3": { p: [4.4, 0.7, 1.6], r: [8, -26, 3] },
+      };
+      const lockAt = { "s2-a1": 1.6, "s2-a2": 1.9, "s2-a3": 1.78 };
+      [A1, A2, A3].forEach((p, i) => (p.row = [rowX[i], ROWY, 0]));
+      CH.obj.position.set(0, -1.6, 0);
+      // B: three more pieces along a shelf to the right, met in macro
+      B1.obj.position.set(16, 0, 0); B2.obj.position.set(27, 0, 0);
+      B1.obj.rotation.y = 0.05; B2.obj.rotation.y = 0.04;
+
+      // Blank interface slabs further along the shelf: they streak past during the whip, so the cut is mid-motion.
+      const streak = [[36.5, 1.9, 1.2, 5.2, 1.3], [39, -1.6, -0.8, 8.4, 2.6], [42.5, 0.7, 1.8, 3.6, 1.3], [45.5, -0.4, -1.4, 6.8, 3.0], [48.5, 2.6, 0.6, 4.4, 1.2]].map(([x, y, z, w, h]) => {
+        const m = new THREE.Mesh(KIT.card(w, h, { r: Math.min(h / 2, 0.42), depth: 0.14, bevel: 0.02 }), new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.1 }));
+        m.position.set(x, y, z); m.castShadow = true; scene.add(m); return m;
+      });
+
+      const fields = [[-15, 8, -30, 15], [17, -9, -34, 14], [-5, -13, -28, 10], [8, 11, -30, 11], [23, 9, -30, 13], [13, -11, -30, 12], [24, -11, -26, 9], [38, -4, -34, 15]].map((f, i) => ({ f, el: $("#s2-fields").children[i] }));
+      const FOC = 540 / Math.tan((14 * Math.PI) / 180);
+
+      // ---------- camera ----------
+      // keys: [t, [tx, ty, tz, yaw, pitch, dist, roll], ease]
+      const cam = track([
+        [0, [0.3, 0.0, 0, -46, 15, 17.5, 3]],
+        [0.45, [0.2, 0.0, 0, -36, 11, 17.8, 2.5], "sine.out"],
+        [1.6, [0.1, 0.05, 0, 22, -5, 19.5, -1.5], "power1.inOut"],
+        [2.05, [0, 0, 0, 0, 0, 21.7, 0], "power3.out"],
+        [3.0, [0, 0, 0, 0, 0, 21.7, 0]],
+        [3.42, [14.6, -0.8, 0, -56, -13, 7.6, 0], "expo.inOut"],
+        [3.62, [15.9, 0, 0, -11, -2.5, 12.6, 0], "power3.out"],
+        [4.3, [16.3, 0, 0, -7, -1.5, 13, 0], "sine.inOut"],
+        [4.55, [25.4, -0.9, 0, -54, -12, 8.4, 0], "power3.inOut"],
+        [4.78, [26.75, 0, 0, -9, -2.5, 14.8, 0], "power3.out"],
+        [6.98, [27.0, 0, 0, -5, -1.5, 15.1, 0], "sine.inOut"],
+        // whip: accelerates right until content streaks left at ~9000 px/s at the cut
+        [7.5, [37.9, 0, 0, 0, 0, 15.1, 0], "power3.in"],
+      ]);
+      const iris = track([[0, [960, 540, 1110]], [0.42, [133, 122, 13], "power3.inOut"]]);
+
+      // ---------- text swaps ----------
+      const tl = gsap.timeline({ paused: true });
+      function swap(p, at, { out = 0.14, inn = 0.2, stagger = 0.035, dur = 0.14 } = {}) {
+        const [o, n] = p.spans, hl = p.sw.querySelector(".s2-hl");
+        n.innerHTML = n.innerHTML.split(/(<br\s*\/?>)/).map((s) => (s.startsWith("<br") ? s : s.split(" ").map((w) => `<b>${w}</b>`).join(" "))).join("");
+        const nw = n.querySelectorAll("b");
+        // select the old words, they blur away, the new ones arrive word by word out of a slight blur
+        tl.fromTo(hl, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.16, ease: "power2.inOut" }, at);
+        tl.to(hl, { opacity: 0, duration: 0.14, ease: "power1.in" }, at + 0.2);
+        tl.fromTo(o, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.12, ease: "power2.in" }, at + out);
+        tl.fromTo(nw, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: dur, ease: "power2.out", stagger }, at + inn);
+        // one light sweep across the piece as it changes
+        // it crosses the whole face and is gone 0.42 s later; at rest it is hidden
+        const sw0 = -0.5 * Math.max(p.w0, p.w1), sw1 = 1.35 * Math.max(p.w0, p.w1);
+        tl.fromTo(p.sweep, { x: sw0, skewX: -16, autoAlpha: 1 }, { x: sw1, skewX: -16, duration: 0.4, ease: "power2.inOut", immediateRender: false }, at + 0.06);
+        tl.set(p.sweep, { autoAlpha: 0, x: sw0 }, at + 0.47);
+        tl.fromTo(p.face, { width: p.w0 }, { width: p.w1, duration: 0.34, ease: "expo.out" }, at + 0.16);
+      }
+      swap(A1, 1.0); swap(A2, 1.25); swap(A3, 1.5);
+      swap(B1, 3.7);
+      // error card: old text read for ~0.7 s, new text fully up 0.35 s after the change, then dead still
+      swap(B2, 5.0, { out: 0.08, inn: 0.15, stagger: 0.008, dur: 0.12 });
+      // chapter line: word by word out of a slight blur, then dead still
+      tl.fromTo("#s2-ch b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out", stagger: 0.07 }, 2.0);
+      KIT.ask(tl, "#s2-ask", 0.1);
+      tl.fromTo("#s2-ask", { opacity: 1, x: 0, filter: "blur(0px)" }, { opacity: 0, x: -260, filter: "blur(10px)", duration: 0.3, ease: "power3.in", immediateRender: false }, 3.02);
+
+      // ---------- per-frame ----------
+      const tmp = new THREE.Vector3();
+      function place(p, t) {
+        const s = scatter[p.id], k = t < lockAt[p.id] - 0.4 ? 0 : spring(t - (lockAt[p.id] - 0.4), { zeta: 0.86, freq: 1.7 });
+        p.obj.position.set(mix(s.p[0], p.row[0], k), mix(s.p[1], p.row[1], k), mix(s.p[2], p.row[2], k));
+        p.obj.rotation.set(mix(s.r[0], 0, k) * Math.PI / 180, mix(s.r[1], 0, k) * Math.PI / 180, mix(s.r[2], 0, k) * Math.PI / 180);
+      }
+      function render(t, S) {
+        const [tx, ty, tz, yaw, pitch, dist, roll] = cam(t);
+        S.look({ target: [tx, ty, tz], yaw, pitch, dist, roll });
+        key.position.set(tx - 2.5, 3.5, 16); key.target.position.set(tx, 0, 0);
+        place(A1, t); place(A2, t); place(A3, t);
+        // the slab follows the face's width morph
+        for (const p of [A1, A2, A3, B1, B2]) {
+          const w = parseFloat(p.face.style.width) || p.w0;
+          if (Math.abs(w - p.gw) > 0.25) { p.mesh.geometry.dispose(); p.mesh.geometry = slabGeo(p, w); p.gw = w; }
+        }
+        // colour fields far behind, projected through the same camera (parallax)
+        const fk = 1 - E("power2.inOut")(clamp((t - 6.98) / 0.32));
+        for (const { f, el } of fields) {
+          tmp.set(f[0], f[1], f[2]).applyMatrix4(S.camera.matrixWorldInverse);
+          if (tmp.z > -1) { el.style.visibility = "hidden"; continue; }
+          const d = -tmp.z, rad = (f[3] * FOC) / d, x = 960 + (tmp.x * FOC) / d, y = 540 - (tmp.y * FOC) / d;
+          el.style.visibility = "inherit";
+          el.style.opacity = fk.toFixed(3);
+          el.style.transform = `translate(${(x - rad).toFixed(1)}px, ${(y - rad).toFixed(1)}px) scale(${((2 * rad) / 100).toFixed(4)})`;
+          el.style.transformOrigin = "0 0";
+        }
+        // nearer pins paint on top
+        const cp = S.camera.position;
+        const all = [A1, A2, A3, B1, B2, CH];
+        for (const p of all) { p.obj.getWorldPosition(tmp); p.wrap.style.zIndex = String(1000 - Math.round(tmp.distanceTo(cp) * 20)); }
+        // shallow depth of field on the pins, focused on the camera target
+        const fd = dist;
+        for (const p of all) {
+          p.obj.getWorldPosition(tmp);
+          const b = Math.min(10, Math.abs(tmp.distanceTo(cp) - fd) * 0.9 - 0.6);
+          p.wrap.style.filter = b > 0.3 ? `blur(${b.toFixed(2)}px)` : "none";
+        }
+        for (const p of [B1, B2]) { p.obj.visible = t > 2.95; p.wrap.style.opacity = t > 2.95 ? "1" : "0"; }
+        for (const m of streak) m.visible = t > 6.9;
+        wall.material.opacity = 0.2 * fk;
+        const [ix, iy, ir] = iris(t);
+        const irisEl = $("#s2-iris");
+        irisEl.style.visibility = t < 0.42 ? "inherit" : "hidden";
+        irisEl.style.width = irisEl.style.height = 2 * ir + "px";
+        irisEl.style.transform = `translate(${(ix - ir).toFixed(2)}px, ${(iy - ir).toFixed(2)}px)`;
+        $("#s2-sky").style.opacity = fk.toFixed(3);
+      }
+
+      S.ready();
+      (window.__timelines = window.__timelines || {})["s2-ui"] = tl;
+    })();
+  </script>
+</template>

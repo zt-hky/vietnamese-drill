@@ -1,0 +1,207 @@
+<template>
+  <style>
+    #s6-menu-root { position: absolute; inset: 0; overflow: hidden; background: #2a1a10; }
+    #s6-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s6-ask { color: #fff8ee; text-shadow: 0 1px 14px rgba(30, 12, 0, .55); }
+    #s6-card { position: absolute; left: 120px; top: 132px; width: 820px; color: #fff8ee; text-shadow: 0 2px 20px rgba(24, 10, 0, .45); }
+    #s6-mast { font-size: 112px; font-weight: 860; font-stretch: 125%; letter-spacing: -.03em; line-height: 116px; color: #ffcf7e; white-space: nowrap; }
+    #s6-mast b { display: inline-block; font-weight: inherit; }
+    #s6-rule { display: block; height: 3px; width: 820px; margin-top: 18px; background: rgba(255, 207, 126, .7); transform-origin: 0 50%; }
+    .s6-item { margin-top: 40px; }
+    .s6-row { display: flex; align-items: baseline; gap: 18px; white-space: nowrap; }
+    .s6-name { font-size: 64px; font-weight: 780; font-stretch: 108%; letter-spacing: -.022em; line-height: 72px; }
+    .s6-name b { font-weight: inherit; display: inline-block; }
+    .s6-dots { flex: 1; height: 0; border-bottom: 5px dotted rgba(255, 248, 238, .5); transform-origin: 0 50%; transform: translateY(-12px); }
+    .s6-price { font-size: 64px; font-weight: 660; font-stretch: 85%; font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 72px; color: #ffdca8; }
+    .s6-desc { margin-top: 8px; font-size: 36px; font-weight: 460; line-height: 46px; color: #fff3e2; }
+    .s6-desc b { font-weight: inherit; display: inline-block; }
+    #s6-chap { position: absolute; left: 120px; top: 352px; font-size: 150px; font-weight: 800; font-stretch: 100%; letter-spacing: -.04em; line-height: 162px; color: #fffaf2; white-space: nowrap; text-shadow: 0 6px 60px rgba(30, 12, 0, .55), 0 2px 10px rgba(30, 12, 0, .35); }
+    #s6-chap b { display: inline-block; font-weight: inherit; }
+    #s6-shade { position: absolute; left: -420px; top: 60px; width: 1700px; height: 960px; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(22, 10, 3, .62) 0%, rgba(22, 10, 3, .42) 42%, rgba(22, 10, 3, 0) 100%); opacity: 0; }
+  </style>
+  <div id="s6-menu-root" data-composition-id="s6-menu" data-width="1920" data-height="1080">
+    <canvas id="s6-gl" width="1920" height="1080"></canvas>
+    <div class="k-ask" id="s6-ask"><i></i><span>Viết menu cho quán phở</span></div>
+    <div id="s6-card" lang="vi">
+      <div id="s6-mast">Phở Cô Mơ</div><i id="s6-rule"></i>
+      <div class="s6-item"><div class="s6-row"><span class="s6-name">Phở bò tái</span><i class="s6-dots"></i><span class="s6-price">55.000 đ</span></div><div class="s6-desc">Nước dùng ninh xương 12 tiếng, thịt bò thái mỏng, thêm quế chi.</div></div>
+      <div class="s6-item"><div class="s6-row"><span class="s6-name">Gỏi cuốn tôm thịt</span><i class="s6-dots"></i><span class="s6-price">35.000 đ</span></div><div class="s6-desc">Cuốn khi khách gọi, chấm tương đậu phộng.</div></div>
+      <div class="s6-item"><div class="s6-row"><span class="s6-name">Cà phê sữa đá</span><i class="s6-dots"></i><span class="s6-price">25.000 đ</span></div><div class="s6-desc">Cà phê pha phin, sữa đặc, nhiều đá.</div></div>
+    </div>
+    <div id="s6-shade"></div>
+    <div id="s6-chap"><b>Đọc</b> <b>thôi</b><br /><b>đã</b> <b>thấy</b> <b>đói</b></div>
+  </div>
+  <script>
+    // tell the runtime to wait for the pictures and the build before the first frame
+    (window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {};
+    window.__hf.buildReady["s6-menu-build"] = (async () => {
+      const THREE = window.THREE, { track, clamp } = KIT;
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+      const START = (window.FILM_START || {})["s6-menu"] || 0, DUR = 7;
+      const [img] = await Promise.all([
+        KIT.images({
+          pho: "assets/img/pho-bo-1.webp", pho2: "assets/img/pho-bo-2.webp", goi: "assets/img/goi-cuon.webp", cfd: "assets/img/ca-phe-sua-da.webp",
+          cup: "assets/img/coffee-top.webp", cup2: "assets/img/coffee-top-2.webp", beo: "assets/img/banh-beo.webp", mi: "assets/img/banh-mi.webp", wood: "assets/img/wood-table.jpg",
+        }),
+        document.fonts.load('860 112px "Mona Sans"', "Phở Cô Mơ"), document.fonts.load('780 64px "Mona Sans"', "Phở bò tái"), document.fonts.load('460 36px "Mona Sans"', "Nước dùng ninh xương"), document.fonts.load('800 150px "Mona Sans"', "Đọc thôi đã thấy đói"),
+      ]);
+      const tex = (i) => KIT.texture(i);
+      // a gentle grade on every surface: a little more colour, and the window's light pool, falling off softly to the left
+      // (the left of the table, where the menu is read, sits out of the sun)
+      const graded = (m, sat = 1.16, gain = 1.0) => {
+        m.onBeforeCompile = (sh) => {
+          sh.vertexShader = "varying vec3 vWP;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+          sh.fragmentShader = "varying vec3 vWP;\n" + sh.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
+          { float l = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb = max(mix(vec3(l), diffuseColor.rgb, ${sat.toFixed(3)}), 0.0) * ${gain.toFixed(3)};
+            float pool = mix(0.2, 1.0, smoothstep(-2.9, 0.4, vWP.x + 0.18 * vWP.z)); diffuseColor.rgb *= pool; }`);
+        };
+        m.customProgramCacheKey = () => `g${sat}${gain}`; return m;
+      };
+
+      // ---------- a honey wood table in late-morning light from a window on the right ----------
+      const S = KIT.stage($("#s6-gl"), { start: START, end: START + DUR, fov: 28, exposure: 1.0, env: { ground: "#fff0dc", floor: "#4a3020", strips: 0.22 }, render: (t, s) => draw(t, s) });
+      S.renderer.setClearColor("#2a1a10", 1);
+      S.renderer.shadowMap.type = THREE.VSMShadowMap; // soft window shadows (PCFSoft ignores the radius)
+      const woodT = tex(img.wood); woodT.wrapS = woodT.wrapT = THREE.MirroredRepeatWrapping; woodT.repeat.set(2.2, 2.2);
+      const table = new THREE.Mesh(new THREE.PlaneGeometry(30, 20), graded(new THREE.MeshStandardMaterial({ map: woodT, color: "#d4b8a0", roughness: 0.62, metalness: 0, envMapIntensity: 0.0 }), 0.74, 1.4));
+      table.rotation.x = -Math.PI / 2; table.rotation.z = 0.06; table.receiveShadow = true; S.scene.add(table);
+      const sun = new THREE.SpotLight("#ffe6c4", 3.0, 0, 0.6, 0.5, 0);
+      sun.position.set(7.5, 9.5, -5.5); sun.target.position.set(0.9, 0, -0.2); sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.02; sun.shadow.radius = 14; sun.shadow.blurSamples = 24;
+      Object.assign(sun.shadow.camera, { near: 4, far: 30 });
+      S.scene.add(sun, sun.target, new THREE.HemisphereLight("#ffeedd", "#4a2e1a", 0.25));
+
+      // ---------- the round things: turned ceramic, the photograph is what is seen from above ----------
+      const ceramic = graded(new THREE.MeshPhysicalMaterial({ color: "#f6f1e8", roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 0.2, envMapIntensity: 0.9 }), 1.0);
+      const lathe = (pts, mat = ceramic) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 112), mat); m.castShadow = m.receiveShadow = true; return m; };
+      const face = (image, r, y, wet = 0, gain = 1.0) => {
+        const mat = graded(wet ? new THREE.MeshPhysicalMaterial({ map: tex(image), transparent: true, alphaTest: 0.5, roughness: 0.6, clearcoat: wet, clearcoatRoughness: 0.08, envMapIntensity: 0.06 })
+          : new THREE.MeshStandardMaterial({ map: tex(image), transparent: true, alphaTest: 0.5, roughness: 0.6, envMapIntensity: 0.06 }), 1.2, gain);
+        const m = new THREE.Mesh(new THREE.CircleGeometry(r, 160), mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; return m;
+      };
+      const BH = 0.56;
+      const bowlPts = (r, h) => [[0, 0], [0.4, 0], [0.42, 0.02], [0.42, 0.07], [0.5, 0.1], [0.7, 0.2], [0.86, 0.33], [0.95, 0.45], [0.995, BH - 0.01], [1.0, BH]].map(([x, y]) => [x * r, (y * h) / BH]);
+      const makeBowl = (image, r, h) => { const g = new THREE.Group(); g.add(lathe(bowlPts(r, h)), face(image, r, h + 0.002, 0.3, 0.95)); return g; };
+      const bowl = makeBowl(img.pho, 1.0, BH); S.scene.add(bowl);
+      const CR = 0.42, CH = 0.34;
+      const makeCup = (image) => { const g = new THREE.Group(); g.add(lathe([[0, 0], [0.24, 0], [0.26, 0.02], [0.3, 0.08], [0.37, 0.2], [0.41, CH - 0.02], [CR, CH]]), face(image, CR, CH + 0.002, 0.25, 0.78)); return g; };
+
+      // ---------- flat dishes: top-down photographs lying on the wood, casting their own shadow ----------
+      const flat = (image, w, d, h) => {
+        const map = tex(image), g = new THREE.Group();
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), graded(new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: 0.5, roughness: 0.6, envMapIntensity: 0.06 }), 1.18));
+        m.rotation.x = -Math.PI / 2; m.position.y = h; m.castShadow = m.receiveShadow = true;
+        m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.5 });
+        g.add(m); return g;
+      };
+      // gỏi cuốn was photographed from about 30°: stretched to the plate's true round, it lies flat and reads from above
+      const goi = flat(img.goi, 1.85, 1.85 * (846 / 1600) * 1.7, 0.07);
+      const beo = flat(img.beo, 2.7, 2.7 * (1030 / 1600), 0.07);
+      const mi = flat(img.mi, 0.98, 0.98 * (1600 / 656), 0.16);
+      const pho2 = makeBowl(img.pho2, 0.92, 0.5), cup2 = makeCup(img.cup2), cup = makeCup(img.cup);
+
+      // ---------- cà phê sữa đá: a real glass, its side and its top cut from one photograph ----------
+      // photo: rim ellipse centre (501, 185), half axes 474 x 145; side 900 px tall at the front
+      const RG = 0.44, HG = 0.86, cfdT = tex(img.cfd);
+      const glassMat = (top) => new THREE.ShaderMaterial({
+        uniforms: { map: { value: cfdT } }, transparent: true,
+        vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `uniform sampler2D map; varying vec3 vP;
+          vec3 s2l(vec3 c){ return pow(c, vec3(2.2)); }
+          void main(){
+            vec2 px;
+            ${top
+              ? "px = vec2(501.5 + 474.0 * vP.x / " + RG.toFixed(3) + ", 185.0 - 145.0 * vP.y / " + RG.toFixed(3) + ");"
+              : "float th = atan(vP.x, vP.z); float h = vP.y / " + HG.toFixed(3) + " + 0.5; float ct = abs(cos(th)); px = vec2(501.5 + 474.0 * sin(th) * sign(cos(th) + 1e-4), 185.0 + 145.0 * ct + (1.0 - h) * 900.0);"}
+            vec4 t = texture2D(map, vec2(px.x / 1004.0, 1.0 - px.y / 1261.0));
+            if (t.a < 0.35) discard;
+            vec3 c = s2l(t.rgb) * vec3(1.0, 0.96, 0.9) * ${top ? "1.0" : "(0.78 + 0.22 * clamp(vP.x / " + RG.toFixed(3) + " * 0.5 + 0.5, 0.0, 1.0))"};
+            gl_FragColor = vec4(c, t.a);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`,
+      });
+      const glass = new THREE.Group();
+      const gSide = new THREE.Mesh(new THREE.CylinderGeometry(RG, RG * 0.97, HG, 128, 1, true), glassMat(false)); gSide.position.y = HG / 2; gSide.castShadow = true;
+      const gTop = new THREE.Mesh(new THREE.CircleGeometry(RG, 128), glassMat(true)); gTop.rotation.x = -Math.PI / 2; gTop.position.y = HG; gTop.castShadow = true;
+      glass.add(gSide, gTop);
+
+      // soft contact shadows where each thing meets the wood
+      const soft = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(0,0,0,.85)"); gr.addColorStop(0.55, "rgba(0,0,0,.4)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return tex(c); })();
+      const blob = (w, d, o) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: soft, transparent: true, depthWrite: false, opacity: o, color: "#1a0c04" })); m.rotation.x = -Math.PI / 2; m.position.y = 0.004; return m; };
+      const things = [
+        // [object, contact w, d, opacity, rest position, enters at, from]
+        { o: bowl, b: blob(2.15, 2.15, 0.55), at: [0, 0, 0] },
+        { o: goi, b: blob(2.1, 1.9, 0.45), at: [-0.85, 0, -2.3], t0: 1.6, from: [4.5, 0, -4.2], rot: 0.1 },
+        { o: glass, b: blob(1.05, 1.05, 0.6), at: [0.8, 0, -1.8], t0: 2.1, from: [6.2, 0, -1.2] },
+        { o: beo, b: blob(2.6, 1.6, 0.35), at: [-2.45, 0, 1.85], t0: 4.5, from: [-7.5, 0, 1.6], rot: -0.12 },
+        { o: pho2, b: blob(2.0, 2.0, 0.5), at: [-3.6, 0, -2.05], t0: 4.5, from: [-8.6, 0, -1.8] },
+        { o: mi, b: blob(1.0, 2.4, 0.4), at: [3.3, 0, -0.75], t0: 4.75, from: [8.8, 0, -0.9], rot: 0.32 },
+        { o: cup2, b: blob(1.0, 1.0, 0.6), at: [-0.2, 0, 2.1], t0: 4.75, from: [-0.9, 0, 6.2] },
+        { o: cup, b: blob(1.0, 1.0, 0.6), at: [2.35, 0, 1.5], t0: 4.75, from: [7.6, 0, 2.6] },
+      ];
+      for (const th of things) { S.scene.add(th.o, th.b); th.pos = th.t0 === undefined ? () => th.at : track([[th.t0, th.from], [th.t0 + 0.45, th.at, "expo.out"]]); }
+      const CUP = things[things.length - 1].at, LIQ = CR * (715 / 800);
+
+      // ---------- camera ----------
+      const T = 2 * Math.tan((14 * Math.PI) / 180), distFor = (ppu) => 1080 / (T * ppu);
+      const d0 = distFor(430); // bowl rim radius 1 -> 430 px, the stamp's ring
+      // final: the coffee radius LIQ -> 210 px, centred at (960, 420): aim 120 px below the cup's centre
+      const ppuEnd = 210 / LIQ, dEnd = distFor(ppuEnd) * 1.004, cupTop = CH + 0.002;
+      const endT = [CUP[0] - 3 / ppuEnd, cupTop, CUP[2] + (120 + 2) / ppuEnd];
+      const VB = { t: [-1.25, 0.2, -0.85], p: 66, y: 14, d: 7.2 }, VS = { t: [-0.82, 0, 0.1], d: distFor(232) };
+      const camT = track([[0, [0, BH, 0]], [0.3, [0, BH, 0]], [1.45, VB.t, "power2.inOut"], [4.3, [-1.2, 0.2, -0.9], "none"], [5.0, VS.t, "expo.inOut"], [6.2, [-0.77, 0, 0.12], "none"], [6.85, endT, "expo.inOut"]]);
+      const camPitch = track([[0, 89.4], [0.3, 89.4], [1.45, VB.p, "power2.inOut"], [4.3, VB.p + 1, "none"], [5.0, 89.4, "expo.inOut"]]);
+      const camYaw = track([[0, 0], [0.3, 0], [1.45, VB.y, "power2.inOut"], [4.3, VB.y + 4, "none"], [5.0, -7, "expo.inOut"], [6.2, -2, "none"], [6.85, 0, "expo.inOut"]]);
+      const camDist = track([[0, d0], [0.3, d0], [1.45, VB.d, "power2.inOut"], [4.3, VB.d - 0.25, "none"], [5.0, VS.d, "expo.inOut"], [6.2, VS.d * 0.97, "none"], [6.85, dEnd, "expo.inOut"]]);
+      const spin = (t) => -0.12 * t; // the hero bowl turns slowly the whole time
+
+      // the light goes down on the table in the last half second, warm, to meet the dawn
+      const dusk = track([[6.45, 1], [6.95, 0.7, "power2.inOut"]]);
+      function draw(t, s) {
+        s.renderer.toneMappingExposure = dusk(t);
+        s.look({ target: camT(t), pitch: camPitch(t), yaw: camYaw(t), dist: camDist(t), fov: 28 });
+        bowl.rotation.y = spin(t);
+        for (const th of things) {
+          const vis = th.t0 === undefined || t >= th.t0; th.o.visible = th.b.visible = vis; if (!vis) continue;
+          const p = th.pos(t); th.o.position.set(...p); th.b.position.set(p[0] - 0.06, 0.004, p[2] + 0.04); if (th.rot) th.o.rotation.y = th.rot;
+        }
+        // the glass is round: turn its photographed face to the lens
+        const cp = s.camera.position; glass.rotation.y = Math.atan2(cp.x - glass.position.x, cp.z - glass.position.z);
+      }
+
+      // ---------- type ----------
+      const split = (el) => { el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w) => (w.trim() ? `<b>${w}</b>` : w)).join(""); return [...el.children]; };
+      const letters = (el) => { el.innerHTML = [...el.textContent].map((c) => `<b>${c === " " ? "&nbsp;" : c}</b>`).join(""); return [...el.children]; };
+      const tl = gsap.timeline({ paused: true });
+      KIT.ask(tl, "#s6-ask", 0.1);
+      tl.to("#s6-ask", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 1.18);
+      // the shop's name sets heavy, letter by letter, as the camera settles
+      tl.fromTo(letters($("#s6-mast")), { opacity: 0, y: 26, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, stagger: 0.03, ease: "expo.out" }, 1.3);
+      tl.fromTo("#s6-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 1.42);
+      $$(".s6-item").forEach((it, i) => {
+        const at = 1.5 + i * 0.5; // on the beat, with its dish
+        tl.fromTo(letters(it.querySelector(".s6-name")), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.016, ease: "power2.out" }, at);
+        tl.fromTo(it.querySelector(".s6-dots"), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, at + 0.12);
+        tl.fromTo(it.querySelector(".s6-price"), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, at + 0.28);
+        tl.fromTo(split(it.querySelector(".s6-desc")), { opacity: 0, filter: "blur(5px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.03, ease: "power2.out" }, at + 0.3);
+      });
+      // the menu leaves as the camera rises over the whole table
+      tl.to("#s6-card", { opacity: 0, filter: "blur(12px)", x: -80, duration: 0.26, ease: "power2.in" }, 4.3);
+      const cw = $$("#s6-chap b");
+      tl.fromTo(cw, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: 0.07 }, 4.95);
+      tl.to(cw, { opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "power2.in", stagger: 0.03 }, 6.2);
+      // a soft fall of shade behind the words, never a box
+      tl.fromTo("#s6-shade", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 4.85);
+      tl.to("#s6-shade", { opacity: 0, duration: 0.35, ease: "power2.in" }, 6.2);
+      // compile every program now, the late dishes included, so no seek ever waits on a shader
+      for (const th of things) th.o.visible = th.b.visible = true;
+      await S.renderer.compileAsync(S.scene, S.camera);
+      S.ready();
+      // after each seek, wait for the GPU to finish the frame (one pixel read) so the capture never shows the frame before
+      const px1 = new Uint8Array(4), gl = S.renderer.getContext();
+      window.addEventListener("hf-seek", () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1));
+      (window.__timelines = window.__timelines || {})["s6-menu"] = tl;
+    })();
+  </script>
+</template>

@@ -6,7 +6,9 @@
 npx skills add zt-hky/vietnamese-drill
 ```
 
-Cần Node.js 18 trở lên, không cần API key. [Cách cài cho từng agent](docs/cai-dat.md) · [Xem phim 35 giây](assets/film.mp4)
+Cần Node.js 18 trở lên, không cần API key. [Cách cài cho từng agent](docs/cai-dat.md) · [Xem trọn phim 64 giây, có nhạc](assets/film.mp4)
+
+<p align="center"><a href="assets/film.mp4"><img src="assets/film.webp" alt="Trích phim giới thiệu: trang sổ du lịch lật mở, con dấu đóng lên công văn rồi hóa thành tô phở, ly cà phê thành mặt trời trên vườn cà phê, và 70 loại văn bản bay quanh" width="100%"></a></p>
 
 ## Dịch đúng từ, chưa chắc đúng chỗ
 
@@ -21,11 +23,24 @@ Cần Node.js 18 trở lên, không cần API key. [Cách cài cho từng agent]
 | Changes saved | Hiện sau khi bấm Lưu | Thao tác lưu đã được thực hiện thành công! | Đã lưu |
 | Build failed. Check the logs. | Công cụ CI | Bản dựng thất bại. Vui lòng kiểm tra nhật ký. | Build thất bại. Kiểm tra log. |
 
+## Nhờ Claude viết gì cũng được
+
+| Bạn cần | Nói với Claude | Bạn nhận được |
+|---|---|---|
+| Chữ trên giao diện | "Chuẩn hóa chữ trong app đặt lịch khám" | Một khái niệm chỉ có một tên, nút vừa khung, lỗi nào cũng chỉ cách xử lý |
+| Nội dung trong app | "Viết màn hình trống và phần chào mừng cho app du lịch" | Lời mời tự nhiên, dẫn người dùng tới việc tiếp theo |
+| Thông báo | "Viết tin nhắc tái khám cho người lớn tuổi" | Ngắn, đúng giờ, đúng cách xưng hô |
+| Văn bản hành chính | "Viết công văn đề nghị gia hạn hợp đồng" | Đúng thể thức Nghị định 30, đủ quốc hiệu, trích yếu, nơi nhận |
+| Thực đơn | "Viết menu cho quán phở, có món chay" | Tên món quen miệng, mỗi món một dòng tả nguyên liệu và cách nấu |
+| Lời giới thiệu | "Viết lời giới thiệu vườn cà phê nhà mình" | Chuyện thật, chi tiết thật, không tự khen |
+| Bán hàng và mạng xã hội | "Viết bài Facebook mở lớp vẽ cho bé 6 tuổi" | Câu đầu đủ hay để dừng lại đọc, một lời mời rõ ràng |
+| Tài liệu kỹ thuật | "Viết sổ tay xử lý khi API trả lỗi 503" | Giữ nguyên thuật ngữ dev vẫn dùng, từng bước làm theo được |
+
 ## Từ một cái nhãn tới một văn bản
 
 <p align="center"><img src="assets/sizes.webp" alt="Bốn cỡ văn bản: nhãn trạng thái giao hàng 4 chữ, thông báo nhắc tiêm của phòng khám 22 chữ, email homestay 65 chữ, thông báo của trường tiểu học 146 chữ" width="100%"></p>
 
-Bản 3.0 thêm **68 loại văn bản**: email, landing page, blog, bài mạng xã hội, kịch bản video, tài liệu sản phẩm, báo cáo, hợp đồng, công văn, tờ trình… Mỗi loại có tới 5 cỡ, từ `xs` đến `xl`. Bạn cũng có thể nói thẳng số chữ:
+**70 loại văn bản**: email, landing page, blog, bài mạng xã hội, kịch bản video, tài liệu sản phẩm, thực đơn, bài giới thiệu, báo cáo, hợp đồng, công văn, tờ trình… Mỗi loại có tới 5 cỡ, từ `xs` đến `xl`. Bạn cũng có thể nói thẳng số chữ:
 
 ```text
 Viết email mời phụ huynh họp đầu năm, khoảng 150 chữ.
@@ -33,7 +48,7 @@ Viết công văn đề nghị gia hạn hợp đồng, đúng thể thức.
 Rút bài blog này còn 400 chữ, giữ nguyên số liệu.
 ```
 
-Trước khi viết, agent nhận vài dòng gợi ý về thể loại và người đọc. Viết xong, bộ kiểm tra chạy trên máy bạn sẽ đếm chữ, đối chiếu từng dữ kiện bạn đưa, soi câu cụt, câu sáo và xưng hô lẫn lộn; agent chỉ sửa những chỗ bị báo.
+Viết xong, skill tự đếm chữ, đối chiếu từng dữ kiện bạn đưa, soi câu cụt, câu sáo và xưng hô lẫn lộn, rồi mới giao bài.
 
 Cùng một yêu cầu gửi Claude Opus 5.5, tin Zalo của một trung tâm toán:
 
@@ -53,10 +68,6 @@ Cùng một yêu cầu gửi Claude Opus 5.5, tin Zalo của một trung tâm to
 
 Giọng văn ghép từ ba phía: **28 loại sản phẩm**, **21 ngành** và **31 nhóm người đọc**. Khi chúng kéo về hai hướng, bên chặt hơn thắng: app phòng khám cho Gen Z vẫn gọn và trẻ, nhưng không đùa trong tin báo kết quả xét nghiệm. Hợp đồng và văn bản hành chính giữ nguyên giọng trang trọng, dù người đọc là ai.
 
-```bash
-node skills/vietnamese/scripts/vi.mjs brief --format email_transactional --size s --industry travel --audience overseas_vietnamese
-```
-
 Dự án của bạn có hướng dẫn văn phong hoặc bảng thuật ngữ riêng thì bản riêng đó được ưu tiên.
 
 ## 21 ngành, 11.446 thuật ngữ
@@ -65,32 +76,11 @@ Dự án của bạn có hướng dẫn văn phong hoặc bảng thuật ngữ r
 
 Agent tự nhận ra app của bạn thuộc ngành nào và chỉ đọc những dòng cần dùng, không nạp cả từ điển.
 
-## Đo được gì
+## Khác biệt thấy rõ
 
-Ba model tự viết 36 văn bản mới, một lần không có gì, một lần nối MCP của drill. Giám khảo chấm mù, đổi thứ tự hai bài rồi chấm lại; hai lần không khớp thì tính hòa.
+<p align="center"><img src="assets/benchmark.webp" alt="Không có drill so với có drill. Đúng độ dài yêu cầu: 79 so với 106 trên 108 bài. Lỗi bộ kiểm tra tìm thấy: 106 so với 40. Dùng đúng thuật ngữ ngành: 80,4% so với 94,6%. Đọc tự nhiên hơn, chấm mù: Haiku 5.5 6 so với 18, Sonnet 5.5 7 so với 15, Opus 5.5 6 so với 19." width="100%"></p>
 
-| Không có drill so với có drill | Haiku 5.5 | Sonnet 5.5 | Opus 5.5 |
-|---|---|---|---|
-| Đúng độ dài yêu cầu, trên 36 bài | 32 → **36** | 22 → **35** | 25 → **35** |
-| Lỗi bộ kiểm tra tìm thấy | 31 → **15** | 38 → **13** | 37 → **12** |
-| Đọc tự nhiên hơn, giám khảo Opus | 10 : **16** | 14 : 13 | 6 : **17** |
-| Đọc tự nhiên hơn, giám khảo Sonnet | 6 : **18** | 7 : **15** | 6 : **19** |
-| Chọn để đăng, giám khảo Opus | **16** : 12 | 15 : 15 | 10 : **13** |
-| Chọn để đăng, giám khảo Sonnet | 8 : **14** | 9 : **18** | 8 : **17** |
-
-Chuỗi giao diện: tỉ lệ dùng đúng thuật ngữ ngành tăng từ 80,4% lên **94,6%** (Sonnet 5.5, 188 chuỗi).
-
-Còn yếu ở hai chỗ. Về độ hợp người đọc, giám khảo Opus vẫn nghiêng về bài không có drill, 42 : 32 tính chung ba model. Haiku thì hay bỏ sót dữ kiện hơn khi phải viết gọn. Giám khảo là model chứ không phải người, và mẫu còn nhỏ. Cách đo, các lần thử hỏng và toàn bộ bài đã chấm: [`evals/`](evals/).
-
-## Bộ dữ liệu mở
-
-[`data/`](data/) có **99.724 cặp câu Anh–Việt** và **964 văn bản tiếng Việt** (1,19 triệu chữ), gom từ 70 nguồn mở, lọc trùng và chia sẵn train, dev, test. Trong đó có chuỗi giao diện của Firefox, Android, Godot, Mattermost, Open edX; tài liệu Kubernetes và React; văn bản luật trên Wikisource.
-
-```bash
-node data/sft.mjs    # xuất file dạng chat để bạn tự fine-tune
-```
-
-Mỗi dòng ghi rõ nguồn và giấy phép. Dữ liệu không thuộc giấy phép MIT của repo: xem [`data/LICENSE.md`](data/LICENSE.md). Repo này chưa huấn luyện model nào.
+Đây là những điểm cải thiện rõ nhất, đo trên văn bản và chuỗi giao diện mà skill chưa từng gặp. [Cách đo và bảng đầy đủ](docs/cach-lam.md#đo-lường)
 
 ## Cài đầy đủ
 
@@ -114,4 +104,4 @@ Thấy từ chưa đúng, hay thiếu ngành của bạn? [Mở issue](https://g
 
 ---
 
-Mã nguồn theo giấy phép [MIT](LICENSE). Nguồn tham khảo: [sources.md](skills/vietnamese/references/sources.md). Phim dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), chữ [Mona Sans](https://github.com/github/mona-sans) và [Tinos](https://fonts.google.com/specimen/Tinos); mã nguồn phim ở [`design/film/`](design/film/).
+Giấy phép [MIT](LICENSE) · [Cách cài](docs/cai-dat.md) · [Skill được làm và đo thế nào](docs/cach-lam.md)

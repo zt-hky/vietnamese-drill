@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #s9-mark-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; color: #fff; }
+    #s9-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s9-counts { position: absolute; inset: 0; visibility: hidden; }
+    #s9-vig { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%); }
+    #s9-ring { position: absolute; left: 0; top: 0; width: 2600px; height: 2600px; border-radius: 50%; visibility: hidden;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0) 0 60%, rgba(150, 170, 255, .16) 66%, rgba(255, 255, 255, .5) 69.5%, rgba(255, 200, 225, .22) 71%, rgba(255, 255, 255, 0) 74%); }
+    .s9-svg { position: absolute; left: 0; top: 0; width: 241px; height: 475px; overflow: visible; transform-origin: 0 0; }
+    #s9-ewrap { position: absolute; inset: 0; opacity: 0; }
+    #s9-word { position: absolute; left: 0; top: 0; font-size: 128px; font-weight: 800; font-stretch: 100%; letter-spacing: -.04em; line-height: 150px; white-space: nowrap; }
+    #s9-tag { position: absolute; left: 0; top: 0; font-size: 50px; font-weight: 500; letter-spacing: -.015em; line-height: 64px; white-space: nowrap; color: rgba(255, 255, 255, .86); }
+    #s9-tag .w { display: inline-block; }
+    #s9-cmd { position: absolute; left: 0; top: 0; height: 96px; padding: 0 42px 0 36px; border-radius: 28px; display: flex; align-items: center; gap: 24px; white-space: nowrap;
+      background: rgba(12, 14, 96, .30); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .20), inset 0 2px 0 rgba(255, 255, 255, .14), 0 24px 60px -20px rgba(8, 8, 60, .55);
+      font-size: 44px; font-weight: 520; letter-spacing: -.005em; transform-origin: 0 50%; }
+    #s9-cmd b { font-weight: inherit; }
+    #s9-cmd em { font-style: normal; color: rgba(255, 255, 255, .6); }
+    #s9-cmd i { width: 20px; height: 20px; border-radius: 50%; background: #ff7aa8; flex: none; }
+    #s9-cmd span { position: relative; }
+    #s9-cmd u { position: absolute; top: 3px; width: 4px; height: 52px; border-radius: 2px; background: #ff7aa8; }
+  </style>
+  <style>
+    /*@COUNTS_CSS@*/
+  </style>
+  <div id="s9-mark-root" data-composition-id="s9-mark" data-width="1920" data-height="1080">
+    <canvas id="s9-gl" width="1920" height="1080"></canvas>
+    <div id="s9-vig"></div>
+    <div id="s9-counts" data-layout-allow-overflow>
+      <!--@COUNTS_HTML@-->
+    </div>
+    <div id="s9-ring"></div>
+    <!-- the dot sits behind the e so its fall passes behind the letter and lands below it -->
+    <svg id="s9-dot" class="s9-svg" viewBox="0 0 241 475"><defs>/*@FILTER:s9-glb@*/<linearGradient id="s9-sw2" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient><clipPath id="s9-dclip"><path d="/*@DOT@*/" /></clipPath></defs>
+      <path d="/*@DOT@*/" fill="#ff7aa8" filter="url(#s9-glb)" />
+      <g clip-path="url(#s9-dclip)" style="mix-blend-mode: screen"><rect id="s9-sw-d" x="170" y="380" width="90" height="120" fill="url(#s9-sw2)" transform="skewX(-24)" /></g>
+    </svg>
+    <div id="s9-ewrap">
+      <svg id="s9-e" class="s9-svg" viewBox="0 0 241 475" aria-label="ệ"><defs>/*@FILTER:s9-gla@*/<linearGradient id="s9-sw1" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient><clipPath id="s9-hclip"><path d="/*@HAT@*/" /></clipPath></defs>
+        <path d="/*@BODY@*/" fill="#fff" />
+        <path d="/*@HAT@*/" fill="#ff7aa8" filter="url(#s9-gla)" />
+        <g clip-path="url(#s9-hclip)" style="mix-blend-mode: screen"><rect id="s9-sw-h" x="-10" y="60" width="90" height="140" fill="url(#s9-sw1)" transform="skewX(-24)" /></g>
+      </svg>
+    </div>
+    <div id="s9-word">vietnamese-drill</div>
+    <div id="s9-tag"><span class="w">Tiếng</span> <span class="w">Việt</span> <span class="w">tự</span> <span class="w">nhiên</span> <span class="w">cho</span> <span class="w">Claude</span></div>
+    <div id="s9-cmd"><i></i><span><b id="s9-cmdt">npx skills add zt-hky/vietnamese-drill</b><u id="s9-caret"></u></span></div>
+  </div>
+  <script>
+    (() => {
+/*@TUNNEL@*/
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["s9-mark-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const $ = (s) => document.querySelector(s);
+        await Promise.all([document.fonts.load('800 128px "Mona Sans"', "vietnamese-drill"), document.fonts.load('500 50px "Mona Sans"', "Tiếng Việt tự nhiên cho Claude"), document.fonts.load('520 44px "Mona Sans"', "npx skills add")]);
+        const pics = await tunImages(TUN_PICS);
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const start = (window.FILM_START || {})["s9-mark"] ?? 52;
+        let T;
+        const S = KIT.stage($("#s9-gl"), { start, end: start + 12, fov: 28, env: null, shadows: false, render: (t) => T.frame(52 + t) });
+        T = makeTunnel(S, pics);
+        S.ready();
+
+        // ---- the mark: glyph units of ../../assets/logo.svg (bbox x 7.9–233.3, y 103.1–461.2; dot centre 120.8, 432) ----
+        const GX = 120.6, GY = 282.2, DX = 120.8, DY = 432, DOTW = 69.4;
+        const BIG = 1.56, LOCK = 1.0, GAP = 80;
+        const word = $("#s9-word"), tag = $("#s9-tag"), cmd = $("#s9-cmd"), cmdt = $("#s9-cmdt"), caret = $("#s9-caret");
+        // lock-up: mark | column (word, tagline, command), the whole group centred on the frame
+        const colW = Math.max(word.offsetWidth, tag.offsetWidth, cmd.offsetWidth), markW = (233.3 - 7.9) * LOCK;
+        const left = Math.round((1920 - (markW + GAP + colW)) / 2), colX = Math.round(left + markW + GAP);
+        // column: word 150 line box, tagline 64, command 84; cap-to-baseline optics tuned by eye
+        const colTop = Math.round(540 - (150 + 14 + 64 + 44 + 96) / 2) - 6;
+        Object.assign(word.style, { left: colX - 6 + "px", top: colTop + "px" });
+        Object.assign(tag.style, { left: colX + "px", top: colTop + 150 + 14 + "px" });
+        Object.assign(cmd.style, { left: colX + "px", top: colTop + 150 + 14 + 64 + 44 + "px" });
+        const LX = left - 7.9 * LOCK, LY = 540 - GY * LOCK; // mark origin at lock-up
+        const BX = 960 - GX * BIG, BY = 540 - GY * BIG;     // mark origin, big and centred
+        const full = cmdt.textContent, cw = [];
+        cmd.style.width = cmd.offsetWidth + "px";
+        for (let i = 0; i <= full.length; i++) { cmdt.textContent = full.slice(0, i); cw.push(cmdt.offsetWidth); }
+        cmdt.textContent = "";
+
+        const k3in = E("power3.in"), eo = E("expo.out"), eio = E("expo.inOut"), p2io = E("power2.inOut"), p3o = E("power3.out");
+        function render(t) {
+          const f = 52 + t;
+          counts(f, "#s9");
+          $("#s9-vig").style.opacity = p2io(clamp((f - 53.8) / 1.4)).toFixed(3);
+          // where the mark is: big in the middle, then moved left into the lock-up
+          const mv = eio(clamp((f - 57.0) / 0.75)), s = mix(BIG, LOCK, mv), X = mix(BX, LX, mv), Y = mix(BY, LY, mv);
+          // e and hat: arrive out of focus behind the dot, focus racks to them as the dot falls
+          const ew = $("#s9-ewrap"), eIn = E("power2.out")(clamp((f - 55.6) / 0.3)), rack = p2io(clamp((f - 55.6) / 0.4));
+          ew.style.opacity = eIn.toFixed(3);
+          ew.style.filter = rack < 1 ? `blur(${mix(28, 0, rack).toFixed(2)}px)` : "none";
+          const shake = f >= 56 && f < 56.12 ? Math.sin((f - 56) * 90) * 3 * (1 - (f - 56) / 0.12) : 0;
+          $("#s9-e").style.transform = `translate(${X.toFixed(2)}px, ${(Y + shake).toFixed(2)}px) scale(${s.toFixed(5)})`;
+          // the dot: grows where the tunnel collapses to exactly the size of the logo's dot, holds still, then falls under the e (56.0 = the hit)
+          const dot = $("#s9-dot");
+          let cx, cy, sc, sq = 1;
+          if (f < 55.85) { cx = 960; cy = 540; sc = BIG * E("power2.out")(clamp((f - 53.9) / 1.35)); }
+          else if (f < 56) { const u = k3in((f - 55.85) / 0.15); cx = 960; cy = mix(540, BY + DY * BIG, u); sc = BIG; }
+          else { cx = X + DX * s; cy = Y + DY * s + shake; sc = s; }
+          if (f >= 56 && f < 56.6) sq = 1 - 0.2 * Math.exp(-(f - 56) * 9) * Math.cos((f - 56) * 26);
+          dot.style.visibility = sc > 0.01 ? "inherit" : "hidden";
+          dot.style.transform = `translate(${(cx - DX * sc).toFixed(2)}px, ${(cy - DY * sc).toFixed(2)}px) scale(${sc.toFixed(5)}) translate(${DX}px, 461.2px) scale(${(2 - sq).toFixed(4)}, ${sq.toFixed(4)}) translate(${-DX}px, -461.2px)`;
+          dot.style.filter = f < 55.85 && f > 53.9 ? `blur(${(Math.max(0, 1 - (f - 53.9) / 1.2) * 6).toFixed(2)}px)` : "none";
+          // one light sweep across hat and dot
+          const sw = mix(-10, 340, E("power2.inOut")(clamp((f - 56.02) / 0.62)));
+          $("#s9-sw-h").setAttribute("x", sw.toFixed(2)); $("#s9-sw-d").setAttribute("x", (sw + 180).toFixed(2));
+          // the ground answers: one ring of light from the landing point
+          const ring = $("#s9-ring"), ru = clamp((f - 56) / 1.25);
+          ring.style.visibility = ru > 0 && ru < 1 ? "inherit" : "hidden";
+          ring.style.transform = `translate(${(960 - 1300).toFixed(1)}px, ${(BY + DY * BIG - 1300).toFixed(1)}px) scale(${mix(0.04, 1, eo(ru)).toFixed(4)})`;
+          ring.style.opacity = (Math.min(1, ru * 8) * (1 - E("power2.in")(ru))).toFixed(3);
+          // lock-up: the word wipes out from behind the mark, then the tagline, then the command is typed
+          const wv = p3o(clamp((f - 57.48) / 0.6));
+          word.style.clipPath = `inset(-20% ${(100 - wv * 100).toFixed(2)}% -20% 0)`;
+          word.style.transform = `translateX(${mix(-40, 0, wv).toFixed(2)}px)`;
+          word.style.visibility = wv > 0 ? "inherit" : "hidden";
+          [...tag.children].forEach((w, i) => { const u = clamp((f - 58.0 - i * 0.07) / 0.16); w.style.opacity = u.toFixed(3); w.style.filter = u < 1 ? `blur(${((1 - u) * 8).toFixed(1)}px)` : "none"; });
+          const cu = E("power3.out")(clamp((f - 58.6) / 0.3));
+          cmd.style.opacity = cu.toFixed(3); cmd.style.transform = `scaleX(${mix(0.86, 1, cu).toFixed(4)})`;
+          const n = Math.round(full.length * clamp((f - 58.8) / 0.8));
+          if (cmdt.dataset.n !== String(n)) { cmdt.dataset.n = n; const a = full.slice(0, Math.min(n, 15)), b = full.slice(15, Math.max(15, n)); cmdt.innerHTML = `<em>${a}</em>${b}`; }
+          caret.style.left = cw[n] + 6 + "px";
+          caret.style.visibility = f >= 58.75 && f < 59.85 ? "inherit" : "hidden";
+        }
+
+        /*@COUNTS_JS@*/
+
+        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tl.to(clock, { t: 12, duration: 12, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        render(0);
+        (window.__timelines = window.__timelines || {})["s9-mark"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

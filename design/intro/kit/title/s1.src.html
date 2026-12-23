@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #s1-title-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; color: #fff; --mark: #ff7aa8; }
+    #s1-bg { position: absolute; inset: -10%; opacity: 0; background: radial-gradient(60% 70% at 40% 28%, #4a60ff 0%, #3247f6 45%, #2b3ff2 72%), #2b3ff2; }
+    #s1-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%); }
+    #s1-cam { position: absolute; inset: 0; perspective: 1800px; perspective-origin: 960px 540px; }
+    #s1-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+    #s1-world .ln { position: absolute; top: 0; display: block; overflow: visible; filter: drop-shadow(0 80px 96px rgba(10, 8, 80, .32)); }
+    #s1-world .ln .b { fill: #fff; }
+    #s1-world .ln .m { fill: var(--mark); }
+    #s1-world .ch, #s1-world .m { transform-box: fill-box; transform-origin: 50% 100%; }
+    #s1-disc { position: absolute; left: 0; top: 0; border-radius: 50%; background: #ff7aa8; }
+    #s1-drop { position: absolute; left: 896px; top: 476px; width: 128px; height: 128px; border-radius: 50%; background: #ff7aa8; }
+    #s1-seam { position: absolute; inset: 0; background: #ff7aa8; visibility: hidden; }
+  </style>
+  <div id="s1-title-root" data-composition-id="s1-title" data-width="1920" data-height="1080">
+    {{DEFS}}
+    <div id="s1-bg"></div>
+    <div id="s1-cam" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="s1-world">
+        {{L1}}
+        {{L2}}
+        <div id="s1-disc"></div>
+      </div>
+    </div>
+    <div id="s1-seam"></div>
+    <div id="s1-drop"></div>
+  </div>
+  <script>
+    (() => {
+      const { track, clamp, mix, spring } = KIT;
+      const E = (n) => gsap.parseEase(n);
+      const $ = (s) => document.querySelector(s);
+      const world = $("#s1-world"), disc = $("#s1-disc"), bg = $("#s1-bg"), seam = $("#s1-seam");
+      const l1 = $(".s1-l1"), l2 = $(".s1-l2");
+      // The lines are drawn N times their size and the camera scales them down, so they rasterise sharp while zoomed in.
+      const N = 4, LH = 194, W = +l1.getAttribute("width") / N, H = LH + 1.36 * 165;
+      const off = (svg) => [svg === l2 ? (W - +l2.getAttribute("width") / N) / 2 : 0, svg === l2 ? LH : 0];
+      l2.style.left = off(l2)[0] * N + "px"; l2.style.top = LH * N + "px";
+      // The carrier: the heavy dot of the first "Việt".
+      const dotEl = l1.querySelector('[data-g="dotbelowcomb"]');
+      const db = dotEl.getBBox(), R = db.width / 2, DX = db.x + db.width / 2, DY = db.y + db.height / 2;
+      const DROP = 30; // title px the dot falls before it lands
+      const K0 = 64 / R; // at the seam the dot is a 64 px disc in the middle of the frame
+
+      // Letters ripple out from the impact; marks fall one per sixteenth in reading order.
+      const chars = [];
+      for (const svg of [l1, l2]) {
+        const [ox, oy] = off(svg);
+        for (const g of svg.querySelectorAll(".ch")) {
+          const b = g.querySelector(".b").getBBox(), cx = ox + b.x + b.width / 2, cy = oy + b.y + b.height / 2;
+          chars.push({ g, at: 0.26 + Math.hypot(cx - DX, (cy - DY) * 1.4) / 2600, marks: [...g.querySelectorAll(".m")] });
+        }
+      }
+      const falls = [];
+      for (const c of chars) for (const m of c.marks) if (m !== dotEl) falls.push({ m, c });
+      falls.forEach((f, i) => { f.at = 0.875 + i * 0.125; c0(f); });
+      function c0(f) { (f.c.lands = f.c.lands || []).push(f.at); }
+
+      const focus = track([[0, [DX, DY - DROP]], [0.3, [DX, DY - DROP]], [1.15, [W / 2, H / 2 + 6], "expo.inOut"], [3.15, [W / 2, H / 2 + 6]], [3.6, [DX, DY], "power2.inOut"]]);
+      // log zoom so the pull-back and the dive feel even
+      const zoom = track([[0, Math.log(K0)], [0.3, Math.log(K0)], [1.15, 0, "expo.inOut"], [3.15, 0], [3.9, Math.log(1400 / R), "power3.in"]]); // k in title px
+      const pitch = track([[0, 0], [0.3, 0], [0.8, 18, "power2.out"], [1.7, 0, "power2.inOut"]]);
+      const yaw = track([[0, 0], [0.3, 0], [0.85, -12, "power2.out"], [1.7, 0, "power2.inOut"]]);
+      const roll = track([[0, 0], [0.3, 0], [0.85, -2.5, "power2.out"], [1.7, 0, "power2.inOut"]]);
+
+      function render(t) {
+        const [fx, fy] = focus(t), k = Math.exp(zoom(t));
+        world.style.transform = `translate3d(960px, 540px, 0) rotateZ(${roll(t).toFixed(3)}deg) rotateX(${pitch(t).toFixed(3)}deg) rotateY(${yaw(t).toFixed(3)}deg) scale(${(k / N).toFixed(6)}) translate(${(-fx * N).toFixed(3)}px, ${(-fy * N).toFixed(3)}px)`;
+        bg.style.opacity = (E("power2.inOut")(clamp((t - 0.2) / 0.5)) * (1 - clamp((t - 3.5) / 0.3))).toFixed(3);
+        // the carrier dot: falls, lands with a squash, becomes glass
+        const fall = E("power2.in")(clamp(t / 0.3)), dy = -DROP * (1 - fall);
+        const q = t < 0.3 ? 0 : 1 - spring(t - 0.3, { zeta: 0.42, freq: 3.2 });
+        const sx = 1 + 0.3 * q, sy = 1 - 0.34 * q;
+        dotEl.style.transform = `translateY(${dy.toFixed(3)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        dotEl.style.opacity = t < 0.3 ? 0 : 1;
+        // until it lands the dot is drawn in screen space, so the seam disc is pixel exact
+        const drop = $("#s1-drop");
+        drop.style.visibility = t < 0.3 ? "inherit" : "hidden";
+        drop.style.transform = `translateY(${(K0 * (dy + DROP)).toFixed(3)}px)`;
+        const flat = t < 0.3 ? 0 : t < 0.36 ? 1 - (t - 0.3) / 0.06 : E("power2.inOut")(clamp((t - 3.42) / 0.22));
+        disc.style.opacity = flat.toFixed(3);
+        disc.style.visibility = flat > 0 ? "inherit" : "hidden";
+        disc.style.width = disc.style.height = 2 * R * N + "px";
+        disc.style.borderRadius = "50%";
+        disc.style.transformOrigin = "50% 100%";
+        disc.style.transform = `translate(${((DX - R) * N).toFixed(3)}px, ${((DY - R + (t < 3 ? dy : 0)) * N).toFixed(3)}px) scale(${(t < 3 ? sx : 1).toFixed(4)}, ${(t < 3 ? sy : 1).toFixed(4)})`;
+        for (const c of chars) {
+          const a = clamp((t - c.at) / 0.12), s = t < c.at ? 0 : spring(t - c.at, { zeta: 0.8, freq: 2.6 });
+          // each landing mark presses its letter down a little
+          let dip = 0;
+          for (const at of c.lands || []) if (t >= at) dip += 7 * Math.exp(-(t - at) * 9) * Math.sin(Math.min((t - at) * 26, Math.PI));
+          if (t >= 0.3 && c.marks.includes(dotEl)) dip += 9 * Math.exp(-(t - 0.3) * 8) * Math.sin(Math.min((t - 0.3) * 22, Math.PI));
+          c.g.style.opacity = a.toFixed(3);
+          c.g.style.transform = `translateY(${dip.toFixed(3)}px) scale(${mix(0.7, 1, s).toFixed(4)})`;
+        }
+        for (const f of falls) {
+          const p = clamp((t - (f.at - 0.24)) / 0.24), e = E("power3.in")(p);
+          const q2 = t < f.at ? 0 : 1 - spring(t - f.at, { zeta: 0.45, freq: 3.4 });
+          f.m.style.opacity = clamp(p / 0.35).toFixed(3);
+          f.m.style.transform = t < f.at ? `translateY(${(-110 * (1 - e)).toFixed(3)}px) scale(${mix(2.6, 1, e).toFixed(4)})` : `scale(${(1 + 0.2 * q2).toFixed(4)}, ${(1 - 0.24 * q2).toFixed(4)})`;
+        }
+        seam.style.visibility = t >= 3.9 ? "inherit" : "hidden";
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 4, duration: 4, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+      (window.__timelines = window.__timelines || {})["s1-title"] = tl;
+    })();
+  </script>
+</template>
