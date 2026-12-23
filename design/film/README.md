@@ -41,14 +41,14 @@ ffmpeg -ss 20.85 -to 32.28 -i dau-still.mp4 -vf "$V" $W ../../assets/voices.webp
 ffmpeg -i banner.mp4 -vf "$V" -c:v libwebp_anim -quality 86 -compression_level 6 -preset picture -loop 0 ../../assets/banner.webp
 ffmpeg -i .hyperframes/industries/frame-00-at-0s.png -c:v libwebp -quality 90 ../../assets/industries.webp
 cp .hyperframes/social/frame-00-at-0s.png ../../assets/social.png
-ffmpeg -framerate 25 -i .hyperframes/benchmark/frame_%06d.png -vf format=bgra -c:v libwebp_anim -quality 36 -compression_level 6 -preset picture -loop 0 ../../assets/benchmark.webp
+python3 webp.py .hyperframes/benchmark ../../assets/benchmark.webp 60      # cần numpy, pillow
 ```
 
 - `banner.webp`: 1920×800, lặp 5 giây; khung đầu đã là tiêu đề hoàn chỉnh, dấu nhấc lên rồi đáp lại, cuối vòng trùng khung đầu.
 - `industries.webp`: 3200×2312 (gấp đôi 1600×1156), 21 ngành.
 - `social.png`: 1280×640, dùng cho mục Social preview của GitHub.
 - `logo.svg`: chữ ệ trắng trên nền cobalt, dấu hồng bằng kính.
-- `benchmark.webp`: 1600×900, lặp 16 giây, khoảng 1,7 MB; bốn biểu đồ kết quả đo làm bằng chấm, cùng một bộ chấm chạy từ biểu đồ này sang biểu đồ kia; khung đầu và khung cuối là trang tóm tắt "Điểm nổi bật". Dựng từ ảnh PNG chứ không qua MP4, vì nhiễu nén của MP4 làm mọi khung đều khác nhau và WebP nặng gấp mấy lần.
+- `benchmark.webp`: 1600×900, lặp 16 giây, khoảng 3,7 MB; bốn biểu đồ kết quả đo làm bằng chấm, cùng một bộ chấm chạy từ biểu đồ này sang biểu đồ kia; khung đầu và khung cuối là trang tóm tắt "Điểm nổi bật". Ghép bằng `webp.py` chứ không bằng ffmpeg: bộ mã hóa WebP động của ffmpeg giữ lại điểm ảnh gần giống khung trước, nén mạnh là hình cũ đọng lại thành vệt.
 
 Màu: `#2b3ff2` cobalt, `#ff7aa8` dấu, `#eef0fb` nền sáng, `#12103a` chữ, `#0b7a5e` lá.
 
