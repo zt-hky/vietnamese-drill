@@ -1,6 +1,6 @@
 # Mode: UI and product copy
 
-Use for buttons, labels, errors, toasts, notifications, onboarding, web content, i18n files and product docs. Fixed terms come from `scripts/vi.mjs lookup`; this file is the style layer. Project glossary/style always wins.
+Use for buttons, labels, errors, toasts, notifications, onboarding and i18n files. Longer text (email, web page, docs, report): `modes/docs.md`. Fixed terms come from `scripts/vi.mjs lookup`; this file is the style layer. Project glossary/style always wins.
 
 ## Surface and context (decides length and how much to say)
 Every UI item should carry `ctx`: `{surface, max?, near?, standalone?, screen?, action?}`.

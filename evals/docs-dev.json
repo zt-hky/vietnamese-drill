@@ -1,0 +1,637 @@
+[
+ {
+  "id": "d01",
+  "format": "email_transactional",
+  "size": "s",
+  "industry": "fintech",
+  "product": "e_wallet",
+  "audience": "small_shop_owners",
+  "goal": "Xác nhận với chủ cửa hàng rằng tài khoản ví doanh nghiệp đã được nâng hạn mức và hướng dẫn cách sử dụng hạn mức mới.",
+  "facts": [
+   "Ví điện tử: VíXanh Pay của Công ty CP Công nghệ Thanh toán Lam Sơn",
+   "Chủ tài khoản: chị Trần Thị Mai, cửa hàng tạp hóa Mai Anh, mã ví VX-2027-58831",
+   "Hạn mức nhận tiền mỗi ngày tăng từ 50.000.000 đồng lên 200.000.000 đồng",
+   "Hiệu lực từ 08:00 ngày 15/03/2027",
+   "Phí rút về ngân hàng: miễn phí 10 lần/tháng, từ lần thứ 11 là 3.300 đồng/lần",
+   "Xem hạn mức tại mục Tài khoản > Hạn mức giao dịch trên ứng dụng",
+   "Hotline hỗ trợ: 1900 6868 (7:00–22:00)"
+  ]
+ },
+ {
+  "id": "d02",
+  "format": "email_sales_outreach",
+  "size": "m",
+  "industry": "logistics",
+  "product": "web_saas_b2b",
+  "audience": "procurement",
+  "goal": "Mời bộ phận mua hàng của doanh nghiệp sản xuất dùng thử phần mềm quản lý vận tải và đặt lịch demo.",
+  "facts": [
+   "Phần mềm: TuyếnĐi TMS của Công ty TNHH Giải pháp Vận tải Bến Nghé",
+   "Giúp so sánh báo giá từ nhiều nhà xe trên một màn hình, xuất đơn đặt vận chuyển tự động",
+   "Khách hàng hiện tại: Công ty Nhựa Phú Thịnh giảm 18% chi phí vận chuyển sau 6 tháng",
+   "Giá gói Doanh nghiệp: 4.500.000 đồng/tháng cho tối đa 20 người dùng",
+   "Dùng thử miễn phí 30 ngày, không cần thẻ thanh toán",
+   "Ưu đãi giảm 15% năm đầu nếu ký trước 30/06/2027",
+   "Người liên hệ: Nguyễn Quốc Bảo, 0912 345 678, bao.nguyen@tuyendi.vn"
+  ]
+ },
+ {
+  "id": "d03",
+  "format": "landing_hero",
+  "size": "xs",
+  "industry": "education",
+  "product": "e_learning",
+  "audience": "university_students",
+  "goal": "Thu hút sinh viên đăng ký khóa luyện thi IELTS trực tuyến.",
+  "facts": [
+   "Nền tảng: HọcNhanh Online của Công ty CP Giáo dục Tri Thức Việt",
+   "Khóa IELTS 6.5+ gồm 48 buổi học trực tuyến",
+   "Học phí: 2.990.000 đồng, sinh viên giảm còn 2.390.000 đồng khi xác thực thẻ sinh viên",
+   "Khai giảng ngày 05/04/2027",
+   "Cam kết học lại miễn phí nếu không đạt 6.5",
+   "Nút đăng ký: Đăng ký học thử miễn phí"
+  ]
+ },
+ {
+  "id": "d04",
+  "format": "product_description",
+  "size": "m",
+  "industry": "healthcare",
+  "product": "iot_smart_home",
+  "audience": "older_adults",
+  "goal": "Mô tả máy đo huyết áp thông minh kết nối với con cháu để người cao tuổi hiểu và quyết định mua.",
+  "facts": [
+   "Sản phẩm: máy đo huyết áp AnTâm BP2 của Công ty TNHH Thiết bị Y tế Hòa Bình",
+   "Đo bằng một nút bấm, màn hình chữ to 3,5 inch, có đọc kết quả bằng giọng nói tiếng Việt",
+   "Tự gửi kết quả qua Wi-Fi đến ứng dụng AnTâm của con cháu",
+   "Cảnh báo khi huyết áp trên 140/90 mmHg",
+   "Pin sạc dùng khoảng 60 lần đo",
+   "Giá: 1.450.000 đồng, bảo hành 24 tháng",
+   "Tổng đài tư vấn miễn phí: 1800 1234"
+  ]
+ },
+ {
+  "id": "d05",
+  "format": "case_study",
+  "size": "m",
+  "industry": "food",
+  "product": "kiosk_pos",
+  "audience": "sme_owners",
+  "goal": "Kể câu chuyện chuỗi quán phở cải thiện tốc độ phục vụ nhờ kiosk tự gọi món.",
+  "facts": [
+   "Khách hàng: chuỗi Phở Gia Truyền Bà Năm, 6 cửa hàng tại Hà Nội",
+   "Giải pháp: kiosk GọiNhanh K3 của Công ty CP Công nghệ Bán lẻ Hồng Hà",
+   "Triển khai từ tháng 01/2027 tại cả 6 cửa hàng",
+   "Thời gian chờ gọi món giảm từ 7 phút xuống 2 phút",
+   "Doanh thu giờ cao điểm tăng 22% sau 3 tháng",
+   "Chi phí: 18.000.000 đồng/kiosk, phí phần mềm 300.000 đồng/tháng",
+   "Trích lời chủ chuỗi anh Lê Văn Năm: \"Nhân viên có thêm thời gian chăm khách thay vì ghi order.\""
+  ]
+ },
+ {
+  "id": "d06",
+  "format": "tiktok_caption",
+  "size": "s",
+  "industry": "gaming",
+  "product": "mobile_game",
+  "audience": "gamers",
+  "goal": "Quảng bá sự kiện ra mắt tướng mới và giải đấu cộng đồng trong game.",
+  "facts": [
+   "Game: Huyền Thoại Lạc Hồng của Công ty CP Trò chơi Sao Việt",
+   "Tướng mới: Thánh Gióng, ra mắt ngày 20/05/2027",
+   "Đăng nhập từ 20/05 đến 27/05/2027 nhận miễn phí trang phục Thiết Mã",
+   "Giải đấu cộng đồng 5v5, tổng giải thưởng 100.000.000 đồng",
+   "Đăng ký đội đến hết 31/05/2027 trong mục Sự kiện",
+   "Hashtag: #ThanhGiongXuatTran #HuyenThoaiLacHong"
+  ]
+ },
+ {
+  "id": "d07",
+  "format": "zalo_oa_message",
+  "size": "s",
+  "industry": "telecom",
+  "product": "mobile_app",
+  "audience": "low_digital_literacy",
+  "goal": "Nhắc khách hàng gia hạn gói cước sắp hết hạn và hướng dẫn gia hạn đơn giản.",
+  "facts": [
+   "Nhà mạng: Viễn thông Sông Hồng",
+   "Gói cước SH70: 70.000 đồng/tháng, 3GB/ngày",
+   "Gói của khách hết hạn lúc 23:59 ngày 10/08/2027",
+   "Cách 1: soạn GH SH70 gửi 9090",
+   "Cách 2: gọi tổng đài 1800 9090 (miễn phí) để nhân viên gia hạn giúp",
+   "Tài khoản chính cần còn ít nhất 70.000 đồng",
+   "Gia hạn trước 10/08 được tặng thêm 2GB"
+  ]
+ },
+ {
+  "id": "d08",
+  "format": "api_reference",
+  "size": "m",
+  "industry": "security",
+  "product": "developer_tool",
+  "audience": "developers",
+  "goal": "Viết tài liệu tham chiếu cho endpoint quét mật khẩu bị lộ.",
+  "facts": [
+   "Dịch vụ: KhiênSố API của Công ty TNHH An ninh mạng Khiên Số",
+   "Endpoint: POST https://api.khienso.vn/v1/password/check",
+   "Xác thực bằng header Authorization: Bearer <API_KEY>",
+   "Body JSON: trường sha1_prefix (5 ký tự đầu của mã SHA-1, bắt buộc)",
+   "Phản hồi 200: danh sách hậu tố hash và số lần bị lộ (count)",
+   "Giới hạn: 60 yêu cầu/phút; vượt quá trả mã 429",
+   "Lỗi 400 khi sha1_prefix không đủ 5 ký tự hex; 401 khi khóa API sai",
+   "Gói miễn phí 10.000 yêu cầu/tháng; gói Pro 990.000 đồng/tháng"
+  ]
+ },
+ {
+  "id": "d09",
+  "format": "gov_giay_moi",
+  "size": "s",
+  "industry": "gov",
+  "product": "gov_portal",
+  "audience": "civil_servants",
+  "goal": "Mời cán bộ các phòng ban dự buổi tập huấn sử dụng hệ thống một cửa điện tử mới.",
+  "facts": [
+   "Cơ quan mời: UBND quận Tân Hưng (hư cấu), Văn phòng HĐND và UBND quận",
+   "Nội dung: tập huấn vận hành Cổng dịch vụ công quận phiên bản 2.0",
+   "Thời gian: 08:00–11:30 ngày 14/09/2027",
+   "Địa điểm: Hội trường tầng 3, trụ sở UBND quận, số 12 đường Lý Thường Kiệt",
+   "Thành phần: mỗi phòng chuyên môn cử 2 cán bộ phụ trách tiếp nhận hồ sơ",
+   "Mang theo máy tính xách tay đã cài trình duyệt Chrome",
+   "Đầu mối: ông Phạm Minh Đức, chuyên viên, 0243 888 1234"
+  ]
+ },
+ {
+  "id": "d10",
+  "format": "email_marketing",
+  "size": "m",
+  "industry": "ecommerce",
+  "product": "marketplace",
+  "audience": "small_shop_owners",
+  "goal": "Mời tiểu thương đăng ký bán hàng trên sàn Chợ Lành trong chương trình miễn phí hoa hồng đầu năm 2027.",
+  "facts": [
+   "Sàn Chợ Lành thuộc Công ty TNHH Chợ Lành Việt.",
+   "Miễn 100% phí hoa hồng trong 60 ngày đầu cho người bán đăng ký từ 05/01/2027 đến 28/02/2027.",
+   "Sau 60 ngày, phí hoa hồng là 4% mỗi đơn hàng thành công.",
+   "Đăng ký cần CCCD, số tài khoản ngân hàng và ảnh mặt tiền cửa hàng.",
+   "Duyệt hồ sơ trong tối đa 2 ngày làm việc.",
+   "Tặng gói quảng cáo trị giá 500.000 đồng cho 1.000 người bán đầu tiên.",
+   "Hotline hỗ trợ người bán: 1900 6688 (8h–20h hằng ngày)."
+  ]
+ },
+ {
+  "id": "d11",
+  "format": "email_internal",
+  "size": "s",
+  "industry": "hr",
+  "product": "internal_enterprise",
+  "audience": "office_workers",
+  "goal": "Thông báo cho nhân viên về việc chuyển sang chấm công bằng ứng dụng nội bộ NhânSựGo.",
+  "facts": [
+   "Công ty Cổ phần Minh Đạt áp dụng NhânSựGo từ ngày 01/03/2027.",
+   "Máy chấm công vân tay ngừng hoạt động sau ngày 28/02/2027.",
+   "Nhân viên chấm công bằng điện thoại trong bán kính 100 m quanh văn phòng.",
+   "Tài khoản đăng nhập là email công ty, mật khẩu tạm gửi qua email ngày 20/02/2027.",
+   "Buổi hướng dẫn trực tuyến lúc 15h ngày 24/02/2027 qua Google Meet.",
+   "Liên hệ hỗ trợ: chị Trần Thu Hà, phòng Nhân sự, máy lẻ 204."
+  ]
+ },
+ {
+  "id": "d12",
+  "format": "landing_feature",
+  "size": "s",
+  "industry": "accounting",
+  "product": "web_saas_b2b",
+  "audience": "accountants",
+  "goal": "Giới thiệu tính năng tự động đối soát hóa đơn điện tử của phần mềm SổXanh.",
+  "facts": [
+   "SổXanh là phần mềm kế toán của Công ty TNHH Phần mềm An Tín.",
+   "Tính năng tự động tải hóa đơn đầu vào từ cổng hóa đơn điện tử mỗi 2 giờ.",
+   "Đối soát hóa đơn với sổ mua hàng và cảnh báo chênh lệch trên 1.000 đồng.",
+   "Xử lý tối đa 5.000 hóa đơn mỗi tháng ở gói Tiêu chuẩn.",
+   "Gói Tiêu chuẩn giá 390.000 đồng/tháng.",
+   "Dùng thử miễn phí 14 ngày, không cần thẻ thanh toán."
+  ]
+ },
+ {
+  "id": "d13",
+  "format": "ad_search",
+  "size": "s",
+  "industry": "travel",
+  "product": "travel_booking",
+  "audience": "overseas_vietnamese",
+  "goal": "Quảng cáo gói đặt vé và khách sạn về quê ăn Tết qua nền tảng VềNhà.",
+  "facts": [
+   "VềNhà là nền tảng đặt vé của Công ty Du lịch Sao Biển.",
+   "Gói vé khứ hồi kèm 3 đêm khách sạn tại Hà Nội, Đà Nẵng hoặc TP.HCM.",
+   "Giảm 1.500.000 đồng cho đơn đặt trước ngày 15/01/2027.",
+   "Thanh toán được bằng thẻ quốc tế Visa, Mastercard.",
+   "Hỗ trợ tiếng Việt 24/7 qua WhatsApp +84 909 112 233.",
+   "Website: vende.vn/tet2027."
+  ]
+ },
+ {
+  "id": "d14",
+  "format": "instagram_caption",
+  "size": "m",
+  "industry": "media",
+  "product": "streaming_ott",
+  "audience": "gen_z",
+  "goal": "Quảng bá ra mắt series âm nhạc độc quyền \"Phố Đêm\" trên ứng dụng Nghe Xem.",
+  "facts": [
+   "Nghe Xem là dịch vụ OTT của Công ty Truyền thông Mây Tím.",
+   "\"Phố Đêm\" gồm 8 tập, phát sóng tập 1 lúc 20h ngày 12/03/2027.",
+   "Mỗi tập mới ra vào thứ Sáu hằng tuần.",
+   "Gói Nghe Xem Sinh Viên giá 29.000 đồng/tháng.",
+   "Dùng mã PHODEM để được miễn phí tháng đầu, hạn đến 31/03/2027.",
+   "Có minigame chia sẻ bài viết, 20 người thắng nhận vé xem đêm nhạc ngày 30/04/2027."
+  ]
+ },
+ {
+  "id": "d15",
+  "format": "zns_message",
+  "size": "s",
+  "industry": "insurance",
+  "product": "mobile_app",
+  "audience": "older_adults",
+  "goal": "Nhắc khách hàng gia hạn hợp đồng bảo hiểm sức khỏe sắp hết hạn.",
+  "facts": [
+   "Công ty Bảo hiểm An Phúc gửi tin qua Zalo Official Account.",
+   "Hợp đồng số AP-2026-08812 của khách hàng Nguyễn Văn Bình hết hạn ngày 10/04/2027.",
+   "Phí gia hạn năm 2027 là 4.200.000 đồng.",
+   "Gia hạn trước ngày 05/04/2027 được giảm 5%.",
+   "Có thể đóng phí tại ứng dụng An Phúc hoặc chuyển khoản.",
+   "Tổng đài hỗ trợ: 1800 5599 (miễn phí)."
+  ]
+ },
+ {
+  "id": "d16",
+  "format": "release_notes",
+  "size": "m",
+  "industry": "dev",
+  "product": "developer_tool",
+  "audience": "developers",
+  "goal": "Công bố các thay đổi trong phiên bản 3.2.0 của công cụ dòng lệnh dtrien.",
+  "facts": [
+   "dtrien là CLI triển khai ứng dụng của Công ty TNHH Lập Trình Sông Hồng.",
+   "Phiên bản 3.2.0 phát hành ngày 18/05/2027.",
+   "Thêm lệnh `dtrien rollback` để quay lại bản triển khai trước trong 1 bước.",
+   "Thời gian build giảm trung bình 30% nhờ bộ nhớ đệm mới.",
+   "Ngừng hỗ trợ Node.js 18; yêu cầu tối thiểu Node.js 20.",
+   "Sửa lỗi đọc sai biến môi trường chứa dấu \"=\".",
+   "Cập nhật bằng lệnh `npm install -g dtrien@3.2.0`."
+  ]
+ },
+ {
+  "id": "d17",
+  "format": "cover_letter",
+  "size": "m",
+  "industry": "realestate",
+  "product": "landing_page",
+  "audience": "hr_professionals",
+  "goal": "Viết thư xin việc ứng tuyển vị trí Chuyên viên Marketing số tại công ty bất động sản.",
+  "facts": [
+   "Ứng viên: Lê Hoàng Nam, 27 tuổi, email nam.lh@thumail.vn, số điện thoại 0912 345 678.",
+   "Vị trí ứng tuyển: Chuyên viên Marketing số tại Công ty Cổ phần Địa ốc Hưng Phát, hạn nộp 20/06/2027.",
+   "Có 4 năm kinh nghiệm chạy quảng cáo và tối ưu trang đích.",
+   "Tại công ty cũ, tăng tỷ lệ chuyển đổi trang đích dự án từ 2,1% lên 4,8% trong 6 tháng.",
+   "Quản lý ngân sách quảng cáo 300.000.000 đồng/tháng.",
+   "Tốt nghiệp ngành Marketing, Đại học Kinh tế Quốc dân, năm 2022.",
+   "Có thể bắt đầu làm việc từ ngày 01/08/2027."
+  ]
+ },
+ {
+  "id": "d18",
+  "format": "tutorial",
+  "size": "s",
+  "industry": "transport",
+  "product": "delivery_ride",
+  "audience": "low_digital_literacy",
+  "goal": "Hướng dẫn từng bước đặt xe ô tô qua ứng dụng ĐiCùng lần đầu.",
+  "facts": [
+   "ĐiCùng là ứng dụng gọi xe của Công ty Vận tải Hành khách Bình Minh.",
+   "Bước 1: mở ứng dụng, nhập số điện thoại và mã OTP gồm 6 số.",
+   "Bước 2: chọn \"Ô tô 4 chỗ\" và nhập điểm đến.",
+   "Bước 3: xem giá cước hiển thị trước rồi bấm \"Đặt xe\".",
+   "Giá mở cửa 12.000 đồng cho 2 km đầu, sau đó 11.000 đồng/km.",
+   "Có thể trả tiền mặt cho tài xế khi xuống xe.",
+   "Tổng đài đặt xe giúp: 1900 3030."
+  ]
+ },
+ {
+  "id": "d19",
+  "format": "email_onboarding",
+  "size": "m",
+  "industry": "saas",
+  "product": "web_saas_b2b",
+  "audience": "sme_owners",
+  "goal": "Chào mừng chủ doanh nghiệp mới đăng ký phần mềm quản lý bán hàng BánNhanh và hướng dẫn họ hoàn tất thiết lập trong tuần đầu.",
+  "facts": [
+   "Công ty Cổ phần Phần mềm Lá Xanh phát hành BánNhanh, gói Doanh nghiệp giá 690.000 đồng/tháng.",
+   "Dùng thử miễn phí 14 ngày, từ ngày đăng ký đến hết ngày thứ 14, không cần thẻ thanh toán.",
+   "Bước 1: nhập thông tin cửa hàng; bước 2: nhập danh mục hàng hóa bằng file Excel mẫu; bước 3: mời nhân viên qua email.",
+   "Gói Doanh nghiệp cho tối đa 10 tài khoản nhân viên và 3 chi nhánh.",
+   "Buổi hướng dẫn trực tuyến miễn phí lúc 20h00 thứ Ba hằng tuần trên Zoom.",
+   "Hỗ trợ qua hotline 1900 6868 (8h00–21h00) và email hotro@banhanh.vn.",
+   "Chuyên viên phụ trách tài khoản: chị Trần Minh Thư."
+  ]
+ },
+ {
+  "id": "d20",
+  "format": "rfc_spec",
+  "size": "s",
+  "industry": "erp",
+  "product": "internal_enterprise",
+  "audience": "developers",
+  "goal": "Đặc tả API đồng bộ tồn kho giữa hệ thống ERP KhoViệt và các kho chi nhánh để đội phát triển triển khai.",
+  "facts": [
+   "Hệ thống ERP KhoViệt của Công ty TNHH Giải pháp Minh Phát, RFC số KV-027.",
+   "Endpoint POST /api/v2/inventory/sync nhận tối đa 500 mã hàng mỗi yêu cầu.",
+   "Xác thực bằng token OAuth 2.0, token hết hạn sau 60 phút.",
+   "Giới hạn 120 yêu cầu/phút cho mỗi chi nhánh; vượt quá trả mã lỗi 429.",
+   "Đồng bộ định kỳ mỗi 15 phút, đồng bộ toàn phần lúc 2h00 hằng ngày.",
+   "Áp dụng thử nghiệm từ 01/03/2027, chính thức từ 15/04/2027.",
+   "Người phụ trách: kỹ sư trưởng Lê Quốc Huy, email huy.le@minhphat.vn."
+  ]
+ },
+ {
+  "id": "d21",
+  "format": "landing_faq",
+  "size": "s",
+  "industry": "legal",
+  "product": "ai_assistant",
+  "audience": "small_shop_owners",
+  "goal": "Giải đáp thắc mắc thường gặp của tiểu thương về trợ lý AI soạn hợp đồng LuậtBạn.",
+  "facts": [
+   "LuậtBạn do Công ty Luật số An Tâm phát triển.",
+   "Có 25 mẫu hợp đồng: thuê mặt bằng, mua bán hàng hóa, thuê nhân viên thời vụ...",
+   "Gói cơ bản 99.000 đồng/tháng, soạn tối đa 10 hợp đồng.",
+   "Rà soát bởi luật sư thật: 300.000 đồng/hợp đồng, trả kết quả trong 48 giờ.",
+   "Dữ liệu lưu tại máy chủ ở Việt Nam, xóa vĩnh viễn trong 7 ngày khi khách yêu cầu.",
+   "Hỗ trợ qua Zalo 0909 123 456 từ 8h00 đến 20h00."
+  ]
+ },
+ {
+  "id": "d22",
+  "format": "ad_social",
+  "size": "s",
+  "industry": "media",
+  "product": "streaming_ott",
+  "audience": "gen_z",
+  "goal": "Quảng bá gói Sinh viên của ứng dụng nghe nhạc SóngHay để thu hút người dùng trẻ đăng ký.",
+  "facts": [
+   "SóngHay thuộc Công ty Cổ phần Giải trí Nhịp Sống.",
+   "Gói Sinh viên giá 29.000 đồng/tháng, giá thường 59.000 đồng.",
+   "Ưu đãi tháng đầu 0 đồng khi đăng ký từ 01/06 đến 30/06/2027.",
+   "Cần xác minh bằng email trường đại học.",
+   "Nghe không quảng cáo, tải tối đa 2.000 bài để nghe ngoại tuyến.",
+   "Mã ưu đãi: SONGTRE27."
+  ]
+ },
+ {
+  "id": "d23",
+  "format": "youtube_description",
+  "size": "m",
+  "industry": "security",
+  "product": "iot_smart_home",
+  "audience": "older_adults",
+  "goal": "Viết tiêu đề và mô tả cho video hướng dẫn người cao tuổi lắp đặt chuông cửa có camera.",
+  "facts": [
+   "Sản phẩm: chuông cửa camera NhàAn D2 của Công ty TNHH Thiết bị Bình Yên, giá 1.490.000 đồng.",
+   "Video dài 8 phút 30 giây, đăng ngày 10/05/2027.",
+   "Mốc thời gian: 00:00 giới thiệu, 01:20 lắp đặt, 04:10 kết nối Wi-Fi, 06:30 nhận cuộc gọi trên điện thoại.",
+   "Pin dùng 4 tháng mỗi lần sạc.",
+   "Bảo hành 24 tháng.",
+   "Tổng đài hỗ trợ miễn phí 1800 1234."
+  ]
+ },
+ {
+  "id": "d24",
+  "format": "weekly_report",
+  "size": "s",
+  "industry": "food",
+  "product": "kiosk_pos",
+  "audience": "enterprise_executives",
+  "goal": "Báo cáo tuần cho ban giám đốc về tiến độ lắp kiosk gọi món tại chuỗi quán cà phê.",
+  "facts": [
+   "Chuỗi Cà Phê Mộc Sương, tuần 12 (22/03–28/03/2027).",
+   "Đã lắp 18/30 kiosk, đạt 60% kế hoạch.",
+   "Đơn qua kiosk chiếm 34% tổng đơn tại các điểm đã lắp.",
+   "Thời gian chờ trung bình giảm từ 6 phút còn 4 phút.",
+   "Sự cố: 2 kiosk ở chi nhánh Thủ Đức lỗi máy in hóa đơn, đã thay ngày 26/03.",
+   "Chi phí phát sinh 12.500.000 đồng.",
+   "Tuần tới lắp tiếp 6 kiosk tại Đà Nẵng."
+  ]
+ },
+ {
+  "id": "d25",
+  "format": "gov_thong_bao",
+  "size": "s",
+  "industry": "gov",
+  "product": "gov_portal",
+  "audience": "citizens_public_services",
+  "goal": "Thông báo cho người dân về việc nộp hồ sơ cấp đổi giấy phép lái xe trực tuyến.",
+  "facts": [
+   "Đơn vị: Sở Giao thông Vận tải tỉnh Hòa Bình An (giả định).",
+   "Áp dụng từ 01/07/2027 qua Cổng dịch vụ công của tỉnh.",
+   "Lệ phí 135.000 đồng, thanh toán trực tuyến.",
+   "Hồ sơ: ảnh chân dung, giấy khám sức khỏe, giấy phép cũ.",
+   "Trả kết quả trong 5 ngày làm việc qua bưu điện.",
+   "Hỗ trợ: 0218 3856 789 giờ hành chính."
+  ]
+ },
+ {
+  "id": "d26",
+  "format": "performance_review",
+  "size": "s",
+  "industry": "hr",
+  "product": "internal_enterprise",
+  "audience": "hr_professionals",
+  "goal": "Đánh giá hiệu suất 6 tháng đầu năm 2027 của một chuyên viên tuyển dụng.",
+  "facts": [
+   "Nhân viên: Phạm Thu Hà, chuyên viên tuyển dụng, Công ty CP Nhân Lực Sao Mai.",
+   "Kỳ đánh giá 01/01–30/06/2027.",
+   "Tuyển thành công 42/50 vị trí, đạt 84% chỉ tiêu.",
+   "Thời gian tuyển trung bình 21 ngày, mục tiêu 25 ngày.",
+   "Tỷ lệ nghỉ việc trong thử việc 7%.",
+   "Cần cải thiện: báo cáo nộp trễ 3 lần.",
+   "Đề xuất tăng lương 8% từ 01/08/2027."
+  ]
+ },
+ {
+  "id": "d27",
+  "format": "store_release_notes",
+  "size": "xs",
+  "industry": "fintech",
+  "product": "e_wallet",
+  "audience": "low_digital_literacy",
+  "goal": "Ghi chú cập nhật phiên bản mới của ví điện tử TúiXu.",
+  "facts": [
+   "Phiên bản 4.2.0, phát hành 15/09/2027.",
+   "Thêm chế độ chữ lớn trong mục Cài đặt.",
+   "Chuyển tiền bằng giọng nói cho giao dịch dưới 2.000.000 đồng.",
+   "Sửa lỗi không nhận mã OTP trên một số máy Android.",
+   "Hỗ trợ: 1900 7777."
+  ]
+ },
+ {
+  "id": "d28",
+  "format": "email_incident",
+  "size": "s",
+  "industry": "fintech",
+  "product": "e_wallet",
+  "audience": "small_shop_owners",
+  "goal": "Xin lỗi các chủ cửa hàng vì tiền thanh toán qua mã QR về ví chậm. Thông báo sự cố đã được khắc phục và hướng dẫn cách nhận khoản bồi hoàn.",
+  "facts": [
+   "Ví điện tử: VíSen của Công ty CP Công nghệ Thanh toán Sen Vàng",
+   "Sự cố xảy ra từ 10:15 đến 14:40 ngày 08/03/2027. Tiền thanh toán qua mã QR cửa hàng về ví chậm từ 2 đến 4 tiếng",
+   "Nguyên nhân: lỗi cập nhật hệ thống đối soát với ngân hàng đối tác",
+   "Mọi giao dịch đã được ghi nhận đầy đủ, không mất tiền. Toàn bộ số dư đã về ví trước 18:00 ngày 08/03/2027",
+   "Mỗi cửa hàng bị ảnh hưởng được miễn phí giao dịch QR trong 30 ngày, từ 10/03/2027 đến 08/04/2027",
+   "Ưu đãi được áp dụng tự động, cửa hàng không cần đăng ký",
+   "Hỗ trợ: tổng đài 1900 6868 (7:00–22:00), email hotro@visen.vn"
+  ]
+ },
+ {
+  "id": "d29",
+  "format": "landing_page",
+  "size": "m",
+  "industry": "travel",
+  "product": "travel_booking",
+  "audience": "overseas_vietnamese",
+  "goal": "Thu hút người Việt ở nước ngoài đặt gói về quê ăn Tết 2027, gồm vé máy bay và xe đưa đón tận nhà.",
+  "facts": [
+   "Nền tảng: VềNhà của Công ty TNHH Lữ Hành Cánh Cò",
+   "Gói 'Tết Đoàn Viên 2027': vé khứ hồi kèm xe đón từ sân bay Tân Sơn Nhất hoặc Nội Bài về tận nhà",
+   "Giá từ 18.900.000 đồng/người khi khởi hành từ Sydney. Giá từ 21.500.000 đồng/người khi khởi hành từ Los Angeles",
+   "Thời gian mở bán: 01/09/2027 đến 15/11/2027. Ngày bay: từ 20/01/2027 đến 05/02/2027 theo lịch đã công bố",
+   "Thanh toán bằng thẻ quốc tế. Được trả góp 3 kỳ không lãi",
+   "Được đổi ngày bay miễn phí 1 lần nếu báo trước tối thiểu 14 ngày",
+   "Hỗ trợ qua Zalo và WhatsApp: +84 909 123 456 (24/7)"
+  ]
+ },
+ {
+  "id": "d30",
+  "format": "press_release",
+  "size": "m",
+  "industry": "healthcare",
+  "product": "health_fitness",
+  "audience": "investors",
+  "goal": "Công bố ứng dụng hoàn tất vòng gọi vốn Series A và nêu kế hoạch sử dụng vốn.",
+  "facts": [
+   "Công ty CP Nhịp Khỏe, ứng dụng theo dõi sức khỏe tim mạch NhịpKhỏe",
+   "Ngày 12/04/2027 hoàn tất vòng Series A trị giá 120 tỷ đồng",
+   "Quỹ dẫn dắt: Quỹ Đầu tư Mầm Xanh. Quỹ tham gia: Lotus Ventures",
+   "Ứng dụng có 850.000 người dùng hoạt động hằng tháng. Doanh thu năm 2026 đạt 46 tỷ đồng",
+   "Phân bổ vốn: 50% phát triển AI cảnh báo rối loạn nhịp tim, 30% mở rộng sang Thái Lan, 20% hợp tác với bệnh viện",
+   "CEO: bà Trần Minh Thư",
+   "Liên hệ báo chí: Lê Hoàng Nam, press@nhipkhoe.vn, 028 3822 4455"
+  ]
+ },
+ {
+  "id": "d31",
+  "format": "facebook_post",
+  "size": "s",
+  "industry": "food",
+  "product": "online_shop",
+  "audience": "young_parents",
+  "goal": "Giới thiệu dòng cháo dinh dưỡng đóng gói mới cho bé từ 6 tháng tuổi và ưu đãi trong tuần ra mắt.",
+  "facts": [
+   "Thương hiệu: Bếp Mầm, cửa hàng trực tuyến bepmam.vn",
+   "Sản phẩm: cháo tươi Bếp Mầm, gồm 3 vị: bí đỏ thịt gà, cá hồi cải bó xôi, bò rau củ",
+   "Dành cho bé từ 6 tháng tuổi. Không chất bảo quản. Bảo quản ngăn mát, dùng trong 5 ngày",
+   "Giá: 32.000 đồng/hũ 150g. Combo 7 hũ giá 199.000 đồng",
+   "Tuần ra mắt từ 05/05 đến 11/05/2027: giảm 15% cho combo 7 hũ",
+   "Miễn phí giao hàng nội thành Hà Nội cho đơn từ 300.000 đồng",
+   "Hotline đặt hàng: 0988 456 789"
+  ]
+ },
+ {
+  "id": "d32",
+  "format": "tiktok_script",
+  "size": "s",
+  "industry": "gaming",
+  "product": "mobile_game",
+  "audience": "gamers",
+  "goal": "Quảng bá sự kiện mùa giải mới và kêu gọi người chơi đăng ký trước để nhận quà.",
+  "facts": [
+   "Trò chơi: Huyền Thoại Lạc Hồng của Công ty Game Rồng Bay",
+   "Mùa giải mới: 'Mùa 5 – Thành Cổ Loa', ra mắt ngày 15/06/2027",
+   "Mùa giải có tướng mới An Dương Vương, kỹ năng nỏ thần bắn xuyên 3 mục tiêu",
+   "Đăng ký trước từ 01/06 đến 14/06/2027 tại lachong.vn/mua5",
+   "Quà đăng ký trước: trang phục 'Giáp Đồng' và 500 kim cương",
+   "Nếu đạt 1 triệu lượt đăng ký, toàn bộ người chơi được thêm tướng Mỵ Châu miễn phí"
+  ]
+ },
+ {
+  "id": "d33",
+  "format": "readme",
+  "size": "s",
+  "industry": "dev",
+  "product": "developer_tool",
+  "audience": "developers",
+  "goal": "Giới thiệu công cụ CLI kiểm tra lỗi chính tả tiếng Việt trong mã nguồn, cách cài đặt và cách sử dụng cơ bản.",
+  "facts": [
+   "Tên công cụ: vichinh, phiên bản 1.2.0, phát hành ngày 20/02/2027",
+   "Nhà phát triển: nhóm mã nguồn mở Đom Đóm Labs. Giấy phép MIT",
+   "Cài đặt: npm install -g vichinh (yêu cầu Node.js 20 trở lên)",
+   "Lệnh kiểm tra: vichinh check ./src. Lệnh tự sửa lỗi: vichinh fix ./src",
+   "Hỗ trợ các tệp .js, .ts, .md, .json và .po",
+   "Cấu hình bằng tệp .vichinhrc. Có thể bỏ qua từ bằng khóa ignoreWords",
+   "Báo lỗi tại github.com/domdomlabs/vichinh/issues"
+  ]
+ },
+ {
+  "id": "d34",
+  "format": "quotation",
+  "size": "s",
+  "industry": "saas",
+  "product": "web_saas_b2b",
+  "audience": "procurement",
+  "goal": "Gửi báo giá gói phần mềm quản lý lịch họp và phòng họp cho một doanh nghiệp có 300 nhân viên.",
+  "facts": [
+   "Bên báo giá: Công ty TNHH Phần mềm Mây Trắng, sản phẩm PhòngHọp Cloud",
+   "Khách hàng: Công ty CP Dệt may Hồng Phát, 300 người dùng, 25 phòng họp",
+   "Gói Doanh nghiệp: 45.000 đồng/người dùng/tháng. Ký hợp đồng 12 tháng thành tiền 162.000.000 đồng",
+   "Phí triển khai và đào tạo một lần: 15.000.000 đồng",
+   "Chiết khấu 10% trên phí thuê bao nếu ký trước ngày 30/07/2027",
+   "Giá chưa bao gồm VAT 10%. Báo giá có hiệu lực đến 30/07/2027",
+   "Người phụ trách: Phạm Quốc Bảo, 0912 345 678, bao.pham@maytrang.vn"
+  ]
+ },
+ {
+  "id": "d35",
+  "format": "gov_quyet_dinh",
+  "size": "m",
+  "industry": "gov",
+  "product": "gov_portal",
+  "audience": "civil_servants",
+  "goal": "Ban hành quyết định thành lập Tổ triển khai tiếp nhận hồ sơ trực tuyến trên Cổng dịch vụ công của huyện.",
+  "facts": [
+   "Cơ quan ban hành: Ủy ban nhân dân huyện An Hòa, tỉnh Bình Lâm. Số quyết định: 215/QĐ-UBND, ngày 03/03/2027",
+   "Người ký: Phó Chủ tịch UBND huyện Nguyễn Văn Thịnh",
+   "Tổ trưởng: ông Đỗ Minh Khang, Chánh Văn phòng HĐND và UBND huyện",
+   "Thành viên: 6 người, đến từ Phòng Văn hóa – Thông tin, Phòng Tư pháp và Bộ phận Một cửa",
+   "Nhiệm vụ: đưa 40 thủ tục hành chính lên tiếp nhận trực tuyến toàn trình trước ngày 30/06/2027",
+   "Kinh phí hoạt động: 85.000.000 đồng, lấy từ ngân sách huyện năm 2027",
+   "Quyết định có hiệu lực từ ngày ký. Tổ tự giải thể khi hoàn thành nhiệm vụ"
+  ]
+ },
+ {
+  "id": "d36",
+  "format": "job_description",
+  "size": "m",
+  "industry": "logistics",
+  "product": "delivery_ride",
+  "audience": "job_seekers",
+  "goal": "Tuyển điều phối viên ca đêm cho trung tâm điều phối giao hàng.",
+  "facts": [
+   "Công ty CP Giao Nhanh Phương Nam, ứng dụng giao hàng GiaoLiền",
+   "Vị trí: Điều phối viên ca đêm, làm việc tại Quận 7, TP. Hồ Chí Minh. Số lượng: 4 người",
+   "Ca làm: 22:00–6:00, 5 ca/tuần",
+   "Lương: 11.000.000–14.000.000 đồng/tháng, kèm phụ cấp ca đêm 1.500.000 đồng",
+   "Yêu cầu: tốt nghiệp trung cấp trở lên, sử dụng thành thạo Excel, ưu tiên ứng viên có kinh nghiệm điều phối",
+   "Nhiệm vụ: phân đơn cho tài xế, xử lý đơn trễ, báo cáo cuối ca",
+   "Hạn nộp hồ sơ: 31/08/2027 qua email tuyendung@giaolien.vn"
+  ]
+ }
+]

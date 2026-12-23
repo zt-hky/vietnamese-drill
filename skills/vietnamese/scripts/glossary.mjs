@@ -195,12 +195,13 @@ export function lintPair(src, tgt, packs) {
 }
 
 // Target-only: avoid forms of core/selected packs that are never valid preferred forms in those packs.
-export function reverseHints(tgt, packs) {
+// Running prose needs minWords 2: a single syllable is usually part of another word ("cứu" in "nghiên cứu").
+export function reverseHints(tgt, packs, minWords = 1) {
   const lp = packs.filter(p => p.tier !== 'ext'), forms = new Set(), out = [], t = norm(tgt);
   for (const p of lp) for (const e of p.entries) { forms.add(norm(e.vi)); e.alt.forEach(a => forms.add(norm(a))); }
   for (const p of lp) for (const e of p.entries) for (const a of e.avoid) {
     const an = norm(a);
-    if (!forms.has(an) && has(t, an)) out.push({ code: 'GLOSSARY_AVOID_TARGET', severity: 'warning', message: `"${a}" is rejected for "${e.aliases[0]}"${p.id === 'core' ? '' : ` [${p.id}]`}; glossary prefers "${e.vi}" (check it really translates that term)` });
+    if (!forms.has(an) && (minWords < 2 || an.includes(' ')) && has(t, an)) out.push({ code: 'GLOSSARY_AVOID_TARGET', severity: 'warning', message: `"${a}" is rejected for "${e.aliases[0]}"${p.id === 'core' ? '' : ` [${p.id}]`}; glossary prefers "${e.vi}" (check it really translates that term)` });
   }
   return out;
 }

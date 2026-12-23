@@ -3498,3 +3498,3591 @@ you’re protected	Bạn đã được bảo vệ!			ui	w	F
 zip code	Mã ZIP			ui	w	A,M	
 zoom in on screen	Phóng to trên màn hình			ui	w	A	
 zoom on all websites	Thu phóng trên mọi trang web			ui	w	F	
+a document	Một tài liệu			ui	w	NB,OU	
+a number	Một con số			ui	w	BL,WIKI	
+abbreviation	Viết tắt			ui	w	FP,GC,NB,OE,SO,SU	
+about icon styles	Giới thiệu về các phong cách biểu tượng			ui	w	KO	
+about picture passwords	Giới thiệu về mật khẩu bằng hình ảnh			ui	w	KO	
+about you	Về bạn			ui	w	OD,WIKI	
+above	Trên			ui	w	FP,KD	
+absolute colorimetric	Đo màu tuyệt đối			ui	w	KD	
+absolute value	Giá trị tuyệt đối			ui	w	BL,NB,OD,PX	
+accent color	Màu nhấn			ui	w	OD,OU	
+accept invitation	Chấp nhận lời mời			ui	w	CD,DS,FP	
+access browsing history	Truy cập lịch sử duyệt web			ui	w	MOZ	
+access groups	Nhóm truy cập			ui	w	OD	
+access key	Khóa truy cập			ui	w	FP,OD,RC	
+access restrictions	Hạn chế truy cập			ui	w	KD,OE	
+access rights	Quyền truy cập			ui	w	KD,OD	
+access token url	URL mã thông báo truy cập			ui	w	FP,OE	
+access warning	Cảnh báo truy cập			ui	w	OD	
+access your location	Truy cập vị trí của bạn			ui	w	MOZ	
+accessories	Phụ kiện			ui	w	OD	
+account already exists	Tài khoản đã tồn tại			ui	w	CW,KC	
+account and sync	Tài khoản và đồng bộ			ui	w	MOZ	
+account console	Bảng điều khiển tài khoản			ui	w	KC	
+account id	ID tài khoản	Tài khoản SID		ui	w	CW,GC,OD,SI	
+account information	Thông tin tài khoản			ui	w	KD,OD,OE,PX,WIKI	
+account journal	Sổ nhật ký tài khoản			ui	w	OD	
+account management	Quản lý tài khoản			ui	w	NB,WIKI	
+account security	Bảo mật tài khoản			ui	w	AF,KC,WIKI	
+account setup	Thiết lập tài khoản			ui	w	A,KD	
+account type	Loại tài khoản			ui	w	A,FP,GC,MD,OD,PA,PN	
+accounting	Kế toán			ui	w	FP,KD,OD	
+accounting report	Báo cáo kế toán			ui	w	OD,PX	
+accuracy	Độ chính xác			ui	w	ID,KD,LI,OA,WIKI	
+achieve monthly sales objectives	Đạt được mục tiêu kinh doanh hằng tháng			ui	w	OD	
+action logs	Nhật ký hành động			ui	w	DS,NB	
+activate	Kích hoạt			ui	w	A,DS,FP,IM,JF,KD,MOZ,OA,OD,OE,RC,SI,SO,WIKI,WP	
+activate your account	Kích hoạt tài khoản của bạn			ui	w	DS,OE	
+activated	Đã kích hoạt			ui	w	DS,MOZ,OD	
+active domains	Tên miền đang hoạt động			ui	w	FP,NB	
+active window	Cửa sổ hoạt động			ui	w	KD	
+activities	Hoạt động			ui	w	AF,DS,FP,KO,OD,SI,WIKI	
+activities of	Hoạt động của			ui	w	OD	
+activity	Hoạt động			ui	w	CW,DR,DS,IM,KD,KO,LI,MA,MD,MOZ,NB,OA,OD,OE,OU,PN,RC,UB,WIKI,WP	
+activity plan	Kế hoạch hoạt động			ui	w	OD	
+activity plans	Kế hoạch hoạt động			ui	w	OD	
+activity state	Trạng thái hoạt động			ui	w	OD	
+activity type icon	Biểu tượng loại hoạt động			ui	w	OD	
+activity types	Loại hoạt động			ui	w	OD	
+actual	Thực tế			ui	w	FP,OD	
+actual size	Kích thước thực			ui	w	KD,MOZ,NB	
+actual time	Thời gian thực tế			ui	w	FP,OD	
+add a customer	Thêm khách hàng			ui	w	FP,OD	
+add a description	Thêm mô tả	Thêm một mô tả		ui	w	IM,MOZ,NB,OD,OU	
+add a group	Thêm một nhóm			ui	w	DS,OA	
+add a line	Thêm một dòng			ui	w	OD	
+add a new component	Thêm một thành phần mới			ui	w	OE	
+add a new group	Thêm một nhóm mới			ui	w	AF,GD	
+add a new locale	Thêm ngôn ngữ			ui	w	CW	
+add a note	Thêm ghi chú			ui	w	CW,OD,WIKI	
+add a product	Thêm sản phẩm			ui	w	OD	
+add a step	Thêm một bước			ui	w	NB,WIKI	
+add a video	Thêm video			ui	w	AF,OE	
+add action	Thêm hành động			ui	w	CD,CW,GD,IM,KD,OA	
+add admin access	Thêm quyền truy cập quản trị viên			ui	w	OE	
+add after	Thêm sau			ui	w	AF	
+add all	Thêm tất cả			ui	w	DS,NB	
+add alt text	Thêm văn bản thay thế			ui	w	MA,WP	
+add an item	Thêm một mục			ui	w	MOZ,OE	
+add an option	Thêm một tùy chọn			ui	w	AF,CD	
+add attribute	Thêm thuộc tính			ui	w	CW,DS,KD,MOZ	
+add before	Thêm trước			ui	w	AF	
+add border	Thêm viền			ui	w	KD	
+add button	Thêm nút			ui	w	NB,OA	
+add column	Thêm cột			ui	w	FP,OD	
+add component	Thêm thành phần			ui	w	OE	
+add condition	Thêm điều kiện			ui	w	CD,CW,MD,MOZ,NB,PX,WIKI	
+add content	Thêm nội dung			ui	w	OD,OE	
+add country	Thêm quốc gia			ui	w	OE,SO	
+add custom attribute	Thêm thuộc tính tùy chỉnh			ui	w	CW	
+add description	Thêm mô tả	Thêm lời tóm lược		ui	w	IM,NB,OA,OD,OE,WIKI	
+add domain	Thêm tên miền			ui	w	NB,PX,RC	
+add existing work item	Thêm mục công việc hiện có			ui	w	PN	
+add field	Thêm trường			ui	w	AF,DR,FP,ID,KD,MA,NB,WIKI	
+add file	Thêm tập tin			ui	w	AF,DH,DR,KD,MOZ,WIKI,WP	
+add filter	Thêm bộ lọc			ui	w	AF,CD,CW,DR,FP,KD,MD,NB,SP	
+add group	Thêm nhóm			ui	w	CD,DS,FP,GD,KD,NB,OE	
+add item	Thêm mục			ui	w	DS,FP,GD,MOZ,WIKI	
+add label	Thêm nhãn			ui	w	CW,NB,PN,WIKI	
+add labels	Thêm nhãn			ui	w	CW,PN	
+add language	Thêm ngôn ngữ			ui	w	KD,MOZ,OE,WIKI	
+add languages	Thêm ngôn ngữ			ui	w	OD,WIKI	
+add location	Thêm vị trí			ui	w	DH,IM,KO,WIKI	
+add manually	Thêm thủ công			ui	w	FP,MOZ,OA,OD,WIKI	
+add media	Thêm phương tiện			ui	w	MD,OD,WP	
+add member	Thêm thành viên			ui	w	NB,OE,PN,SI,SU,WIKI	
+add members	Thêm thành viên			ui	w	CD,LI,NB,PN,RC,SI	
+add more questions	Thêm câu hỏi khác			ui	w	KO	
+add new	Thêm mới			ui	w	DH,DR,FP,HP,KD,OA,OE,WIKI,WP	
+add new address	Thêm địa chỉ mới			ui	w	MOZ,SL	
+add new container	Thêm ngăn chứa mới			ui	w	MOZ	
+add new device	Thêm thiết bị mới			ui	w	KO	
+add new folder	Thêm thư mục mới			ui	w	OA,SG	
+add new rule	Thêm quy tắc mới			ui	w	CD,MOZ	
+add new signature	Thêm chữ ký mới			ui	w	MOZ	
+add new user	Thêm người dùng mới			ui	w	A,CD,NB	
+add option	Thêm tùy chọn	Thêm mục chọn		ui	w	AF,JM,KD,MD,NB,OE,WIKI	
+add or edit images	Thêm hoặc chỉnh sửa hình ảnh			ui	w	MOZ	
+add page	Thêm trang			ui	w	FP,NB,OA,WIKI	
+add parameter	Thêm tham số			ui	w	CD,NB,WIKI	
+add passkey	Thêm khóa truy cập			ui	w	DS,OD,OU,WIKI	
+add photo	Thêm ảnh			ui	w	OA,SI	
+add point	Thêm điểm			ui	w	KD,KO,OA	
+add price	Thêm giá			ui	w	FP,MD	
+add project	Thêm dự án			ui	w	PN,WIKI	
+add questions	Thêm câu hỏi			ui	w	KO	
+add resource	Thêm tài nguyên			ui	w	GD,OE	
+add role	Thêm vai trò			ui	w	OE,RC	
+add row	Thêm hàng	Thêm dòng		ui	w	FP,MD,OA,OD,WIKI	
+add rule	Thêm quy tắc			ui	w	CD,FP,OD,OU	
+add section	Thêm mục			ui	w	FP,KO,OD,OE,WIKI	
+add shortcut	Thêm lối tắt			ui	w	MOZ	
+add signature	Thêm chữ ký			ui	w	MOZ,OD	
+add star	Thêm sao			ui	w	HP,TB	
+add step	Thêm bước			ui	w	IM,NB	
+add tags	Thêm thẻ			ui	w	FP,IM,KD,OE,WIKI,WP	
+add team member	Thêm thành viên nhóm			ui	w	CD,OE	
+add template	Thêm bản mẫu			ui	w	FP,WIKI	
+add time	Thêm thời gian			ui	w	NB,OE	
+add to	Thêm vào			ui	w	A,AF,IM,KD,WIKI	
+add to a group	Thêm vào một nhóm			ui	w	SI	
+add to calendar	Thêm vào lịch			ui	w	CD,DS,WP	
+add to group	Thêm vào nhóm			ui	w	NB,OA,SI	
+add to list	Thêm vào danh sách			ui	w	OMR,WIKI	
+add topic	Thêm đề tài			ui	w	OE,WIKI	
+add translation	Thêm bản dịch			ui	w	CW,GD,WIKI	
+add user	Thêm người dùng	Thêm Thành viên		ui	w	A,DS,IM,KD,NB,OE,RC,WIKI	
+add username	Thêm tên người dùng			ui	w	MOZ,WIKI	
+add users	Thêm người dùng			ui	w	DS,IM,OE,RC	
+add value	Thêm giá trị			ui	w	KD,WIKI	
+add webhook	Thêm webhook			ui	w	CD,DS,PN	
+add website	Thêm trang web			ui	w	MOZ,OD	
+add work item	Thêm mục công việc			ui	w	PN	
+added on	Đã thêm vào			ui	w	FP,NB,OD	
+added to bookmarks	Đã thêm vào dấu trang			ui	w	A,NB	
+additional costs	Chi phí bổ sung			ui	w	FP,OD	
+additional emails	Email bổ sung			ui	w	OD,RC	
+additional feedback	Phản hồi bổ sung			ui	w	RC,WIKI	
+additional permissions	Quyền bổ sung			ui	w	A,FP	
+additional settings	Cài đặt bổ sung			ui	w	DS,KD,NC,PX	
+address name	Tên địa chỉ			ui	w	FP,MD	
+addresses	Địa chỉ	Các địa chỉ		ui	w	BW,KD,MD,MOZ,OD,PL,PX,SA,SG,WIKI	
+adjust	Điều chỉnh			ui	w	KD,WIKI	
+adjustment	Điều chỉnh			ui	w	KD,NB,SO	
+adjustments	Điều chỉnh			ui	w	GC,GD,KD,OD,SO	
+administrative	Hành chính			ui	w	OA,OD	
+administrator	Quản trị viên			ui	w	CW,KD,OD,OE,PX,WIKI	
+advanced filters	Bộ lọc nâng cao			ui	w	DS,FP,IM,WIKI	
+advanced mode	Chế độ nâng cao			ui	w	BW,DS,OM,WIKI	
+advanced search	Tìm kiếm nâng cao	Tìm kiếm cấp cao		ui	w	KD,LI,PX,WIKI	
+advantage	Lợi thế			ui	w	LI,WIKI	
+advertisement	Quảng cáo			ui	w	FP,ID,WIKI	
+advertising	Quảng cáo			ui	w	FP,MOZ,WIKI	
+after	Sau	Ở sau		ui	w	AF,DH,DS,FP,KD,MOZ,NB,OD,OE,PX,WIKI	
+afternoon	Buổi chiều			ui	w	OD,PN,WIKI	
+age	Tuổi			ui	w	DH,DS,FP,LI,OD,OMR,WIKI	
+aggregate	Tổng hợp			ui	w	MOZ,OD	
+agriculture	Nông nghiệp			ui	w	FP,OD	
+alarm	Chuông báo			ui	w	A,OD	
+albums	Album			ui	w	A,IM,JF,KD	
+alert	Cảnh báo	Nhắc nhở		ui	w	KD,MOZ,NB,OD,RC,WIKI	
+algorithm	Thuật toán			ui	w	AU,DJ,FP,KC,KD,MOZ	
+alias	Bí danh			ui	w	DR,FP,KD,OD,RC,WIKI	
+alias domain	Miền bí danh			ui	w	OD	
+alias domain name	Tên miền bí danh			ui	w	OD	
+alias email	Email bí danh			ui	w	OD	
+alias name	Tên bí danh			ui	w	OD	
+alias status	Trạng thái bí danh			ui	w	OD	
+align	Căn chỉnh			ui	w	AF,FP,NB,OE,WIKI	
+align text left	Căn chỉnh văn bản sang trái			ui	w	AF,MOZ	
+all	Tất cả	Toàn bộ		ui	w	A,AF,AP,CD,CW,DH,DJ,DR,DS,EP,GC,GD,HP,IM,JF,KD,KO,LI,MA,MD,MOZ,NB,NC,OA,OD,OE,OMR,OU,PN,PX,RC,SI,SO,SU,TB,UB,WIKI,WP,ZU	
+all activities	Tất cả hoạt động			ui	w	FP,OD	
+all activity	Tất cả hoạt động			ui	w	DR,MA,NB,OE,SI	
+all conversations	Tất cả cuộc trò chuyện			ui	w	A,CW	
+all countries	Tất cả quốc gia			ui	w	OD,WIKI	
+all courses	Tất cả các khóa học			ui	w	OD,OE	
+all data	Tất cả dữ liệu			ui	w	MOZ,OA,SG	
+all dates	Tất cả các ngày			ui	w	DJ,OD,OE,PX	
+all day	Cả ngày			ui	w	A,FP,NB,OD,OMR	
+all entries	Tất cả các mục			ui	w	PX,WIKI	
+all except	Tất cả trừ			ui	w	SI	
+all filters	Tất cả bộ lọc			ui	w	KO,WIKI	
+all history cleared	Đã xóa hết lịch sử			ui	w	KW,WIKI	
+all issues	Tất cả vấn đề			ui	w	MOZ	
+all learners	Tất cả người học	Tất cả học viên		ui	w	KO,OE	
+all libraries	Tất cả thư viện			ui	w	JF,KO,OE	
+all members	Tất cả thành viên			ui	w	DS,NB,OU,SI	
+all passwords	Tất cả mật khẩu			ui	w	KO	
+all products	Tất cả sản phẩm			ui	w	OD,PX	
+all statuses	Tất cả trạng thái			ui	w	DS,NB	
+all topics	Tất cả chủ đề			ui	w	DS,OD,OE	
+all users	Tất cả người dùng	Tất cả Thành viên		ui	w	CD,DR,DS,KD,KO,NB,OD,PX,RC,WIKI,WP	
+all videos	Tất cả video			ui	w	IM,OE	
+all websites	Tất cả trang web			ui	w	OD	
+all-time	Mọi lúc			ui	w	LI,WP	
+allergies	Dị ứng			ui	w	OD,OMR	
+allocated	Đã phân bổ			ui	w	FP,MD,OA,OMR	
+allocated time	Thời gian được phân bổ			ui	w	OD	
+allocation date	Ngày phân bổ			ui	w	FP,OD	
+allow all the time	Luôn cho phép			ui	w	A	
+allow anonymous usage reporting	Cho phép báo cáo sử dụng ẩn danh			ui	w	SA,SG	
+allow comments	Cho phép bình luận			ui	w	FP,WP	
+allow download	Cho phép tải xuống			ui	w	MOZ,NB,OD	
+allow multiple files	Cho phép nhiều tệp			ui	w	OE,PL	
+allowed uom	ĐVT được phép			ui	w	OD	
+allowed values	Giá trị cho phép			ui	w	PX,WIKI	
+already exists	Đã tồn tại			ui	w	DS,GD	
+already paid	Đã thanh toán			ui	w	FP,OD,SI	
+alt text added	Đã thêm văn bản thay thế			ui	w	MOZ	
+alternative text	Văn bản thay thế			ui	w	OD,OE,SO,WIKI	
+always ask	Luôn hỏi			ui	w	FP,MOZ,OA,OM	
+always block	Luôn chặn			ui	w	MOZ	
+amber	Màu vàng cam			ui	w	FP,NB	
+amount due	Số tiền phải trả			ui	w	GC,OD	
+an error occurred	Đã xảy ra lỗi			ui	w	AP,MD,MOZ,OD,OE,OM,OU,SP,WIKI,WP	
+an hour ago	Một giờ trước			ui	w	OMR,WP	
+analysis	Phân tích			ui	w	LI,OD,PX	
+analytic account	Tài khoản phân tích			ui	w	OD	
+analytic distribution	Phân bổ phân tích			ui	w	OD	
+analytic items	Hạng mục phân tích			ui	w	OD	
+analytic line	Dòng phân tích			ui	w	OD	
+analytic precision	Độ chính xác phân tích			ui	w	OD	
+analyze	Phân tích			ui	w	MOZ,WIKI	
+annotation	Chú thích			ui	w	GD,OE,WIKI	
+announcement	Thông báo			ui	w	MA,RC,WIKI	
+annual	Hàng năm			ui	w	CD,FP,GC,OD	
+annually	Hàng năm			ui	w	AF,NB	
+anonymous usage reporting	Báo cáo sử dụng ẩn danh			ui	w	SA,SG	
+answer	Trả lời			ui	w	A,FP,JM,KD,OD,OE,PX,SI,WP	
+answered	Đã trả lời			ui	w	OD,OE	
+answers	Câu trả lời			ui	w	NB,OD,OE	
+any	Bất kỳ	Bất kì		ui	w	CD,DR,DS,FP,KD,NB,OD,OMR,WIKI	
+anyone	Bất kỳ ai			ui	w	A,DH,MA,NB,SI	
+anyone with the link	Bất kỳ ai có liên kết			ui	w	OD	
+anything	Bất kỳ thứ gì			ui	w	UB,WIKI	
+api method	Phương thức API			ui	w	FP,RC	
+api secret	Bí mật API			ui	w	CW,FP,OD,OE	
+app	Ứng dụng			ui	w	FP,KO,NB,OE	
+app icon	Biểu tượng ứng dụng			ui	w	A,SI,WIKI,WP	
+app information	Thông tin ứng dụng			ui	w	RC,WIKI	
+app installation	Cài đặt ứng dụng			ui	w	CD,RC	
+app name	Tên ứng dụng			ui	w	JF,NB,NC	
+app not installed	Ứng dụng chưa được cài đặt			ui	w	A,CD	
+app version	Phiên bản ứng dụng			ui	w	DH,IM,JM,WIKI	
+appears in	Xuất hiện ở			ui	w	IM,OD	
+applicability	Khả năng áp dụng			ui	w	OD	
+application details	Chi tiết ứng dụng			ui	w	MOZ,OE	
+application id	ID ứng dụng			ui	w	CW,OD	
+application logo	Logo ứng dụng			ui	w	FP,PA,SP	
+application name	Tên ứng dụng			ui	w	FP,OD,OE,PX,RC,TB,WIKI	
+application not found	Không tìm thấy ứng dụng			ui	w	KD,MOZ,RC	
+application settings	Cài đặt ứng dụng			ui	w	MOZ,OD	
+application updated	Đã cập nhật ứng dụng			ui	w	OU,RC	
+applied	Đã áp dụng			ui	w	OE,WIKI	
+applies to	Áp dụng cho			ui	w	CW,FP,NB,OD,PX	
+apply filter	Áp dụng bộ lọc			ui	w	IM,WIKI	
+apply filters	Áp dụng bộ lọc			ui	w	CW,KO,OA,WIKI	
+apply on	Áp dụng cho			ui	w	FP,OD	
+apply settings	Áp dụng cài đặt			ui	w	KO,WIKI	
+applying	Đang áp dụng			ui	w	OE,WIKI	
+approval	Phê duyệt			ui	w	FP,OD	
+approving	Đang phê duyệt			ui	w	OE,WP	
+architect	Kiến trúc sư			ui	w	OD,WIKI	
+architecture	Kiến trúc			ui	w	OD,UB,WIKI	
+archive all	Lưu trữ tất cả			ui	w	AF,TB	
+arrow	Mũi tên			ui	w	GD,KD,OD	
+arrows	Mũi tên			ui	w	KD,WIKI	
+art	Nghệ thuật			ui	w	OD,WIKI,WP	
+article	Bài viết			ui	w	KO,MOZ,OD,WIKI	
+articles	Bài viết			ui	w	CW,OA,OD,WIKI	
+artists	Nghệ sĩ			ui	w	A,JF	
+arts center	Trung tâm nghệ thuật			ui	w	OA,WIKI	
+ascending	Tăng dần			ui	w	AF,BL,BW,DS,FP,GC,JF,KD,LI,MD,NB,OD,PN,WIKI	
+ask	Hỏi			ui	w	FP,KD,MOZ,OD	
+ask ai	Hỏi AI			ui	w	AF,MOZ,NB	
+aspect ratio locked	Đã khóa tỷ lệ khung hình			ui	w	OU,SI	
+aspect ratio unlocked	Đã mở khóa tỷ lệ khung hình			ui	w	OU,SI	
+asset	Tài sản			ui	w	FP,GC,GD,OD	
+assign labels	Gán nhãn			ui	w	CW,WIKI	
+assignment rules	Quy tắc phân công			ui	w	FP,OD	
+assistant	Trợ lý			ui	w	A,CD,CW,KD	
+astronomy	Thiên văn học			ui	w	KO,OA	
+attach file	Đính kèm tệp			ui	w	NB,OD	
+attachment count	Số lượng tệp đính kèm	Số tệp đính kèm		ui	w	OD,PN,WIKI	
+attachment url	URL tệp đính kèm			ui	w	OD	
+attack	Tấn công			ui	w	LI,WIKI	
+attendee email	Email người tham dự			ui	w	CD,PX	
+attendee name	Tên người tham dự			ui	w	OD,PX	
+attendees	Người tham dự	Học viên		ui	w	CD,FP,OD,OU	
+attribute	Thuộc tính			ui	w	CD,DH,FP,KD,OA,OD	
+attribute name	Tên thuộc tính			ui	w	FP,OD,SL	
+attribute values	Giá trị thuộc tính			ui	w	OD	
+attributes	Thuộc tính			ui	w	CD,DS,FP,GD,MD,MOZ,OD,SU	
+audio bitrate	Tốc độ bit âm thanh			ui	w	JF,OA	
+audio file	Tập tin âm thanh			ui	w	WIKI,WP	
+audio message	Tin nhắn thoại			ui	w	CW,RC	
+audit	Kiểm toán			ui	w	NB,OE	
+authenticate	Xác thực			ui	w	A,AU,BW,JM,WIKI	
+authenticated	Đã xác thực			ui	w	A,AU,DR	
+authenticating	Đang xác thực			ui	w	DS,JM	
+authentication	Xác thực	Xác minh;& Xác thực		ui	w	CW,FP,KD,MM,NB,NC,OD,PA,PN,TB	
+authentication device	Thiết bị xác thực			ui	w	OD	
+authentication information	Thông tin xác thực			ui	w	MOZ,WIKI	
+authentication required	Yêu cầu xác thực			ui	w	AP,JM,NC,SG,SI	
+author	Tác giả	Tác giảNAME OF TRANSLATORS;Tác & giả		ui	w	CW,DS,FP,GD,JF,KD,KO,MOZ,OA,OD,OE,RC,SP,WIKI,WP	
+authorization code	Mã ủy quyền			ui	w	FP,PX,WIKI	
+authorization url	URL ủy quyền			ui	w	OD,RC	
+authorized group	Nhóm có thẩm quyền			ui	w	OD	
+authors	Tác giả			ui	w	FP,GD,JF,KD,MOZ,SG,TB,UB,WIKI,WP	
+auto mode	Chế độ tự động			ui	w	KD,WIKI	
+auto refresh	Tự động làm mới			ui	w	DR,MOZ	
+auto-replace	Tự động thay thế			ui	w	A,KO	
+automated	Tự động			ui	w	MA,OD,WIKI	
+automated message	Tin nhắn tự động			ui	w	FP,OD	
+automatically send crash reports	Tự động gửi báo cáo sự cố			ui	w	MOZ	
+autumn	Mùa thu			ui	w	OD,WIKI	
+available updates	Cập nhật có sẵn			ui	w	MOZ	
+average	Trung bình			ui	w	AF,DR,FP,GC,JM,KD,MA,NB,OD,OE,WIKI	
+average rating	Đánh giá trung bình			ui	w	FP,LI,OD,OE,WIKI	
+awaiting	Đang chờ			ui	w	MD,OD	
+awaiting payment	Đang chờ thanh toán			ui	w	CD,MD	
+axes	Trục			ui	w	KD,OD	
+back to course	Quay lại khóa học			ui	w	OD,OE	
+back to home	Quay lại trang chủ			ui	w	KO,NB,OU,PN	
+back to search	Quay lại tìm kiếm			ui	w	DH,OA	
+back to search results	Quay lại kết quả tìm kiếm			ui	w	KO,OMR	
+back to workspace	Quay lại không gian làm việc			ui	w	NB,PN	
+backdrop	Phông nền			ui	w	JF,OD	
+background image	Hình nền			ui	w	AF,DS,FP,LI,OD,OE	
+background url	URL nền			ui	w	OD,OE	
+backup failed	Sao lưu thất bại			ui	w	DS,SI	
+backup in progress	Đang sao lưu			ui	w	JF,KD,MOZ	
+badge name	Tên huy hiệu			ui	w	OD,WIKI	
+balanced	Cân bằng			ui	w	GC,GD,OA,OD	
+ban	Cấm			ui	w	OD,WIKI	
+bank	Ngân hàng			ui	w	FP,GC,OA,OD,OM,PA,PX,WIKI	
+bank account type	Loại tài khoản ngân hàng			ui	w	FP,OD,PX	
+bank name	Tên ngân hàng			ui	w	FP,OD	
+bank transaction	Giao dịch ngân hàng			ui	w	FP,OD	
+banking	Ngân hàng			ui	w	FP,MOZ	
+bar chart	Biểu đồ cột			ui	w	DR,KD,NB,OD,WIKI	
+barcode nomenclature	Danh pháp mã vạch			ui	w	OD	
+barcode rule	Quy tắc mã vạch			ui	w	OD	
+barrier	Rào chắn			ui	w	OA,OD	
+base amount	Số tiền cơ sở			ui	w	FP,OD	
+based on	Dựa trên			ui	w	FP,OD	
+basic	Cơ bản	Nền tảng		ui	w	FP,KD,OD,OE,WIKI	
+basic information	Thông tin cơ bản			ui	w	CW,OE,WIKI	
+batch size	Kích thước lô			ui	w	FP,OD	
+beach	Bãi biển			ui	w	JM,OD,WIKI	
+beacon	Đèn hiệu			ui	w	OD,WIKI	
+beds	Giường			ui	w	OD,OMR	
+bee	Ong			ui	w	KO,OD,WIKI	
+beer	Bia			ui	w	OD,WIKI	
+bell	Chuông			ui	w	KD,OD,OE	
+best	Tốt nhất			ui	w	KD,LI,UB,WIKI	
+between	Giữa			ui	w	FP,OD,PN,WIKI	
+bicycle	Xe đạp			ui	w	OA,OD,WIKI	
+big	Lớn			ui	w	KD,OD,WIKI	
+bike	Xe đạp			ui	w	MOZ,OA,OD	
+bill date	Ngày hóa đơn			ui	w	FP,OD	
+billing address	Địa chỉ thanh toán	Địa chỉ xuất hóa đơn		ui	w	FP,GC,MD,MOZ,OD,PL,SL,SO	
+billing email	Email thanh toán			ui	w	CD,FP	
+billing status	Trạng thái thanh toán			ui	w	FP,OD	
+billion	Tỷ			ui	w	NB,OD,RI	
+biography	Tiểu sử			ui	w	LI,OD,OE,WIKI	
+biology	Sinh học			ui	w	KO,OD,WIKI	
+bird	Chim			ui	w	KO,OD,WIKI	
+birth year	Năm sinh			ui	w	JF,KO	
+birthdate	Ngày sinh			ui	w	AU,KC,KD	
+bitrate	Tốc độ bit			ui	w	JF,JM,WIKI	
+black	Đen			ui	w	A,DR,FP,HP,JF,KD,KO,OA,OD,WIKI	
+black hole	Hố đen			ui	w	KD,OA	
+blacksmith	Thợ rèn			ui	w	OA,WIKI	
+blank line	Dòng trống			ui	w	FP,WIKI	
+block audio	Chặn âm thanh			ui	w	MOZ	
+block request	Chặn yêu cầu			ui	w	SI,WIKI	
+block this module	Chặn module này			ui	w	MOZ	
+blocked by	Bị chặn bởi			ui	w	CD,NB,OD,PN,WIKI	
+blocking	Đang chặn			ui	w	MOZ,OD,PN	
+blocklist	Danh sách chặn			ui	w	CD,OE	
+blockquote	Trích dẫn			ui	w	DR,DS,NB,OD,OE,OU	
+blogging	Viết blog			ui	w	OD,WP	
+boat	Thuyền			ui	w	OA,OD	
+body text	Văn bản chính			ui	w	FP,WIKI	
+book	Sách			ui	w	KD,KO,MOZ,OD,OE,WIKI	
+booked	Đã đặt			ui	w	FP,OD	
+bookmark added	Đã thêm dấu trang			ui	w	KW,WIKI	
+bookmark page	Đánh dấu trang			ui	w	A,MOZ	
+bookmark removed	Đã xóa dấu trang			ui	w	KW,MOZ,WIKI	
+bookmark tab	Đánh dấu thẻ			ui	w	MOZ	
+bookmark this page	Đánh dấu trang này			ui	w	A,MOZ,OE	
+bookmarked	Đã đánh dấu			ui	w	DS,MOZ,OE	
+books	Sách			ui	w	JF,OD,TD,WIKI,WP	
+border color	Màu viền			ui	w	KD,OD,OE	
+both	Cả hai			ui	w	DR,FP,KD,WIKI	
+bots	Bot			ui	w	MA,OD,WIKI	
+box	Hộp			ui	w	FP,GD,JF,KD,OD	
+boxes	Hộp			ui	w	DS,KD,OD	
+branch code	Mã chi nhánh			ui	w	FP,WIKI	
+branch name	Tên nhánh			ui	w	GD,NB	
+branches	Nhánh			ui	w	GD,NB	
+breakfast	Bữa sáng			ui	w	OD,TD	
+brick	Gạch			ui	w	KD,OD	
+bricks	Gạch			ui	w	KD,OD	
+bridge	Cầu			ui	w	OD,WIKI	
+bridleway	Đường cưỡi ngựa			ui	w	OA,WIKI	
+briefcase	Cặp tài liệu			ui	w	MOZ,OD	
+broadcasting	Phát sóng			ui	w	A,FP	
+brown	Nâu			ui	w	AF,KD,MOZ,OA,OD,OM	
+browse apps	Duyệt ứng dụng			ui	w	CD,NB	
+browse files	Duyệt tập tin	Duyệt tệp		ui	w	ID,MA,MOZ,NB,OE,SP	
+browser	Trình duyệt			ui	w	A,AF,CW,FP,KD,LI,OD,WIKI	
+browser language	Ngôn ngữ của trình duyệt			ui	w	CW,MOZ	
+browser not supported	Trình duyệt không được hỗ trợ			ui	w	FP,NC	
+bubble	Bong bóng			ui	w	A,OD	
+budget list	Danh sách ngân sách			ui	w	FP,GC	
+budgets	Ngân sách			ui	w	FP,OD,OE	
+buffer time	Thời gian đệm			ui	w	CD,FP	
+buildings	Tòa nhà			ui	w	FP,ID,OA,OD,OM,WIKI	
+built-in vpn	VPN tích hợp sẵn			ui	w	MOZ	
+bulk delete	Xóa hàng loạt			ui	w	FP,NB	
+bulk update	Cập nhật hàng loạt			ui	w	FP,NB,WIKI	
+bus	Xe buýt			ui	w	KD,OA,OD,OM,WIKI	
+business hours	Giờ làm việc			ui	w	CW,OM	
+busy	Bận			ui	w	A,CD,CW,FP,GD,JM,MOZ,NC,OD,RC,SI,ZU	
+button	Nút	Nút bấm		ui	w	FP,GD,KD,MOZ,NB,OA,OD	
+button position	Vị trí nút			ui	w	OD,WP	
+button text color	Màu chữ của nút			ui	w	OD,RC	
+buttons	Nút			ui	w	KD,NB,OA,OD,WP	
+by date	Theo ngày			ui	w	KD,MOZ,OD,OE,OM,WIKI	
+by day	Theo ngày			ui	w	OD,PX	
+by default	Theo mặc định			ui	w	OA,OM	
+by employee	Theo nhân viên			ui	w	OD	
+by month	Theo tháng			ui	w	LI,PX	
+by name	Theo tên			ui	w	KD	
+by topic	Theo chủ đề			ui	w	KD,LI	
+bytes	Byte			ui	w	KD,MOZ,OE,RI,WIKI	
+bytes in	Byte vào			ui	w	KD	
+bytes out	Byte ra			ui	w	KD	
+cache cleared	Đã xóa bộ nhớ đệm			ui	w	AF,FP,OE,RC	
+calculations	Tính toán			ui	w	DH,FP	
+calculator	Máy tính			ui	w	A,KD,NB,OE,SO,SU,UB	
+calendar event	Sự kiện trên lịch	Sự kiện lịch		ui	w	FP,OD	
+calendar settings	Cài đặt lịch			ui	w	AF,CD,OD	
+call information	Thông tin cuộc gọi			ui	w	CD,SI	
+call summary	Tóm tắt cuộc gọi			ui	w	CD,FP	
+callback url	URL gọi lại			ui	w	CW,WIKI	
+calling	Đang gọi			ui	w	A,JM,SI	
+camera error	Lỗi máy ảnh			ui	w	A,OMR	
+camera model	Dòng máy ảnh			ui	w	IM,WIKI	
+campaign name	Tên chiến dịch			ui	w	CW,FP,OD,WIKI	
+can edit	Có thể chỉnh sửa			ui	w	NC,OD,OU	
+can edit body	Có thể sửa nội dung chính			ui	w	OD	
+can publish	Có thể đăng			ui	w	OD	
+can view	Có thể xem			ui	w	OD,OU	
+can't connect	Không thể kết nối			ui	w	A,GD	
+can't open file	Không thể mở tệp			ui	w	A,GD	
+can't restore backup	Không thể khôi phục bản sao lưu			ui	w	SI	
+cancel backup	Hủy sao lưu			ui	w	SI	
+cancel payment	Hủy thanh toán			ui	w	OD,PX	
+cancel search	Hủy tìm kiếm			ui	w	IM,WP	
+canceled	Đã hủy	Hủy bỏ		ui	w	CD,FP,GD,IM,KD,KO,MD,MOZ,NB,OA,OD,OE,PX,UB	
+canceling	Đang hủy			ui	w	IM,KD,KO,OE,QA	
+cancelling	Đang hủy			ui	w	FP,SI,UB	
+candle	Cây nến			ui	w	KD,OD	
+canvas	Khung vẽ			ui	w	KD,MOZ,NB	
+capabilities	Khả năng			ui	w	MOZ,NB	
+card	Thẻ			ui	w	A,FP,KD,NB,OD,OU	
+card type	Loại thẻ			ui	w	MOZ,PX	
+cards	Thẻ			ui	w	DR,FP,MOZ,NB,OD	
+cash	Tiền mặt			ui	w	FP,GC,OD,PX	
+castle	Lâu đài			ui	w	KD,OD,WIKI	
+cat	Con mèo			ui	w	OD,WIKI	
+catalog	Danh mục			ui	w	NB,OD,OE	
+category combo	Tổ hợp phân loại			ui	w	DH	
+category description	Mô tả danh mục			ui	w	AF,FP,PX	
+celebrate	Chúc mừng			ui	w	OD,SI	
+certificate details	Chi tiết chứng chỉ			ui	w	FP,OE	
+certificate status	Trạng thái chứng chỉ			ui	w	OE	
+certification	Chứng nhận			ui	w	FP,OD,OE	
+certifications	Chứng nhận			ui	w	FP,MOZ,OD	
+chair	Ghế			ui	w	OD	
+change color	Thay đổi màu			ui	w	MOZ,OD,OM,ZU	
+change date	Thay đổi ngày			ui	w	DH,IM	
+change interface language	Thay đổi ngôn ngữ giao diện			ui	w	PN,WIKI	
+change number	Thay đổi số			ui	w	SI	
+change team	Thay đổi nhóm			ui	w	CW,FP	
+changes requested	Đã yêu cầu thay đổi			ui	w	NB,OD	
+changeset	Bộ thay đổi			ui	w	ID,WIKI	
+channel not found	Không tìm thấy kênh			ui	w	KO,MM	
+channel type	Loại kênh			ui	w	CD,CW,OD	
+chapel	Nhà nguyện			ui	w	OD,WIKI	
+charging	Đang sạc			ui	w	A,IM	
+chart	Biểu đồ			ui	w	FP,KD,NB,OD,WIKI	
+chart type	Loại biểu đồ			ui	w	FP,OD,WIKI	
+charts	Biểu đồ			ui	w	DH,FP	
+chat session refreshed	Đã làm mới phiên trò chuyện			ui	w	SI	
+chat with us	Trò chuyện với chúng tôi			ui	w	CW,HP	
+chatbot script	Kịch bản chatbot			ui	w	OD	
+chatbot script step	Bước kịch bản chatbot			ui	w	OD	
+chats	Trò chuyện	Chat		ui	w	MOZ,OD,SI	
+check the filters above	Kiểm tra các bộ lọc ở trên			ui	w	OMR	
+check this	Kiểm tra cái này			ui	w	DH	
+checkbox	Hộp kiểm			ui	w	AF,CD,CW,DS,KD,NB,OD,PL,WIKI	
+checkboxes	Hộp kiểm			ui	w	OD,OE	
+checking	Đang kiểm tra			ui	w	A,DH,GC,KD,NB,OA,OE,WIKI	
+checking for updates	Đang kiểm tra cập nhật			ui	w	MOZ,UB	
+checklists	Danh sách kiểm tra			ui	w	OE	
+chemistry	Hóa học			ui	w	KO,OD,WIKI	
+chess	Cờ vua			ui	w	LI,OD,UB	
+child-friendly	Thân thiện với trẻ em			ui	w	KO	
+child-friendly icons	Biểu tượng thân thiện với trẻ em			ui	w	KO	
+chocolate	Sô cô la			ui	w	KD,OD,WIKI	
+choose a chatbot	Chọn một chatbot			ui	w	MOZ	
+choose a locale	Chọn một ngôn ngữ			ui	w	CW,DH	
+choose a program	Chọn một chương trình			ui	w	DH,OMR	
+choose a table	Chọn một bảng			ui	w	NB,WIKI	
+choose a wallpaper	Chọn một hình nền			ui	w	MOZ	
+choose application	Chọn ứng dụng			ui	w	KD,MOZ	
+choose audio	Chọn âm thanh			ui	w	A,WP	
+choose color	Chọn màu			ui	w	KD,OM	
+choose date	Chọn ngày			ui	w	DH	
+choose folder	Chọn thư mục			ui	w	MOZ,SI,TB	
+choose on map	Chọn trên bản đồ			ui	w	IM,OM	
+choose organisation unit	Chọn đơn vị			ui	w	DH	
+choose questions manually	Chọn câu hỏi thủ công			ui	w	KO	
+choose recipient	Chọn người nhận			ui	w	SI,WIKI	
+choose your username	Chọn tên người dùng của bạn			ui	w	CD,SI	
+church	Nhà thờ			ui	w	OD,WIKI	
+circles	Hình tròn			ui	w	KD,OD,WP	
+circuit schematic builder	Trình tạo sơ đồ mạch			ui	w	OE	
+city	Thành phố	Tỉnh / Thành phố		ui	w	A,CW,IM,KD,MD,MOZ,OA,OD,OE,OMR,PL,PX,SO,SU,WIKI,WP	
+clap	Vỗ tay			ui	w	JM,OD	
+class name	Tên lớp			ui	w	KO,LI	
+classic window	Cửa sổ thông thường			ui	w	MOZ	
+clear all filters	Xóa tất cả bộ lọc			ui	w	CD,CW,DJ,FP,KC,NB,OE,PN,WIKI	
+clear content	Xóa nội dung			ui	w	AF,OD	
+clear data	Xóa dữ liệu			ui	w	IM,MOZ,NB,WIKI	
+clear filter input	Xóa bộ lọc			ui	w	MOZ	
+clear formatting	Xóa định dạng			ui	w	NB,OD,OE,SI	
+clear now	Xóa ngay			ui	w	MOZ	
+clear private session	Xóa phiên riêng tư			ui	w	MOZ	
+clear recent history	Xóa lịch sử gần đây			ui	w	MOZ	
+clear recent searches	Xóa các tìm kiếm gần đây			ui	w	DS,WIKI	
+clear results	Xóa kết quả			ui	w	KD,OE,OMR	
+clear search history	Xóa lịch sử tìm kiếm			ui	w	A,MOZ,OM,WP	
+clear search results	Xóa kết quả tìm kiếm			ui	w	MOZ,OE	
+clear selection	Xóa lựa chọn			ui	w	DH,DJ,KO,NB,OE,OU	
+clear signature	Xóa chữ ký			ui	w	MOZ	
+clear value	Xóa giá trị			ui	w	DR,IM,NB,OE	
+click to open menu	Bấm để mở menu			ui	w	AF	
+click to retry	Nhấp để thử lại			ui	w	AF,OU	
+clock	Đồng hồ	Đồng hồName		ui	w	KD,LI,MOZ,OD,OE,UB,WIKI	
+close all	Đóng tất cả			ui	w	GD,KD	
+close button	Nút đóng			ui	w	MOZ,OD	
+close dialog	Đóng hộp thoại			ui	w	GD,JM,WP	
+close duplicate tabs	Đóng các thẻ trùng			ui	w	MOZ	
+close menu	Đóng menu			ui	w	A,AP,JF,MOZ,OD	
+close search	Đóng tìm kiếm			ui	w	MA,MOZ,OD,OMR,SI	
+close settings	Đóng cài đặt			ui	w	KO,MOZ	
+close the sidebar	Đóng thanh lề			ui	w	MOZ	
+close this dialog	Đóng hộp thoại này			ui	w	EP	
+close this message	Đóng thông báo này			ui	w	MOZ	
+close this window	Đóng cửa sổ này			ui	w	GC,KD,UB	
+close window	Đóng cửa sổ			ui	w	KD,MOZ,WIKI	
+closed by	Đóng bởi			ui	w	OD,WIKI	
+closing date	Ngày đóng			ui	w	FP,GC,OD	
+closing notes	Ghi chú đóng			ui	w	FP,OD	
+cloud media app	Ứng dụng nghe nhìn trên đám mây			ui	w	A	
+cloud settings	Cài đặt đám mây			ui	w	AF,FP	
+code	Mã	Mã nguồn;Mã số		ui	w	AF,CD,DH,DR,DS,FP,GC,GD,KD,MD,MM,NB,OD,OE,PA,PX,SI,SO,SP,SU,WIKI	
+codes	Mã			ui	w	OD,OE,PX	
+collapse all	Thu gọn tất cả			ui	w	FP,GD,IM,KO,MD,MOZ,NB,OE,OMR,WIKI	
+collapse group	Thu gọn nhóm			ui	w	NB,PN	
+collection created successfully	Bộ sưu tập đã được tạo thành công			ui	w	MD,OE	
+collision	Va chạm			ui	w	GD,OD	
+color depth	Độ sâu màu			ui	w	KD	
+color management	Quản lý màu			ui	w	KD	
+color palette	Bảng màu			ui	w	DS	
+color palettes	Bảng màu			ui	w	DS	
+column	Cột			ui	w	AF,CD,DH,FP,KD,KO,OD,OE,WIKI	
+column name	Tên cột			ui	w	FP,KD,KO,NB,OD	
+combo item	Sản phẩm combo			ui	w	OD	
+commands	Lệnh			ui	w	ID,KD,MD,NB,RC,UB,WIKI	
+comment deleted	Đã xóa bình luận			ui	w	IM,NB,NC,WP	
+comment not found	Không tìm thấy bình luận			ui	w	FP,WP	
+comment options	Tùy chọn bình luận			ui	w	IM,OD,OU	
+commercial	Thương mại			ui	w	FP,JF	
+communications	Truyền thông			ui	w	KD,OD	
+community	Cộng đồng			ui	w	DS,GD,KD,LI,MOZ,NB,OD,OU,RC,WIKI,WP	
+commuting	Đang di chuyển			ui	w	NC,ZU	
+company address	Địa chỉ công ty			ui	w	FP,GC	
+company bank account	Tài khoản ngân hàng công ty			ui	w	FP,OD	
+company currency	Tiền tệ của công ty			ui	w	OD	
+company email	Email công ty			ui	w	CD,FP	
+company information	Thông tin công ty			ui	w	FP,OD	
+company name	Tên công ty			ui	w	A,CW,FP,GC,OD,OE,PX	
+company size	Quy mô công ty			ui	w	CD,OD,PN	
+comparison	So sánh			ui	w	LI,MOZ	
+compatibility mode	Chế độ tương thích			ui	w	DH,PX	
+complete match	Khớp hoàn toàn			ui	w	FP,KD	
+complete name	Tên đầy đủ			ui	w	OD	
+complete setup	Hoàn tất thiết lập			ui	w	FP,KC	
+completed courses	Các khóa học đã hoàn thành			ui	w	OD,OE	
+completed on	Hoàn thành vào			ui	w	FP,OMR,PN	
+completion time	Thời gian hoàn thành			ui	w	DS,OD	
+component name	Tên thành phần			ui	w	DS,FP	
+compose	Soạn thư			ui	w	A,TB	
+compose email	Soạn email			ui	w	FP,OD	
+compression	Nén			ui	w	GD,KD,MOZ,SA,SG,WIKI	
+compute	Tính toán			ui	w	OD,WIKI	
+computers	Máy tính			ui	w	OD	
+computing difference	Đang tính toán sự khác biệt			ui	w	MOZ	
+config	Cấu hình			ui	w	FP,GD,NB	
+config settings	Cài đặt cấu hình			ui	w	OD	
+configuration documentation	Tài liệu cấu hình			ui	w	OE,WIKI	
+configuration error	Lỗi cấu hình			ui	w	NB,OE	
+configure	Cấu hình	Định cấu hình;Thiết lập		ui	w	A,CD,CW,GD,KD,LI,MD,NB,OD,OE,OMR,WIKI	
+configure access	Định cấu hình quyền truy cập			ui	w	OE	
+confirm access	Xác nhận quyền truy cập			ui	w	DS,FP	
+confirm action	Xác nhận tác vụ			ui	w	KD,OD,WIKI	
+confirm deletion	Xác nhận xóa	Xác nhận		ui	w	CW,KC,MOZ,NC,OD,SO,TB,WIKI	
+confirm password	Xác nhận mật khẩu	Nhập lại mật khẩu;& Lặp lại mật khẩu		ui	w	CD,CW,DJ,EL,FP,IM,KC,KD,MD,OD,OE,PA,PN,RC,SP,WIKI,ZU	
+confirm payment	Xác nhận thanh toán			ui	w	PX,SI	
+confirm reset	Xác nhận đặt lại			ui	w	NB,OE	
+confirm your password	Xác nhận mật khẩu của bạn			ui	w	OE,RC	
+confirmation	Xác nhận			ui	w	CD,DS,EL,KC,KD,NB,OD,SP,SU	
+confirmation date	Ngày xác nhận			ui	w	FP,OD,PX	
+confirmation message	Tin nhắn xác nhận			ui	w	OD,PL	
+confirmed	Đã xác nhận	Xác nhận		ui	w	A,FP,OD,PX,WIKI	
+congratulations	Chúc mừng	Xin chúc mừng		ui	w	KD,MM,OD,OE,PX,WIKI	
+connect your calendar	Kết nối lịch của bạn			ui	w	CD,JM	
+connected accounts	Tài khoản đã kết nối			ui	w	CD,WP	
+connecting to	Đang kết nối tới			ui	w	KD,UB	
+connections	Kết nối			ui	w	FP,GD,NB,OD,PX,SG	
+consolidated	Đã hợp nhất			ui	w	FP,OD	
+constant	Hằng số			ui	w	DH,GD,KD	
+consulting	Tư vấn			ui	w	FP,OD,RC	
+contact administrator	Liên hệ với quản trị viên			ui	w	OE	
+contact details	Chi tiết liên hệ			ui	w	CW,FP,OD,OMR,SI	
+contact email	Email liên hệ			ui	w	DS,FP,OD,PX,WIKI,WP	
+contact info	Thông tin liên lạc			ui	w	FP,OD,WIKI	
+contact information	Thông tin liên hệ			ui	w	DS,FP,KD,OD,PX,WIKI	
+contact name	Tên liên hệ			ui	w	FP,OD,SI	
+contact sales	Liên hệ bộ phận bán hàng			ui	w	CD,MM,NB,PN	
+contact support	Liên hệ hỗ trợ	Liên hệ bộ phận hỗ trợ;Liên lạc Hỗ trợ		ui	w	CD,JM,MM,NB,OA,OE,SI,WP,ZU	
+contains	Chứa			ui	w	AF,CD,CW,DR,FP,GC,KD,NB,OD,OU,SP	
+content	Nội dung			ui	w	CW,DJ,DR,DS,FP,KD,MA,MOZ,NB,OD,OE,OU,PA,PX,RC,WIKI	
+content library	Thư viện nội dung			ui	w	OE	
+content manager	Quản lý nội dung			ui	w	SP	
+content title	Tiêu đề nội dung			ui	w	KO,OD	
+content width	Chiều rộng nội dung			ui	w	MOZ,OD	
+contents	Nội dung	Mục lục		ui	w	GC,KD,OA,OD,WIKI	
+context	Ngữ cảnh			ui	w	DS,FP,IM,KD,OD	
+continue reading	Đọc tiếp			ui	w	JF,WIKI	
+continuous	Liên tục			ui	w	GC,GD,OA	
+contribute	Đóng góp			ui	w	LI,MOZ,WIKI	
+contributions	Đóng góp			ui	w	KD,OA,WIKI	
+control panel buttons	Nút bảng điều khiển			ui	w	OD	
+control points	Điểm điều khiển			ui	w	KD	
+coordinates	Tọa độ			ui	w	DH,KD,LI,OA,WIKI	
+copy declaration	Sao chép khai báo			ui	w	MOZ	
+copy email address	Sao chép địa chỉ email			ui	w	KD,MOZ,TB	
+copy embed code	Sao chép mã nhúng			ui	w	FP,OD	
+copy error	Sao chép lỗi			ui	w	GD,IM	
+copy id	Sao chép ID			ui	w	NB,OU,PN	
+copy image	Sao chép ảnh			ui	w	IM,KD,MOZ	
+copy invite link	Sao chép liên kết mời			ui	w	AF,CD,MD,NB	
+copy message	Sao chép tin nhắn			ui	w	MOZ,NB	
+copy name	Sao chép tên			ui	w	GD,MOZ	
+copy path	Sao chép đường dẫn			ui	w	AF,GD	
+copy rule	Sao chép quy tắc			ui	w	MOZ	
+copy text	Sao chép văn bản			ui	w	A,GD,WIKI	
+copy to	Sao chép đến			ui	w	DR,MOZ,OA,TB,WIKI	
+copy value	Sao chép giá trị			ui	w	GD,MOZ	
+copyright holder	Chủ sở hữu bản quyền			ui	w	KO,WIKI	
+correct	Chính xác	Đúng		ui	w	A,KO,OD,OE,WIKI	
+cosmetics	Mỹ phẩm			ui	w	FP,OD	
+cost	Chi phí			ui	w	FP,OD,OE,WIKI	
+costs	Chi phí			ui	w	KD,OD	
+could not copy	Không thể sao chép			ui	w	JF,WIKI	
+couldn’t connect	Không thể kết nối			ui	w	A	
+counted	Đã đếm			ui	w	OD	
+counter	Bộ đếm			ui	w	FP,KC	
+countries	Quốc gia			ui	w	MD,OD,SO,SU,WIKI,WP	
+country	Quốc gia	Nước		ui	w	A,CW,FP,GD,IM,JM,KC,KD,MD,MOZ,OD,OE,OMR,PL,PX,RC,SL,SO,SU,WIKI,WP	
+country code	Mã quốc gia			ui	w	KD,MD,OD,SI,WIKI,WP	
+country group	Nhóm quốc gia			ui	w	OD	
+country not supported	Quốc gia không được hỗ trợ			ui	w	OD	
+coupon code	Mã phiếu giảm giá			ui	w	FP,OD	
+course handouts	Tài liệu khóa học			ui	w	OE	
+course id	Mã khóa học			ui	w	OE	
+course info	Thông tin khóa học			ui	w	OE	
+course name	Tên khóa học			ui	w	FP,OD,OE	
+course started	Khóa học đã bắt đầu			ui	w	OE	
+course starts	Khóa học bắt đầu			ui	w	OE	
+course subject	Môn học			ui	w	OE	
+course team	Nhóm khóa học			ui	w	OE	
+course title	Tên khóa học	Tiêu đề khóa học		ui	w	OD,OE	
+course type	Loại khóa học			ui	w	OD,OE	
+course updates	Cập nhật khóa học			ui	w	OE	
+crawlers	Trình thu thập thông tin			ui	w	DS	
+create a backup	Tạo bản sao lưu			ui	w	DS,SI	
+create a new list	Tạo danh sách mới			ui	w	OM,WIKI	
+create a new tag	Tạo một thẻ mới			ui	w	OD,WIKI	
+create a new topic	Tạo một chủ đề mới			ui	w	DS,LI,WIKI	
+create a new webhook	Tạo một webhook mới			ui	w	CD,PX	
+create a profile	Tạo hồ sơ			ui	w	MOZ	
+create address	Tạo địa chỉ			ui	w	FP,MD	
+create agent	Tạo tác nhân			ui	w	NB	
+create attribute	Tạo thuộc tính			ui	w	CW,SL	
+create backup	Tạo bản sao lưu			ui	w	DS,SI	
+create chapter	Tạo chương			ui	w	LI,WIKI	
+create customer	Tạo khách hàng			ui	w	FP,MD,SL	
+create date	Tạo ngày			ui	w	OD,PX	
+create desktop shortcut	Tạo lối tắt trên màn hình desktop			ui	w	MOZ	
+create document	Tạo tài liệu			ui	w	NB,WIKI	
+create employee	Tạo nhân viên			ui	w	OD	
+create empty list	Tạo danh sách trống			ui	w	BL,WIKI	
+create folder	Tạo thư mục			ui	w	DR,GD,KD,MOZ,PN,SA	
+create group	Tạo nhóm			ui	w	NB,NC,OE,WIKI	
+create inbox	Tạo hộp thư đến			ui	w	CW	
+create invoice	Tạo hóa đơn			ui	w	BW,OD	
+create invoices	Tạo hóa đơn			ui	w	FP,OD	
+create list with	Tạo danh sách gồm			ui	w	BL,WIKI	
+create manually	Tạo thủ công			ui	w	NB,OD	
+create new account	Tạo tài khoản mới			ui	w	KD,KO,OA,OD,WIKI	
+create new folder	Tạo thư mục mới			ui	w	KD,NC	
+create new group	Tạo nhóm mới			ui	w	DS,KD,KO	
+create new library	Tạo thư viện mới			ui	w	OE	
+create new profile	Tạo hồ sơ mới			ui	w	MOZ,PX	
+create new tags	Tạo thẻ mới			ui	w	OD,WIKI	
+create new user	Tạo người dùng mới			ui	w	IM,KO	
+create opportunity	Tạo cơ hội			ui	w	FP,OD	
+create option	Tạo tùy chọn			ui	w	MD,SU	
+create page	Tạo trang			ui	w	OD,SL,WIKI,WP	
+create payment	Tạo thanh toán			ui	w	OD,PX	
+create pin	Tạo mã PIN			ui	w	KO,SI	
+create policy	Tạo chính sách			ui	w	DR,MD	
+create product	Tạo sản phẩm			ui	w	MD,PX	
+create project	Tạo dự án			ui	w	FP,NB,OD,PN,WIKI	
+create role	Tạo vai trò			ui	w	CD,DR,MD,SP	
+create tag	Tạo thẻ			ui	w	GD,IM,WIKI,WP	
+create team	Tạo nhóm			ui	w	CD,CW,OE	
+create template	Tạo mẫu			ui	w	KD,OU	
+create text with	Tạo văn bản từ			ui	w	BL,WIKI	
+create token	Tạo token			ui	w	OD,PN,SL	
+create user	Tạo người dùng	Người tạo		ui	w	DR,FP,IM,OD,PX,RC,SP,TD,WIKI	
+create variable	Tạo biến			ui	w	BL,WIKI	
+create variant	Tạo biến thể			ui	w	FP,SL	
+create view	Tạo chế độ xem			ui	w	FP,NB,PN	
+create webhook	Tạo webhook			ui	w	CD,CW,NB,PN,PX,SL	
+create work item	Tạo mục công việc			ui	w	PN	
+create workspace	Tạo không gian làm việc			ui	w	AF,NB,PN	
+created by	Được tạo bởi	Tạo bởi;Người Tạo		ui	w	CD,CW,DH,DR,DS,FP,ID,MD,NB,OD,PN,PX,WIKI	
+created date	Ngày tạo			ui	w	DH,ID,PN	
+created on	Được tạo vào	Thời điểm tạo;Tạo lúc		ui	w	CW,DR,FP,KD,NB,OA,OD,OMR,PN,WIKI	
+creating	Đang tạo			ui	w	A,NB,OE,OU,PN	
+creating account	Đang tạo tài khoản			ui	w	A,TB	
+creating backup	Đang tạo bản sao lưu			ui	w	OE,SI	
+creating workspace	Đang tạo không gian làm việc			ui	w	NB,PN	
+creation date	Ngày tạo			ui	w	FP,MOZ,OD,PX,WIKI	
+credit notes	Giấy báo có			ui	w	FP,OD	
+criteria	Tiêu chí			ui	w	FP,OD	
+critical error	Lỗi nghiêm trọng			ui	w	EL,WIKI	
+cron expression	Biểu thức cron			ui	w	IM,NB	
+crop image	Cắt ảnh			ui	w	KD,OD	
+cryptominers	Trình đào tiền điện tử	Tiền điện tử		ui	w	MOZ	
+css selector	Bộ chọn CSS			ui	w	MOZ	
+culture	Văn hóa			ui	w	OD,WIKI	
+cup	Cốc			ui	w	FP,OD	
+currencies	Tiền tệ			ui	w	GC,MD,OD	
+currency	Tiền tệ			ui	w	BW,CD,FP,GC,KD,MD,NB,OD,PL,PX,WIKI	
+currency code	Mã tiền tệ			ui	w	NB,WIKI	
+currency rate	Tỷ giá			ui	w	OD	
+current	Hiện tại	Hiện hành		ui	w	AF,AP,CD,FP,IM,KD,KO,MOZ,NB,OA,OD,OE,SO,UB,WIKI	
+current assets	Tài sản lưu động			ui	w	FP,OD	
+current date	Ngày hiện tại			ui	w	NB,OU	
+current date and time	Ngày và giờ hiện tại			ui	w	NB,PX	
+current liabilities	Nợ ngắn hạn			ui	w	FP,OD	
+current owner	Chủ sở hữu hiện tại			ui	w	MD,NB	
+current page	Trang hiện tại			ui	w	KC,MOZ,OE	
+current project	Dự án hiện tại			ui	w	NB,WIKI	
+current quarter	Quý hiện tại			ui	w	OD,PX	
+current section	Mục hiện tại			ui	w	KD,KO	
+current username	Tên người dùng hiện tại			ui	w	CD,WIKI	
+current value	Giá trị hiện tại			ui	w	FP,GC,GD,KD,OD,PX	
+current version	Phiên bản hiện tại			ui	w	NB,NC,OU,PN,WIKI	
+currently viewing	Hiện đang xem			ui	w	CW,KO,OU	
+custom attributes	Thuộc tính tùy chỉnh			ui	w	CW	
+custom code	Mã tùy chỉnh			ui	w	DS,OD	
+custom date and time	Ngày giờ tùy chỉnh			ui	w	DS,PX	
+custom date range	Phạm vi ngày tùy chỉnh			ui	w	CW,DS,NB	
+custom domain	Tên miền tùy chỉnh			ui	w	CW,MOZ,NB,WIKI	
+custom exponent	Số mũ tùy chỉnh			ui	w	KO	
+custom label	Nhãn tùy chỉnh			ui	w	FP,MD	
+custom pages	Trang tùy chỉnh			ui	w	OE	
+custom parameters	Thông số tùy chỉnh			ui	w	OE	
+custom role	Vai trò tùy chỉnh			ui	w	CD,FP	
+custom rules	Quy tắc tùy chỉnh			ui	w	MD,PX	
+custom url	URL tùy chỉnh			ui	w	IM,NB,PL,WP	
+customer account	Tài khoản khách hàng			ui	w	OD,PX	
+customer accounts	Tài khoản khách hàng			ui	w	OD,PX	
+customer addresses	Địa chỉ khách hàng			ui	w	MD,OD	
+customer feedback	Phản hồi của khách hàng			ui	w	FP,OD	
+customer group	Nhóm khách hàng			ui	w	FP,MD	
+customer groups	Nhóm khách hàng			ui	w	FP,MD	
+customer name	Tên khách hàng			ui	w	FP,GC,OD	
+customer portal url	URL cổng thông tin khách hàng			ui	w	OD	
+customer type	Loại khách hàng			ui	w	FP,OE	
+customization	Tùy chỉnh			ui	w	FP,OD,SP	
+customize sidebar	Tùy biến thanh lề			ui	w	MD,MOZ	
+cycles	Chu kỳ			ui	w	FP,KD,OD,PN	
+cycleway	Đường xe đạp			ui	w	OA,WIKI	
+cycling	Đạp xe			ui	w	OA,OM,WIKI	
+cylinder	Trụ			ui	w	GD,KD	
+daily	Hàng ngày	Hằng ngày		ui	w	CD,DH,DS,FP,GC,JF,KD,LI,OD,OE,OM,WIKI,WP,ZU	
+danger zone	Khu vực nguy hiểm			ui	w	AF,CD,HP,NB,OA	
+dark	Tối			ui	w	AF,AP,CD,DS,FP,HP,IM,KD,LI,MD,MOZ,NB,OA,OD,OM,PN,PX,SA,SI,SP,TB,WIKI,WP	
+darken	Làm tối			ui	w	KD,OD	
+dashboard name	Tên bảng điều khiển			ui	w	FP,NB	
+data	Dữ liệu			ui	w	A,DH,DR,FP,GD,JF,KD,KO,MOZ,NB,OA,OD,OMR,WIKI	
+data display	Hiển thị dữ liệu			ui	w	NB,WIKI	
+data folder	Thư mục dữ liệu			ui	w	KD,NC	
+data source	Nguồn dữ liệu			ui	w	FP,NB,OA,WIKI	
+data sources	Nguồn dữ liệu			ui	w	NB,QA,WIKI	
+database name	Tên cơ sở dữ liệu			ui	w	KD,NC,WIKI	
+database password	Mật khẩu cơ sở dữ liệu			ui	w	NC,WIKI	
+date added	Ngày thêm			ui	w	JF,KO,MA,ME,NB,OE,QA	
+date and time	Ngày và giờ			ui	w	KD,OMR,PX	
+date category	Danh mục ngày			ui	w	OD	
+date end	Ngày kết thúc			ui	w	DR,OD	
+date joined	Ngày tham gia			ui	w	DJ,NB,OE,PX	
+date of creation	Ngày tạo			ui	w	OA,WIKI	
+date start	Ngày bắt đầu			ui	w	DR,OD	
+date time	Ngày giờ			ui	w	AF,NB,OD	
+date uploaded	Ngày tải lên			ui	w	OMR,ZU	
+datetime	Ngày giờ			ui	w	DR,FP,OD	
+day	Ngày			ui	w	A,AF,CW,DR,DS,FP,IM,KD,KO,KW,MA,MD,MOZ,NB,OA,OD,OMR,PX,RI,WIKI	
+day of week	Ngày trong tuần			ui	w	FP,JF	
+day(s)	Ngày			ui	w	KD,OD,PX,WIKI	
+days	Ngày			ui	w	A,CD,DH,DS,FP,GC,IM,KD,MD,NB,OA,OD,PX,RC,SG,SI,WIKI,WP	
+debit amount	Số tiền ghi nợ			ui	w	FP,GC	
+decimal number	Số thập phân			ui	w	DJ,OD	
+decimals	Số thập phân			ui	w	OD,OE	
+default access rights	Quyền truy cập mặc định			ui	w	OD	
+default account	Tài khoản mặc định			ui	w	FP,OD	
+default accounts	Tài khoản mặc định			ui	w	FP,OD	
+default app	Ứng dụng mặc định			ui	w	FP,NC	
+default calendar	Lịch mặc định			ui	w	CD,DS	
+default currency	Tiền tệ mặc định			ui	w	FP,MD,NB,OD	
+default folder	Thư mục mặc định			ui	w	DR,KD	
+default group	Nhóm mặc định			ui	w	ME,OE	
+default inbox	Hộp thư đến mặc định			ui	w	FP	
+default language	Ngôn ngữ mặc định	Mặc định		ui	w	KD,KO,NC,OD,PX,SA,WIKI	
+default layout	Bố cục mặc định			ui	w	OD,PX	
+default list	Danh sách mặc định			ui	w	KD,PX	
+default price	Giá mặc định			ui	w	OD,PX	
+default role	Vai trò mặc định			ui	w	CD,OU,SP	
+default screen	Màn hình mặc định			ui	w	JF,OD	
+default tax rate	Thuế suất mặc định			ui	w	MD	
+default value	Giá trị mặc định	Mặc định		ui	w	DR,FP,KD,NB,OD,PL,PX,WIKI	
+default values	Giá trị mặc định			ui	w	OD	
+default view	Chế độ xem mặc định			ui	w	CD,FP,OA,OE	
+default zoom	Thu phóng mặc định			ui	w	A,MOZ	
+delete all data	Xóa tất cả dữ liệu			ui	w	SI,WIKI	
+delete archived courses	Xóa các khóa học đã lưu trữ			ui	w	OE	
+delete attachment	Xóa tệp đính kèm			ui	w	FP,PN	
+delete attribute	Xóa thuộc tính			ui	w	CW,SL	
+delete attributes	Xóa các thuộc tính			ui	w	KD,SL	
+delete avatar	Xóa hình đại diện			ui	w	CW,WIKI	
+delete card	Xóa thẻ			ui	w	MOZ	
+delete channels	Xóa kênh			ui	w	KO	
+delete chapter	Xóa chương			ui	w	LI,OE	
+delete chat	Xóa cuộc trò chuyện			ui	w	SI	
+delete column	Xóa cột			ui	w	FP,OE	
+delete contact	Xóa liên hệ			ui	w	CW,FP	
+delete data	Xóa dữ liệu			ui	w	FP,OA	
+delete draft	Xóa bản nháp			ui	w	MA,PN	
+delete event	Xóa sự kiện			ui	w	A,PX,WIKI	
+delete field	Xóa trường			ui	w	DR,MA,NB,OD,WIKI	
+delete files	Xóa các tập tin			ui	w	KD,MOZ,NC	
+delete filter	Xóa bộ lọc			ui	w	AF,CW,OA,WIKI	
+delete folder	Xóa thư mục			ui	w	A,DR,KD,NC,OA,SA,SI,WIKI	
+delete for everyone	Xóa cho mọi người			ui	w	SI	
+delete group	Xóa nhóm			ui	w	DS,KD,KO,MOZ,NB,OA,OE,OU	
+delete highlight	Xóa phần đánh dấu			ui	w	OE	
+delete index	Xóa chỉ mục			ui	w	KD,MD	
+delete layout	Xóa bố cục			ui	w	GD,NB	
+delete line	Xóa dòng			ui	w	GD,KD	
+delete list	Xóa danh sách			ui	w	OM,WIKI	
+delete map	Xóa bản đồ			ui	w	OA,OM	
+delete message	Xóa tin nhắn			ui	w	RC,SI,ZU	
+delete note	Xóa ghi chú			ui	w	MOZ,QA,WIKI	
+delete page	Xóa trang			ui	w	KD,MOZ,NB,OD,WIKI,WP	
+delete password	Xóa mật khẩu			ui	w	MOZ	
+delete permanently	Xóa vĩnh viễn			ui	w	AF,FP,IM,KD,KO,NC,WP	
+delete private space	Xóa không gian riêng tư			ui	w	A	
+delete project	Xóa dự án			ui	w	PN,WIKI	
+delete question	Xóa câu hỏi			ui	w	OD,OMR,WIKI	
+delete request	Xóa yêu cầu			ui	w	NB,PX	
+delete role	Xóa vai trò			ui	w	CD,MD,SP	
+delete row	Xóa hàng			ui	w	FP,KD,MD,OD,OE,WIKI	
+delete selection	Xóa lựa chọn			ui	w	GD,OD,QA	
+delete table	Xóa bảng			ui	w	FP,KD,NB,OD,OE,OU	
+delete tag	Xóa thẻ			ui	w	AF,DS,IM,KD,QA,WIKI	
+delete team	Xóa nhóm			ui	w	CD,NB,OE,PX	
+delete theme	Xóa chủ đề			ui	w	DS,KO	
+delete this event	Xóa sự kiện này			ui	w	A,WIKI	
+delete version	Xóa phiên bản			ui	w	NC,WIKI	
+delete view	Xóa chế độ xem			ui	w	AF,DH,FP,KD,NB	
+delete webhook	Xóa webhook			ui	w	CD,SL,SP	
+delete workflow	Xóa quy trình làm việc			ui	w	CD,NB	
+delete workspace	Xóa không gian làm việc			ui	w	AF,NB	
+deleting	Đang xóa			ui	w	AU,CD,DS,FP,KD,KO,MOZ,NB,OA,OE,OMR,OU,PN,SI,WIKI,WP	
+deletion failed	Xóa không thành công			ui	w	MOZ,SI	
+delimiter	Dấu phân cách			ui	w	GD,KD,WIKI	
+delivered qty	Số lượng đã giao			ui	w	FP,OD	
+demand	Nhu cầu			ui	w	FP,OD	
+demo mode	Chế độ demo			ui	w	OD,OE	
+density	Mật độ			ui	w	GD,KD,MOZ,TB	
+dentist	Nha sĩ			ui	w	OD,WIKI	
+department store	Cửa hàng bách hóa			ui	w	OA,OD,WIKI	
+dependent tasks	Nhiệm vụ phụ thuộc			ui	w	FP,OD	
+deployment id	ID triển khai			ui	w	OE,RC	
+descending	Giảm dần			ui	w	AF,BL,BW,DS,FP,GC,JF,KD,LI,MD,NB,OD,PN,WIKI	
+describe this function	Mô tả hàm này			ui	w	BL,WIKI	
+deselected	Đã bỏ chọn			ui	w	A,KO	
+desert	Sa mạc			ui	w	KD,OD,WIKI	
+design	Thiết kế			ui	w	DS,KO,OD	
+desks	Bàn			ui	w	OD	
+desktop computer	Máy tính để bàn			ui	w	OD,WIKI	
+destination filename	Tên tập tin đích			ui	w	MOZ,WIKI	
+destination location	Vị trí đích			ui	w	OD	
+detail	Chi tiết			ui	w	GD,KD,MM	
+developer documentation	Tài liệu dành cho nhà phát triển			ui	w	CD,NC	
+device	Thiết bị			ui	w	A,FP,GD,JF,KD,KO,KW,LI,MOZ,NC,PX,SG,WIKI	
+device activity	Hoạt động thiết bị			ui	w	KC	
+device id	ID thiết bị			ui	w	MOZ,PX,SA,SG	
+device info	Thông tin thiết bị			ui	w	KO,MOZ,SI	
+device settings	Cài đặt thiết bị			ui	w	KO,MOZ,NC	
+devices	Thiết bị	Các thiết bị		ui	w	A,JM,KD,OD,PX,SA,SG,WIKI	
+diagnostics	Chẩn đoán			ui	w	MOZ,UB	
+dial	Quay số			ui	w	A,KD	
+dialog	Hộp thoại			ui	w	DR,GD,KD,MOZ,OD,WIKI	
+dialog title	Tiêu đề hộp thoại			ui	w	KD,PX	
+diastolic	Tâm trương			ui	w	OA,OMR	
+dictionaries	Từ điển			ui	w	MOZ,WIKI	
+did you know	Bạn có biết			ui	w	CD,KD,KW,WIKI	
+differences	Khác biệt			ui	w	KD,WIKI	
+difficulty	Độ khó			ui	w	OM,WIKI	
+digest	Tóm tắt	Bản tóm tắt		ui	w	KD,OD	
+digital signature properties	Thuộc tính chữ ký điện tử			ui	w	MOZ	
+disable all	Tắt tất cả	Vô hiệu hóa tất cả		ui	w	CD,DS,ID,MOZ,NC	
+disable extension	Vô hiệu hóa tiện ích mở rộng			ui	w	MOZ	
+disable pin	Tắt PIN			ui	w	SI	
+disagree	Không đồng ý			ui	w	MOZ,OD,WIKI	
+disallowed	Không cho phép			ui	w	DS,WIKI	
+disappearing messages	Tin nhắn tự hủy			ui	w	SI	
+disc	Đĩa			ui	w	JF,KD,OD,OE	
+discard all changes	Hủy bỏ mọi thay đổi			ui	w	GD,OD	
+disconnect	Ngắt kết nối	Hủy kết nối		ui	w	A,CD,CW,GD,HP,ID,JF,JM,KD,LI,MOZ,NB,OA,OD,OU,PX,WIKI,WP	
+disconnecting	Đang ngắt kết nối			ui	w	A,JM,KD	
+discount code	Mã giảm giá			ui	w	OD	
+discover	Khám phá			ui	w	IM,OD,WIKI,WP	
+discover our products	Khám phá sản phẩm của chúng tôi			ui	w	OD	
+discovery	Khám phá			ui	w	BW,DS,OD,SG	
+discuss	Thảo luận			ui	w	OD,WIKI	
+discussion channel	Kênh thảo luận			ui	w	OD	
+discussions	Thảo luận			ui	w	OE,WIKI	
+discussions enabled	Đã bật thảo luận			ui	w	OE	
+disk	Đĩa			ui	w	KD,OD	
+dismiss new replies	Bỏ qua các trả lời mới			ui	w	DS	
+dismiss this suggestion	Bỏ qua đề xuất này			ui	w	MOZ	
+dismissed	Đã bỏ qua			ui	w	CD,NB	
+display language	Ngôn ngữ hiển thị			ui	w	JF,OA,WIKI	
+display mode	Chế độ hiển thị			ui	w	GD,JF,OD,WIKI	
+display template	Mẫu hiển thị			ui	w	DR	
+display type	Loại hiển thị			ui	w	OD	
+divide	Chia			ui	w	A,KO,OD,PL	
+do not ask anymore	Đừng hỏi lại			ui	w	KW,WIKI	
+do not notify	Không thông báo			ui	w	OE,SI	
+doc	Tài liệu			ui	w	AF,NB	
+docs	Tài liệu			ui	w	CD,FP,HP,ME,MOZ,NB,PN,WIKI	
+document count	Số lượng tài liệu			ui	w	FP,OD	
+document id	ID tài liệu			ui	w	OD	
+document link	Liên kết tài liệu			ui	w	OD,PA	
+document name	Tên tài liệu			ui	w	FP,KD,OD	
+document properties	Thuộc tính của tài liệu			ui	w	MOZ,OE	
+document type	Loại tài liệu			ui	w	FP,KD,OD,PA	
+document types	Các loại tài liệu			ui	w	FP,PA	
+documentation	Tài liệu	Tài liệu hướng dẫn		ui	w	CD,DJ,DR,FP,HP,IM,KD,MD,MOZ,NC,OD,OE,OU,PN,SG,SP,WIKI	
+does not equal	Không bằng			ui	w	AF,GC,KD,PL	
+does not exist	Không tồn tại			ui	w	GD,WIKI	
+doesn't contain	Không chứa			ui	w	DR,OD	
+dog	Chó			ui	w	KO,OD	
+dollar	Đô la			ui	w	OD,OE	
+domains	Tên miền			ui	w	NB,PX,RC,WIKI,WP	
+don't import	Không nhập			ui	w	FP,NB	
+don't save	Không lưu			ui	w	GD,HP,WIKI	
+don't update	Không cập nhật			ui	w	CD,OD,SI	
+done button	Nút xong			ui	w	WP	
+don’t delete files	Không xóa các tập tin			ui	w	MOZ	
+don’t install	Không cài đặt			ui	w	A,MOZ	
+don’t see your device	Không thấy thiết bị của bạn			ui	w	MOZ	
+dot	Chấm			ui	w	MOZ,NB,OD	
+dots	Chấm			ui	w	KD,OD	
+doughnut	Bánh vòng			ui	w	OD,WIKI	
+downgrade	Hạ cấp			ui	w	AF,ID,UB	
+download csv	Tải xuống CSV			ui	w	IM,KO,OE,PX	
+download data	Tải xuống dữ liệu			ui	w	DH,FP,NB,PX,WIKI	
+download logs	Tải xuống nhật ký			ui	w	NB,OD	
+download started	Đã bắt đầu tải xuống			ui	w	HP,KD,KO,WIKI	
+download video	Tải xuống video			ui	w	OU,WIKI	
+dr	Tiến sĩ			ui	w	FP,PX	
+drag to reorder	Kéo để sắp xếp lại			ui	w	BW,HP,IM,MD,NB,OE,OU	
+draw	Vẽ			ui	w	KD,KO,LI,MOZ,SI	
+driving	Lái xe			ui	w	OA,OM,SI	
+driving school	Trường lái xe			ui	w	OA,WIKI	
+dry	Khô			ui	w	GD,WIKI	
+duck	Con vịt			ui	w	OD,WIKI	
+duplicate comment	Bình luận trùng			ui	w	BL,WIKI	
+duplicate tab	Nhân đôi thẻ			ui	w	KD,MOZ	
+dynamic	Động			ui	w	FP,MD,NB,OA	
+dynamic condition	Điều kiện động			ui	w	FP,NB	
+dynamic placeholder	Phần giữ chỗ động			ui	w	OD	
+e-mail	Thư điện tử			ui	w	DH,HP,NB,WIKI	
+e.g. mycompany.com	VD: mycompany.com			ui	w	OD	
+easy	Dễ			ui	w	GC,KD,OA,WIKI	
+eat &amp; drink	Ăn uống			ui	w	OD	
+edges	Cạnh			ui	w	GD,OA	
+edi format	Định dạng EDI			ui	w	OD	
+edit attribute	Sửa thuộc tính			ui	w	CW,KD	
+edit billing address	Chỉnh sửa địa chỉ thanh toán			ui	w	MD	
+edit clock	Chỉnh sửa đồng hồ			ui	w	MOZ	
+edit code	Sửa mã			ui	w	DS,NB,OD	
+edit collection	Chỉnh sửa bộ sưu tập			ui	w	DR,HP,MD,OU	
+edit color	Chỉnh sửa màu			ui	w	MOZ,SI	
+edit configuration	Chỉnh sửa cấu hình			ui	w	CD,OD,TB	
+edit details	Sửa chi tiết			ui	w	A,KO,MA,WIKI	
+edit email	Chỉnh sửa email			ui	w	FP,KD,MD	
+edit html	Chỉnh sửa HTML			ui	w	FP,OE	
+edit in backend	Sửa ở backend			ui	w	OD	
+edit list name	Chỉnh sửa tên danh sách			ui	w	MOZ	
+edit logo	Chỉnh sửa logo			ui	w	CD,PN	
+edit order	Chỉnh sửa đơn hàng			ui	w	MD	
+edit prices	Chỉnh sửa giá			ui	w	MD	
+edit properties	Chỉnh sửa thuộc tính			ui	w	GD,OD	
+edit rule	Chỉnh sửa quy tắc			ui	w	MOZ,OU	
+edit shipping address	Chỉnh sửa địa chỉ giao hàng			ui	w	MD	
+edit source code	Chỉnh sửa mã nguồn			ui	w	DR,OE	
+edit this address	Chỉnh sửa địa chỉ này			ui	w	MOZ,OD	
+edit this bookmark	Chỉnh sửa dấu trang này			ui	w	MOZ	
+edit this page	Sửa đổi trang này	Sửa trang này		ui	w	DS,WIKI	
+education	Giáo dục			ui	w	DH,FP,KD,MOZ,OA,OD,OE,RC,WIKI,WP,ZU	
+electric	Điện			ui	w	FP,KD,OA,OD	
+electricity	Điện			ui	w	FP,OD	
+email account	Tài khoản email			ui	w	A,FP	
+email accounts	Tài khoản email			ui	w	FP	
+email alias	Bí danh email			ui	w	OD	
+email content	Nội dung email			ui	w	OD,PX	
+email field	Trường email			ui	w	PX,RC	
+email id	ID email			ui	w	FP	
+email is invalid	Email không hợp lệ			ui	w	PN	
+email preview	Xem trước email			ui	w	OD,PX	
+email settings	Cài đặt email			ui	w	DS,FP,OE,PX,WIKI	
+email signature	Chữ ký email			ui	w	FP,TB	
+email subject	Chủ đề email			ui	w	CD,PA,PX,RC	
+email thread	Luồng email			ui	w	OD	
+emails to	Email đến			ui	w	OD,PA	
+embed code	Mã nhúng			ui	w	AF,OD,OE,WIKI	
+embed link	Nhúng liên kết			ui	w	AF,OE	
+embed meeting	Nhúng cuộc họp			ui	w	JM	
+emergency phone	Điện thoại khẩn cấp			ui	w	FP,OA,OD,WIKI	
+emirate	Tiểu vương quốc			ui	w	MD,MOZ	
+emoji	Biểu tượng cảm xúc			ui	w	AF,FP	
+employee contract	Hợp đồng nhân viên			ui	w	OD	
+employee image	Hình nhân viên			ui	w	FP,OD	
+employee name	Tên nhân viên			ui	w	FP,GC,OD	
+empty column	Cột trống			ui	w	FP,OD	
+enable breakpoint	Kích hoạt điểm dừng			ui	w	MOZ	
+enable email notifications	Bật thông báo qua email			ui	w	FP,IM,WIKI	
+enable location	Kích hoạt vị trí			ui	w	A,WIKI	
+enable notifications	Bật thông báo			ui	w	AF,IM,SI,WIKI,WP,ZU	
+end call	Kết thúc cuộc gọi			ui	w	CD,SI	
+end date	Ngày kết thúc	Ngày cuối		ui	w	A,AF,EP,FP,GC,IM,JF,KO,MD,NB,OD,OE,OMR,PN,PX,WIKI	
+end date field	Trường ngày kết thúc			ui	w	FP,NB,OD	
+end my exam	Kết thúc bài kiểm tra của tôi			ui	w	OE	
+end year	Năm kết thúc			ui	w	FP,WIKI	
+ending balance	Số dư cuối kỳ			ui	w	GC,OD	
+ending date	Ngày kết thúc			ui	w	OD,WIKI	
+ends on	Kết thúc vào			ui	w	FP,WIKI	
+ends with	Kết thúc bằng			ui	w	AF,CD,DR,FP,SP	
+engineer	Kỹ sư			ui	w	FP,OD	
+engineering	Kỹ thuật			ui	w	OD,WIKI	
+enroll learners	Ghi danh học viên			ui	w	KO,OE	
+enrolled	Đã ghi danh	Đã đăng ký		ui	w	DH,FP,OE	
+enrollment mode	Chế độ ghi danh			ui	w	OE	
+enter a valid email	Nhập email hợp lệ			ui	w	NB,OM	
+enter address	Nhập địa chỉ			ui	w	BW,CD,MOZ	
+enter alt text	Nhập văn bản thay thế			ui	w	NB,OE	
+enter amount	Nhập số tiền			ui	w	BW,OD	
+enter details	Nhập chi tiết			ui	w	DH,WIKI	
+enter email	Nhập email			ui	w	DH,JM,OD	
+enter folder name	Nhập tên thư mục			ui	w	FP,KD,PN	
+enter letter	Nhập ký tự			ui	w	DH	
+enter link description here	Nhập mô tả liên kết ở đây			ui	w	DS,OE	
+enter long text	Nhập văn bản dài			ui	w	DH	
+enter negative integer	Nhập số nguyên âm			ui	w	DH	
+enter new password	Nhập mật khẩu mới			ui	w	AU,DJ,MOZ,PN,WIKI	
+enter number	Nhập số			ui	w	DH	
+enter percentage	Nhập phần trăm			ui	w	DH	
+enter pin	Nhập mã PIN			ui	w	A,KO	
+enter text	Nhập văn bản			ui	w	DH,JF,KD,NB,WIKI	
+enter username and password	Nhập tên người dùng và mật khẩu			ui	w	KO	
+enter username only	Chỉ nhập tên người dùng			ui	w	KO	
+enter your email	Nhập email của bạn			ui	w	OE,PN,SP	
+enter your name	Nhập tên của bạn			ui	w	AF,JM,KD,WIKI	
+enter your phone number	Nhập số điện thoại của bạn			ui	w	KC,SI	
+entertainment	Giải trí			ui	w	MOZ,OA,OM,RC,WIKI	
+entity	Thực thể			ui	w	FP,KD,MOZ,WIKI	
+envelope	Phong bì			ui	w	KD,OD	
+equal to	Bằng			ui	w	CW,GC,KD,WIKI	
+equals	Bằng			ui	w	A,AF,BL,CD,DR,FP,GC,KD,PL	
+equals sign	Dấu bằng			ui	w	KO	
+equation	Phương trình			ui	w	KD,NB	
+equipment count	Số lượng thiết bị			ui	w	OD	
+equity	Vốn chủ sở hữu			ui	w	FP,GC,OD	
+erase	Xóa			ui	w	A,GD,KD,MOZ,WIKI	
+error changing password	Lỗi khi thay đổi mật khẩu			ui	w	CD,OMR,RC	
+error code	Mã lỗi			ui	w	A,AF,NB	
+error details	Chi tiết lỗi			ui	w	KO,MOZ,WIKI	
+error icon	Biểu tượng lỗi			ui	w	MOZ,OE,WP	
+error loading data	Lỗi khi tải dữ liệu			ui	w	CD,NB	
+error message	Thông báo lỗi	Thông điệp lỗi		ui	w	NB,OD,PX,WIKI	
+establishing connection	Đang thiết lập kết nối			ui	w	KO	
+estimate	Ước tính			ui	w	GC,NB,PN	
+estimated difference	Chênh lệch ước tính			ui	w	MD	
+estimates	Ước tính			ui	w	PN	
+evaluation	Đánh giá			ui	w	FP,LI,OD	
+evaluator	Người đánh giá			ui	w	GD,WIKI	
+event alarm manager	Quản lý cảnh báo sự kiện			ui	w	OD	
+event booth	Gian hàng sự kiện			ui	w	OD	
+event booth category	Danh mục gian hàng sự kiện			ui	w	OD	
+event created	Đã tạo sự kiện			ui	w	A,PX	
+event date	Ngày sự kiện			ui	w	CD,PX	
+event end date	Ngày kết thúc sự kiện			ui	w	OD,PX	
+event end time	Thời gian kết thúc sự kiện			ui	w	CD,PX	
+event name	Tên sự kiện			ui	w	A,CD,FP,LI,MOZ,OD,PX,SO,WIKI	
+event page	Trang sự kiện			ui	w	OD,WIKI	
+event question answer	Trả lời câu hỏi sự kiện			ui	w	OD	
+event recurrence rule	Quy tắc lặp lại sự kiện			ui	w	OD	
+event registration	Đăng ký sự kiện			ui	w	OD,WIKI	
+event registrations	Đăng ký sự kiện			ui	w	OD	
+event start date	Ngày bắt đầu sự kiện			ui	w	OD,PX	
+event status	Trạng thái sự kiện			ui	w	DH,FP,WIKI	
+event template	Mẫu sự kiện			ui	w	OD	
+event ticket	Vé sự kiện			ui	w	OD	
+event time	Thời gian sự kiện			ui	w	CD,OD	
+event type	Loại sự kiện			ui	w	CD,FP,HP,OD,PX	
+every	Mỗi			ui	w	GC,JF,OD	
+every two weeks	Hai tuần một lần			ui	w	KO	
+everyone	Mọi người	Tất cả mọi người		ui	w	DS,FP,LI,OD,PX,SI,WIKI,WP,ZU	
+exact date	Ngày chính xác			ui	w	NB,OD	
+exact match	Khớp chính xác			ui	w	KD,PA,WIKI	
+example	Ví dụ			ui	w	DS,FP,ID,KD,LI,MOZ,NB,OA,OD,SA,WIKI	
+examples	Ví dụ			ui	w	GC,KD,NB,OD,OE,WIKI	
+excited	Hào hứng			ui	w	OD,SI	
+exclude	Loại trừ			ui	w	GD,NB	
+exclude pinned messages	Loại trừ các thư đã ghim			ui	w	RC	
+execute	Thực hiện			ui	w	A,CW,FP,KD,MOZ,WIKI	
+exercise	Bài tập			ui	w	KO	
+exercises	Bài tập			ui	w	KO,OD	
+exhibition	Triển lãm			ui	w	FP,OD	
+exit full screen mode	Thoát chế độ toàn màn hình			ui	w	KD,MOZ	
+expand all	Mở rộng tất cả	Mở tất cả		ui	w	FP,GD,IM,KO,MOZ,NB,OD,OE,OMR,WIKI	
+expand record	Mở rộng bản ghi			ui	w	NB	
+expected	Dự kiến			ui	w	FP,GD,NB,OD	
+expected date	Ngày dự kiến			ui	w	OD	
+expense	Chi phí			ui	w	FP,GC,OD	
+expense account	Tài khoản chi phí			ui	w	FP,GC,OD	
+expense approver	Người phê duyệt chi phí			ui	w	FP,OD	
+expense split	Tách chi phí			ui	w	OD	
+expenses	Chi phí			ui	w	FP,GC,OD	
+experience	Kinh nghiệm			ui	w	OD,OE,SP	
+experimental feature	Tính năng thử nghiệm			ui	w	PX,WIKI	
+expert	Chuyên gia			ui	w	FP,KD,OA,OD	
+expire after	Hết hạn sau			ui	w	DS,IM	
+expire date	Ngày hết hạn			ui	w	DJ,PX	
+expires	Hết hạn	Hạn dùng;Thời hạn		ui	w	CD,DS,FP,KC,KD,MOZ,NB,OA,OE,PN,WIKI	
+expires today	Hết hạn hôm nay			ui	w	NB,OD	
+expiring soon	Sắp hết hạn			ui	w	FP,OE	
+explore	Khám phá	Thám hiểm		ui	w	A,IM,KO,MA,MOZ,OA,OE,WIKI	
+explore courses	Khám phá các khóa học			ui	w	OE	
+export database	Xuất cơ sở dữ liệu			ui	w	AF,DH,IM	
+export profile	Xuất hồ sơ			ui	w	GD,OA	
+export started	Đã bắt đầu xuất			ui	w	MD,OU	
+export your data	Xuất dữ liệu của bạn			ui	w	AF,DS	
+exporting	Đang xuất			ui	w	FP,OE,OU,PN	
+exporting project	Đang xuất dự án			ui	w	GD,PN	
+expression	Biểu thức			ui	w	DH,FP,GD,KD,OD	
+external	Bên ngoài			ui	w	FP,GD,IM,JF,KW,OA,OD,PX,SA,WIKI	
+external id	ID bên ngoài			ui	w	DS,OD	
+external identifier	Định danh bên ngoài			ui	w	PX,WIKI	
+external link	Liên kết ngoài			ui	w	FP,WIKI,WP	
+extra info	Thông tin bổ sung			ui	w	OD	
+extra tax data	Dữ liệu thuế bổ sung			ui	w	OD	
+fabric	Vải			ui	w	KD,OD	
+factory	Nhà máy			ui	w	KD,OD,WIKI	
+failed to connect	Không thể kết nối			ui	w	HP,SI	
+failure	Thất bại			ui	w	FP,WIKI	
+failure reason	Lý do thất bại			ui	w	FP,OD	
+failure type	Loại thất bại	Loại lỗi		ui	w	OD	
+false	Sai			ui	w	BL,CW,DH,GC,KD,KO,MD,OD,OE,RC,SP,UB,WIKI	
+family name	Họ			ui	w	AU,KC,PX,SI	
+fashion	Thời trang			ui	w	WIKI,WP	
+fast	Nhanh			ui	w	A,BW,KD,LI,MOZ,OD,SI,WIKI	
+fearful	Sợ hãi			ui	w	JM,OD	
+feature	Tính năng			ui	w	CD,DS,GD,KD,WIKI	
+feedback submitted	Đã gửi phản hồi			ui	w	FP,WIKI	
+ferry	Phà			ui	w	OD,WIKI	
+field	Trường			ui	w	DS,FP,KD,MD,MOZ,NB,OD,PL,RC,WIKI	
+field name	Tên trường			ui	w	CD,DR,DS,FP,NB,OD,WIKI	
+field type	Loại trường			ui	w	CD,DS,FP,NB,OD,WIKI	
+figure	Hình			ui	w	KD,MOZ	
+file history	Lịch sử tập tin			ui	w	OE,WIKI	
+file information	Thông tin tập tin			ui	w	FP,WIKI	
+filename	Tên tập tin	Tên tệp;Tên tệp tin		ui	w	A,DS,IM,KD,NC,OA,PA,SO,UB,WIKI	
+files deleted successfully	Đã xóa tập tin			ui	w	KW,WIKI	
+filled circle	Tròn đặc			ui	w	GC,KD	
+film	Phim			ui	w	KD,KO,OD,WIKI	
+filter and search	Lọc và tìm kiếm			ui	w	KO	
+filter by country	Lọc theo quốc gia			ui	w	OD	
+filter by name	Lọc theo tên			ui	w	DH,KC,OA	
+filter by tag	Lọc theo thẻ			ui	w	PX,WIKI	
+filter contacts	Lọc liên hệ			ui	w	CW	
+filter name	Tên bộ lọc			ui	w	FP,WIKI	
+filters configuration	Cấu hình bộ lọc			ui	w	FP,KD	
+finance	Tài chính			ui	w	MOZ,NB,OA,OD,WP	
+find a course	Tìm một khóa học			ui	w	OE	
+find more add-ons	Tìm thêm tiện ích			ui	w	MOZ	
+find out more	Tìm hiểu thêm			ui	w	OD,WP	
+finger	Ngón tay			ui	w	OA,OD	
+finish setup	Hoàn tất thiết lập			ui	w	MOZ,NB	
+finished at	Kết thúc lúc			ui	w	FP,NB	
+fire station	Trạm cứu hỏa			ui	w	OA,WIKI	
+fireworks	Pháo hoa			ui	w	KD,OD	
+first page	Trang đầu			ui	w	GD,KD,MOZ,WIKI	
+first try	Lần thử đầu tiên			ui	w	LI,OD	
+firstname	Tên			ui	w	KD,SP	
+fish	Cá			ui	w	KO,OD,WIKI	
+fit to page width	Vừa với chiều rộng trang			ui	w	MOZ,NB	
+fixed amount	Số tiền cố định			ui	w	MD,OD,SL	
+flagged	Đã gắn cờ			ui	w	DS,OD,OE,WIKI	
+flagged by	Gắn cờ bởi			ui	w	DS,OD	
+flashlight	Đèn pin			ui	w	A,OD	
+flatness	Độ phẳng			ui	w	GD,KD	
+fleet manager	Quản lý đội xe			ui	w	FP,OD	
+flexible	Linh hoạt			ui	w	MOZ,OD	
+flip horizontal	Lật ngang			ui	w	DR,IM,KD	
+flip horizontally	Lật ngang			ui	w	GD,KD	
+flip vertical	Lật dọc			ui	w	DR,IM,KD	
+flip vertically	Lật dọc			ui	w	GD,KD	
+floor name	Tên tầng			ui	w	FP,OD	
+flower	Hoa			ui	w	KO,MOZ,OD	
+fog	Sương mù			ui	w	GD,KD,OD	
+folder id	ID thư mục			ui	w	SA,SG	
+folder label	Nhãn thư mục			ui	w	SA,SG	
+folder name	Tên thư mục			ui	w	AF,DR,FP,NB,NC,OA	
+follow us	Theo dõi chúng tôi			ui	w	HP,OD,WIKI	
+followed	Đã theo dõi			ui	w	MOZ,OE	
+font style	Kiểu phông chữ			ui	w	DS,KD	
+footer logo	Logo chân trang			ui	w	FP,OMR	
+for example	Ví dụ			ui	w	FP,WIKI	
+forecast report	Báo cáo dự báo			ui	w	OD	
+foreign key	Khóa ngoại			ui	w	DR,NB	
+forget about this site	Quên trang này			ui	w	MOZ	
+form data	Dữ liệu biểu mẫu			ui	w	A,MOZ	
+form name	Tên biểu mẫu			ui	w	CD,OMR,WIKI	
+form settings	Cài đặt biểu mẫu			ui	w	CD,FP,PX	
+format	Định dạng	Ngày ảnh;Định & dạng		ui	w	A,AF,CD,DR,DS,FP,GC,GD,IM,JF,KD,MD,MOZ,NB,OA,OD,OE,PN,WIKI	
+formatting	Định dạng			ui	w	A,NB,OD,OU,PN,WIKI	
+formatting error	Lỗi định dạng			ui	w	DH	
+formula	Công thức			ui	w	AF,FP,KD,NB,OD,WIKI	
+forum	Diễn đàn			ui	w	DS,GD,LI,NB,NC,OD,WIKI	
+found	Đã tìm thấy			ui	w	BW,MOZ,OM,WP	
+fraction	Phân số			ui	w	FP,GC,MOZ	
+free account	Tài khoản miễn phí			ui	w	LI,OA	
+free text	Văn bản tự do			ui	w	OD,WIKI	
+friendly	Thân thiện			ui	w	AF,NB	
+friends	Bạn bè			ui	w	A,KD,LI,WIKI	
+from	Từ	Gửi từ		ui	w	A,AP,CD,CW,DH,DS,FP,GC,ID,KD,KO,LI,MD,MOZ,NB,OA,OD,OE,OM,OMR,PX,QA,RC,SI,TB,UB,WIKI	
+from date	Từ ngày			ui	w	DS,FP,OD,WIKI	
+fruit	Trái cây			ui	w	MOZ,OD	
+fuel	Nhiên liệu			ui	w	OD	
+fuel type	Loại nhiên liệu			ui	w	FP,OA,OD	
+full access	Toàn quyền truy cập			ui	w	KC,MD,NB,OE,SP,WIKI	
+full network address	Địa chỉ mạng đầy đủ			ui	w	KO	
+full page	Toàn trang			ui	w	DS,FP,MOZ,OE	
+full screen mode	Chế độ toàn màn hình			ui	w	KD	
+fullscreen mode	Chế độ toàn màn hình			ui	w	KD,OA	
+fully supported	Được hỗ trợ đầy đủ			ui	w	OE	
+functions	Hàm	Các hàm		ui	w	GD,KD,NB,WIKI	
+future	Tương lai			ui	w	GC,GD,KD,OD,OE	
+future activities	Hoạt động trong tương lai			ui	w	OD	
+gamification badge	Huy hiệu trò chơi hóa			ui	w	OD	
+gamification challenge	Thử thách trò chơi hóa			ui	w	OD	
+garden	Vườn			ui	w	KD,OD,WIKI	
+gas	Khí đốt			ui	w	OD,OM	
+gasoline	Xăng			ui	w	OA,OD	
+gate	Cổng			ui	w	OM,PX	
+gateway	Cổng			ui	w	A,FP,KD,OD	
+general documentation	Tài liệu chung			ui	w	KD,NC,OE	
+general information	Thông tin chung			ui	w	KD,KO,OD	
+general options	Tùy chọn chung			ui	w	KD,WIKI	
+generate sales payment link	Tạo liên kết thanh toán bán hàng			ui	w	OD	
+generate token	Tạo token			ui	w	HP,PN	
+generate your webhook	Tạo webhook của bạn			ui	w	OD	
+generating	Đang tạo			ui	w	GD,NB,OE,PN,WIKI	
+generating dominators report	Đang tạo báo cáo dominator			ui	w	MOZ	
+get directions	Chỉ đường			ui	w	OD,WIKI	
+get first letter	Lấy ký tự đầu tiên			ui	w	BL,WIKI	
+get in touch	Liên lạc			ui	w	CD,OD	
+get last letter	Lấy ký tự cuối cùng			ui	w	BL,WIKI	
+get random letter	Lấy ký tự bất kỳ			ui	w	BL,WIKI	
+getting started	Bắt đầu			ui	w	CD,DS,FP,IM,OD,OU	
+gift card	Thẻ quà tặng			ui	w	FP,MD,NB,OD,PX	
+gift cards	Thẻ quà tặng			ui	w	MD,OD,PX	
+give a descriptive title	Đặt tiêu đề mô tả			ui	w	OE	
+glacier	Sông băng			ui	w	OA,WIKI	
+global discovery	Dò tìm toàn cầu			ui	w	SA,SG	
+go to chat	Đến cuộc trò chuyện			ui	w	SI	
+go to dashboard	Đi đến bảng điều khiển			ui	w	OE	
+goal	Mục tiêu			ui	w	FP,OD,OE	
+goals	Mục tiêu			ui	w	FP,LI,OD,OE	
+golf course	Sân golf			ui	w	OA,WIKI	
+good	Tốt			ui	w	AF,DH,JM,KD,OA,OD,OE,PN,WIKI	
+good afternoon	Chào buổi chiều			ui	w	NB,NC	
+goods	Hàng hóa			ui	w	FP,OD,WIKI	
+got it	Đã hiểu	Tôi hiểu;OK		ui	w	A,DS,JF,KW,MA,MOZ,NB,OD,SI,TB,WIKI,WP,ZU	
+government	Chính phủ			ui	w	FP,RC,WIKI	
+gps traces	Tuyến GPS			ui	w	ID,WIKI	
+grading	Chấm điểm			ui	w	OE	
+grading method	Phương pháp chấm điểm			ui	w	OE	
+grading policy	Chính sách chấm điểm			ui	w	OE	
+grand total	Tổng cộng			ui	w	FP,GC,OD,WIKI	
+grant access	Cấp quyền truy cập			ui	w	NB,NC,OA,OD	
+grant portal access	Cấp quyền truy cập cổng thông tin			ui	w	OD	
+graphic	Đồ họa			ui	w	DS,MOZ	
+graphics	Đồ họa			ui	w	KD,MOZ	
+grass	Cỏ			ui	w	OA,WIKI	
+gray	Xám			ui	w	A,AF,DR,FP,GD,JF,KD,MOZ,NB,OD,OM,OU,PA	
+greater than	Lớn hơn			ui	w	BL,DR,FP,GC,MD,OD,SO,WIKI	
+grid	Lưới			ui	w	AF,DS,GC,GD,KD,MOZ,NB,OD,OM	
+gross margin	Biên lợi nhuận gộp			ui	w	FP,OD	
+group by type	Nhóm theo loại			ui	w	FP,RC	
+group configurations	Cấu hình nhóm			ui	w	OE	
+group membership	Thành viên nhóm			ui	w	AU,DH,OU	
+group name	Tên nhóm	Nhóm tên		ui	w	CD,DS,FP,KD,KO,NC,OD,RC,SI,WIKI	
+group options	Tùy chọn nhóm			ui	w	CD,OU	
+guest accounts are disabled	Tài khoản khách đã bị vô hiệu hóa			ui	w	MM	
+guidelines	Hướng dẫn			ui	w	DS,GD,LI,OD,WIKI	
+guides	Hướng dẫn			ui	w	KO,OA,WIKI	
+half	Một nửa			ui	w	FP,NB	
+half width	Nửa chiều rộng			ui	w	DR,NB	
+half year	Nửa năm			ui	w	GC,NB	
+hammer	Búa			ui	w	MOZ,OD	
+happy	Vui vẻ			ui	w	JM,OD	
+hardware acceleration	Tăng tốc phần cứng			ui	w	IM,JF	
+hardware decoding	Giải mã phần cứng			ui	w	IM,MOZ	
+hardware encoding	Mã hóa phần cứng			ui	w	JF,MOZ	
+has department manager access	Có quyền truy cập cấp trưởng phòng			ui	w	OD	
+has error	Có lỗi			ui	w	OD,PX	
+has message	Có tin nhắn			ui	w	OD	
+has variants	Có biến thể			ui	w	FP,OD	
+header text	Văn bản tiêu đề			ui	w	CW,FP,WIKI	
+headset	Tai nghe			ui	w	A	
+health	Sức khỏe			ui	w	MOZ,WIKI,WP	
+heart	Trái tim			ui	w	KD,MOZ,OD	
+hello	Xin chào			ui	w	CW,FP,NC,OD,OE,PX,SI,WIKI	
+hello,	Xin chào,			ui	w	FP,OE,WIKI	
+help & feedback	Trợ giúp và phản hồi			ui	w	A,HP	
+help button	Nút trợ giúp			ui	w	SP,WP	
+help icon	Biểu tượng trợ giúp			ui	w	MOZ,WP	
+help text	Văn bản trợ giúp			ui	w	FP,PX	
+hi there	Chào bạn			ui	w	CW,WIKI	
+hide all	Ẩn tất cả			ui	w	NB,OA,OM,WIKI	
+hide details	Ẩn chi tiết			ui	w	CD,FP,JM,MOZ,NB,NC,OD	
+hide external tool	Ẩn công cụ bên ngoài			ui	w	OE	
+hide field	Ẩn trường			ui	w	DR,NB	
+hide from learners	Ẩn khỏi người học			ui	w	OE	
+hide log	Ẩn nhật ký			ui	w	MOZ,NB	
+hide options	Ẩn tùy chọn			ui	w	MA,WIKI	
+hide roles	Ẩn vai trò			ui	w	OE,RC	
+hide timer	Ẩn bộ hẹn giờ			ui	w	MOZ,OE	
+high	Cao			ui	w	A,CD,CW,DS,FP,GD,IM,JF,KD,MOZ,NB,OA,OD,PN,SI,WIKI,WP	
+high contrast mode	Chế độ tương phản cao			ui	w	NC,ZU	
+high quality	Chất lượng cao			ui	w	KD,OD	
+highest	Cao nhất			ui	w	CD,KD,OD	
+highest quality	Chất lượng cao nhất			ui	w	JM,OA	
+highly creative and autonomous	Tính sáng tạo và tự chủ cao			ui	w	OD	
+hint	Gợi ý			ui	w	GD,OE,ZU	
+hints	Gợi ý			ui	w	A,KO,OE,WIKI	
+holidays	Ngày lễ			ui	w	CD,FP,KD	
+home and startup	Trang chủ và khởi động			ui	w	MOZ	
+home settings	Cài đặt trang chủ			ui	w	FP,MA	
+homepage	Trang chủ			ui	w	A,DR,DS,KD,MOZ,OD,OE,PX,SP,UB,WIKI,WP	
+homepage url	URL trang chủ			ui	w	NB,OD,OE	
+honor	Danh dự			ui	w	OE	
+horsepower	Mã lực			ui	w	FP,OD	
+hour	Giờ			ui	w	A,DR,FP,IM,KD,MD,MOZ,OA,OD,RI,WIKI	
+hour(s)	Giờ			ui	w	KD,OD,WIKI	
+hours	Giờ	Tiếng		ui	w	A,AP,CD,CW,DR,DS,FP,GC,IM,KD,MD,MOZ,NB,OA,OD,PN,PX,RC,SI,WIKI	
+hover effect	Hiệu ứng di chuột			ui	w	OD	
+how learners sign in	Cách học viên đăng nhập			ui	w	KO	
+html content	Nội dung HTML			ui	w	MOZ,OD	
+http proxy	Proxy HTTP			ui	w	GD,MOZ	
+http response	Phản hồi HTTP			ui	w	RC,WIKI	
+http routing	Định tuyến HTTP			ui	w	OD	
+human	Con người			ui	w	LI,OD,WIKI	
+i'm ready to continue	Tôi đã sẵn sàng để tiếp tục			ui	w	KO	
+iap account	Tài khoản IAP			ui	w	OD	
+icon	Biểu tượng			ui	w	A,AF,DR,DS,FP,GD,KC,KD,MOZ,NB,NC,OA,OD,OE,SO,WIKI,WP	
+icon style	Phong cách biểu tượng			ui	w	FP,KO	
+icons	Biểu tượng	Icon		ui	w	GD,KD,MOZ,OD	
+if	Nếu			ui	w	BL,WIKI	
+if false	Nếu sai			ui	w	BL,WIKI	
+if true	Nếu đúng			ui	w	BL,WIKI	
+if you have questions	Nếu bạn có câu hỏi			ui	w	OE	
+ignore	Bỏ qua	Phớt lờ		ui	w	CD,DS,FP,KC,KD,MA,MOZ,OE,PX,RC,SA,SG,WIKI,WP	
+ignore source	Bỏ qua nguồn			ui	w	MOZ	
+illegal content	Nội dung bất hợp pháp			ui	w	MA,NB	
+image content	Nội dung hình ảnh			ui	w	OD,PX	
+image description	Mô tả hình ảnh	Miêu tả hình ảnh		ui	w	MA,OE,OMR,WIKI	
+image details	Chi tiết hình ảnh			ui	w	WIKI,WP	
+image field	Trường hình ảnh			ui	w	FP,NB	
+image link	Liên kết hình ảnh			ui	w	FP,OD	
+image src	Nguồn ảnh			ui	w	OD	
+image upload failed	Tải hình ảnh lên không thành công			ui	w	AF,JF,OE	
+imap path prefix	Tiền tố đường dẫn IMAP			ui	w	A,TB	
+immunizations	Tiêm chủng			ui	w	OMR	
+impersonate	Mạo danh			ui	w	CD,DS,FP,KC	
+import csv	Nhập CSV			ui	w	NB,WIKI	
+import data	Nhập dữ liệu			ui	w	AF,KD,MOZ,NB,OU,QA,WIKI	
+import from previous browser	Nhập từ trình duyệt trước			ui	w	MOZ	
+import learning facility	Nhập địa điểm học tập			ui	w	KO	
+import successful	Nhập thành công			ui	w	DH,FP,OE,QA	
+important	Quan trọng			ui	w	LI,NB,OD,OE,WP	
+imported	Đã nhập			ui	w	BW,KO,OE,OU,WIKI	
+importing	Đang nhập			ui	w	FP,MOZ,OA,OD,WIKI	
+importing data	Đang nhập dữ liệu			ui	w	DR,MOZ	
+in a new tab	Trong một tab mới			ui	w	OE	
+in queue	Đang chờ			ui	w	FP,OD	
+in text	Trong văn bản			ui	w	BL,WIKI	
+inactive	Không hoạt động	Cửa sổ không chọn		ui	w	CD,DR,DS,FP,JM,KD,MD,MOZ,NB,OD,OE,OMR,PX,SP,WIKI,WP	
+inboxes	Hộp thư đến			ui	w	CW	
+include	Bao gồm			ui	w	FP,KD,LI,NB,OD	
+include comments	Bao gồm bình luận			ui	w	NB,OU	
+includes	Bao gồm			ui	w	NB,OA	
+income	Thu nhập			ui	w	FP,GC,OD,WIKI	
+income account	Tài khoản thu nhập			ui	w	FP,GC,OD	
+incoming email	Email đến			ui	w	DS,OD	
+incoming mail server	Máy chủ thư đến			ui	w	OD	
+incoming messages	Tin nhắn nhận được			ui	w	CW	
+indent	Thụt lề			ui	w	AF,DR,FP,GD,OU,WIKI	
+indicators	Các chỉ số			ui	w	DH,OD	
+individual	Cá nhân			ui	w	CD,FP,IM,OE,PX	
+industries	Ngành nghề			ui	w	OD	
+infinite	Vô hạn			ui	w	KD,PX,WIKI	
+info	Thông tin			ui	w	CD,DH,DR,FP,GC,ID,IM,JF,KD,KO,MA,MM,MOZ,NB,OA,OD,OE,PN,SG,SI,TD,UB,WIKI	
+info page	Trang thông tin			ui	w	OD,WIKI	
+information	Thông tin			ui	w	DR,GD,ID,JF,KD,KO,KW,MOZ,NB,OA,OD,OM,PX,SP,SU,WIKI	
+inherit	Kế thừa			ui	w	GD,NB,OD	
+inline code	Mã nội tuyến			ui	w	AF,OU,RC,SP	
+inner html	HTML bên trong			ui	w	MOZ	
+input devices	Thiết bị đầu vào			ui	w	A,MOZ	
+insert	Chèn			ui	w	CW,DS,FP,KD,NB,OD,OE,WIKI,WP	
+insert at	Chèn vào vị trí			ui	w	BL,WIKI	
+insert below	Chèn bên dưới			ui	w	AF,FP,NB,OD,WIKI	
+insert column left	Chèn cột bên trái			ui	w	FP,OD	
+insert column right	Chèn cột bên phải			ui	w	FP,OD	
+insert page	Chèn trang			ui	w	KD	
+insert table	Chèn bảng			ui	w	DS,FP,KD,OE,WIKI	
+insert video	Chèn video			ui	w	OE,WIKI	
+inside	Bên trong			ui	w	OD,WP	
+inspect	Kiểm tra			ui	w	GD,ID,MOZ,PX	
+install from file	Cài đặt từ tệp			ui	w	GD,RC	
+installation	Cài đặt			ui	w	MOZ,NB,OU,RC,WP	
+installed	Đã cài đặt	Đã cài		ui	w	A,CD,DS,JF,KD,MOZ,NB,OD,UB,WP	
+installing	Đang cài đặt			ui	w	A,KD,MOZ,NB,WIKI	
+institution	Tổ chức			ui	w	OE,WIKI	
+instructions	Hướng dẫn			ui	w	FP,KD,LI,NB,OD,OE	
+insurance	Bảo hiểm			ui	w	FP,GC,RC	
+integer	Số nguyên			ui	w	DH,DJ,DR,KD,MOZ,OD,PA	
+integration details	Chi tiết tích hợp			ui	w	FP,NB	
+intelligent search	Tìm kiếm thông minh			ui	w	AF	
+interaction	Tương tác			ui	w	DS,MOZ,TB	
+interactive	Tương tác			ui	w	KO	
+interface	Giao diện			ui	w	DR,DS,GC,GD,KD,NB,OA,WIKI	
+interfaces	Giao diện			ui	w	DR,KD,NB	
+interior	Nội thất			ui	w	GD,KD,OD	
+intermediate	Trung cấp			ui	w	FP,LI,OA,OD,OE,WIKI	
+internal	Nội bộ			ui	w	FP,KC,KW,MD,NB,OD,WIKI	
+internal link	Liên kết nội bộ			ui	w	NC,OD,PL,WIKI	
+internal only	Chỉ nội bộ			ui	w	NB,OD	
+international	Quốc tế			ui	w	FP,KD,WIKI	
+interpolation	Nội suy			ui	w	KD,OA	
+interval	Khoảng thời gian			ui	w	CD,FP,JF,KC,MOZ,NB,OA,OD,PX	
+intro	Giới thiệu			ui	w	JF,OD,OE,WIKI	
+introducing	Giới thiệu			ui	w	OD,WIKI	
+introduction	Giới thiệu	Đầu trang		ui	w	DH,FP,KD,LI,MOZ,OD,SA,WIKI	
+invalid access	Truy cập không hợp lệ			ui	w	KD,WIKI	
+invalid address	Địa chỉ không hợp lệ			ui	w	EL,FP,MOZ,SI,ZU	
+invalid amount	Số tiền không hợp lệ			ui	w	EL,FP	
+invalid arguments	Đối số không hợp lệ			ui	w	OE,RC	
+invalid authenticator code	Mã xác thực không hợp lệ			ui	w	KC	
+invalid channel	Kênh không hợp lệ			ui	w	MM,RC	
+invalid channel id	Id kênh không hợp lệ			ui	w	MM	
+invalid code	Mã không hợp lệ			ui	w	SI,WIKI	
+invalid column	Cột không hợp lệ			ui	w	FP,NB	
+invalid creator id	Id người tạo không hợp lệ			ui	w	MM	
+invalid data	Dữ liệu không hợp lệ			ui	w	GD,OE	
+invalid date	Ngày không hợp lệ			ui	w	FP,IM,KC,NB	
+invalid date format	Định dạng ngày không hợp lệ			ui	w	IM,WIKI	
+invalid description	Mô tả không hợp lệ			ui	w	MM,RC	
+invalid discount amount	Số tiền chiết khấu không hợp lệ			ui	w	FP,OD	
+invalid doctype	Loại tài liệu không hợp lệ			ui	w	FP	
+invalid email	Email không hợp lệ			ui	w	FP,IM,MM,NB,OMR	
+invalid file type	Loại tệp không hợp lệ			ui	w	CD,FP,RC	
+invalid filter	Bộ lọc không hợp lệ			ui	w	FP,PN,WIKI	
+invalid format	Định dạng không hợp lệ			ui	w	AF,KD,MOZ	
+invalid formula	Công thức không hợp lệ			ui	w	FP,OD	
+invalid id	Id không hợp lệ			ui	w	MM	
+invalid input parameters	Tham số đầu vào không hợp lệ			ui	w	MM	
+invalid json	JSON không hợp lệ			ui	w	HP,NB,OE,WIKI	
+invalid link	Liên kết không hợp lệ			ui	w	CD,FP,HP,SI	
+invalid name	Tên không hợp lệ			ui	w	FP,MM,RC	
+invalid number	Số không hợp lệ			ui	w	KC,SI,WIKI	
+invalid parameter	Tham số không hợp lệ			ui	w	GD,OE	
+invalid password	Mật khẩu không hợp lệ			ui	w	DH,FP,JM,KC,KD,MM,OE,RC,WIKI	
+invalid phone number	Số điện thoại không hợp lệ			ui	w	A,CD,FP,NB,SI	
+invalid profile name	Tên hồ sơ không hợp lệ			ui	w	MOZ	
+invalid quantity	Số lượng không hợp lệ			ui	w	FP,OD	
+invalid query	Truy vấn không hợp lệ			ui	w	DR,FP	
+invalid regular expression	Biểu thức chính quy không hợp lệ			ui	w	KD,WIKI	
+invalid request	Yêu cầu không hợp lệ			ui	w	FP,KC,OD,WIKI	
+invalid request body	Nội dung yêu cầu không hợp lệ			ui	w	FP,MM	
+invalid role	Vai trò không hợp lệ			ui	w	FP,RC	
+invalid role name	Tên vai trò không hợp lệ			ui	w	MM,OE	
+invalid root id	Id gốc không hợp lệ			ui	w	MM	
+invalid search query	Truy vấn tìm kiếm không hợp lệ			ui	w	FP,NB	
+invalid time	Thời gian không hợp lệ			ui	w	NB,SI	
+invalid token	Token không hợp lệ	Mã không hợp lệ		ui	w	DR,KO,MM,OD,OE,RC,WIKI	
+invalid value	Giá trị không hợp lệ			ui	w	DS,FP,KC,KD,LI,WIKI	
+investments	Đầu tư			ui	w	FP,GC	
+invisible	Vô hình			ui	w	KD,NC,OD,RC	
+invitation	Lời mời			ui	w	DS,KD,RC	
+invitation is expired	Lời mời đã hết hạn			ui	w	FP,MM	
+invitations	Lời mời			ui	w	KD,OD,ZU	
+invite by email	Mời qua email			ui	w	AF,DS,NB	
+invite friends	Mời bạn bè			ui	w	SI	
+invite learners	Mời người học			ui	w	OE	
+invite more	Mời thêm			ui	w	HP,NB	
+invite others	Mời người khác			ui	w	DS,JM	
+invite people	Mời mọi người	Mời người tham gia		ui	w	IM,JM,NB,OD,OU	
+invite user	Mời người dùng			ui	w	MD,NB,SP	
+invite your team	Mời nhóm của bạn			ui	w	FP,NB,PN	
+invited by	Được mời bởi			ui	w	DS,FP,OU,ZU	
+invoice #	Hóa đơn #			ui	w	CD,OD	
+invoice lines	Chi tiết hóa đơn			ui	w	OD,PX	
+invoice paid	Hóa đơn đã thanh toán			ui	w	FP,OD	
+invoice sending	Gửi hóa đơn			ui	w	OD	
+invoice status	Trạng thái hóa đơn			ui	w	FP,OD	
+invoice type	Loại hóa đơn			ui	w	FP,PX	
+invoiced	Đã xuất hóa đơn			ui	w	GC,OD	
+invoices analysis	Phân tích hóa đơn			ui	w	OD	
+invoicing	Xuất hóa đơn			ui	w	FP,OD	
+invoicing policy	Chính sách xuất hóa đơn			ui	w	OD	
+ips	IP			ui	w	MOZ,WIKI	
+is current	Hiện tại			ui	w	FP,OD	
+is divisible by	Chia hết cho			ui	w	BL,WIKI	
+is equal to	Bằng			ui	w	OD	
+is even	Là số chẵn			ui	w	BL,WIKI	
+is expired	Đã hết hạn			ui	w	FP,OD	
+is follower	Là người theo dõi			ui	w	OD	
+is greater than	Lớn hơn			ui	w	AF,CW,GC,OD,SP	
+is hidden	Bị ẩn			ui	w	FP,OD	
+is lesser than	Nhỏ hơn			ui	w	CW	
+is member	Là một thành viên			ui	w	OD	
+is negative	Là số âm			ui	w	BL,WIKI	
+is not a number	Không phải là số			ui	w	DS,RI	
+is not equal to	Không bằng			ui	w	OD	
+is not present	Không có			ui	w	CW	
+is odd	Là số lẻ			ui	w	BL,WIKI	
+is one of	Là một trong			ui	w	DR,PX	
+is positive	Là số dương			ui	w	BL,WIKI	
+is present	Có			ui	w	CW	
+is prime	Là số nguyên tố			ui	w	BL,WIKI	
+is published	Được đăng			ui	w	OD	
+is template	Là mẫu			ui	w	FP,OD	
+is this you	Có đúng là bạn không			ui	w	KO	
+is whole	Là số nguyên			ui	w	BL,WIKI	
+island	Đảo			ui	w	MOZ,WIKI	
+issued	Đã phát hành			ui	w	FP,OD	
+issued certificates	Chứng chỉ đã cấp			ui	w	OE	
+issued date	Ngày phát hành			ui	w	MD,OD	
+it's illegal	Vi phạm pháp luật			ui	w	DS,MA	
+italic	Nghiêng	In nghiêng;Xiên		ui	w	AF,DR,KD,MOZ,NB,OD,OE,OU,SI,SP,WIKI,ZU	
+item prices	Giá mặt hàng			ui	w	FP,PX	
+job name	Tên công việc			ui	w	FP,GC,KD	
+job position	Vị trí công việc			ui	w	OD	
+join call	Tham gia cuộc gọi			ui	w	OD,SI	
+join group	Tham gia nhóm			ui	w	DH,DS,JF,SI	
+join meeting	Tham gia cuộc họp			ui	w	CD,JM	
+join the community	Tham gia cộng đồng			ui	w	RC,WIKI	
+joined	Đã tham gia			ui	w	DS,LI,MA,OU,PN,WIKI,ZU	
+journal item	Hạng mục bút toán			ui	w	OD	
+jpeg quality	Chất lượng JPEG			ui	w	JF,KD	
+jump	Nhảy			ui	w	MOZ,OD,RC,WIKI	
+jump to question	Chuyển sang câu hỏi			ui	w	KO	
+kanban state	Trạng thái kanban			ui	w	OD	
+keep	Giữ			ui	w	A,AF,GD,IM,KD,UB,WIKI	
+keep both	Giữ cả hai			ui	w	GD,OA	
+kernel	Nhân			ui	w	KD,UB	
+key id	ID khóa			ui	w	MOZ,OD	
+keyboard	Bàn phím			ui	w	A,KD,MOZ,SI,UB	
+keyboards	Bàn phím			ui	w	A,OD	
+keys	Khóa			ui	w	DS,OD	
+keyword	Từ khóa			ui	w	KD,MOZ,TD	
+keywords	Từ khóa	Các từ khóa		ui	w	GD,KD,KO,LI,MOZ,OA,OD,OE,WIKI	
+kilometers	Kilômét			ui	w	OA,OM,WIKI	
+kipi plugins	Phần bổ sung KIPI			ui	w	KD,UB	
+landuse	Sử dụng đất			ui	w	OA,WIKI	
+language code	Mã ngôn ngữ			ui	w	FP,WIKI	
+language name	Tên ngôn ngữ			ui	w	FP,WIKI	
+large	Lớn	Rộng		ui	w	A,AF,DH,FP,JF,KD,MOZ,NB,OA,OD,OE,SI,TB,WIKI,WP	
+largest	Lớn nhất			ui	w	A,DS	
+last	Cuối cùng	Cuối		ui	w	BL,DS,FP,GD,IM,KD,NB,OD,PX,WIKI	
+last access	Truy cập lần cuối			ui	w	DR,KC	
+last action	Tác vụ cuối cùng			ui	w	OD,WIKI	
+last activity date	Ngày hoạt động cuối cùng			ui	w	OE	
+last error	Lỗi cuối cùng			ui	w	OD,PA	
+last financial year	Năm tài chính trước			ui	w	DH	
+last page	Trang cuối			ui	w	DR,GD,MOZ,OD,QA,WIKI	
+last quarter	Quý trước			ui	w	DH,FP,OD,WIKI	
+last stage update	Cập nhật giai đoạn lần cuối			ui	w	OD	
+last two weeks	Hai tuần trước			ui	w	A,WIKI	
+last update	Cập nhật lần cuối			ui	w	OD,PX,SU,WIKI	
+last updated by	Cập nhật lần cuối bởi			ui	w	CW,FP	
+last updated on	Cập nhật lần cuối vào			ui	w	FP,OD	
+last week	Tuần trước			ui	w	A,DH,DS,FP,NB,OD,OU,WIKI,ZU	
+late	Trễ			ui	w	OA,OD	
+late activities	Hoạt động chậm trễ			ui	w	OD	
+late availability	Có hàng muộn			ui	w	OD	
+later	Để sau	Lúc khác;Lát nữa		ui	w	DH,KW,MOZ,OD,OM,QA,SA,SI,TB,WIKI	
+later today	Cuối ngày hôm nay			ui	w	DS	
+latest posts	Tút mới nhất			ui	w	DS	
+latest topics	Chủ đề mới nhất			ui	w	DS	
+latest version	Phiên bản mới nhất			ui	w	IM,PX,WIKI	
+latitude	Vĩ độ			ui	w	DH,FP,IM,KD,NB,OA,OD,OE,PX,WIKI	
+latitude, longitude	Vĩ độ, kinh độ			ui	w	IM,WIKI	
+lavender	Oải hương			ui	w	KD,MOZ	
+layer	Lớp			ui	w	GD,ID,KD,WIKI	
+layers	Lớp			ui	w	GD,KD,MOZ,OA,WIKI	
+learner limit reached	Đã đạt giới hạn số lượng học viên			ui	w	KO	
+learning hours	Giờ học			ui	w	OE	
+leather	Da			ui	w	KD,OD	
+leave feedback	Để lại phản hồi			ui	w	JM,WIKI	
+leave team	Rời nhóm			ui	w	CD,LI,OE	
+leave the current channel	Rời khỏi kênh hiện tại			ui	w	MM,RC	
+leave workspace	Rời khỏi không gian làm việc			ui	w	AF,NB,PN	
+left	Trái	Còn lại;Bên trái		ui	w	A,AF,CW,DH,FP,GC,GD,JF,KD,KW,MD,MOZ,NB,OA,OD,OE,WIKI,WP	
+left parenthesis	Dấu ngoặc trái			ui	w	A,KO	
+legal name	Tên pháp lý			ui	w	OD,OE	
+legs	Chân			ui	w	OD,WIKI	
+let's start	Bắt đầu			ui	w	OD,SP	
+letter	Thư			ui	w	DH,FP,KD,MOZ,OD	
+libraries	Thư viện			ui	w	JF,KD,OE,TB	
+library name	Tên thư viện			ui	w	GD,OE	
+library updated	Thư viện đã được cập nhật			ui	w	KO,OE	
+license details	Chi tiết giấy phép			ui	w	FP,OE	
+license display	Hiển thị giấy phép			ui	w	OE	
+license information	Thông tin giấy phép			ui	w	MOZ,WIKI	
+license type	Loại giấy phép			ui	w	FP,OE	
+licensing	Giấy phép			ui	w	MM,WIKI	
+light	Sáng	Ánh sáng;Nhạt		ui	w	AF,AP,CD,DS,FP,GD,HP,IM,KD,LI,MD,MOZ,NB,OA,OD,OM,PN,PX,SA,SI,SP,TB,WIKI,WP	
+light pink	Hồng nhạt			ui	w	AF,MOZ	
+light source	Nguồn sáng			ui	w	KD,WIKI	
+lighten	Làm sáng			ui	w	KD,OD	
+lighthouse	Hải đăng			ui	w	OA,WIKI	
+liked	Đã thích			ui	w	FP,OE,WP	
+limit	Giới hạn			ui	w	FP,GD,MD,NB,OA,OD,WIKI	
+limited permissions	Quyền bị giới hạn			ui	w	KO	
+limits	Giới hạn			ui	w	CD,GD,KD	
+line chart	Biểu đồ đường			ui	w	KD,NB,OD,WIKI	
+line list	Danh sách dòng			ui	w	DH,OD	
+link field	Trường liên kết			ui	w	NB,OD	
+link label	Nhãn liên kết			ui	w	OD,WIKI	
+link options	Tùy chọn liên kết			ui	w	FP,OU	
+link preview	Xem trước liên kết			ui	w	OD,WIKI	
+link previews	Xem trước liên kết			ui	w	MOZ,OD	
+link removed	Đã xóa liên kết			ui	w	NB,PN	
+link title	Tiêu đề liên kết			ui	w	AF,FP,NB	
+linked	Đã liên kết			ui	w	DS,FP,GD,NB,OE,WIKI	
+list	Danh sách	Liệt kê;Đường		ui	w	A,AF,BL,CW,DH,DR,FP,GC,ID,IM,JF,KD,LI,MOZ,NB,OA,OD,OE,OM,PN,PX,SO,WIKI	
+listen	Nghe			ui	w	A,FP,KO	
+lists	Danh sách			ui	w	FP,MOZ,NB,OD,OM,OU,WIKI	
+literature	Văn học			ui	w	KO,WIKI	
+load demo data	Nạp dữ liệu mô phỏng			ui	w	OD	
+load more	Tải thêm	Xem thêm		ui	w	FP,IM,MA,MOZ,NB,OD,OE,PN,PX,RC,WIKI	
+load more results	Tải thêm kết quả			ui	w	CD,NC	
+loaded	Đã tải			ui	w	KD,KO,MOZ,WIKI	
+loading more results	Đang tải thêm kết quả			ui	w	DH,OE,WIKI	
+loading results	Đang tải kết quả			ui	w	KO,WIKI	
+loan account	Tài khoản vay			ui	w	FP,GC	
+local discovery	Dò tìm cục bộ			ui	w	SA,SG	
+location name	Tên vị trí			ui	w	FP,OD	
+logged in	Đã đăng nhập			ui	w	DS,FP,MOZ,OD,WIKI	
+logged in users	Người dùng đã đăng nhập			ui	w	DS,OD,WIKI	
+logged out	Đã đăng xuất			ui	w	CD,DJ,FP,HP,OA,OU,WIKI	
+logging in	Đang đăng nhập			ui	w	DH,OMR,WIKI,WP	
+logging out	Đang đăng xuất			ui	w	KC,WP	
+login button label	Nhãn nút đăng nhập			ui	w	OD,PX,RC	
+login error	Lỗi đăng nhập			ui	w	KC,WIKI	
+login name	Tên đăng nhập			ui	w	KD,WIKI	
+long	Dài			ui	w	A,DH,FP,KD,OE	
+long text	Văn bản dài			ui	w	DH,FP,NB,OD,PA	
+longitude	Kinh độ			ui	w	DH,FP,IM,KD,NB,OA,OD,OE,PX,WIKI	
+loss	Lỗ			ui	w	FP,GC,OD	
+low	Thấp			ui	w	A,CD,CW,DH,DS,FP,GD,IM,KD,MOZ,NB,OA,OD,OE,PN,WIKI,WP	
+lowercase	Chữ thường			ui	w	GD,KD,NB	
+loyalty coupon	Phiếu giảm giá khách hàng thân thiết			ui	w	OD	
+loyalty program	Chương trình khách hàng thân thiết			ui	w	FP,OD	
+loyalty reward	Phần thưởng khách hàng thân thiết			ui	w	OD	
+loyalty rule	Quy tắc khách hàng thân thiết			ui	w	OD	
+lti url	URL LTI			ui	w	OE	
+magnet	Nam châm			ui	w	GD,KD	
+mail notification	Thông báo thư			ui	w	OD,UB	
+mail server	Máy chủ gửi thư			ui	w	OD	
+mailing	Gửi thư			ui	w	OD,RC	
+main	Chính			ui	w	A,FP,KD,MA,MOZ,NB,OD,OE,UB,WIKI	
+main attachment	Tệp đính kèm chính			ui	w	OD	
+main thread	Luồng chính			ui	w	GD,MOZ	
+maintainer	Nhà duy trì			ui	w	KD,UB	
+maintenance	Bảo trì			ui	w	FP,IM,OD,OE,WIKI	
+maintenance equipment	Thiết bị bảo dưỡng			ui	w	OD	
+make a call	Thực hiện cuộc gọi			ui	w	CD,FP	
+make default	Đặt làm mặc định			ui	w	MM,MOZ,NB,WIKI	
+make list from text	Tạo danh sách từ văn bản			ui	w	BL,WIKI	
+make payment	Thanh toán			ui	w	OD,OE	
+make text from list	Tạo văn bản từ danh sách			ui	w	BL,WIKI	
+manage	Quản lý			ui	w	A,CD,DS,FP,KD,KO,MD,MOZ,NB,OA,OE,OU,SI,SU,WIKI,WP	
+manage bookmarks	Quản lý dấu trang			ui	w	MOZ	
+manage containers	Quản lý ngăn chứa			ui	w	MOZ	
+manage data	Quản lý dữ liệu			ui	w	AF,KO	
+manage exceptions	Quản lý ngoại lệ			ui	w	MOZ	
+manage features	Quản lý tính năng			ui	w	PN	
+manage labels	Quản lý nhãn			ui	w	CW,NB,WIKI	
+manage languages	Quản lý ngôn ngữ			ui	w	MOZ,OD,WIKI	
+manage learners	Quản lý người học			ui	w	OE	
+manage members	Quản lý thành viên			ui	w	MA,NB	
+manage pages	Quản lý trang			ui	w	MOZ	
+manage payment methods	Quản lý phương thức thanh toán			ui	w	MOZ	
+manage profiles	Quản lý hồ sơ			ui	w	KD,MOZ	
+manage settings	Quản lý cài đặt			ui	w	MOZ	
+manage subscription	Quản lý đăng ký			ui	w	NB,OA,OE,SI	
+manage tags	Quản lý thẻ			ui	w	GD,OE,WIKI	
+manage themes	Quản lý chủ đề			ui	w	MOZ	
+manage topics	Quản lý chủ đề			ui	w	LI,MOZ	
+manage user	Quản lý người dùng			ui	w	DS,OE,WIKI,ZU	
+manage widgets	Quản lý widget			ui	w	MOZ,PN	
+managed	Được quản lý			ui	w	CD,LI	
+management	Quản lý			ui	w	FP,OD,WIKI	
+manager	Quản lý			ui	w	A,FP,KD,NC,OD	
+mandatory	Bắt buộc			ui	w	DS,FP,KD,OD,WIKI	
+manual payment	Thanh toán thủ công			ui	w	OD,PX	
+manual selection	Chọn thủ công			ui	w	KD,OD	
+manually	Thủ công			ui	w	FP,NB,OD,TB	
+manufacture	Sản xuất			ui	w	FP,OD	
+manufacturing	Sản xuất			ui	w	FP,OD,RC	
+many	Nhiều			ui	w	GD,KD,WIKI	
+map	Bản đồ			ui	w	A,DH,DR,FP,IM,NB,OA,OD,OM,SI,UB,WIKI	
+map language	Ngôn ngữ bản đồ			ui	w	OA,OM	
+map sources	Nguồn bản đồ			ui	w	OA,WIKI	
+maps	Bản đồ			ui	w	A,DR,KD,OA,OM,WIKI	
+marital status	Tình trạng hôn nhân			ui	w	FP,OD	
+mark all read	Đánh dấu tất cả đã đọc			ui	w	OD,SI,WIKI	
+mark as done	Đánh dấu xong			ui	w	OD,PX	
+mark as read	Đánh dấu là đã đọc	Đánh dấu đã đọc		ui	w	AF,MA,NB,OD,PN,RC,TB,WIKI,ZU	
+mark as unread	Đánh dấu là chưa đọc			ui	w	AF,CW,NB,PN,RC,WIKI	
+mark read	Đánh dấu đã đọc			ui	w	OD,SI,TB,TT	
+marker	Điểm đánh dấu			ui	w	GD,OA	
+marketing	Tiếp thị			ui	w	FP,MOZ,NB,PX,SU	
+married	Đã kết hôn			ui	w	FP,OD	
+mass mailing	Gửi thư hàng loạt			ui	w	FP,OD	
+math expression input	Nhập biểu thức toán học			ui	w	OE	
+mathematics	Toán học			ui	w	KD,KO,MOZ,WIKI	
+matrix	Ma trận			ui	w	KD,OD	
+max	Tối đa	Cực đại;Lớn nhất		ui	w	AF,BW,CD,DH,DR,IM,JF,KD,MD,NB,OA,OD,PX,SI	
+max length	Độ dài tối đa			ui	w	FP,GD	
+max size	Kích thước tối đa			ui	w	KD,WIKI	
+maximum	Tối đa			ui	w	BL,DS,FP,GC,KD,NB,OA,OD,OE,WIKI	
+maximum amount	Số tiền tối đa			ui	w	FP,OD	
+maximum attempts	Số lần thử tối đa			ui	w	OE	
+maximum quantity	Số lượng tối đa			ui	w	MD,OD	
+maximum value	Giá trị tối đa			ui	w	DR,FP,KD,OD,PX	
+maybe later	Có lẽ để sau			ui	w	DS,MOZ,WIKI	
+me	Tôi			ui	w	A,AF,CD,DH,FP,JM,MM,NB,OD,TB,WP,ZU	
+measurement units	Đơn vị đo			ui	w	OA,OM	
+media picker	Công cụ chọn nội dung đa phương tiện			ui	w	A	
+media preview	Xem trước tệp đa phương tiện			ui	w	SI	
+median	Trung vị			ui	w	AF,KD,NB	
+median of list	Số trung vị của một danh sách			ui	w	BL,WIKI	
+medications	Thuốc			ui	w	OMR	
+medium priority	Ưu tiên trung bình			ui	w	OD,WIKI	
+meeting url	URL cuộc họp			ui	w	CD,OD	
+member name	Tên thành viên			ui	w	CD,FP	
+member since	Thành viên từ			ui	w	CD,LI	
+memory	Bộ nhớ			ui	w	A,GD,IM,KD,LI,MOZ,NB,OA	
+men	Nam			ui	w	LI,OD	
+mentioned	Được nhắc đến			ui	w	DS,OU	
+menu bar	Thanh menu			ui	w	MOZ,OD	
+menu type	Loại menu			ui	w	OD	
+merchant id	ID người bán			ui	w	OD	
+merge contact	Hợp nhất liên hệ			ui	w	CW	
+message	Tin nhắn	Thông điệp;Nhắn tin		ui	w	BW,CW,DR,DS,EL,EP,FP,GD,HP,JM,KD,LI,MA,MM,MOZ,OA,OD,OE,PL,PX,RC,SI,SP,WIKI	
+message details	Chi tiết tin nhắn			ui	w	A,SI,TB	
+message editing	Chỉnh sửa tin nhắn			ui	w	RC,ZU	
+messaging	Nhắn tin			ui	w	A,CD,SI	
+metadata	Siêu dữ liệu			ui	w	DR,FP,JF,KD,MD,NB,PA,SA,WIKI	
+method	Phương thức	Phương pháp		ui	w	DR,FP,GD,HP,KD,MD,MOZ,NB,OD,PX,WIKI	
+midnight	Nửa đêm			ui	w	A,DJ,DS,OM	
+milestones	Mốc thời gian			ui	w	OD	
+military	Quân sự			ui	w	OA,WIKI	
+million	Triệu			ui	w	NB,RI	
+min grade	Điểm tối thiểu			ui	w	FP,OE	
+min of list	Số nhỏ nhất của một danh sách			ui	w	BL,WIKI	
+minimal	Tối giản			ui	w	MOZ,NB	
+minimize	Thu nhỏ	& Thu nhỏ		ui	w	A,FP,IM,KD,MOZ,OMR,WIKI	
+minimum amount	Số tiền tối thiểu			ui	w	FP,OD	
+minimum inventory rule	Quy tắc tồn kho tối thiểu			ui	w	OD	
+minimum quantity	Số lượng tối thiểu			ui	w	MD,OD	
+minimum score	Điểm tối thiểu			ui	w	DS,OD,OE,WIKI	
+minimum value	Giá trị tối thiểu			ui	w	DR,FP,KD,OD,PX	
+mins	Phút			ui	w	A,CD	
+minute	Phút			ui	w	A,DR,FP,IM,KD,MD,MOZ,OD,OE,RI,WIKI	
+minute(s)	Phút			ui	w	KD,WIKI	
+minutes	Phút			ui	w	A,AP,CD,DR,DS,FP,GC,IM,KD,MD,MOZ,NB,OA,OD,OE,PX,RC,SI,WIKI	
+minutes after	Phút sau			ui	w	FP,JF	
+minutes before	Phút trước			ui	w	FP,JF	
+miscellaneous expenses	Chi phí khác			ui	w	FP,OD	
+missing	Thiếu			ui	w	DR,FP,IM,KD,MD,MOZ	
+missing alt text	Thiếu văn bản thay thế			ui	w	MOZ	
+mission	Nhiệm vụ			ui	w	OE,WIKI	
+mit license	Giấy phép MIT			ui	w	BW,CD,FP,WIKI	
+mixed	Hỗn hợp			ui	w	MD,OD	
+mo overview report	Báo cáo tổng quan MO			ui	w	OD	
+mobile app	Ứng dụng di động			ui	w	IM,LI,NB,WIKI	
+mobile bookmarks	Dấu trang trên di động			ui	w	MOZ	
+mode	Chế độ	Cách thức;Phương thức		ui	w	DS,GD,KD,LI,OA,OD,OE,PX,WIKI	
+model	Mô hình	Mẫu		ui	w	A,DJ,FP,IM,KD,MD,MOZ,NB,OD,WIKI	
+model name	Tên mô hình	Tên mẫu phương tiện		ui	w	MOZ,OD	
+models	Mô hình			ui	w	FP,NB,OD	
+modern	Hiện đại			ui	w	KD,OD,WIKI	
+monday	Thứ hai	Thứ 2		ui	w	DJ,DS,EP,FP,KD,OD,OE,RC,RI,WIKI,ZU	
+monetary	Tiền tệ			ui	w	OD,PA	
+month	Tháng	Tuần		ui	w	A,AF,CD,CW,DH,DR,DS,FP,IM,KD,MD,MOZ,NB,OA,OD,OE,PN,PX,RI,SO,WIKI	
+month(s)	Tháng			ui	w	KD,PX,WIKI	
+monthly	Hàng tháng			ui	w	A,AF,CD,DH,DS,FP,GC,LI,NB,OD,OE,SI,TB,WIKI	
+months	Tháng			ui	w	CD,DH,DS,FP,GC,KD,MD,NB,OA,OD,PX,WIKI,WP	
+moon	Mặt trăng			ui	w	KO,OA	
+more filters	Thêm bộ lọc			ui	w	DH,NB,OU	
+morning	Buổi sáng			ui	w	OD,PN,WIKI	
+most activity	Hoạt động nhiều nhất			ui	w	OE	
+most popular	Phổ biến nhất			ui	w	CD,KO,LI,OE	
+most recent photo	Ảnh gần đây nhất			ui	w	A,IM	
+most viewed	Được xem nhiều nhất			ui	w	DS,OA,OD	
+most visited	Truy cập nhiều nhất			ui	w	A,MOZ	
+mother	Mẹ			ui	w	A,OD	
+motion photo	Ảnh chuyển động			ui	w	A	
+motorway	Đường cao tốc			ui	w	OA,WIKI	
+mouse	Chuột			ui	w	A,KD,KO,MOZ,OD	
+move block	Di chuyển khối			ui	w	BL,WIKI	
+move node	Di chuyển nút			ui	w	GD,KD	
+move points	Di chuyển các điểm			ui	w	GD,KD	
+move tab	Di chuyển thẻ			ui	w	MOZ,WIKI	
+move topic	Di chuyển chủ đề			ui	w	WIKI,ZU	
+movie	Phim			ui	w	JF,KO,WIKI	
+movies	Phim			ui	w	JF,KD,WIKI	
+mud	Bùn			ui	w	OA,WIKI	
+multi select	Chọn nhiều			ui	w	CD,NB	
+multiple values	Nhiều giá trị			ui	w	ID,NB	
+multiply	Nhân			ui	w	KO,OD,PL	
+multiselect	Chọn nhiều			ui	w	AF,DS,ID	
+museum	Bảo tàng			ui	w	OA,WIKI	
+music school	Trường âm nhạc			ui	w	OA,WIKI	
+must be even	Phải là số chẵn			ui	w	DS,RI	
+must be odd	Phải là số lẻ			ui	w	DS,RI	
+mute everyone	Tắt tiếng tất cả mọi người			ui	w	JM	
+mute notifications	Tắt tiếng thông báo			ui	w	MA,SI	
+mute tab	Tắt tiếng thẻ			ui	w	MOZ	
+muted user	Người dùng bị tắt tiếng			ui	w	WIKI,ZU	
+my account	Tài khoản của tôi			ui	w	AF,CD,FP,MD,OD,OE,OMR,RC,SO,WIKI	
+my activities	Hoạt động của tôi			ui	w	OD	
+my activity deadline	Thời hạn hoạt động của tôi			ui	w	OD	
+my badges	Huy hiệu của tôi			ui	w	SI,WIKI	
+my favorites	Danh sách yêu thích của tôi			ui	w	OD	
+my library	Thư viện của tôi			ui	w	KO,WIKI	
+my orders	Đơn hàng của tôi			ui	w	OD,SO	
+my position	Vị trí của tôi			ui	w	OA,OM	
+my projects	Dự án của tôi			ui	w	NB,OD,PN	
+my roles	Vai trò của tôi			ui	w	KC,OD	
+my settings	Cài đặt của tôi			ui	w	CD,FP	
+my team	Đội của tôi			ui	w	FP,OD	
+name already exists	Tên đã tồn tại			ui	w	OA,OD	
+naming	Đặt tên			ui	w	FP,GD	
+natural logarithm	Logarit tự nhiên			ui	w	A,BL,GD,KO	
+nautical miles	Hải lý			ui	w	OA,WIKI	
+navigation breadcrumbs	Đường dẫn điều hướng			ui	w	OE	
+navigation history	Lịch sử điều hướng			ui	w	OA,RC	
+navigation menu	Menu điều hướng			ui	w	DS,OD,WIKI	
+navigation settings	Cài đặt điều hướng			ui	w	FP,OA	
+near	Gần			ui	w	KD,OA	
+nearest	Gần nhất			ui	w	GD,OA,OD	
+needs attention	Cần chú ý			ui	w	FP,NB	
+needs update	Cần cập nhật			ui	w	DS,WP	
+negative stock	Tồn kho âm			ui	w	FP,OD	
+negotiate and contract	Thương thảo và lập hợp đồng			ui	w	OD	
+network error	Lỗi mạng	Lỗi kết nối mạng		ui	w	BW,DH,DS,IM,MA,OD,OE,SI,SP,TB,WIKI	
+new account	Tài khoản mới			ui	w	CW,GC,KD,WIKI	
+new address	Địa chỉ mới			ui	w	FP,OD,OE	
+new api key	Khóa API mới			ui	w	IM,OD	
+new attribute	Thuộc tính mới			ui	w	CD,MOZ	
+new bookmark	Dấu trang mới			ui	w	MOZ	
+new chat	Trò chuyện mới			ui	w	MOZ,NB,SI	
+new column	Cột mới			ui	w	AF,KD	
+new command	Lệnh mới			ui	w	KD	
+new configuration	Cấu hình mới			ui	w	GD,WIKI	
+new course	Khóa học mới			ui	w	OD,OE	
+new doc	Tài liệu mới			ui	w	NB,OU	
+new document	Tài liệu mới			ui	w	AF,KD,OE,OU	
+new email received	Đã nhận được thư mới			ui	w	TT	
+new employee	Nhân viên mới			ui	w	FP,GC	
+new environment	Môi trường mới			ui	w	HP,NB	
+new event	Sự kiện mới			ui	w	A,FP,OD	
+new feature	Tính năng mới			ui	w	IM,MOZ,OD,WIKI	
+new field	Trường mới			ui	w	DR,NB	
+new filter	Bộ lọc mới			ui	w	OA,WIKI	
+new folder	Thư mục mới			ui	w	A,GD,HP,KD,MOZ,NC,PN,SG	
+new group	Nhóm mới	Tạo nhóm mới		ui	w	AF,DS,JF,KD,KO,MOZ,NB,OU,SI	
+new label	Nhãn mới			ui	w	CW,WIKI	
+new layer	Lớp mới			ui	w	KD	
+new library	Thư viện mới			ui	w	GD,OE	
+new line	Dòng mới			ui	w	GD,NB,WIKI	
+new list	Danh sách mới			ui	w	MOZ,OM,OMR	
+new location	Vị trí mới			ui	w	CD,FP	
+new message	Tin nhắn mới	Thông điệp mới		ui	w	A,CW,DS,MA,OD,SI,WIKI	
+new note	Ghi chú mới			ui	w	DH,FP,ID,QA,WIKI	
+new option	Tùy chọn mới			ui	w	CD,KD,ZU	
+new owner	Chủ sở hữu mới			ui	w	MD,NB,NC	
+new page	Trang mới			ui	w	AF,NB,OD,OE,PN,WIKI	
+new payment	Thanh toán mới			ui	w	SI,SO	
+new private window	Cửa sổ riêng tư mới			ui	w	MOZ	
+new product	Sản phẩm mới			ui	w	OD,SO	
+new project	Dự án mới			ui	w	NB,OD,PN	
+new quotation	Báo giá mới			ui	w	OD	
+new rule	Quy tắc mới			ui	w	FP,OD	
+new section title	Tiêu đề mục mới			ui	w	KD,WIKI	
+new tag	Thẻ mới			ui	w	KD,LI,OD,QA	
+new team	Nhóm mới			ui	w	CD,CW,FP,LI,NB	
+new team member	Thành viên nhóm mới			ui	w	OE	
+new update	Cập nhật mới			ui	w	IM,OE	
+new user	Người dùng mới			ui	w	A,KC,KO,SO	
+new username	Tên người dùng mới			ui	w	CD,WIKI	
+new value	Giá trị mới			ui	w	FP,GD,OD,WIKI	
+new version available	Đã có phiên bản mới			ui	w	KO,WIKI	
+new webhook	Webhook mới			ui	w	CD,NB,OU	
+new window	Cửa sổ mới			ui	w	A,GD,KD,MOZ,OD,OE	
+new work item	Mục công việc mới			ui	w	PN	
+newer than	Mới hơn			ui	w	RC,WIKI	
+newest first	Mới nhất trước			ui	w	IM,MD,OA,SA,SG,WIKI,WP	
+newline	Dòng mới			ui	w	KD,WIKI	
+next activity	Hoạt động tiếp theo			ui	w	OD	
+next activity deadline	Thời hạn cho hoạt động tiếp theo			ui	w	OD	
+next activity summary	Tóm tắt hoạt động tiếp theo			ui	w	OD	
+next activity type	Loại hoạt động tiếp theo			ui	w	OD	
+next business day	Ngày làm việc tiếp theo			ui	w	DS	
+next lesson	Bài học tiếp theo			ui	w	OD,WIKI	
+next question	Câu hỏi tiếp theo			ui	w	KO,WIKI	
+next result	Kết quả tiếp theo			ui	w	MOZ	
+next results	Kết quả tiếp theo			ui	w	KO	
+next step	Bước tiếp theo			ui	w	CD,OE	
+next steps	Bước tiếp theo			ui	w	CD,KO,OE,WIKI	
+nice to have	Nếu có là lợi thế			ui	w	OD	
+no access	Không có quyền truy cập			ui	w	AF,KC,MD,NB,OD,OU,WIKI	
+no activities found	Không tìm thấy hoạt động nào			ui	w	OD,SL	
+no articles found	Không có bài viết nào			ui	w	CW	
+no attachment was provided	Không có tệp đính kèm nào			ui	w	OD	
+no attributes found	Không có thuộc tính nào được tìm thấy			ui	w	CW,SL	
+no badges yet	Chưa có huy hiệu			ui	w	DS,OD	
+no categories found	Không tìm thấy danh mục nào			ui	w	CW,SL	
+no changes	Không có thay đổi			ui	w	OD,OE,WIKI	
+no changes made	Không có thay đổi nào được thực hiện			ui	w	FP,WIKI	
+no collections found	Không tìm thấy bộ sưu tập nào			ui	w	DR,OE,SL	
+no content	Không có nội dung			ui	w	AF,KD,OMR	
+no data	Không có dữ liệu	Trống		ui	w	A,AD,DH,DR,EP,FP,GC,NB,OA,OD,WIKI	
+no data to display	Không có dữ liệu để hiển thị			ui	w	DS,MOZ,OD,OMR	
+no data yet	Chưa có dữ liệu nào	Chưa có dữ liệu		ui	w	CD,OD,WIKI,WP	
+no ferries	Không đi phà			ui	w	OA	
+no files here	Không có tập tin nào ở đây			ui	w	KW,WIKI	
+no filters found	Không tìm thấy bộ lọc			ui	w	FP,WIKI	
+no groups in common	Không có nhóm chung			ui	w	SI	
+no images	Không có hình ảnh			ui	w	FP,WIKI	
+no labels found	Không tìm thấy nhãn			ui	w	CW,WIKI	
+no languages found	Không tìm thấy ngôn ngữ			ui	w	IM,SL,WIKI	
+no likes yet	Chưa có lượt thích			ui	w	DS,WP	
+no match found	Không tìm thấy kết quả phù hợp			ui	w	DH,OD	
+no members found	Không tìm thấy thành viên nào			ui	w	CD,FP,NB	
+no messages	Không có tin nhắn			ui	w	CW,MOZ,WIKI	
+no notes	Không có ghi chú			ui	w	DH,FP,WIKI	
+no one	Không ai			ui	w	DS,KO,MA,SI	
+no open book	Không có sách nào đang mở			ui	w	KW,WIKI	
+no pages found	Không tìm thấy trang nào			ui	w	AF,WIKI	
+no permissions needed	Không cần quyền			ui	w	A	
+no picture password	Không có mật khẩu bằng hình ảnh			ui	w	KO	
+no pictures	Không có hình			ui	w	KW,WIKI	
+no project	Không có dự án			ui	w	OD,PN	
+no questions selected	Bạn chưa chọn câu hỏi nào			ui	w	KO	
+no records	Không có bản ghi			ui	w	MD,NB,OD	
+no response received	Không nhận được phản hồi			ui	w	WP	
+no restrictions	Không có hạn chế			ui	w	WIKI,ZU	
+no result	Không có kết quả			ui	w	OD,WIKI	
+no rows	Không có hàng			ui	w	FP,OD	
+no sessions found	Không tìm thấy phiên nào			ui	w	MM,OD	
+no such user	Người dùng không tồn tại			ui	w	WIKI,ZU	
+no tags	Không có thẻ			ui	w	DS,FP,KD,WIKI	
+no tasks currently running	Hiện không có tác vụ nào đang chạy			ui	w	OE	
+no template	Không có mẫu			ui	w	IM,OD	
+no terms	Không có điều khoản			ui	w	FP,OE	
+no users found	Không tìm thấy người dùng			ui	w	FP,MD,OD,WIKI	
+no values	Không có giá trị			ui	w	FP,NB	
+no videos	Không có video			ui	w	A,KW,OE,WIKI	
+no web browser found	Không tìm thấy trình duyệt			ui	w	AP,SI	
+no, go back	Không, quay lại			ui	w	KO	
+no, keep	Không, giữ			ui	w	CW	
+no, take me back	Không, đưa tôi trở lại			ui	w	DJ,PX	
+nomenclature	Danh pháp			ui	w	OD	
+non-current assets	Tài sản dài hạn			ui	w	OD	
+noncommercial	Phi thương mại			ui	w	OE	
+none provided	Không cung cấp			ui	w	WIKI,WP	
+noon	Buổi trưa			ui	w	A,DJ,OM	
+normalized email	Email chuẩn hóa			ui	w	OD	
+not applicable	Không áp dụng			ui	w	DH,FP,MM,OE,WIKI	
+not authorized	Chưa được phép			ui	w	RC,WIKI	
+not currently available	Hiện không có sẵn			ui	w	OE	
+not equal to	Không bằng			ui	w	CW,GC	
+not equals	Không bằng			ui	w	BL,CD,FP	
+not installed	Chưa cài đặt			ui	w	CD,JF,KD,OA,UB	
+not logged in	Chưa đăng nhập			ui	w	MOZ,WIKI	
+not now	Để sau	Không phải bây giờ		ui	w	A,DH,MOZ,NB,OM,QA,SI,TB,WIKI,WP	
+not paid	Chưa thanh toán			ui	w	MD,OD	
+not permitted	Không được phép			ui	w	FP	
+not provided	Không cung cấp			ui	w	MOZ,WIKI	
+not published yet	Chưa xuất bản			ui	w	NB,WIKI	
+not running	Chưa chạy			ui	w	KD,WIKI	
+not signed in	Chưa đăng nhập			ui	w	OM,QA	
+not started	Chưa bắt đầu			ui	w	FP,KD,KO,MD,OE	
+not sure	Không chắc chắn			ui	w	AF,WIKI	
+not yet available	Chưa có sẵn			ui	w	MOZ,PX	
+note	Ghi chú	Lưu ý		ui	w	A,BW,CW,DR,FP,GD,ID,KD,MD,MOZ,NB,OD,OE,OMR,PA,QA,SI,SL,WIKI,WP	
+note saved	Đã lưu ghi chú			ui	w	DH,QA	
+notes	Ghi chú			ui	w	A,CD,CW,FP,GC,ID,IM,KD,LI,OD,OE,OM,OMR,PA,PX,QA,SI,SL,WIKI	
+nothing here	Không có gì ở đây			ui	w	JF,OA,WIKI	
+nothing here yet	Chưa có gì ở đây			ui	w	IM,OE,WIKI	
+nothing to do	Không có gì để làm			ui	w	OD,WIKI	
+nothing to preview	Không có gì để xem trước			ui	w	WIKI,ZU	
+nothing to redo	Không có gì để làm lại			ui	w	GD,ID	
+nothing to show	Không có gì để hiển thị			ui	w	FP,WIKI	
+nothing to undo	Không có gì để hoàn tác			ui	w	GD,ID	
+notice	Thông báo			ui	w	DH,SG,WIKI	
+notification profile	Cấu hình thông báo			ui	w	SI	
+notification profiles	Cấu hình thông báo			ui	w	SI	
+notification time	Thời gian thông báo			ui	w	OD,WP	
+notification type	Loại thông báo			ui	w	OD,OE,PX	
+notified	Đã thông báo			ui	w	FP,OD	
+notify users	Thông báo cho người dùng			ui	w	DS,OD	
+ntlm authentication	Xác thực NTLM			ui	w	CD,KD	
+num	Số			ui	w	GC,KD	
+number	Số			ui	w	CD,CW,DH,FP,GC,JF,KD,MOZ,NB,OD,OE,PL,PX,SO,WIKI	
+number format	Định dạng số			ui	w	AF,FP	
+number of days	Số ngày			ui	w	DS,IM,PX	
+number of errors	Số lượng lỗi			ui	w	OD	
+number of messages	Số lượng tin nhắn			ui	w	DS,MOZ,RC	
+number of orders	Số lượng đơn đặt hàng			ui	w	PX,SU	
+number of pages	Số trang			ui	w	KD,WIKI	
+number of questions	Số câu hỏi			ui	w	KO	
+number of repetitions	Số lần lặp lại			ui	w	OD,PX	
+number of retries	Số lần thử lại			ui	w	KD,NB	
+numbers	Số			ui	w	AF,KD,NB,OD,OE	
+numeric	Số			ui	w	BL,FP,OE,WIKI	
+numerical input	Đầu vào số			ui	w	OE	
+object	Đối tượng			ui	w	GD,KD,MOZ,OD,PX,WIKI	
+objectives	Mục tiêu			ui	w	FP,OD,WIKI	
+octaves	Quãng tám			ui	w	GD,KD	
+off for this site	Tắt cho trang web này			ui	w	MOZ	
+office	Văn phòng			ui	w	FP,KD,NC,OA,OD,WIKI	
+offline access	Truy cập ngoại tuyến			ui	w	KC	
+offline mode	Chế độ ngoại tuyến			ui	w	BW,MOZ	
+old password	Mật khẩu cũ			ui	w	CD,DJ,FP,OMR,PN,WIKI,ZU	
+older	Cũ hơn			ui	w	A,MOZ,WIKI	
+oldest	Cũ nhất			ui	w	KO,OE,SI,WIKI	
+oldest first	Cũ nhất trước			ui	w	IM,MD,NB,OA,SA,SG,WIKI,WP	
+on click	Khi bấm			ui	w	NB,OD	
+on for this site	Bật cho trang web này			ui	w	MOZ	
+on track	Đúng tiến độ			ui	w	FP,OD	
+on update	Khi cập nhật			ui	w	DR,OD	
+on-device ai	AI trên thiết bị			ui	w	MOZ	
+onboarding status	Trạng thái giới thiệu			ui	w	FP,OE	
+once	Một lần			ui	w	GC,KD,MD,MOZ	
+one	Một			ui	w	DJ,KD,NB,OA,OD,WP	
+one-time	Một lần			ui	w	LI,SI,WIKI	
+one-time code	Mã một lần			ui	w	KC	
+online payment	Thanh toán online			ui	w	OD	
+online signature	Chữ ký online			ui	w	OD	
+only share with	Chỉ chia sẻ với			ui	w	SI	
+only you	Chỉ bạn			ui	w	DH,NB,OU	
+oops	Rất tiếc			ui	w	KO,MA,MOZ,OD,RC,SP,WIKI	
+open a new tab	Mở một thẻ mới			ui	w	KD,WIKI	
+open channel	Mở kênh			ui	w	A,OD	
+open data	Dữ liệu mở			ui	w	ID,WIKI	
+open developer tools	Mở công cụ dành cho nhà phát triển			ui	w	MOZ,OD	
+open document	Mở tài liệu			ui	w	FP,KD,OD,OU	
+open exercise	Mở bài tập			ui	w	KO	
+open file	Mở tập tin	Mở tệp		ui	w	GD,KD,MOZ,NB,WIKI	
+open folder	Mở thư mục			ui	w	AF,KD,PN	
+open in browser	Mở trong trình duyệt			ui	w	A,AP,IM,OA	
+open in new window	Mở trong cửa sổ mới			ui	w	FP,OE	
+open link	Mở liên kết			ui	w	AF,FP,KD,MOZ,NB,OD,OU,TB	
+open menu	Mở menu	Mở bảng chọn		ui	w	A,AP,JF,MOZ,SI	
+open response assessment	Đánh giá phản hồi mở			ui	w	OE	
+open script	Mở tập lệnh			ui	w	GD,KD,NB	
+open the settings dialog	Mở hộp thoại cài đặt			ui	w	FP,WIKI	
+open website	Mở trang web			ui	w	SA,WP	
+opened	Đã mở			ui	w	FP,GC,OD,RC,WIKI	
+opening date	Ngày mở			ui	w	FP,OD	
+operating system	Hệ điều hành			ui	w	CW,MOZ	
+option	Tùy chọn			ui	w	DH,DS,FP,KD,MOZ,NB,OD,OE,PL,WIKI	
+option list	Danh sách tùy chọn			ui	w	OD,WIKI	
+option name	Tên tùy chọn			ui	w	OD,OE,WIKI	
+optional products	Sản phẩm tùy chọn			ui	w	OD	
+or continue with	Hoặc tiếp tục với			ui	w	CD,NB	
+or sign in with	Hoặc đăng nhập bằng			ui	w	KC,OE	
+orange	Cam	Da cam;Quả cam		ui	w	A,AF,DR,FP,GD,KD,MOZ,NB,OA,OD,OM,OU,SI,WIKI	
+order by	Sắp xếp theo			ui	w	DS,FP,KD,NB,OD,PN,WIKI	
+order confirmation	Xác nhận đơn hàng			ui	w	NB,OD	
+order count	Số lượng đơn hàng			ui	w	FP,OD	
+order lines	Chi tiết đơn hàng			ui	w	OD	
+order reference	Mã đơn hàng			ui	w	OD	
+ordered list	Danh sách đánh số			ui	w	OU,WIKI	
+orderpoint	Điểm đặt hàng			ui	w	OD	
+org	Tổ chức			ui	w	CD,NB	
+org unit	Đơn vị			ui	w	DH	
+organization name	Tên tổ chức	Tên nhóm		ui	w	CD,FP,KD,OE,RC,ZU	
+organization settings	Cài đặt tổ chức			ui	w	NB,ZU	
+organize	Sắp xếp			ui	w	MD,MOZ	
+organize tabs	Sắp xếp thẻ			ui	w	MOZ	
+organizer name	Tên nhà tổ chức			ui	w	CD,PX	
+organizers	Ban tổ chức			ui	w	PX,WIKI	
+original author	Tác giả gốc	Tác giả đầu tiên		ui	w	KD	
+original file	Tập tin gốc			ui	w	MOZ,WIKI	
+original name	Tên gốc			ui	w	JF,SP	
+original value	Giá trị gốc			ui	w	FP,OD	
+other course settings	Cài đặt khóa học khác			ui	w	OE	
+other education	Giáo dục khác			ui	w	OE	
+other info	Thông tin khác			ui	w	FP,OD	
+other information	Thông tin khác			ui	w	OD,WIKI	
+other languages	Ngôn ngữ khác			ui	w	KW,NC,WIKI	
+other notifications	Thông báo khác			ui	w	DS,SA	
+other tabs	Các thẻ khác			ui	w	KD,MOZ	
+other tags	Các thẻ khác			ui	w	DS,OE	
+other versions	Phiên bản khác			ui	w	KD,WIKI	
+other ways to give	Thêm cách để quyên góp			ui	w	SI,WIKI	
+outbound shipping	Vận chuyển gửi đi			ui	w	MD	
+outcome	Kết quả			ui	w	DS,MD,OD	
+outer html	HTML bên ngoài			ui	w	MOZ	
+outgoing mail server	Máy chủ gửi email			ui	w	OD	
+outgoing messages	Tin nhắn gửi đi			ui	w	CW	
+outgoing server	Máy chủ thư đi			ui	w	FP,TB	
+outgoing sms	SMS đi			ui	w	OD	
+override	Ghi đè			ui	w	A,HP,KD,MD,MOZ,NB	
+overview	Tổng quan	Toàn cảnh		ui	w	A,AU,CD,CW,DH,FP,GC,GD,ID,JF,KD,LI,NB,NC,OA,OD,OE,OU,PN,SO,SP,WIKI	
+overwrite	Ghi đè			ui	w	A,GD,KD,OE,WIKI	
+owned	Sở hữu			ui	w	FP,IM	
+pack date	Ngày đóng hàng			ui	w	OD	
+package type	Loại kiện hàng			ui	w	OD	
+page break	Ngắt trang			ui	w	FP,KD,OE,OU	
+page content	Nội dung trang			ui	w	A,WIKI	
+page info	Thông tin trang			ui	w	A,MOZ,WIKI	
+page name	Tên trang			ui	w	AF,FP,NB,OD,WIKI	
+page navigation	Điều hướng trang			ui	w	MOZ,WIKI	
+page not found	Không tìm thấy trang			ui	w	DJ,DR,FP,IM,JF,KC,NB,NC,OD,OE,WIKI	
+page number	Số trang			ui	w	FP,GD,KD,OMR	
+page options	Tùy chọn trang			ui	w	OD,WIKI	
+page setup	Thiết lập trang			ui	w	KD,MOZ	
+page url	URL trang			ui	w	OD,RC	
+pagination	Phân trang			ui	w	NB,OD,OE,PN	
+palette	Bảng màu			ui	w	KD,MOZ,NB,WIKI	
+panorama	Toàn cảnh			ui	w	A,GD,WIKI	
+paper	Giấy			ui	w	KD	
+paper size	Khổ giấy			ui	w	A,KD,MOZ,NB,WIKI	
+paragraph	Đoạn văn			ui	w	DS,KD,MOZ,NB,OD,OE,OU,WIKI	
+parameter	Tham số			ui	w	FP,KD,NB,WIKI	
+parameter name	Tên tham số			ui	w	FP,NB,WIKI	
+parameters	Tham số			ui	w	FP,HP,KD,OD,WIKI	
+parent category	Danh mục chính			ui	w	DS,OD	
+parent record thread id	ID luồng bản ghi chính			ui	w	OD	
+part of	Trực thuộc			ui	w	OA,WIKI	
+partial	Một phần			ui	w	FP,KD,MM,OD,WIKI	
+partially completed	Hoàn thành một phần			ui	w	FP,OE	
+partially correct	Đúng một phần			ui	w	OE	
+partially delivered	Đã giao một phần			ui	w	FP,MD	
+partially ordered	Đã đặt một phần			ui	w	FP	
+partially sent	Đã gửi một phần			ui	w	FP,SI	
+participant	Người tham gia			ui	w	JM,OD	
+partner	Đối tác			ui	w	A,IM,OD,OE,WIKI	
+partner name	Tên đối tác			ui	w	OD,WIKI	
+partner type	Loại đối tác			ui	w	FP,OD	
+passed date	Ngày đã qua			ui	w	OE	
+passion for software products	Yêu thích các sản phẩm phần mềm			ui	w	OD	
+passphrase	Cụm mật khẩu			ui	w	BW,KD,SI	
+password confirmation	Xác nhận mật khẩu			ui	w	DJ,SO	
+password is incorrect	Mật khẩu không đúng			ui	w	CD,OE	
+password policy	Chính sách mật khẩu			ui	w	FP,KD,OE,RC	
+password reset	Đặt lại mật khẩu			ui	w	DJ,DS,FP,KO,LI,NC,OD,OE,PX,RC,WIKI	
+password reset success	Đặt lại mật khẩu thành công			ui	w	IM,OE	
+passwords and autofill	Mật khẩu và tự động điền			ui	w	MOZ	
+passwords don't match	Mật khẩu không khớp			ui	w	CD,PN,WIKI	
+passwords don’t match	Mật khẩu không khớp			ui	w	A,MOZ	
+past	Quá khứ			ui	w	CD,GD,OE,OMR	
+past events	Sự kiện đã qua			ui	w	FP,OD,PX	
+past week	Tuần qua			ui	w	NB,OE,OU	
+path	Đường dẫn	Lối		ui	w	FP,GD,HP,IM,JF,KD,MD,MOZ,NB,NC,OA,OD,PA,SO,WIKI,WP	
+pause animation	Tạm dừng hoạt ảnh			ui	w	KO,MOZ	
+pay invoice	Thanh toán hóa đơn			ui	w	CD,OD	
+payable	Phải trả			ui	w	FP,OD	
+payment amount	Số tiền thanh toán			ui	w	FP,OD,PX	
+payment date	Ngày thanh toán			ui	w	OD,PX	
+payment details	Chi tiết thanh toán			ui	w	AF,LI,OD,PX,SI	
+payment id	ID thanh toán			ui	w	FP,PX	
+payment link	Liên kết thanh toán			ui	w	MD,OD	
+payment method name	Tên phương thức thanh toán			ui	w	OD,PX	
+payment processing failed	Xử lý thanh toán không thành công			ui	w	OD	
+payment provider	Nhà cung cấp dịch vụ thanh toán	Nhà cung cấp thanh toán		ui	w	OD,PX	
+payment successful	Thanh toán thành công			ui	w	CD,NB,OD	
+payment term	Điều khoản thanh toán			ui	w	FP,OD	
+payment token	Mã thanh toán			ui	w	OD	
+payment transaction	Giao dịch thanh toán			ui	w	OD	
+payment type	Loại thanh toán			ui	w	FP,OA,OD,PX	
+pending requests	Yêu cầu đang chờ			ui	w	NB,WIKI	
+per day	Mỗi ngày			ui	w	CD,FP,NB	
+per month	Mỗi tháng			ui	w	CD,FP,NB	
+per page	Mỗi trang			ui	w	DR,KC	
+per week	Mỗi tuần			ui	w	CD,FP,NB	
+percent	Phần trăm			ui	w	FP,KD,KO,NB,OD,OE,SO	
+perfect	Hoàn hảo			ui	w	LI,WIKI	
+performed by	Thực hiện bởi			ui	w	DS,NB	
+perks	Quyền lợi			ui	w	OD	
+permalinks	Liên kết cố định			ui	w	DS	
+permissions and data	Quyền hạn và dữ liệu			ui	w	MOZ	
+personal	Cá nhân	Riêng tư		ui	w	A,AF,CD,DS,FP,KD,MD,MOZ,NB,NC,OA,OD,OE,OU,PN,WP,ZU	
+personal info	Thông tin cá nhân			ui	w	DJ,KC,MOZ,NC,OE	
+perspective	Phối cảnh			ui	w	GD,KD	
+petrol	Xăng			ui	w	FP,OA	
+photography	Nhiếp ảnh			ui	w	WIKI,WP	
+physics	Vật lý			ui	w	GD,WIKI	
+pick color	Chọn màu			ui	w	CD,GD	
+picking type	Kiểu lấy hàng			ui	w	OD	
+picture password	Mật khẩu bằng hình ảnh			ui	w	KO	
+pill	Viên			ui	w	NB,OD	
+pills	Viên			ui	w	NB,OD	
+pin created	Mã PIN đã được tạo			ui	w	SI	
+pin tab	Ghim thẻ			ui	w	MOZ	
+pin to taskbar	Ghim vào thanh tác vụ			ui	w	MOZ	
+pink	Hồng			ui	w	AF,FP,GD,KD,MOZ,NB,OA,OD,OM,OU,QA	
+pinned	Đã ghim			ui	w	DS,FP,KO,LI,MA,MOZ,NB,OD,OE,SI	
+pixels	Điểm ảnh			ui	w	KD	
+planned	Đã lên kế hoạch			ui	w	FP,NB,OD,PN	
+play animation	Phát hoạt ảnh			ui	w	GD,MOZ	
+play video	Phát video			ui	w	CD,OE,SI,WP	
+player	Người chơi			ui	w	JF,LI,WIKI	
+playing	Đang chơi			ui	w	A,LI,UB,WIKI	
+please confirm	Xin hãy xác nhận			ui	w	GD,SP,WIKI	
+please contact	Vui lòng liên hệ			ui	w	OE	
+please enter a username	Vui lòng nhập tên người dùng			ui	w	DS,OE,WIKI	
+please note	Xin lưu ý			ui	w	OE,OM	
+please select one	Vui lòng chọn một			ui	w	CW,OE	
+please specify value	Vui lòng nhập giá trị			ui	w	KC	
+plus	Cộng	Dấu cộng		ui	w	A,BL,KO,WIKI	
+point	Điểm	Mũi đất		ui	w	A,DJ,GD,ID,OA,OD,WIKI	
+points	Điểm	Địa điểm;Số nốt		ui	w	DH,ID,KD,KO,LI,NB,OA,OD,OE,PN,WIKI	
+police	Cảnh sát			ui	w	OM,WIKI	
+policies	Chính sách			ui	w	KO,MD,OD,WIKI	
+politics	Chính trị			ui	w	MOZ,WIKI,WP	
+popular	Phổ biến			ui	w	DR,DS,KO,NB,OM,WIKI,WP	
+port	Cổng	Cảng		ui	w	A,BW,FP,GD,IM,KD,MOZ,NB,NC,OD,PX,TB,WIKI	
+portal	Cổng			ui	w	CW,FP	
+portal access url	URL truy cập cổng thông tin			ui	w	OD	
+portal custom domain	Tên miền tùy biến cổng			ui	w	CW	
+portal name	Tên cổng			ui	w	CW	
+portals	Cổng			ui	w	CW	
+pos order count	Số đơn hàng POS			ui	w	OD	
+pos payment method	Phương thức thanh toán POS			ui	w	FP,OD	
+positive integer	Số nguyên dương			ui	w	DH,DJ	
+postcard	Bưu thiếp			ui	w	KD,OD	
+postcode	Mã bưu chính			ui	w	OA,OMR,SU,WIKI	
+pre	Trước			ui	w	GD,OE	
+precision	Độ chính xác			ui	w	DR,FP,KD,NB,OA,WIKI	
+prefer motorways	Ưu tiên đường cao tốc			ui	w	OA	
+prefer unpaved roads	Ưu tiên đường chưa lát			ui	w	OA	
+preferred	Ưu tiên			ui	w	A,MOZ	
+preferred language for transcript	Ngôn ngữ ưa thích cho bản ghi			ui	w	OE	
+prepare	Chuẩn bị			ui	w	OA,WIKI	
+preparing preview	Đang chuẩn bị xem trước			ui	w	A,MOZ	
+preventive	Phòng ngừa			ui	w	FP,OD	
+preview certificate	Xem trước chứng chỉ			ui	w	OE	
+preview html	Xem trước HTML			ui	w	FP,HP	
+preview mode	Chế độ xem trước			ui	w	FP,SP	
+preview page	Xem trước trang			ui	w	MOZ,WP	
+previous conversations	Cuộc trò chuyện trước đó			ui	w	CW	
+previous page	Trang trước			ui	w	DS,GD,KD,MOZ,OD,OE,OMR,WIKI	
+previous result	Kết quả trước			ui	w	MOZ	
+previous results	Kết quả trước			ui	w	KO	
+previous year	Năm trước			ui	w	EP,KD,MOZ,OD,OMR,PX	
+price lists	Bảng giá			ui	w	MD	
+price type	Loại giá			ui	w	MD,OD	
+pricelist	Bảng giá			ui	w	OD	
+pricelist rule	Quy tắc bảng giá			ui	w	OD	
+pricelists	Bảng giá			ui	w	OD	
+pricing	Định giá			ui	w	CD,FP,OD	
+primary color	Màu chính			ui	w	CD,FP,IM,OD	
+primary contact	Liên hệ chính			ui	w	CW,FP	
+primary contact email	Email liên hệ chính			ui	w	FP,OD	
+primary domain	Tên miền chính			ui	w	WIKI,WP	
+primary email	Email chính			ui	w	DS,FP	
+primary key	Khóa chính			ui	w	DR,GC	
+primary language	Ngôn ngữ chính			ui	w	KD,WIKI	
+print check	In séc			ui	w	GC,OD	
+print document	In tài liệu			ui	w	FP,OU	
+print error	Lỗi in			ui	w	KD,OMR	
+print format	Định dạng in			ui	w	FP,KD	
+print image	In ảnh			ui	w	KD	
+print passwords	In mật khẩu			ui	w	KO	
+print picture passwords	In mật khẩu bằng hình ảnh			ui	w	KO	
+print report	In báo cáo			ui	w	KO,OD	
+print settings	Cài đặt in			ui	w	FP,NB	
+print this page	In trang này			ui	w	MOZ,NB	
+print with images	In kèm hình ảnh			ui	w	KO	
+printed	Đã in			ui	w	KD,OD	
+printer	Máy in			ui	w	A,FP,KD,WIKI	
+printer name	Tên máy in			ui	w	FP,KD,OD	
+printers	Máy in			ui	w	KD,OD,UB	
+printing failed	In không thành công			ui	w	FP,KD,OD	
+prism	Lăng trụ			ui	w	KD	
+private channel	Kênh riêng tư			ui	w	MM,RC	
+probability	Xác suất			ui	w	FP,GD,OD	
+problem	Vấn đề			ui	w	FP,OE	
+proctored	Được giám sát			ui	w	OE	
+proctored exam	Kì thi được giám sát			ui	w	OE	
+proctored exam settings	Cài đặt bài kiểm tra được giám sát			ui	w	OE	
+proctoring settings	Cài đặt giám sát			ui	w	OE	
+produced	Đã sản xuất			ui	w	FP,OD	
+product	Sản phẩm			ui	w	FP,MD,NB,OD,PL,PX,SO,WIKI	
+product attribute	Thuộc tính sản phẩm			ui	w	OD	
+product categories	Danh mục sản phẩm			ui	w	MD,OD,PX	
+product collections	Bộ sưu tập sản phẩm			ui	w	MD	
+product document	Tài liệu sản phẩm			ui	w	OD	
+product manager	Quản lý sản phẩm			ui	w	FP,OD	
+product options	Tùy chọn sản phẩm			ui	w	MD,SU	
+product quantity	Số lượng sản phẩm			ui	w	OD	
+product tag	Thẻ sản phẩm			ui	w	MD,OD	
+product tags	Thẻ sản phẩm			ui	w	MD,OD	
+product template	Mẫu sản phẩm			ui	w	OD	
+product template attribute line	Dòng thuộc tính mẫu sản phẩm			ui	w	OD	
+product template attribute value	Giá trị thuộc tính mẫu sản phẩm			ui	w	OD	
+product tmpl	Mẫu sản phẩm			ui	w	OD	
+product type	Loại sản phẩm			ui	w	MD,OD,PX	
+product types	Loại sản phẩm			ui	w	MD	
+productivity	Năng suất			ui	w	A,MOZ,OD	
+products	Sản phẩm			ui	w	FP,MD,OD,PL,PX,SL,SO,SU	
+professional	Chuyên nghiệp			ui	w	KD,NB,OD,OE	
+professional certificate	Chứng chỉ chuyên môn			ui	w	OE	
+professional services	Dịch vụ chuyên nghiệp			ui	w	OD,SU	
+profile information	Thông tin cá nhân			ui	w	NC,OE	
+profile name	Tên hồ sơ			ui	w	HP,KD,MOZ,SI	
+profile settings	Cài đặt hồ sơ			ui	w	MD,PN	
+profile updated successfully	Hồ sơ được cập nhật thành công			ui	w	CD,FP	
+proforma invoice	Hóa đơn chiếu lệ			ui	w	FP,OD	
+program	Chương trình			ui	w	DH,KD,OD,OE,OMR	
+program name	Tên chương trình			ui	w	KD,OD,OE,OMR	
+program type	Loại chương trình			ui	w	OD,OE	
+programs	Chương trình			ui	w	DH,KD,OE,OMR	
+progress bar	Thanh tiến độ			ui	w	KO,MOZ,OD	
+project account	Tài khoản dự án			ui	w	OD	
+project id	Id dự án			ui	w	FP,PN	
+project management	Quản lý dự án			ui	w	FP,NB,OD,UB,WIKI	
+project name	Tên dự án			ui	w	FP,GD,NB,OD,PN,WIKI	
+project template	Mẫu dự án			ui	w	FP,OD	
+project type	Loại dự án			ui	w	FP,NB	
+project update	Cập nhật dự án			ui	w	FP,OD	
+prompt	Lời nhắc	Nhắc		ui	w	CD,KD,MOZ,OE	
+properties	Thuộc tính			ui	w	AF,GD,KD,MOZ,OD,PN,WIKI	
+property labels	Nhãn thuộc tính			ui	w	MD	
+property name	Tên thuộc tính			ui	w	AF,MOZ,OD,WIKI	
+proposed	Đề xuất			ui	w	MD,OD,WIKI	
+protections dashboard	Bảng điều khiển bảo vệ			ui	w	MOZ	
+protocol	Giao thức			ui	w	JF,KD,MOZ,TB,WIKI	
+protocol name	Tên giao thức			ui	w	KD	
+provider	Nhà cung cấp			ui	w	FP,KD,MD,MOZ,NB,OD,OMR,SO,SP	
+provider name	Tên nhà cung cấp			ui	w	FP,OD,PX	
+providers	Nhà cung cấp			ui	w	MD,OD,OMR,SP	
+provisionally supported	Được hỗ trợ tạm thời			ui	w	OE	
+proxy address	Địa chỉ proxy			ui	w	MOZ,SI	
+proxy uploads	Tải lên proxy			ui	w	RC	
+public	Công khai	Công cộng;Chung		ui	w	AF,CW,DR,DS,FP,KD,LI,MA,MD,NB,OA,OD,OE,PN,PX,RC,WIKI,WP,ZU	
+public bath	Nhà tắm công cộng			ui	w	OA,WIKI	
+publish changes	Đăng thay đổi			ui	w	NB,WIKI	
+publish date	Ngày đăng			ui	w	FP,OD,WP	
+publishable api keys	Khóa API công khai			ui	w	MD	
+publisher	Nhà xuất bản	Nhà phát hành		ui	w	FP,KD,MOZ,NB,OE,WIKI	
+purchase order line	Dòng đơn mua hàng			ui	w	OD	
+purchased	Đã mua			ui	w	FP,OA,OD,PL,PX	
+purchases	Mua hàng			ui	w	FP,OA,OD	
+purple	Tím	Màu tím;Tía		ui	w	A,AF,DR,FP,GD,KD,MOZ,NB,OA,OD,OM,OU,QA,WIKI	
+purpose	Mục đích			ui	w	CD,FP,KO,MM,OD	
+purposes	Mục đích			ui	w	FP,MOZ	
+puzzles	Câu đố			ui	w	LI	
+qualification	Trình độ chuyên môn			ui	w	FP,OD	
+quality	Chất lượng			ui	w	DR,FP,GD,IM,JF,KD,MOZ,OD,WIKI	
+quantity available	Số lượng có sẵn			ui	w	FP,PX	
+quarterly	Hàng quý			ui	w	DH,DS,FP,GC,OD,OE	
+quarters	Quý			ui	w	DH,OD	
+query parameters	Tham số truy vấn			ui	w	FP,HP,NB,PX	
+question	Câu hỏi			ui	w	FP,GC,KD,KO,OD,OE,PX,SI,WIKI	
+question order	Thứ tự câu hỏi			ui	w	KO	
+question type	Loại câu hỏi			ui	w	OD,PX	
+questions	Câu hỏi			ui	w	CD,FP,KO,MM,OD,OE,PX,WIKI	
+quick	Nhanh			ui	w	KD,WIKI	
+quick actions	Hành động nhanh			ui	w	DH,MA,MOZ,OA	
+quit	Thoát			ui	w	GD,KD,MOZ,UB,WIKI	
+quiz sections	Mục bài kiểm tra			ui	w	KO	
+quotation	Báo giá			ui	w	FP,OD	
+quotation sent	Báo giá đã gửi			ui	w	OD	
+quotations	Báo giá			ui	w	FP,OD	
+radius	Bán kính			ui	w	GD,KD,WIKI	
+rain	Mưa			ui	w	KD,OD	
+rainbow	Cầu vồng			ui	w	KD,OD	
+raindrops	Giọt mưa			ui	w	KD	
+random	Ngẫu nhiên	Bất kỳ		ui	w	AF,BL,FP,KD,RC,SA,SG,WIKI	
+random colour	Màu bất kỳ			ui	w	BL,WIKI	
+random fraction	Phân số bất kỳ			ui	w	BL,WIKI	
+randomization	Ngẫu nhiên hóa			ui	w	OE	
+randomized	Được sắp xếp ngẫu nhiên			ui	w	KO	
+rating	Đánh giá	Xếp hạng;Hệ số		ui	w	CD,CW,DR,FP,KD,LI,MOZ,NB,OD,WIKI	
+rating avg text	Nội dung đánh giá trung bình			ui	w	OD	
+rating count	Số đánh giá			ui	w	OD	
+rating last feedback	Đánh giá phản hồi cuối cùng			ui	w	OD	
+rating last image	Đánh giá ảnh cuối cùng			ui	w	OD	
+rating last value	Đánh giá giá trị cuối cùng			ui	w	OD	
+rating satisfaction	Đánh giá mức độ hài lòng			ui	w	OD	
+rating text	Nội dung đánh giá			ui	w	OD	
+ratings	Đánh giá			ui	w	FP,OD,WIKI	
+raw	Thô			ui	w	DS,HP,OE	
+raw data	Dữ liệu thô			ui	w	MOZ,UB	
+re-enter new password	Nhập lại mật khẩu mới			ui	w	IM,WIKI	
+re-enter password	Nhập lại mật khẩu			ui	w	KO,MOZ,WIKI	
+re-generating	Đang tạo lại			ui	w	NB,PN	
+re-open	Mở lại			ui	w	DH,FP,WIKI	
+re-order	Đặt hàng lại			ui	w	OD	
+read aloud	Đọc to			ui	w	KW,MOZ,WIKI	
+read documentation	Đọc tài liệu			ui	w	HP,PX	
+read only	Chỉ đọc			ui	w	CD,FP,GD,KD,MD,OE,WIKI	
+read the documentation	Đọc tài liệu			ui	w	MM,OD	
+read-only	Chỉ đọc			ui	w	A,DS,KD,NC,OE,RC,SP	
+reading	Đọc			ui	w	FP,WIKI	
+reading preferences	Tùy chọn đọc			ui	w	QA,WIKI	
+readonly	Chỉ đọc			ui	w	DR,OD	
+ready	Sẵn sàng			ui	w	A,CD,FP,KD,MD,MOZ,NB,OD,OE,PA,WIKI	
+real name	Tên thật			ui	w	LI,WIKI	
+reason	Lý do			ui	w	CD,DS,FP,LI,MD,NB,OD,OE,PX,SO,WIKI	
+reason for rejection	Lý do từ chối			ui	w	CD	
+reasons	Lý do			ui	w	JF,OD,SA	
+reboot	Khởi động lại			ui	w	A,KD	
+receive	Nhận			ui	w	BW,EL,FP,GC,OD,SO	
+receiving	Đang nhận			ui	w	FP,MOZ	
+receiving data	Đang nhận dữ liệu			ui	w	A,KO	
+recent action	Hành động gần đây			ui	w	OE	
+recent activity	Hoạt động gần đây			ui	w	MOZ,OE,PN,SI,WIKI	
+recent browsing	Duyệt web gần đây			ui	w	MOZ	
+recent history	Lịch sử gần đây			ui	w	AF,MOZ	
+recent orders	Đơn hàng gần đây			ui	w	FP,SL	
+recent search removed	Truy vấn gần đây đã bị xóa			ui	w	KW,WIKI	
+recent searches	Tìm kiếm gần đây			ui	w	DS,IM,KO,MA,MOZ,OU,WIKI	
+recent tabs	Các thẻ gần đây			ui	w	MOZ	
+recent updates	Cập nhật gần đây			ui	w	MOZ	
+recently active	Hoạt động gần đây			ui	w	MA,MOZ	
+recommendation	Đề xuất			ui	w	MOZ	
+recommendations	Đề xuất			ui	w	A,MOZ	
+recommended	Được đề xuất			ui	w	LI,MA,MOZ,NB,OMR,PX	
+recommended stories	Câu chuyện được đề xuất			ui	w	MOZ	
+reconnect	Kết nối lại			ui	w	NB,OA,OU,RC,WIKI,WP	
+reconnecting	Đang kết nối lại			ui	w	LI,NB,SI	
+record id	ID bản ghi			ui	w	NB,OD	
+recover	Khôi phục			ui	w	KO,OM,WIKI	
+recovery phrase	Cụm từ khôi phục			ui	w	SI	
+recruitment	Tuyển dụng			ui	w	FP,OD	
+recurrent	Lặp lại			ui	w	OD	
+red	Đỏ	Màu đỏ		ui	w	A,AF,BL,DR,FP,GC,GD,JF,KD,MOZ,NB,OA,OD,OM,OU,SI,TB,WIKI	
+redirect uri	URI chuyển hướng			ui	w	CD,FP,OU,RC	
+redirect url	URL chuyển hướng			ui	w	CD,FP,NB	
+reference name	Tên tham chiếu			ui	w	FP,NB,WIKI	
+refresh devices	Làm mới các thiết bị			ui	w	KO,MOZ	
+refresh list	Làm mới danh sách			ui	w	FP,WIKI	
+refresh page	Làm mới trang			ui	w	A,DS,KO,WIKI	
+refund amount	Số tiền hoàn lại			ui	w	MD,OD,PX	
+refunded	Đã hoàn tiền			ui	w	CD,FP,MD,NB,PL,PX	
+refuse	Từ chối			ui	w	OD	
+refused	Bị từ chối			ui	w	OD	
+regards,	Trân trọng,			ui	w	FP,KD,OD	
+regex	Biểu thức chính quy			ui	w	AF,FP	
+register account	Đăng ký tài khoản			ui	w	OD,WIKI	
+register domain	Đăng ký tên miền			ui	w	WP	
+register now	Đăng ký ngay			ui	w	CD,OD	
+registered	Đã đăng ký			ui	w	A,MD,OD,WIKI	
+registration	Đăng ký			ui	w	DH,OD,PX,RC,SO	
+registration confirmed	Đã xác nhận đăng ký			ui	w	OD,OE	
+registration details	Chi tiết đăng ký			ui	w	FP,PX	
+registrations	Đăng ký			ui	w	OD,WIKI	
+regular expression	Biểu thức chính quy	& Biểu thức chính quy		ui	w	KD,PA,WIKI	
+regular expressions	Biểu thức chính quy			ui	w	DS,RC	
+reindex	Lập chỉ mục lại			ui	w	MD,OE	
+reject	Từ chối			ui	w	CD,DS,FP,JM,KD,MA,NC,OD,SI,WIKI	
+related document id	ID tài liệu liên quan			ui	w	OD	
+related document model	Mô hình tài liệu liên quan			ui	w	OD	
+related page	Trang liên quan			ui	w	OD,WIKI	
+related posts	Bài viết liên quan			ui	w	OD,WP	
+related skills	Các kỹ năng liên quan			ui	w	NB,OE	
+related to	Liên quan đến			ui	w	NB,OD,OE,WIKI	
+relation	Quan hệ	Mối quan hệ		ui	w	A,AF,FP,ID,OA,OD,WIKI	
+relationship	Mối quan hệ			ui	w	A,DH,DR,KD,OMR	
+relationships	Mối quan hệ			ui	w	DH,MA,OMR,WIKI	
+relative colorimetric	Đo màu tương đối			ui	w	KD	
+relative time	Thời gian tương đối			ui	w	DS,PX	
+release date	Ngày phát hành			ui	w	FP,JF,OE	
+relevant	Liên quan			ui	w	LI,WIKI	
+reload frame	Tải lại khung			ui	w	KD,MOZ	
+reload this page	Tải lại trang này			ui	w	LI,MOZ	
+remaining	Còn lại			ui	w	CD,FP,GC,OD,OE	
+remaining amount	Số tiền còn lại			ui	w	FP,PX	
+remaining balance	Số dư còn lại			ui	w	FP,PX	
+remaining days	Số ngày còn lại			ui	w	OD	
+remember password	Nhớ mật khẩu			ui	w	KD,WIKI	
+remember this decision	Ghi nhớ quyết định này			ui	w	MOZ	
+remind before	Nhắc trước			ui	w	FP,OD	
+reminded	Đã nhắc			ui	w	FP,OE	
+remote	Từ xa			ui	w	GD,IM,KD,MOZ,NC,OD,WIKI	
+remove attribute	Xóa thuộc tính			ui	w	CD,DS,KD	
+remove breakpoint	Xóa điểm dừng			ui	w	MOZ	
+remove comment	Xóa chú thích			ui	w	KD,MOZ	
+remove follower	Xóa người theo dõi			ui	w	MA	
+remove from collection	Xóa khỏi bộ sưu tập			ui	w	JF,OE	
+remove from folder	Xóa khỏi thư mục			ui	w	NB,SI	
+remove from history	Xóa khỏi lịch sử			ui	w	A,AP,MOZ	
+remove group	Xóa nhóm	Gỡ bỏ nhóm		ui	w	DS,GD,KD,NB	
+remove group story	Gỡ story nhóm			ui	w	SI	
+remove icon	Xóa biểu tượng			ui	w	AF,NB	
+remove link	Xóa liên kết			ui	w	AF,DR,DS,KD,NB,OD,OE,OU,WIKI	
+remove one	Xóa một			ui	w	OD	
+remove option	Xóa tùy chọn			ui	w	CD,JM	
+remove password	Xóa mật khẩu			ui	w	DS,MOZ	
+remove property	Xóa thuộc tính			ui	w	GD,OD	
+remove saved signature	Xóa chữ ký đã lưu			ui	w	MOZ	
+remove text	Xóa văn bản			ui	w	A,MOZ	
+remove translation	Xóa bản dịch			ui	w	GD,QA	
+remove video	Xóa video			ui	w	A,OD	
+rename group	Đổi tên nhóm			ui	w	GD,KO,NC	
+rename profile	Đổi tên hồ sơ			ui	w	MOZ	
+rename project	Đổi tên dự án			ui	w	GD,NB,NC	
+rename workspace	Đổi tên không gian làm việc			ui	w	AF,NB	
+renamed	Đã đổi tên			ui	w	GD,NB	
+reopen	Mở lại			ui	w	CD,CW,FP,LI,NB,OD,OE,WIKI	
+reopen note	Mở lại ghi chú			ui	w	ID,OA	
+repair	Sửa chữa			ui	w	FP,NB,OD	
+repeat every	Lặp lại mỗi			ui	w	OD,OMR	
+repeat while	Lặp lại trong khi			ui	w	BL,WIKI	
+repeats	Lặp lại			ui	w	GC,MOZ	
+replace	Thay thế	Tương đối		ui	w	A,AF,DS,FP,GD,KD,KO,NB,OA,OD,OE,OU,SI,SL,WIKI	
+replace image	Thay thế ảnh			ui	w	MA,OD,OE,OU	
+replace this question	Thay thế câu hỏi này			ui	w	KO	
+replace video	Thay thế video			ui	w	OE,OU,WP	
+replace with	Thay thế bằng	Thay bằng		ui	w	KD,MOZ,OE,WIKI	
+replaces	Thay thế			ui	w	OD,UB	
+replied	Đã trả lời			ui	w	FP,OD,WIKI	
+reply all	Trả lời tất cả			ui	w	FP,OD,TB,WIKI	
+reply to topic	Trả lời chủ đề			ui	w	DS	
+report abuse	Báo cáo lạm dụng			ui	w	NB,OE,RC	
+report broken site	Báo cáo trang web bị hỏng			ui	w	MOZ	
+report date	Ngày báo cáo			ui	w	DH,DS,FP	
+report error	Báo cáo lỗi			ui	w	FP,GC,KO,WIKI	
+report inappropriate content	Báo cáo nội dung không phù hợp			ui	w	OE	
+report name	Tên báo cáo			ui	w	FP,GC,OE,WIKI	
+report template	Mẫu báo cáo			ui	w	FP,OD	
+report type	Loại báo cáo			ui	w	FP,OE,WIKI	
+reported	Đã báo cáo			ui	w	CD,OE,WIKI	
+reporter	Người báo cáo			ui	w	NB,WIKI	
+reporting	Báo cáo			ui	w	CD,OD,RC	
+repository name	Tên kho lưu trữ			ui	w	JF,NB	
+request feature	Yêu cầu tính năng			ui	w	DR,NC	
+request id	ID yêu cầu			ui	w	FP,MD	
+requesting	Đang yêu cầu			ui	w	GD,WIKI	
+requestor	Người yêu cầu			ui	w	FP,KC	
+require admin approval	Cần chấp thuận từ quản trị viên			ui	w	SI	
+require approval	Yêu cầu phê duyệt			ui	w	DS,PX	
+required quantity	Số lượng yêu cầu			ui	w	FP,MD	
+requirement	Yêu cầu			ui	w	DS,FP,OD	
+requirements	Yêu cầu			ui	w	KD,MD,OD,OE,WIKI	
+requires action	Yêu cầu hành động			ui	w	MD	
+requires shipping	Yêu cầu vận chuyển			ui	w	MD	
+rescan	Quét lại			ui	w	IM,SG	
+research	Nghiên cứu			ui	w	FP,OD,WIKI,WP	
+resend	Gửi lại			ui	w	CD,KD,MOZ,OA,OD,PN,SI,SO,ZU	
+resend email	Gửi lại email			ui	w	CD,DS,WP	
+resend invitation	Gửi lại lời mời			ui	w	CD,OD	
+resend invite	Gửi lại lời mời			ui	w	MD,OD,OU	
+reset filters	Đặt lại bộ lọc			ui	w	DS,GD,JF,OD,OE,WIKI	
+reset sorting	Đặt lại sắp xếp			ui	w	FP,MOZ	
+reset your password	Đặt lại mật khẩu của bạn			ui	w	FP,MM,NB,NC,OE	
+resolve	Giải quyết			ui	w	CD,CW,FP,MOZ,WIKI	
+resolved	Đã giải quyết	Giải quyết		ui	w	CD,CW,FP,MM,NB,WIKI	
+resolved by	Được giải quyết bởi			ui	w	FP,NB	
+resource id	ID tài nguyên			ui	w	MD,OD	
+resource monitor	Trình giám sát tài nguyên			ui	w	MOZ	
+resource name	Tên tài nguyên			ui	w	FP,OD	
+resource time off detail	Chi tiết ngày nghỉ của tài nguyên			ui	w	OD	
+responsible	Người phụ trách			ui	w	FP,OD	
+responsible user	Người phụ trách			ui	w	OD	
+restart later	Khởi động lại sau			ui	w	MOZ	
+restarting	Đang khởi động lại			ui	w	A,MOZ	
+restore default settings	Khôi phục cài đặt mặc định			ui	w	A,MOZ	
+restore version	Khôi phục phiên bản			ui	w	NC,OU	
+restore your data	Khôi phục dữ liệu của bạn			ui	w	MOZ	
+restricted	Bị hạn chế	Bị giới hạn		ui	w	A,DS,OD,WIKI	
+restricted to	Giới hạn cho			ui	w	DS,OD	
+restrictions	Hạn chế			ui	w	A,FP	
+resumed	Đã tiếp tục			ui	w	OE,SO	
+retired	Đã nghỉ hưu			ui	w	OD,OE	
+retry my exam	Thử lại bài kiểm tra của tôi			ui	w	OE	
+retry sync	Đồng bộ lại			ui	w	DH	
+returns	Trả hàng			ui	w	FP,MD,NB,OD	
+revenue	Doanh thu			ui	w	FP,NB,OD	
+revenues	Doanh thu			ui	w	GC,OD	
+reversal of	Đảo ngược của			ui	w	FP,OD	
+reverse route	Đảo ngược tuyến đường			ui	w	OA,OM	
+review alt text	Xem lại văn bản thay thế			ui	w	MOZ	
+review changes	Xem lại thay đổi			ui	w	MM,WIKI	
+review policy exception	Xem xét ngoại lệ chính sách			ui	w	OE	
+revision history	Lịch sử thay đổi			ui	w	NB,WIKI	
+revision number	Số phiên bản			ui	w	KD,WIKI	
+revoke	Thu hồi			ui	w	A,DS,FP,GD,JF,KC,MD,NC,OD,OE,OU,PX,WIKI,ZU	
+revoke all	Thu hồi tất cả			ui	w	OD,WIKI	
+revoke invite	Thu hồi lời mời			ui	w	OU,SI	
+revoked	Đã thu hồi	Bị thu hồi		ui	w	DS,FP,KD,MD,NB,OD,OE,PX	
+rewrite	Viết lại			ui	w	AF,OD	
+right	Phải	Đúng		ui	w	A,AF,CW,DH,FP,GC,GD,JF,KD,MOZ,NB,OA,OD,OE,WIKI,WP	
+right margin	Lề phải			ui	w	KD,OD	
+right parenthesis	Dấu ngoặc phải			ui	w	A,KO	
+ringing	Đang đổ chuông			ui	w	FP,JM,SI	
+river	Sông			ui	w	OA,WIKI	
+road	Đường			ui	w	OA,OD,WIKI	
+roadmap	Lộ trình			ui	w	CD,NB,WIKI	
+role name is required	Tên vai trò là bắt buộc			ui	w	CD,RC	
+room name	Tên phòng			ui	w	JM,RC	
+root	Gốc			ui	w	FP,GD,KD,MOZ,OD	
+rotate clockwise	Xoay theo chiều kim đồng hồ			ui	w	KD,MOZ	
+rotate counterclockwise	Xoay ngược chiều kim đồng hồ			ui	w	KD,MOZ	
+rotate left	Xoay trái			ui	w	GD,KD,OD	
+rotate right	Xoay phải			ui	w	GD,KD,OD	
+round	Làm tròn			ui	w	BL,NB,OD,WIKI	
+round down	Làm tròn xuống			ui	w	BL,NB,WIKI	
+round up	Làm tròn lên			ui	w	BL,NB,OA,WIKI	
+rounding	Làm tròn			ui	w	FP,OD	
+rounding method	Phương pháp làm tròn			ui	w	FP,OD	
+roundness	Bo tròn			ui	w	LI,OD	
+row	Hàng			ui	w	CD,FP,KD,MOZ,OD,OE,WIKI	
+row number	Số hàng			ui	w	FP,KO	
+row type	Loại hàng			ui	w	FP,OE	
+rows	Hàng			ui	w	CD,DH,DR,DS,FP,GC,GD,KD,NB,OA,OD,OE,WIKI	
+rule	Quy tắc			ui	w	DR,FP,OD,OU	
+rule name	Tên quy tắc			ui	w	CW,FP,OD	
+rules	Quy tắc	Quy định		ui	w	DS,FP,ID,MOZ,NB,OD,OU,WIKI	
+run	Chạy			ui	w	FP,GD,HP,KD,ME,MOZ,NB,OD,WIKI	
+running	Đang chạy			ui	w	A,FP,GD,IM,KD,MD,MOZ,NB,OA,OD,WIKI	
+sad	Buồn			ui	w	JM,SI	
+safety tips	Lời khuyên để giữ an toàn			ui	w	SI	
+salary information	Thông tin lương			ui	w	FP,OD	
+sale order	Đơn bán hàng			ui	w	OD	
+sale order count	Số đơn bán hàng			ui	w	OD	
+sale order line	Dòng đơn bán hàng			ui	w	OD	
+sale orders	Đơn bán hàng			ui	w	OD	
+sales	Bán hàng			ui	w	FP,NB,OD,PX	
+sales analysis	Phân tích bán hàng			ui	w	OD	
+sales analysis report	Báo cáo phân tích bán hàng			ui	w	OD	
+sales channel	Kênh bán hàng			ui	w	MD,PX	
+sales channels	Kênh bán hàng			ui	w	MD,PX	
+sales expenses	Chi phí bán hàng			ui	w	FP,OD	
+sales order item	Hạng mục đơn bán hàng			ui	w	FP,OD	
+sales order line	Dòng đơn bán hàng			ui	w	OD	
+sales price	Giá bán			ui	w	OD	
+sales tax	Thuế bán hàng			ui	w	OD,PX	
+sample	Mẫu			ui	w	DS,FP,GC,JF,KD,OD	
+sample data	Dữ liệu mẫu			ui	w	OD	
+sand	Cát			ui	w	OA,OD,WIKI	
+satellite	Vệ tinh			ui	w	OA,OD,OM,WIKI	
+satisfied	Hài lòng			ui	w	MOZ,OD,WIKI	
+save and close	Lưu và đóng			ui	w	DS,KO,MD,OMR,WIKI	
+save and continue	Lưu và tiếp tục			ui	w	MOZ,OA,WIKI	
+save file	Lưu tập tin			ui	w	KD,MOZ,WIKI	
+save filter	Lưu bộ lọc			ui	w	CW,OA,WIKI	
+save filters	Lưu bộ lọc			ui	w	FP,WIKI	
+save for everyone	Lưu cho mọi người			ui	w	MD,OU	
+save manually	Lưu thủ công			ui	w	OD,SI	
+save note	Lưu ghi chú			ui	w	ID,SI	
+save page	Lưu trang			ui	w	MOZ,WIKI	
+save page as	Lưu trang dưới dạng			ui	w	MOZ	
+save to password manager	Lưu vào công cụ quản lý mật khẩu			ui	w	SI	
+save translation	Lưu bản dịch			ui	w	DS,WIKI	
+saved filters	Bộ lọc đã lưu			ui	w	CD,WIKI	
+saved to bookmarks	Đã lưu vào dấu trang			ui	w	A,KO,MOZ	
+saving draft	Đang lưu bản nháp			ui	w	OE,TB	
+sawmill	Xưởng cưa			ui	w	OA,WIKI	
+scanned	Đã quét			ui	w	AD,SI	
+scanning	Đang quét			ui	w	A,GD,IM,OE,SA,SG	
+scanning files	Đang quét tập tin			ui	w	KD,WP	
+scatter chart	Biểu đồ phân tán			ui	w	KD,WIKI	
+scheduled date	Ngày đã lên lịch			ui	w	DH,FP,OD	
+scheduled message	Tin nhắn đã lên lịch			ui	w	OD,SI	
+scheduled messages	Tin nhắn đã lên lịch			ui	w	OD,SI	
+sciences	Khoa học			ui	w	KO,OD,WIKI	
+scope	Phạm vi			ui	w	CD,DR,DS,FP,KD,MOZ,NB,OD,OE,PX,RC,SO,SU,WIKI	
+scopes	Phạm vi			ui	w	DS,FP,KC,MOZ,NB	
+screen	Màn hình			ui	w	A,GD,KD,MOZ,OD	
+screenshots	Ảnh chụp màn hình			ui	w	A,NB,OD	
+scroll	Cuộn			ui	w	GD,OD	
+scroll bar	Thanh cuộn			ui	w	KD,MOZ	
+search account	Tìm kiếm tài khoản			ui	w	FP,OD	
+search addons.mozilla.org	Tìm kiếm addons.mozilla.org			ui	w	MOZ	
+search address	Tìm kiếm địa chỉ			ui	w	OA,OMR	
+search by name	Tìm theo tên			ui	w	DH,OA,OD,OU	
+search city	Tìm thành phố			ui	w	IM,OD	
+search everywhere	Tìm ở bất kì đâu			ui	w	NC,TB	
+search failed to complete	Tìm kiếm không hoàn thành			ui	w	MM	
+search for a city	Tìm kiếm một thành phố			ui	w	MOZ	
+search for a user	Tìm kiếm người dùng			ui	w	DH,KO,OD,WIKI	
+search giphy	Tìm kiếm GIPHY			ui	w	CD,JM,SI	
+search icons	Tìm kiếm biểu tượng			ui	w	NB,OU	
+search labels	Tìm nhãn			ui	w	CW	
+search more	Tìm kiếm thêm			ui	w	OA,OD	
+search or create	Tìm kiếm hoặc tạo mới			ui	w	DS,MA	
+search pages	Tìm trang			ui	w	NB,WP	
+search permissions	Tìm kiếm quyền			ui	w	CD,MD	
+search project	Tìm kiếm dự án			ui	w	NB,OD	
+search records	Tìm bản ghi			ui	w	NB	
+search results	Kết quả tìm kiếm			ui	w	CW,DH,FP,GC,GD,KD,MA,MOZ,OE,OM,OMR,OU,PX,TB,WIKI,ZU	
+search tags	Tìm kiếm thẻ			ui	w	IM,OE,WIKI	
+search topics	Tìm kiếm chủ đề			ui	w	DS,OE,WIKI	
+search users	Tìm kiếm người dùng			ui	w	FP,OD,RC,WIKI	
+search values	Tìm kiếm giá trị			ui	w	FP,OU	
+searchable	Có thể tìm kiếm			ui	w	DS,WIKI	
+searches	Số lần tìm kiếm			ui	w	DS,KD	
+searching	Đang tìm kiếm	Tìm kiếm		ui	w	A,CW,FP,GD,JM,KD,KO,MOZ,NB,OA,OE,OMR,PN,UB,WIKI	
+sec	Giây			ui	w	A,KD,OA	
+second	Giây	Thứ hai		ui	w	DR,FP,IM,KD,MD,MOZ,OD,OE,PX,WIKI	
+seconds	Giây			ui	w	A,AP,AU,DS,FP,GD,IM,KD,MD,MOZ,NB,OA,OD,OE,RC,RI,SI,WIKI	
+secret api keys	Khóa API bí mật			ui	w	MD	
+secs	Giây			ui	w	A,KD	
+section order	Thứ tự mục			ui	w	KO	
+section title already used	Tiêu đề mục đã được sử dụng			ui	w	KO	
+security admin console	Bảng điều khiển quản trị bảo mật			ui	w	KC	
+security policies	Chính sách bảo mật			ui	w	A,WIKI	
+security token	Token bảo mật			ui	w	OD	
+security vulnerability	Lỗ hổng bảo mật			ui	w	JM,LI	
+security warning	Cảnh báo bảo mật			ui	w	A,BW,KD,MOZ,NC	
+see all results	Xem tất cả kết quả			ui	w	OMR,WIKI	
+see details	Xem chi tiết			ui	w	MOZ,WIKI	
+see records	Xem bản ghi			ui	w	OD	
+see results	Xem kết quả			ui	w	MA,OD	
+see what’s new	Xem có gì mới			ui	w	MOZ	
+select a color	Chọn màu			ui	w	AF,SI,WIKI,WP	
+select a country	Chọn quốc gia			ui	w	SI,WIKI	
+select a field	Chọn một trường			ui	w	NB,OD	
+select a group	Chọn nhóm			ui	w	DH,WIKI	
+select a language	Chọn ngôn ngữ			ui	w	DR,OD,SP,WIKI	
+select a practice quiz	Chọn bài kiểm tra thực hành			ui	w	KO	
+select a session	Chọn một phiên			ui	w	OE	
+select a source	Chọn một nguồn			ui	w	KO	
+select account	Chọn tài khoản			ui	w	CD,FP,GC	
+select all on page	Chọn tất cả trên trang			ui	w	KO	
+select all rows	Chọn tất cả các hàng			ui	w	EP,WIKI	
+select all tabs	Chọn tất cả các thẻ			ui	w	MOZ	
+select an icon	Chọn một biểu tượng			ui	w	AF,DS	
+select an option	Chọn một tùy chọn			ui	w	MA,NB,OE,OMR,RC	
+select background color	Chọn màu nền			ui	w	KO,OD	
+select columns	Chọn cột			ui	w	DH,FP	
+select components	Chọn thành phần			ui	w	KD,OE	
+select country	Chọn quốc gia			ui	w	CD,FP,MD,PX,WP	
+select date	Chọn ngày			ui	w	AF,CD,EP,FP,PN,PX,SI	
+select date range	Chọn phạm vi ngày	Chọn khoảng thời gian		ui	w	CD,CW,FP,KO,NB	
+select default	Chọn mặc định			ui	w	GC,OD	
+select device	Chọn thiết bị			ui	w	KO	
+select field	Chọn trường			ui	w	FP,NB,OD,SP	
+select file	Chọn tập tin	Chọn tệp tin		ui	w	DH,GD,MOZ,RC,TB,UB,WIKI	
+select filter	Chọn bộ lọc			ui	w	KD,SP	
+select gender	Chọn giới tính			ui	w	KO	
+select groups	Chọn nhóm			ui	w	DS,KD	
+select icon	Chọn biểu tượng			ui	w	AF,KD,OA	
+select image	Chọn ảnh	Chọn hình		ui	w	DH,GC,LI,SU,WIKI	
+select language	Chọn ngôn ngữ			ui	w	AF,FP,KD,MD,MOZ,OE,PX,WIKI	
+select learning facility	Chọn địa điểm học tập			ui	w	KO	
+select members	Chọn thành viên			ui	w	CD,SI	
+select month	Chọn tháng			ui	w	OD,OE	
+select on map	Chọn trên bản đồ			ui	w	OA,WIKI	
+select options	Chọn tùy chọn			ui	w	DS,MD	
+select page	Chọn trang			ui	w	AF,FP,WP	
+select people	Chọn người			ui	w	IM,NB	
+select photo	Chọn ảnh			ui	w	A,WP	
+select profile	Chọn hồ sơ			ui	w	MOZ,WIKI	
+select project	Chọn dự án			ui	w	NB,WIKI	
+select property	Chọn thuộc tính			ui	w	FP,GD	
+select quantity	Chọn số lượng			ui	w	FP,OD	
+select quiz	Chọn bài kiểm tra			ui	w	KO	
+select resource	Chọn nguồn tài liệu			ui	w	GD,KO	
+select row	Chọn hàng			ui	w	AD,CD	
+select service	Chọn dịch vụ			ui	w	KD,OMR	
+select status	Chọn trạng thái			ui	w	OMR,WIKI	
+select team	Chọn nhóm			ui	w	CD,CW	
+select teams	Chọn nhóm			ui	w	CW,FP	
+select timezone	Chọn múi giờ			ui	w	CW,NB	
+select user by	Chọn người dùng theo			ui	w	KO	
+select value	Chọn giá trị			ui	w	CW,MD	
+select video	Chọn video			ui	w	OE,WP	
+select workspace	Chọn không gian làm việc			ui	w	FP,NB	
+selection mode	Chế độ chọn			ui	w	KD,NB	
+self	Bản thân			ui	w	GD,OE	
+sell	Bán			ui	w	FP,GC,WIKI	
+send after	Gửi sau			ui	w	FP,OD	
+send code	Gửi mã			ui	w	CD,SI	
+send failed	Không gửi được			ui	w	SI	
+send invitations	Gửi lời mời			ui	w	OD,PN	
+send invite	Gửi lời mời			ui	w	CD,DH,DS,MD,SL	
+send invites	Gửi lời mời			ui	w	DS,FP,OU	
+send logs	Gửi nhật kí			ui	w	QA,TT	
+send notification	Gửi thông báo			ui	w	MD,OD	
+send notifications	Gửi thông báo			ui	w	MOZ,WIKI	
+send now	Gửi ngay			ui	w	BW,FP,OD,SI	
+send password reset email	Gửi email đặt lại mật khẩu			ui	w	DS,PX	
+send report	Gửi báo cáo			ui	w	MOZ,OA,OD	
+send reset link	Gửi liên kết đặt lại			ui	w	NB,PN	
+send sms	Gửi SMS			ui	w	FP,OD	
+send sms wizard	Công cụ gửi SMS			ui	w	OD	
+send to	Gửi đến			ui	w	DS,FP,OD,OE,SI,WIKI	
+send welcome email	Gửi email chào mừng			ui	w	FP,IM,RC	
+sending	Đang gửi	Gửi		ui	w	A,CD,DS,FP,MOZ,OD,OE,PN,RC,SI,WIKI	
+sending data	Đang gửi dữ liệu			ui	w	A,KO,OD	
+sensitivity	Độ nhạy			ui	w	KD	
+sent on	Đã gửi vào			ui	w	FP,OD	
+sent to	Gửi đến			ui	w	FP,OE,SI	
+seo optimized	Tối ưu SEO			ui	w	OD	
+sepa direct debit	Ghi nợ trực tiếp SEPA			ui	w	OD,PX	
+sequence	Trình tự	Thứ tự		ui	w	FP,OD,OMR,WIKI	
+server action	Tác vụ phía máy chủ			ui	w	FP,OD	
+server error	Lỗi máy chủ			ui	w	DJ,DS,OD,OE,PX,TB,WIKI	
+server request is invalid	Yêu cầu máy chủ không hợp lệ			ui	w	DH	
+server url	URL máy chủ			ui	w	IM,JM,NB,OA,OM	
+server version	Phiên bản máy chủ			ui	w	IM,JF,MM	
+service	Dịch vụ			ui	w	FP,KD,NB,OA,OD,OMR,RC,WIKI,WP	
+service name	Tên dịch vụ			ui	w	A,OMR	
+service unavailable	Dịch vụ không khả dụng			ui	w	DR,JM	
+services	Dịch vụ			ui	w	A,FP,KD,MOZ,NB,OD	
+session id	ID phiên			ui	w	CD,OD	
+session outcome	Kết quả phiên			ui	w	CD,OD	
+set a new password	Đặt mật khẩu mới			ui	w	NB,PA	
+set as default	Đặt làm mặc định			ui	w	A,CD,DS,FP,JF,MOZ,WIKI	
+set as wallpaper	Đặt làm hình nền			ui	w	A,WIKI	
+set new password	Đặt mật khẩu mới			ui	w	FP,NC,PX,SL,WIKI	
+set quantity	Đặt số lượng			ui	w	FP,OD	
+set time	Đặt giờ			ui	w	A,MOZ	
+set up username	Thiết lập tên người dùng			ui	w	SI	
+set up your workspace	Thiết lập không gian làm việc của bạn			ui	w	MM,PN	
+set your password	Đặt mật khẩu			ui	w	NC,WIKI	
+setting not available	Cài đặt không khả dụng			ui	w	KO	
+settings menu	Menu cài đặt			ui	w	NC,OD	
+share alike	Chia sẻ tương tự			ui	w	OE,WIKI	
+share app	Chia sẻ ứng dụng			ui	w	NB,WIKI	
+share feedback	Chia sẻ phản hồi			ui	w	CD,MOZ,OE	
+share folder	Chia sẻ thư mục			ui	w	KD,MOZ	
+share links	Chia sẻ liên kết			ui	w	OD,PA	
+share location	Chia sẻ vị trí			ui	w	A,OA,RC	
+share page	Chia sẻ trang			ui	w	A,MOZ,NB	
+share project	Chia sẻ dự án			ui	w	NB,OD	
+share this page	Chia sẻ trang này			ui	w	MOZ,WIKI	
+share view	Chia sẻ chế độ xem			ui	w	DH,NB	
+shared	Đã chia sẻ	Chia sẻ		ui	w	FP,IM,KD,MA,NB,NC,OD,OU,PA	
+shared with me	Chia sẻ với tôi			ui	w	IM,OU	
+sharing	Chia sẻ			ui	w	DS,IM,NC,WIKI	
+sharing options	Lựa chọn chia sẻ			ui	w	JM,OD	
+shipping configuration	Cấu hình vận chuyển			ui	w	MD	
+shipping option types	Loại tùy chọn vận chuyển			ui	w	MD	
+shipping options	Tùy chọn vận chuyển			ui	w	MD	
+shipping profile	Hồ sơ vận chuyển			ui	w	MD	
+shipping profiles	Hồ sơ vận chuyển			ui	w	MD	
+shipping weight	Khối lượng vận chuyển			ui	w	OD	
+shopping cart	Giỏ hàng			ui	w	FP,MOZ,OD,SO	
+short	Ngắn			ui	w	A,FP,JF,KD,NB,OD,OE	
+short description	Mô tả ngắn			ui	w	OD,UB,WIKI	
+show advanced settings	Hiển thị cài đặt nâng cao			ui	w	CD,JF,JM,OE	
+show answer	Hiển thị câu trả lời			ui	w	OE	
+show content	Hiện nội dung			ui	w	KC,WIKI	
+show detailed information	Hiển thị thông tin chi tiết			ui	w	MOZ	
+show fewer	Hiển thị ít hơn			ui	w	DS,ZU	
+show file list	Hiện danh sách tập tin			ui	w	KD,WIKI	
+show help	Hiện trợ giúp			ui	w	DH,KD,OE,WIKI	
+show icon names	Hiển thị tên biểu tượng			ui	w	KO	
+show picture	Hiện hình ảnh			ui	w	MOZ	
+show results	Hiển thị kết quả			ui	w	OD,OE	
+show search suggestions	Hiển thị đề xuất tìm kiếm			ui	w	MOZ	
+show variants	Hiển thị các biến thể			ui	w	FP,PX	
+sidebar	Thanh bên	Thanh lề		ui	w	DR,DS,FP,IM,KD,MOZ,NB,OD,RC,WIKI	
+sign	Ký tên			ui	w	BW,OD,WIKI	
+sign in to continue	Đăng nhập để tiếp tục			ui	w	MA,OE	
+sign in with pictures	Đăng nhập bằng hình ảnh			ui	w	KO	
+sign in with username	Đăng nhập bằng tên người dùng			ui	w	KO	
+sign out user	Đăng xuất người dùng			ui	w	NB,OU	
+signature	Chữ ký			ui	w	BW,FP,MOZ,OD,PX,TB,WIKI	
+signature algorithm	Thuật toán chữ ký			ui	w	KD,MOZ	
+signed	Đã ký			ui	w	FP,OD	
+signed in	Đã đăng nhập			ui	w	NB,OD,QA	
+signing in	Đang đăng nhập			ui	w	AF,DS,KC,KO,OU,QA	
+simple	Đơn giản			ui	w	KD,KW,MOZ,NB,OD,SA,WIKI	
+simple mode	Chế độ đơn giản			ui	w	DS,OM	
+simplification	Đơn giản hóa			ui	w	GD,WIKI	
+simulate	Mô phỏng			ui	w	MOZ,OA,PX	
+simulation	Mô phỏng			ui	w	KO	
+since	Từ			ui	w	LI,MD,WIKI,WP	
+sitemap	Sơ đồ trang web			ui	w	OE	
+skill level	Cấp độ kỹ năng			ui	w	OD	
+skill name	Tên kỹ năng			ui	w	FP,NB	
+skip this step	Bỏ qua bước này			ui	w	MOZ,SI,WIKI	
+skipped	Đã bỏ qua	Bị bỏ qua		ui	w	DH,DS,FP,IM,KO,MD,MOZ,NB,OD,SI	
+slides	Slide			ui	w	KD,OD	
+slideshow	Trình chiếu			ui	w	A,FP,IM,KD,KO,WIKI,WP	
+slow	Chậm			ui	w	A,BW,KD,LI,SI,WIKI	
+small	Nhỏ			ui	w	A,AF,DH,FP,JF,KD,MOZ,NB,OA,OD,SI,TB,WIKI	
+smart	Thông minh			ui	w	JF,KD	
+smile	Nụ cười			ui	w	KO	
+smoke	Khói			ui	w	MOZ	
+sms settings	Cài đặt SMS			ui	w	DH,FP	
+sms template	Mẫu SMS			ui	w	OD	
+sms trackers	Trình theo dõi SMS			ui	w	OD	
+smtp server	Máy chủ SMTP			ui	w	DS,OD	
+snooze conversation	Tạm dừng hội thoại			ui	w	CW	
+social	Mạng xã hội			ui	w	A,MOZ,OD	
+social media	Truyền thông xã hội			ui	w	DS,OD,OM	
+social sciences	Khoa học xã hội			ui	w	KO,WIKI	
+soft	Mềm			ui	w	KD,OA,WIKI	
+software	Phần mềm			ui	w	FP,OD,PX,WIKI	
+software developer	Nhà phát triển phần mềm			ui	w	FP,OD	
+software development	Phát triển phần mềm			ui	w	LI,OD	
+software update	Cập nhật phần mềm			ui	w	DH,MOZ	
+some	Một số			ui	w	KD,OD	
+some errors occurred	Một số lỗi xảy ra			ui	w	OE	
+some rights reserved	Một số quyền được bảo lưu			ui	w	OE	
+song	Bài hát			ui	w	KO	
+songs	Bài hát			ui	w	A	
+sort ascending	Sắp xếp tăng dần			ui	w	DR,FP,NB,OU,WIKI	
+sort by date	Sắp xếp theo ngày			ui	w	A,DH,MOZ,OM	
+sort by distance	Sắp xếp theo khoảng cách			ui	w	OA,OM	
+sort descending	Sắp xếp giảm dần			ui	w	DR,FP,NB,OU,WIKI	
+sort options	Tùy chọn sắp xếp			ui	w	FP,WIKI	
+sort order	Thứ tự sắp xếp			ui	w	DS,FP,GC,JF,WIKI	
+sorted by	Sắp xếp theo			ui	w	OE,OU	
+source	Nguồn	Nguồn gốc;Mã nguồn		ui	w	CD,DR,DS,FP,GC,GD,ID,IM,JF,KD,LI,NB,OA,OD,OE,OMR,OU,PX,SO,UB,WIKI	
+source location	Vị trí nguồn			ui	w	FP,OD	
+source name	Tên nguồn			ui	w	FP,OD	
+source type	Loại nguồn			ui	w	FP,OD	
+spark	Tia lửa			ui	w	MOZ	
+special	Đặc biệt			ui	w	KD,OA,OD,WIKI	
+specials	Đặc biệt			ui	w	JF,KD	
+speed	Tốc độ			ui	w	GD,KD,MOZ,OA,OD,OE,WIKI	
+speed unit	Đơn vị tốc độ			ui	w	ID,WIKI	
+spellcheck	Kiểm tra chính tả			ui	w	KD,OE	
+sphere sweep	Quét cầu			ui	w	KD	
+sponsor	Nhà tài trợ			ui	w	OD,WIKI	
+sponsor email	Email nhà tài trợ			ui	w	OD	
+sponsor name	Tên nhà tài trợ			ui	w	OD	
+sponsors	Nhà tài trợ			ui	w	OD,WIKI	
+sport	Thể thao			ui	w	OA,OD,WIKI	
+sports	Thể thao			ui	w	FP,JF,MOZ,WIKI,WP	
+spreadsheet	Bảng tính			ui	w	A,NB,UB	
+spreadsheets	Bảng tính			ui	w	NB,NC	
+ssl mode	Chế độ SSL			ui	w	DS,NB	
+stable	Ổn định			ui	w	DS,IM,WIKI	
+stacked column	Cột chồng			ui	w	DH,OD	
+staff	Nhân viên			ui	w	DS,NB,OE,WIKI	
+staff assessment	Đánh giá nhân viên			ui	w	OE	
+stage changed	Giai đoạn đã thay đổi			ui	w	OD	
+stage name	Tên giai đoạn			ui	w	FP,OD	
+standard deviation	Độ lệch chuẩn			ui	w	NB,OD	
+standard deviation of list	Độ lệch chuẩn của một danh sách			ui	w	BL,WIKI	
+standard icons	Biểu tượng tiêu chuẩn			ui	w	KO	
+start blank	Bắt đầu trống			ui	w	NB	
+start browsing	Bắt đầu duyệt web			ui	w	MOZ	
+start call	Bắt đầu cuộc gọi			ui	w	OD,SI	
+start date field	Trường ngày bắt đầu			ui	w	FP,NB,OD	
+start editing	Bắt đầu sửa đổi	Bắt đầu chỉnh sửa		ui	w	DS,ID,OA,PX,WIKI	
+start free trial	Bắt đầu dùng thử miễn phí			ui	w	CD,OA	
+start from scratch	Bắt đầu từ đầu			ui	w	CD,NB,OD,PN	
+start learning	Bắt đầu học			ui	w	OD,OE	
+start performance analysis	Bắt đầu phân tích hiệu suất			ui	w	MOZ	
+start recording	Bắt đầu ghi	Bắt đầu ghi hình		ui	w	FP,JM,MOZ,OA	
+start search	Bắt đầu tìm kiếm			ui	w	KO,OE	
+start the search	Bắt đầu tìm kiếm			ui	w	KO,WIKI	
+start typing	Bắt đầu nhập			ui	w	MOZ,OD	
+start upload	Bắt đầu tải lên			ui	w	PX,WIKI	
+start year	Năm bắt đầu			ui	w	FP,WIKI	
+start your first project	Bắt đầu dự án đầu tiên của bạn			ui	w	NB,PN	
+started at	Bắt đầu lúc			ui	w	FP,MD,OE,RC	
+starting balance	Số dư đầu kỳ			ui	w	GC,OD	
+starts on	Bắt đầu vào			ui	w	FP,OD	
+static	Tĩnh			ui	w	KD,NB	
+statistics	Thống kê	Số liệu thống kê		ui	w	AP,FP,KD,KO,MOZ,OA,OD,PX,RC,SG,UB,WIKI	
+stats	Thống kê			ui	w	CD,DS,FP,KD,LI,OD,WIKI,WP	
+status time	Thời gian của trạng thái			ui	w	OD	
+stay	Ở lại			ui	w	DS,MOZ,WIKI	
+step	Bước			ui	w	FP,GD,KD,MM,NB,OA,OD,PX,RC	
+step into	Bước vào			ui	w	GD,KD	
+step out	Bước ra			ui	w	GD,KD	
+stock move	Điều chuyển tồn kho			ui	w	OD	
+stock moves	Điều chuyển tồn kho			ui	w	OD	
+stock replenishment report	Báo cáo bổ sung tồn kho			ui	w	OD	
+stock rule	Quy tắc tồn kho			ui	w	OD	
+stock rule report	Báo cáo quy tắc tồn kho			ui	w	OD	
+stone	Đá			ui	w	KD,OA,WIKI	
+stop casting	Dừng truyền			ui	w	A,IM	
+stop impersonating	Ngừng mạo danh			ui	w	DS,PX	
+stop reading aloud	Dừng đọc to			ui	w	KW,WIKI	
+stop transfer	Dừng chuyển			ui	w	SI	
+store settings	Cài đặt cửa hàng			ui	w	KD,MD	
+straight line	Đường thẳng			ui	w	FP,OA	
+strait	Eo biển			ui	w	OA,WIKI	
+street name	Tên đường			ui	w	OA,OD	
+strict	Nghiêm ngặt			ui	w	MOZ	
+string	Chuỗi			ui	w	DR,DS,KD,MOZ,OD,PA,WIKI	
+strong analytical skills	Kỹ năng phân tích sắc sảo			ui	w	OD	
+studies	Nghiên cứu			ui	w	MOZ	
+su	CN			ui	w	PX,WIKI	
+subdomain	Tên miền phụ			ui	w	FP,OU	
+subject name	Tên chủ đề			ui	w	MOZ,OD	
+submit a request	Gửi yêu cầu			ui	w	NB,WIKI	
+submit debug log	Gửi nhật ký gỡ lỗi			ui	w	SI	
+submit feedback	Gửi phản hồi	Nộp phản hồi		ui	w	CD,FP,MOZ,OE,SP,WIKI	
+submit report	Gửi báo cáo			ui	w	CD,MOZ,NB,WIKI	
+submit search	Gửi tìm kiếm			ui	w	MOZ,OE	
+submit with debug log	Gửi cùng nhật ký gỡ lỗi			ui	w	SI	
+submit without debug log	Gửi không có nhật ký gỡ lỗi			ui	w	SI	
+subscription status	Tình trạng thuê bao			ui	w	OE	
+subsection	Tiểu mục			ui	w	KD,OD,OE	
+subsections	Tiểu mục			ui	w	KD,OE	
+subtle	Tinh tế			ui	w	FP,OD	
+succeeded	Thành công			ui	w	FP,MD,PL,WIKI	
+successfully added device	Đã thêm thiết bị thành công			ui	w	KO	
+successfully removed device	Đã xóa thiết bị thành công			ui	w	KO	
+successfully unsubscribed	Đã hủy đăng ký thành công			ui	w	OD	
+suffix	Hậu tố			ui	w	DR,GD,KD,NB,OD,SI	
+suggestion	Gợi ý			ui	w	OD,WIKI,WP	
+sum	Tổng			ui	w	AF,DR,EP,FP,NB,OD,PX	
+sum of list	Tổng của một danh sách			ui	w	BL,WIKI	
+summarize	Tóm tắt			ui	w	AF,DS,MOZ,NB,WIKI	
+summarize page	Tóm tắt trang			ui	w	MOZ	
+sunday	Chủ nhật			ui	w	DJ,EP,KD,OD,OE,RC,RI,WIKI,ZU	
+sunset	Hoàng hôn			ui	w	A,KD,OA	
+supplier info	Thông tin nhà cung cấp			ui	w	FP,OD	
+supplier pricelist	Bảng giá nhà cung cấp			ui	w	OD	
+support email	Email hỗ trợ			ui	w	CW,NB	
+support the project	Hỗ trợ dự án			ui	w	IM,OM	
+supported	Được hỗ trợ			ui	w	MOZ,NB,NC,OE	
+supporter	Người hỗ trợ			ui	w	IM,OD	
+surprised	Ngạc nhiên			ui	w	JM,SI	
+survey type	Loại khảo sát			ui	w	OD	
+survey user input	Dữ liệu người dùng nhập vào khảo sát			ui	w	OD	
+switch direction	Chuyển hướng			ui	w	KO,OD,PX	
+sync contacts	Đồng bộ hóa danh bạ			ui	w	A,FP	
+sync data	Đồng bộ dữ liệu			ui	w	DH,NB	
+sync options	Tùy chọn đồng bộ hóa			ui	w	A,TB	
+sync successful	Đồng bộ thành công			ui	w	DH,TD	
+sync warning	Cảnh báo đồng bộ			ui	w	DH	
+synchronizing	Đang đồng bộ			ui	w	DH,EL	
+synchronizing notifications	Đang đồng bộ thông báo			ui	w	TT	
+synonyms	Từ đồng nghĩa			ui	w	DS,WIKI	
+syntax	Cú pháp			ui	w	GD,KD,NB,WIKI	
+system configuration	Cấu hình hệ thống			ui	w	FP,KD	
+system error	Lỗi hệ thống			ui	w	KD,OM	
+system manager	Người quản lý hệ thống			ui	w	FP	
+system messages	Thông điệp hệ thống			ui	w	RC,WIKI	
+system parameter	Tham số hệ thống			ui	w	OD	
+tab groups	Nhóm thẻ			ui	w	MOZ	
+table name	Tên bảng			ui	w	MOZ,NB,WIKI	
+table of contents	Mục lục			ui	w	KD,OU,WIKI	
+table properties	Thuộc tính bảng			ui	w	OE,WIKI	
+table view	Xem bảng			ui	w	DH,KD,OMR	
+tabs and browsing	Thẻ và duyệt web			ui	w	MOZ	
+tabs from other devices	Thẻ từ thiết bị khác			ui	w	MOZ	
+tag group	Nhóm thẻ			ui	w	DS,OD	
+tag name	Tên thẻ			ui	w	AF,DS,IM,OD,OE,WIKI	
+tag name already exists	Tên thẻ đã tồn tại			ui	w	KD,OD,QA	
+tagline	Khẩu hiệu			ui	w	JF,NB,WP	
+task	Nhiệm vụ	Tác vụ		ui	w	FP,KD,NC,OD	
+task description	Mô tả nhiệm vụ			ui	w	AF,FP	
+task id	ID nhiệm vụ			ui	w	OE,PA	
+task list	Danh sách nhiệm vụ			ui	w	MOZ,NB,ZU	
+task progress	Tiến độ nhiệm vụ			ui	w	FP,OE	
+task status	Trạng thái nhiệm vụ			ui	w	FP,OE	
+task type	Loại nhiệm vụ			ui	w	FP,OE,PA,WIKI	
+tasks analysis	Phân tích nhiệm vụ			ui	w	OD	
+tax	Thuế			ui	w	FP,GC,MD,OD,PX,SO,WIKI	
+tax country	Quốc gia tính thuế			ui	w	OD	
+tax excl	Chưa bao gồm thuế			ui	w	OD	
+tax excluded	Chưa gồm thuế			ui	w	OD	
+tax free	Miễn thuế			ui	w	OD,PX	
+tax incl	Bao gồm thuế			ui	w	OD	
+tax info	Thông tin thuế			ui	w	GC,OD	
+tax name	Tên thuế			ui	w	OD,PX	
+tax provider	Nhà cung cấp thuế			ui	w	MD	
+tax rate	Thuế suất			ui	w	FP,MD,PX	
+tax rates	Thuế suất			ui	w	FP,MD,SO	
+tax regions	Khu vực thuế			ui	w	MD	
+tax rule	Quy tắc thuế			ui	w	FP,PX	
+tax total	Tổng thuế			ui	w	FP,MD,OD,PX	
+tax type	Loại thuế			ui	w	FP,OD	
+taxes	Thuế			ui	w	FP,GC,OD,PX,SL,SU	
+taxonomies	Phân loại			ui	w	OE,SO	
+team description	Mô tả nhóm			ui	w	CD,CW	
+team name	Tên nhóm			ui	w	CD,CW,NB,OD,OE,PX	
+technical	Kỹ thuật			ui	w	OD,WIKI	
+technical name	Tên kỹ thuật			ui	w	OD	
+technology	Công nghệ			ui	w	FP,OD,WIKI,WP	
+temperature	Nhiệt độ			ui	w	A,KD,OA,OD,WIKI	
+template description	Mô tả mẫu			ui	w	AF,OD	
+temporary	Tạm thời			ui	w	FP,KD,MOZ,WIKI	
+terminal id	ID thiết bị đầu cuối			ui	w	OD,PX	
+terms and privacy	Điều khoản và quyền riêng tư			ui	w	CD,HP	
+territories	Lãnh thổ			ui	w	MD,OD	
+territory	Lãnh thổ			ui	w	FP,MD,WIKI	
+test connection	Kiểm tra kết nối			ui	w	NB,RC	
+text encoding	Mã hóa văn bản			ui	w	A,MOZ	
+text processing	Xử lý văn bản			ui	w	NC,WIKI	
+texts	Văn bản			ui	w	A,KD,PX	
+theme name	Tên chủ đề			ui	w	DS,KO,OE	
+theory	Lý thuyết			ui	w	FP,OD	
+there was a problem	Có lỗi xảy ra			ui	w	WP	
+thickness	Độ dày			ui	w	GD,KD,MOZ,OD	
+thin	Mỏng			ui	w	KD,OA,OD	
+this app	Ứng dụng này			ui	w	A,NB	
+this file isn’t working	Không thể sử dụng tập tin này			ui	w	MOZ	
+this financial year	Năm tài chính này			ui	w	DH	
+this message was deleted	Tin nhắn này đã bị xóa			ui	w	SI	
+this month	Tháng này			ui	w	CD,DH,DJ,FP,KD,KO,LI,MOZ,NB,OD,OU,SI,WIKI	
+this page	Trang này			ui	w	OD,WIKI	
+this quarter	Quý này			ui	w	DH,FP,OD,WIKI	
+this value already exists	Giá trị này đã tồn tại			ui	w	DH,SP	
+this week	Tuần này			ui	w	AF,DH,FP,KD,LI,NB,NC,OD,SI,WIKI	
+this year	Năm nay			ui	w	DH,DJ,DS,FP,IM,NB,NC,OA,OD,OU,WIKI,WP	
+thousand	Nghìn			ui	w	NB,OD,RI	
+three	Ba			ui	w	DJ,OD,WP	
+three months	Ba tháng			ui	w	DS,OA	
+threshold	Ngưỡng			ui	w	GD,KD,OD,WIKI	
+thumbnail url	URL hình thu nhỏ			ui	w	FP,OE	
+thumbnails	Hình thu nhỏ			ui	w	A,KD,OD	
+thursday	Thứ năm	Thứ 5		ui	w	DJ,EP,FP,JF,ME,OD,OE,RC,RI,WIKI,ZU	
+tide	Thủy triều			ui	w	MOZ	
+time in mins	Thời gian tính bằng phút			ui	w	FP	
+time interval	Khoảng thời gian			ui	w	FP,OD	
+time left	Thời gian còn lại			ui	w	CD,OA	
+time logs	Nhật ký thời gian			ui	w	FP,OD	
+time of day	Thời gian trong ngày			ui	w	OA,PX	
+time off	Ngày nghỉ			ui	w	NB,OD	
+time tracking	Theo dõi thời gian			ui	w	FP,OD,WIKI	
+timed	Đã hẹn giờ			ui	w	OE	
+timed exam	Kỳ thi có tính giờ			ui	w	OE	
+timezone	Múi giờ			ui	w	A,AU,CD,CW,DS,FP,GC,IM,NB,NC,OD,PN,PX,WIKI,WP	
+timing	Thời gian			ui	w	FP,WIKI	
+title field	Trường tiêu đề			ui	w	FP,NB,WIKI	
+to address	Đến địa chỉ			ui	w	DS,NB	
+to bill	Cần thanh toán			ui	w	FP	
+to continue	Để tiếp tục			ui	w	AF,KC	
+to date	Đến ngày			ui	w	DS,FP,OD,WIKI	
+to do	Việc cần làm			ui	w	FP,NB,OD	
+to invoice	Cần xuất hóa đơn			ui	w	OD	
+to last	Đến cuối cùng			ui	w	BL,WIKI	
+to last letter	Đến ký tự cuối cùng			ui	w	BL,WIKI	
+to lower case	Thành chữ thường			ui	w	BL,WIKI	
+to manufacture	Cần sản xuất			ui	w	FP,OD	
+to navigate	Để điều hướng			ui	w	AF,FP,HP	
+to order	Cần đặt hàng			ui	w	FP,OD	
+to upper case	Thành CHỮ IN HOA			ui	w	BL,WIKI	
+to-do	Việc cần làm			ui	w	AF,KD,OD	
+today activities	Hoạt động hôm nay			ui	w	OD	
+token	Mã thông báo			ui	w	FP,JM,NB,PL,PX	
+token type	Loại token			ui	w	FP,SP	
+too many requests	Quá nhiều yêu cầu			ui	w	FP,NC,OE	
+tool	Công cụ			ui	w	NB,WIKI	
+toolbar	Thanh công cụ			ui	w	JM,KD,MOZ,OA,OD,WIKI	
+tools	Công cụ			ui	w	A,BW,FP,GD,ID,KD,LI,MOZ,NB,OD,OE,WIKI	
+top secret	Tối mật			ui	w	KD	
+topic	Chủ đề	Đề tài		ui	w	DS,FP,HP,MA,OE,RC,WIKI,ZU	
+topic id	ID chủ đề			ui	w	DS,WIKI	
+topic name	Tên chủ đề			ui	w	HP,WIKI	
+torus	Xuyến			ui	w	KD	
+total balance	Tổng số dư			ui	w	BW,OD	
+total cost	Tổng chi phí			ui	w	FP,OD	
+total credit	Tổng có			ui	w	FP,GC,OD	
+total debit	Tổng nợ			ui	w	FP,OD	
+total duration	Tổng thời lượng			ui	w	FP,OD	
+total number	Tổng số			ui	w	KD,OE,WIKI	
+total quantity	Tổng số lượng			ui	w	FP,OD	
+total questions	Tổng số câu hỏi			ui	w	KO,OD	
+total responses	Tổng số phản hồi			ui	w	CD,CW,OE	
+total revenue	Tổng doanh thu			ui	w	FP,GC,OD,PX	
+total tax	Tổng thuế			ui	w	FP,OD	
+total users	Tổng số người dùng			ui	w	DS,FP,MM,RC,ZU	
+total value	Tổng giá trị			ui	w	FP,OD,PX	
+total views	Tổng lượt xem			ui	w	FP,OD	
+total votes	Tổng số phiếu			ui	w	OD,WIKI	
+touchscreen	Màn hình cảm ứng			ui	w	GD,MOZ	
+traceability report	Báo cáo truy xuất nguồn gốc			ui	w	OD	
+track service	Theo dõi dịch vụ			ui	w	OD	
+tracking	Theo dõi			ui	w	DS,MD,OD,SO	
+tracking url	URL theo dõi			ui	w	FP,MD,OD,SO	
+traffic warnings	Cảnh báo giao thông			ui	w	OA	
+training	Đào tạo			ui	w	FP,OD,OE	
+trainings	Đào tạo			ui	w	FP,OD	
+tram	Xe điện			ui	w	OM,WIKI	
+transaction date	Ngày giao dịch			ui	w	FP,PX	
+transaction type	Loại giao dịch			ui	w	FP,OD	
+transfer from	Chuyển từ			ui	w	GC,SO	
+translated	Đã dịch			ui	w	MD,RC,WIKI	
+translating	Đang dịch			ui	w	MOZ,OD	
+translation error	Lỗi dịch			ui	w	KD,OD	
+translations	Bản dịch	Dịch thuật		ui	w	DS,FP,GD,MD,MOZ,QA,RC,WIKI	
+transparent	Trong suốt			ui	w	A,AD,GD,KD	
+transportation	Vận tải			ui	w	FP,WIKI	
+travel	Du lịch	Di chuyển		ui	w	CD,FP,GD,KD,MOZ,OA,OD,WP	
+travel expenses	Chi phí đi lại			ui	w	FP,OD	
+travel guides	Hướng dẫn du lịch			ui	w	OA	
+tree	Cây			ui	w	FP,KD,KO,MOZ,OMR,SO,WIKI	
+trend	Xu hướng			ui	w	DH,NB	
+triage	Phân loại			ui	w	NB,WIKI	
+trillion	Nghìn tỷ			ui	w	NB,RI	
+trip recording	Ghi chuyến đi			ui	w	OA	
+troubleshoot	Khắc phục sự cố			ui	w	CD,IM	
+troubleshoot mode	Chế độ xử lý sự cố			ui	w	MOZ	
+troubleshooting	Khắc phục sự cố			ui	w	CD,IM,MOZ,OA,OD	
+true	Đúng			ui	w	BL,CW,DH,GC,KD,KO,MD,OD,RC,SP,UB,WIKI	
+trust level	Độ tin cậy			ui	w	DS	
+trust levels	Độ tin cậy			ui	w	DS	
+try it	Thử ngay			ui	w	CD,MOZ	
+try it now	Thử ngay bây giờ	Thử ngay		ui	w	AF,MOZ,WP	
+turn on backup	Bật sao lưu			ui	w	MOZ	
+turn on sync	Bật đồng bộ hóa			ui	w	MOZ	
+turn on syncing	Bật đồng bộ hóa			ui	w	MOZ	
+two	Hai			ui	w	DJ,KD,OA,OD,WP	
+two factor authentication	Xác thực hai yếu tố			ui	w	CD,DH,FP,ZU	
+two weeks	Hai tuần			ui	w	DS,GC	
+type name	Tên loại			ui	w	KD,OD,SL	
+type your signature	Nhập chữ ký của bạn			ui	w	MOZ	
+unable to add module	Không thể thêm module			ui	w	MOZ	
+unable to calculate	Không thể tính toán			ui	w	MOZ	
+unable to change password	Không thể thay đổi mật khẩu			ui	w	IM,MOZ,NC	
+unable to connect	Không thể kết nối			ui	w	IM,MOZ	
+unable to delete module	Không thể xóa module			ui	w	MOZ	
+unable to save	Không thể lưu			ui	w	OE,SI	
+unable to update settings	Không thể cập nhật cài đặt			ui	w	IM,OE	
+unarchive	Bỏ lưu trữ			ui	w	DR,FP,IM,OD,RC,SI,WIKI	
+unassign	Ngừng gán			ui	w	OD,SL	
+unattended	Không giám sát			ui	w	CW	
+unauthorized	Không được phép			ui	w	CD,GD,OE	
+uncategorized	Chưa được phân loại	Chưa phân loại		ui	w	A,CW,DS,KO,NB,OD,PX	
+unchecked	Chưa kiểm tra			ui	w	AF,NB,OA,OE,WIKI	
+unclassified	Chưa phân loại			ui	w	KD	
+unconfirmed	Chưa xác nhận			ui	w	CD,DS,OD,WIKI	
+undelete	Phục hồi			ui	w	OD,WIKI	
+undo successful	Hoàn tác thành công			ui	w	OE	
+unenroll	Hủy ghi danh			ui	w	OE	
+ungraded	Chưa chấm			ui	w	OE	
+unhide	Bỏ ẩn			ui	w	DS,NB,SI,WIKI	
+unignore source	Không bỏ qua nguồn			ui	w	MOZ	
+union	Hợp			ui	w	KD	
+unique code	Mã duy nhất			ui	w	OD,PN	
+unknown device	Thiết bị không rõ			ui	w	DS,KD,OA	
+unknown reason	Lý do không rõ			ui	w	PX,WIKI	
+unknown server	Máy chủ không xác định			ui	w	DH	
+unknown user	Người dùng không xác định			ui	w	DR,FP,KC,KO,OU,WIKI	
+unlimited	Không giới hạn	Vô hạn		ui	w	AF,AP,CD,DR,IM,KD,LI,MOZ,NB,NC,OD,PX,SP,WIKI	
+unload	Giải phóng			ui	w	MOZ,WIKI	
+unlock credentials	Mở khóa thông tin đăng nhập			ui	w	TT	
+unlocked	Đã mở khóa			ui	w	A,CD	
+unmute tab	Bỏ tắt tiếng thẻ			ui	w	MOZ	
+unnamed group	Nhóm không tên			ui	w	MOZ	
+unread	Chưa đọc			ui	w	A,AF,DS,FP,NB,OE,RC,SI,WIKI,WP,ZU	
+unread messages	Tin nhắn chưa đọc			ui	w	CW,OD,RC,WIKI	
+unread notifications	Thông báo chưa đọc			ui	w	MA,WIKI	
+unread reminders	Lời nhắc chưa đọc			ui	w	SI	
+unregister	Hủy đăng ký			ui	w	MOZ	
+unregistered account	Tài khoản chưa đăng ký			ui	w	OD	
+unresolved	Chưa giải quyết			ui	w	FP,WIKI	
+unrestricted	Không hạn chế			ui	w	A,OE	
+unreviewed	Chưa duyệt			ui	w	CD,WIKI	
+unsatisfied	Không hài lòng			ui	w	AF,WIKI	
+unselect	Bỏ chọn			ui	w	OD,WIKI	
+unsigned	Chưa ký			ui	w	FP,NB	
+unstable	Không ổn định			ui	w	GD,JF	
+unsubscribing	Đang hủy đăng ký			ui	w	OE,WIKI	
+unsuccessful	Không thành công			ui	w	A	
+untaxed amount	Số tiền trước thuế			ui	w	OD	
+up	Lên			ui	w	FP,GD,JF,KD,OD,WIKI	
+up next	Tiếp theo			ui	w	FP,IM	
+upcoming	Sắp tới			ui	w	AF,CD,IM,LI,MOZ,OE,OMR,PN	
+upcoming changes	Các thay đổi sắp tới			ui	w	DS	
+update all	Cập nhật tất cả			ui	w	OE,OM	
+update email	Cập nhật email			ui	w	DS,KC,WIKI	
+update email address	Cập nhật địa chỉ email			ui	w	CD,DS	
+update history	Lịch sử cập nhật			ui	w	MOZ	
+update in progress	Đang cập nhật			ui	w	DS,MOZ	
+update member	Cập nhật thành viên			ui	w	CD,WIKI	
+update now	Cập nhật ngay			ui	w	MOZ,OA,SI,WP	
+update pin	Cập nhật mã PIN			ui	w	SI	
+update profile	Cập nhật hồ sơ			ui	w	FP,KC,WIKI	
+update project	Cập nhật dự án			ui	w	PN,WIKI	
+update required	Yêu cầu cập nhật			ui	w	MM,SI	
+update response	Cập nhật phản hồi			ui	w	FP,OE	
+update role	Cập nhật vai trò			ui	w	OU,SP	
+update settings	Cập nhật cài đặt			ui	w	CW,FP,OE,WIKI	
+update status	Cập nhật trạng thái			ui	w	FP,WIKI	
+update user	Cập nhật người dùng			ui	w	SP,WIKI	
+update view	Cập nhật chế độ xem			ui	w	DH,MD,PN	
+updated by	Cập nhật bởi			ui	w	DR,OD	
+updates available	Đã có bản cập nhật			ui	w	DS	
+updating	Đang cập nhật			ui	w	A,AU,BW,CD,CW,DS,FP,KD,MOZ,NB,OM,OU,PN,SO,WIKI	
+upgrade now	Nâng cấp ngay bây giờ	Nâng cấp ngay		ui	w	CD,OD,OE,SP	
+upgraded	Đã nâng cấp			ui	w	OE	
+upgrading	Đang nâng cấp			ui	w	NB,OE,SG,WIKI	
+uphill	Lên dốc			ui	w	OA	
+upload complete	Tải lên hoàn tất			ui	w	OMR,WIKI	
+upload csv	Tải lên CSV			ui	w	NB,OE	
+upload images	Tải lên hình ảnh			ui	w	DS,MD	
+upload in progress	Đang tải lên			ui	w	OE,WIKI	
+upload logo	Tải lên logo			ui	w	CD,CW,PN,SP,ZU	
+upper limit	Giới hạn trên			ui	w	DR,KD	
+urgent	Khẩn cấp	Cấp bách		ui	w	CW,FP,KD,NB,OD,PN	
+url is required	URL là bắt buộc			ui	w	PN,SP	
+use	Sử dụng			ui	w	JM,KD,NB,OD,WIKI	
+use an admin account	Sử dụng tài khoản của quản trị viên			ui	w	KO	
+use global	Dùng toàn cục			ui	w	GC,KD	
+use proxy	Sử dụng proxy			ui	w	SI	
+use signature	Sử dụng chữ ký			ui	w	TB,WIKI	
+use system default	Sử dụng mặc định hệ thống			ui	w	PX,TB	
+use system language	Sử dụng ngôn ngữ hệ thống			ui	w	A,OA	
+use tls	Sử dụng TLS			ui	w	FP,OD	
+useful	Hữu ích			ui	w	OD,WIKI	
+user deleted	Người dùng đã bị xóa			ui	w	DS,KO	
+user deleted successfully	Người dùng đã được xóa thành công			ui	w	KC,NB	
+user details	Chi tiết người dùng			ui	w	FP,IM,SP,WIKI	
+user documentation	Tài liệu người dùng			ui	w	NC,WIKI	
+user does not exist	Người dùng không tồn tại			ui	w	FP,KO,MM,OE,WIKI	
+user email	Email người dùng			ui	w	CD,FP,OE	
+user field	Trường người dùng			ui	w	FP,OD	
+user forum	Diễn đàn người dùng			ui	w	FP,TB	
+user groups	Nhóm người dùng			ui	w	WIKI,ZU	
+user icon	Biểu tượng người dùng			ui	w	AF,WIKI	
+user management	Quản lý người dùng			ui	w	DH,FP,IM,NB,RC	
+user name	Tên người dùng			ui	w	AF,CD,FP,KD,OE,WIKI	
+user roles	Vai trò người dùng			ui	w	DR,KC,OD	
+user selectable	Người dùng có thể lựa chọn			ui	w	DS	
+user status	Trạng thái người dùng			ui	w	NC,SP	
+user tags	Thẻ người dùng			ui	w	FP,UB	
+user type	Loại người dùng			ui	w	FP,KO,OD	
+username already exists	Tên người dùng đã tồn tại			ui	w	KC,KO	
+username not found	Không tìm thấy tên người dùng			ui	w	KO,SI	
+usernames or emails	Tên người dùng hoặc email			ui	w	DS,WP	
+uses	Sử dụng			ui	w	OD,WIKI	
+utm campaign	Chiến dịch UTM			ui	w	FP,OD	
+utm source	Nguồn UTM			ui	w	FP,OD	
+valid	Hợp lệ			ui	w	FP,NB,OD,OE,PX,WIKI	
+validation error	Lỗi xác nhận	Lỗi xác thực		ui	w	FP,OD,OE,WIKI	
+validity start	Ngày bắt đầu hiệu lực			ui	w	OD,PX	
+validity stop	Ngày hết hiệu lực			ui	w	OD	
+value	Giá trị			ui	w	BW,CD,DH,DR,DS,FP,GC,GD,JF,KD,KO,MA,MD,MOZ,NB,OA,OD,OMR,PA,PL,PX,SL,SO,SP,WIKI	
+value type	Loại giá trị			ui	w	DH,FP,MD,OD,PL	
+values	Giá trị	Các giá trị		ui	w	DH,KD,MD,MOZ,NB,OD,OU,SL,WIKI	
+variable	Biến	Biến số		ui	w	CD,FP,KD,NB,OD,WIKI	
+variables	Biến			ui	w	CW,FP,HP,IM,KD,NB,WIKI	
+variance	Phương sai			ui	w	FP,KD,OD	
+verified	Đã xác minh			ui	w	A,CD,CW,DH,FP,NB,OE,RC,SI	
+verified by	Xác minh bởi			ui	w	FP,MOZ	
+verified certificate	Chứng chỉ đã được xác minh			ui	w	OE	
+verify your account	Xác minh tài khoản của bạn			ui	w	LI,MOZ,OA	
+verify your email address	Xác minh địa chỉ email của bạn			ui	w	CD,MM	
+version history	Lịch sử phiên bản			ui	w	IM,MA,OA,OD,PN	
+vertex	Đỉnh			ui	w	GD,ID	
+vertical align	Căn dọc			ui	w	NB,OD	
+very fast	Rất nhanh			ui	w	A,KD	
+very good	Rất tốt			ui	w	DH,JM,OD,WIKI	
+very high	Rất cao			ui	w	DS,KD,OD,WIKI,WP	
+very low	Rất thấp			ui	w	DS,KD,OD,OE,WIKI	
+very satisfied	Rất hài lòng			ui	w	MOZ,WIKI	
+vibrate	Rung			ui	w	A,SI,TB	
+video call	Gọi video			ui	w	SI	
+video id	Mã video			ui	w	OE	
+video message	Tin nhắn video			ui	w	CW,RC	
+video settings	Cài đặt video			ui	w	FP,JM,OD,WIKI	
+video source	Nguồn video			ui	w	OD,OE	
+video source language	Ngôn ngữ nguồn video			ui	w	OE	
+video url	URL video			ui	w	FP,OD,OE,WIKI	
+view activity	Xem hoạt động			ui	w	OE,WIKI	
+view activity log	Xem nhật ký hoạt động			ui	w	FP,OE	
+view all	Xem tất cả			ui	w	DS,FP,IM,KO,MA,MOZ,OA,OD,WIKI,WP	
+view app	Xem ứng dụng			ui	w	NB,WIKI	
+view attachments	Xem tệp đính kèm			ui	w	FP,NB	
+view certificate	Xem chứng chỉ			ui	w	A,MOZ,OE	
+view changes	Xem thay đổi			ui	w	KO,UB,WIKI	
+view course	Xem khóa học			ui	w	OD,OE	
+view course details	Xem chi tiết khóa học			ui	w	OE	
+view files	Xem tập tin			ui	w	OE	
+view frame source	Xem mã nguồn khung			ui	w	KD,MOZ	
+view grades	Xem điểm			ui	w	OE	
+view history	Xem lịch sử			ui	w	KO,WIKI	
+view in browser	Xem trong trình duyệt			ui	w	WIKI,WP	
+view information	Xem thông tin			ui	w	GD,KO	
+view less	Thu gọn			ui	w	DS,KO,WIKI	
+view list	Xem danh sách			ui	w	FP,WIKI	
+view live	Xem trực tiếp			ui	w	OE	
+view more	Xem thêm	Mở rộng		ui	w	A,DS,IM,KO,OD,SI,WIKI,WP	
+view on map	Xem trên bản đồ			ui	w	OM,WIKI	
+view pack	Xem gói			ui	w	SI	
+view page info	Xem thông tin trang			ui	w	A,WIKI	
+view passwords	Xem mật khẩu			ui	w	KO	
+view profile	Xem hồ sơ			ui	w	CW,DH,KC,MA,MOZ,OD,WIKI	
+view program record	Xem bản ghi chương trình			ui	w	OE	
+view reactions	Xem phản ứng			ui	w	OD,OU	
+view records only	Chỉ xem bản ghi			ui	w	NB	
+view recovery key	Xem mã khóa khôi phục			ui	w	SI	
+view report	Xem báo cáo			ui	w	A,FP,KO,MOZ,OE	
+view results	Xem kết quả			ui	w	MOZ,SI,WIKI	
+view source	Xem mã nguồn			ui	w	DS,GD,WIKI	
+view storage settings	Xem cài đặt lưu trữ			ui	w	SI	
+view table	Xem bảng			ui	w	DS,WIKI	
+view-once media	Đa phương tiện xem một lần			ui	w	SI	
+viewed	Đã xem			ui	w	DS,NB,OU,SI	
+viewer	Người xem			ui	w	HP,IM,KD,NB,OD,OU,WP	
+violet	Tím	Tím sẫm		ui	w	A,FP,KD,MOZ,OD	
+virtual	Ảo			ui	w	FP,KD,OD,UB	
+visible on current website	Hiển thị trên trang web hiện tại			ui	w	OD	
+visible to all	Hiển thị với tất cả			ui	w	OD	
+visible to learners	Hiển thị cho học viên			ui	w	KO,OE	
+visitor	Khách			ui	w	OD,RC	
+voice	Giọng nói			ui	w	CD,FP,GD,JM,KD,MOZ,OD,WIKI	
+voice message	Tin nhắn thoại			ui	w	OD,SI	
+voice prompts	Lời nhắc bằng giọng nói			ui	w	OA	
+voice settings	Cài đặt giọng nói			ui	w	KD,OD	
+volcano	Núi lửa			ui	w	OA,WIKI	
+volume down	Giảm âm lượng			ui	w	A,MA	
+volume up	Tăng âm lượng			ui	w	A,MA	
+voucher details	Chi tiết chứng từ			ui	w	FP,PX	
+vpn is on	VPN đang bật			ui	w	MOZ	
+wait	Đợi			ui	w	A,KD,WIKI	
+waiting	Đang chờ	Chờ;Đang đợi		ui	w	IM,KD,KO,LI,MOZ,OD,OE,PX,UB,WIKI	
+walking	Đi bộ			ui	w	OA,OM	
+wallpapers	Hình nền			ui	w	KD,MOZ	
+warn	Cảnh báo			ui	w	FP,WIKI	
+warning message	Thông báo cảnh báo			ui	w	KD,NB,OD	
+watch	Theo dõi	Xem		ui	w	A,JF,KO,LI,MOZ,WIKI	
+watch live	Xem trực tiếp			ui	w	MOZ	
+watchers	Người theo dõi			ui	w	OE,WIKI	
+watches	Đồng hồ			ui	w	MOZ,OD	
+watchlist	Danh sách theo dõi			ui	w	MOZ,WIKI	
+water	Nước			ui	w	KD,KO,OA,OD,OM,WIKI	
+we're sorry	Chúng tôi xin lỗi			ui	w	AF,OE	
+weak	Yếu			ui	w	FP,OD	
+weather	Thời tiết			ui	w	KD,MOZ,NC,OA,SI,WIKI	
+web page	Trang web			ui	w	FP,KC,OD	
+web visitors	Khách truy cập trang web			ui	w	OD	
+webhook created	Đã tạo webhook			ui	w	OU,PN,SP	
+webhook settings	Cài đặt webhook			ui	w	CW,NB	
+website	Trang web	Trang mạng		ui	w	A,DR,DS,JF,LI,MOZ,NB,OA,OD,OM,RC,TB,WIKI	
+website absolute url	URL tuyệt đối của trang web			ui	w	OD	
+website event menu	Menu sự kiện website			ui	w	OD	
+website snippet filter	Bộ lọc đoạn mã trang web			ui	w	OD	
+website visitor	Khách truy cập trang web			ui	w	OD	
+websites	Trang web			ui	w	MOZ,NB,OD,WIKI	
+websocket message handling	Xử lý thông báo websocket			ui	w	OD	
+week	Tuần	Ngày		ui	w	A,AF,CD,CW,DH,DR,DS,FP,IM,MD,NB,OA,OD,OMR,PN,PX,WIKI	
+week starts on	Tuần bắt đầu vào			ui	w	A,NB,WIKI,WP	
+week(s)	Tuần			ui	w	KD,PX,WIKI	
+weekday	Ngày trong tuần			ui	w	DR,FP,KD,NB,OD,PX	
+weekend	Cuối tuần			ui	w	A,KD,OD	
+weekly	Hàng tuần	Hằng tuần		ui	w	CD,DH,DS,FP,GC,JF,LI,OD,OE,WIKI,WP,ZU	
+weeks	Tuần			ui	w	A,CD,DH,GC,MD,NB,OA,OD,OMR,SI,WIKI,WP	
+welcome back	Chào mừng trở lại	Chào mừng bạn trở lại		ui	w	CD,DS,MOZ,OA,PX	
+welcome email template	Mẫu email chào mừng			ui	w	FP,IM	
+what you'll learn	Bạn sẽ học được gì			ui	w	OE	
+while muted	Khi đang tắt tiếng			ui	w	SI	
+white	Trắng			ui	w	A,DR,FP,GD,JF,KD,KO,NB,OA,OD,SI,TB	
+white space	Khoảng trắng			ui	w	KD,MOZ	
+whitelist	Danh sách trắng			ui	w	JF,OD	
+whitespace	Khoảng trắng			ui	w	GD,MOZ	
+why	Tại sao			ui	w	DS,LI,MOZ,NB	
+why did this happen	Tại sao điều này xảy ra			ui	w	MOZ,WIKI	
+wide	Rộng			ui	w	MOZ,NB,OA,WIKI	
+wind	Gió			ui	w	KD,OA	
+window	Cửa sổ			ui	w	GD,KD,MOZ	
+wins	Thắng			ui	w	LI,UB	
+with	Với			ui	w	BL,KD,OD,WIKI	
+with delimiter	Với ký tự phân cách			ui	w	BL,WIKI	
+without	Không có			ui	w	DH,WIKI	
+women	Nữ			ui	w	LI,OD	
+wood	Gỗ	Rừng		ui	w	KD,OA,OD,UB,WIKI	
+words	Từ			ui	w	KD,NB,PN,WIKI	
+work email	Email công việc			ui	w	CW,OD	
+work items	Mục công việc			ui	w	PN	
+working time	Thời gian làm việc			ui	w	OD	
+worksheet	Bảng tính			ui	w	KO	
+workspace name	Tên không gian làm việc			ui	w	AF,NB,OU,PN	
+world	Thế giới			ui	w	GD,OA,OD	
+world map	Bản đồ thế giới			ui	w	OD,WIKI	
+write a message	Viết một thông điệp			ui	w	OD	
+wrong format	Định dạng sai			ui	w	OA,WIKI	
+wrong pictures, try again	Sai hình ảnh, vui lòng thử lại			ui	w	KO	
+wrong words, try again	Sai từ, vui lòng thử lại			ui	w	KO	
+year	Năm	Tháng		ui	w	A,AF,CD,CW,DH,DR,DS,FP,IM,JF,KD,MD,MOZ,NB,OA,OD,OE,RI,SO,WIKI,WP	
+year of birth	Năm sinh			ui	w	OE,WIKI	
+year to date	Từ đầu năm đến nay			ui	w	CD,FP	
+yearly	Hàng năm			ui	w	A,CD,DH,DS,FP,GC,LI,OD,WIKI	
+years	Năm			ui	w	A,AP,CD,DH,DS,FP,GC,JF,MD,NB,OD,WIKI,WP	
+yellow	Vàng	Màu vàng		ui	w	A,AF,DR,FP,GC,GD,JF,KD,KO,MOZ,NB,OA,OD,OM,OU,QA,TB,WIKI	
+yes, delete	Có, xóa			ui	w	BW,CW,DH,NB,OE,RC	
+yes, update password policy	Có, cập nhật chính sách mật khẩu			ui	w	DS	
+you	Bạn			ui	w	CD,FP,IM,JM,KO,LI,MM,NB,NC,OD,OE,OM,OU,PN,RC,SI,WIKI	
+you can also	Bạn cũng có thể			ui	w	AF,SI	
+you commented	Bạn đã bình luận			ui	w	NC,OE	
+you have	Bạn có			ui	w	OD,WIKI	
+you have arrived	Bạn đã tới nơi			ui	w	OA,OM	
+you were logged out	Bạn đã đăng xuất			ui	w	DS,WIKI	
+you've made some changes	Bạn đã thực hiện một số thay đổi			ui	w	OE	
+your	Của bạn			ui	w	OD,OE,OU	
+your account	Tài khoản của bạn			ui	w	CD,PX,WIKI	
+your answer	Câu trả lời của bạn			ui	w	KO,OD	
+your certificates	Chứng chỉ của bạn			ui	w	KD,MOZ,OE	
+your email address	Địa chỉ email của bạn			ui	w	CW,FP,TB,WIKI	
+your feedback	Phản hồi của bạn			ui	w	OD,WIKI	
+your full name	Tên đầy đủ của bạn			ui	w	CD,CW,DS,NC	
+your location	Vị trí của bạn			ui	w	OM,WIKI	
+your message	Tin nhắn của bạn			ui	w	RC,SI	
+your order	Đơn hàng của bạn			ui	w	OD	
+your profile	Hồ sơ của bạn			ui	w	OE,PN,WIKI	
+your question	Câu hỏi của bạn			ui	w	OD,WIKI	
+your response	Phản hồi của bạn			ui	w	OE	
+zip	Mã bưu chính			ui	w	KD,OD,SO	
+zip file	Tệp ZIP			ui	w	FP,GD	
+zoom level	Mức độ thu phóng			ui	w	OA,WIKI	
+zoom to data	Phóng vừa dữ liệu			ui	w	ID,WIKI	

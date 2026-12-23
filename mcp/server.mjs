@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Vietnamese Drill MCP server (stdio, JSON-RPC 2.0, newline-delimited). Zero dependencies.
-// Wraps skills/vietnamese/scripts/vi.mjs: offline, read-only, no network. Tools: vi_lookup, vi_check.
+// Wraps skills/vietnamese/scripts/vi.mjs: offline, read-only, no network. Tools: vi_lookup, vi_brief, vi_check.
 import { createInterface } from 'node:readline';
 import { readFileSync } from 'node:fs';
-import { check, checkItems, lookupRequest, TEXT_HINT } from '../skills/vietnamese/scripts/vi.mjs';
+import { check, checkDocs, checkItems, lookupRequest, TEXT_HINT } from '../skills/vietnamese/scripts/vi.mjs';
+import { brief, voiceIds, SIZES } from '../skills/vietnamese/scripts/voice.mjs';
 import { domainIds } from '../skills/vietnamese/scripts/glossary.mjs';
 import { surfaceIds } from '../skills/vietnamese/scripts/surfaces.mjs';
 
@@ -12,9 +13,10 @@ const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_FILE = 2_000_000;
 
 const INSTRUCTIONS = [
-  'Vietnamese Drill: offline glossary lookup + checker for Vietnamese software text.',
+  'Vietnamese Drill: offline glossary, writing briefs and checker for Vietnamese UI text and documents.',
   'Before writing Vietnamese UI/product strings call vi_lookup (returns only the matching glossary lines and UI-slot limits); never write fixed UI terms from memory.',
-  'After writing call vi_check with items [{id, src, tgt, ctx}] and fix every error; text mode does not check lengths.',
+  'For anything longer than a UI slot (email, post, guide…): write the draft freely, call vi_check with docs, then edit what it flags using vi_brief as reference. Contracts and administrative documents: vi_brief first.',
+  'After writing call vi_check with items [{id, src, tgt, ctx}] for UI or docs [{id, text, ctx}] for documents and fix every error; text mode does not check lengths.',
 ].join(' ');
 
 // Surface and pack ids are listed once (in vi_lookup); vi_check refers to them to keep the always-on schema small.
@@ -30,6 +32,16 @@ const ctxSchema = full => ({
   additionalProperties: false,
 });
 const domainsSchema = full => ({ type: 'array', items: { type: 'string' }, description: full ? `Industry packs to force: ${domainIds().join(', ')}. ["none"] = core only. Omit to auto-route from the strings.` : 'Industry packs to force, as in vi_lookup. Omit to auto-route.' });
+// Format and voice ids are listed once (in vi_brief); vi_check refers to them.
+const voiceSchema = full => ({
+  format: { type: 'string', description: full ? `Content format: ${voiceIds('format').join(', ')}` : 'Format id, as in vi_brief' },
+  size: { type: 'string', enum: SIZES, description: 'Length bucket; the word range depends on the format. Omit for the usual size' },
+  words: { anyOf: [{ type: 'integer', minimum: 1 }, { type: 'array', items: { type: 'integer', minimum: 1 }, minItems: 2, maxItems: 2 }], description: 'Length the user asked for, in chữ (syllables): target or [min, max]. Beats size' },
+  product: { type: 'string', description: full ? `Product type: ${voiceIds('product').join(', ')}` : 'Product type id' },
+  industry: { type: 'string', description: full ? 'Industry: one of the vi_lookup pack ids' : 'Industry id' },
+  audience: { type: 'string', description: full ? `Reader group: ${voiceIds('audience').join(', ')}` : 'Reader group id' },
+  address: { type: 'string', description: 'How the project addresses the reader (bạn, quý khách, anh/chị…) if it has a rule' },
+});
 const glossarySchema = {
   projectGlossary: { type: 'string', description: 'Project glossary as TSV text (columns of glossary/project.template.tsv). Beats bundled entries.' },
   glossaryFile: { type: 'string', description: 'Absolute path to a project glossary TSV on this machine; use instead of pasting the text.' },
@@ -54,13 +66,21 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
+    name: 'vi_brief',
+    title: 'Vietnamese writing brief',
+    description: 'Return a short writing brief for one piece of Vietnamese content: length in chữ, sentence and paragraph limits, sections, register, address term, what the industry requires, phrases to avoid. Combine format, size, product type, industry and audience. Offline.',
+    inputSchema: { type: 'object', properties: voiceSchema(true), additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
     name: 'vi_check',
     title: 'Vietnamese lint',
-    description: 'Offline Vietnamese lint. For UI strings use items mode [{id, src, tgt, ctx}]: glossary avoid-forms, placeholders, style, per-surface length, punctuation, redundancy and next-step checks (only items mode checks lengths). Text mode: whole string or serialized JSON resource file against sourceText. Reports findings; never rewrites. A clean result is not a fluency judgement.',
+    description: 'Offline Vietnamese lint. For UI strings use items mode [{id, src, tgt, ctx}]: glossary avoid-forms, placeholders, style, per-surface length, punctuation, redundancy and next-step checks. For documents use docs mode [{id, text, ctx}]: word count, long sentences and paragraphs, missing sections, address term, voice. Text mode: whole string or serialized JSON resource file against sourceText, no lengths. Reports findings; never rewrites. A clean result is not a fluency judgement.',
     inputSchema: {
       type: 'object',
       properties: {
         items: { type: 'array', minItems: 1, maxItems: 2000, items: { type: 'object', properties: { id: { type: 'string' }, src: { type: 'string' }, tgt: { type: 'string' }, ctx: ctxSchema(false) }, required: ['id', 'tgt'], additionalProperties: false } },
+        docs: { type: 'array', minItems: 1, maxItems: 200, items: { type: 'object', properties: { id: { type: 'string' }, text: { type: 'string', description: 'Finished document, Markdown or plain text' }, src: { type: 'string', description: 'Source text when translating' }, ctx: { type: 'object', properties: { ...voiceSchema(false), max: { type: 'integer', minimum: 1, description: 'Hard limit in characters' } }, additionalProperties: false } }, required: ['id', 'text'], additionalProperties: false } },
         text: { type: 'string', description: 'Target text or serialized JSON (text mode)' },
         sourceText: { type: 'string', description: 'Source text or JSON to compare (text mode)' },
         mode: { type: 'string', enum: ['text', 'json'] },
@@ -89,10 +109,13 @@ const HANDLERS = {
     const r = lookupRequest(withGlossary(args));
     return { content: [{ type: 'text', text: r.text || '(no glossary terms matched)' }] };
   },
+  vi_brief(args) {
+    return { content: [{ type: 'text', text: brief(args).text }] };
+  },
   vi_check(args) {
     const a = withGlossary(args);
-    if (!Array.isArray(a.items) && typeof a.text !== 'string') throw new Error('give items [{id, src, tgt, ctx}] or text');
-    const result = Array.isArray(a.items) ? checkItems(a) : { ...check(a), hint: TEXT_HINT };
+    if (!Array.isArray(a.items) && !Array.isArray(a.docs) && typeof a.text !== 'string') throw new Error('give items [{id, src, tgt, ctx}], docs [{id, text, ctx}] or text');
+    const result = Array.isArray(a.docs) ? checkDocs(a) : Array.isArray(a.items) ? checkItems(a) : { ...check(a), hint: TEXT_HINT };
     return { content: [{ type: 'text', text: JSON.stringify(result) }] };
   },
 };

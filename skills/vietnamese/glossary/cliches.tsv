@@ -1,0 +1,52 @@
+# Stock phrases that make Vietnamese read as machine-written or as empty marketing. Flagged in documents only, never in UI strings.
+# kind: opener | filler | hype | calque | closer. `phrase` is matched as whole words, case-insensitive. `instead` says what to write.
+phrase	kind	instead
+trong thời đại công nghệ số	opener	Mở bằng việc người đọc đang gặp
+trong thời đại 4.0	opener	Mở bằng việc người đọc đang gặp
+trong kỷ nguyên số	opener	Mở bằng việc người đọc đang gặp
+trong bối cảnh hiện nay	opener	Nêu bối cảnh cụ thể hoặc bỏ
+trong cuộc sống hiện đại ngày nay	opener	Mở bằng việc người đọc đang gặp
+với sự phát triển không ngừng của	opener	Nói thẳng điều đã thay đổi
+bạn đã bao giờ tự hỏi	opener	Nêu luôn câu hỏi hoặc câu trả lời
+hãy cùng khám phá	opener	Vào nội dung luôn
+hãy cùng tìm hiểu	opener	Vào nội dung luôn
+bài viết dưới đây sẽ	opener	Vào nội dung luôn
+điều quan trọng cần lưu ý là	filler	Bỏ, nêu luôn điều cần lưu ý
+cần lưu ý rằng	filler	Bỏ, nêu luôn điều cần lưu ý
+không thể phủ nhận rằng	filler	Bỏ
+đóng vai trò quan trọng trong việc	filler	Nói rõ nó làm được gì
+đóng vai trò then chốt	filler	Nói rõ nó làm được gì
+một cách hiệu quả	filler	Đưa con số hoặc bỏ
+một cách nhanh chóng	filler	nhanh, hoặc nêu thời gian
+một cách dễ dàng	filler	dễ, hoặc nêu số bước
+một cách tối ưu	filler	Nêu tối ưu cái gì
+nâng tầm trải nghiệm	hype	Nêu điều người dùng làm được
+nâng tầm cuộc sống	hype	Nêu lợi ích cụ thể
+trải nghiệm đỉnh cao	hype	Nêu điều người dùng làm được
+trải nghiệm liền mạch	hype	Nêu bước nào được bỏ bớt
+mở ra kỷ nguyên mới	hype	Nêu điều thay đổi
+bước đột phá	hype	Nêu cái mới so với trước
+giải pháp toàn diện	hype	Kể tên những việc nó làm
+giải pháp tối ưu	hype	Nêu tối ưu cái gì, so với gì
+khai phá tiềm năng	hype	Nêu kết quả cụ thể
+giải phóng tiềm năng	hype	Nêu kết quả cụ thể
+người bạn đồng hành	hype	Nêu việc sản phẩm làm
+hệ sinh thái toàn diện	hype	Kể tên các dịch vụ
+đáp ứng mọi nhu cầu	hype	Kể nhu cầu nào
+uy tín hàng đầu	hype	Đưa bằng chứng
+chất lượng vượt trội	hype	Đưa thông số
+tận tâm phục vụ	hype	Nêu cam kết đo được
+hành trình chinh phục	hype	Nêu mục tiêu cụ thể
+bức tranh toàn cảnh	calque	tổng quan
+tạo ra sự khác biệt	calque	Nêu khác ở đâu
+mang tính cách mạng	calque	Nêu điều thay đổi
+thay đổi cuộc chơi	calque	Nêu điều thay đổi
+đi sâu vào	calque	phân tích, xem kỹ
+ở cuối ngày	calque	rốt cuộc
+tóm lại, có thể thấy rằng	closer	Bỏ hoặc nêu một kết luận mới
+hy vọng bài viết này	closer	Kết bằng việc nên làm tiếp
+hy vọng qua bài viết	closer	Kết bằng việc nên làm tiếp
+đừng ngần ngại liên hệ	closer	Ghi rõ liên hệ ai, bằng cách nào
+đừng bỏ lỡ cơ hội	closer	Nêu hạn và điều kiện
+còn chần chừ gì nữa	closer	Nêu việc cần làm
+hãy liên hệ ngay với chúng tôi	closer	Ghi rõ liên hệ ai, bằng cách nào

@@ -42,11 +42,11 @@ test('handshake echoes a supported protocol version, falls back for unknown', as
   } finally { c.close(); }
 });
 
-test('tools/list exposes vi_lookup and vi_check as read-only with object schemas', async () => {
+test('tools/list exposes vi_lookup, vi_brief and vi_check as read-only with object schemas', async () => {
   const c = client();
   try {
     const { result } = await c.request('tools/list');
-    assert.deepEqual(result.tools.map(t => t.name).sort(), ['vi_check', 'vi_lookup']);
+    assert.deepEqual(result.tools.map(t => t.name).sort(), ['vi_brief', 'vi_check', 'vi_lookup']);
     for (const t of result.tools) {
       assert.equal(t.inputSchema.type, 'object');
       assert.equal(t.annotations.readOnlyHint, true);
@@ -75,6 +75,17 @@ test('vi_check text mode carries the hint that lengths were not checked; bad inp
     const bad = await call(c, 'vi_check', {});
     assert.equal(bad.result.isError, true);
     assert.equal(bad.error, undefined);
+  } finally { c.close(); }
+});
+
+test('vi_brief resolves a format with a voice; vi_check docs mode enforces the length; an unknown id is a tool error', async () => {
+  const c = client();
+  try {
+    const b = await call(c, 'vi_brief', { format: 'email_transactional', size: 's', industry: 'fintech', audience: 'older_adults' });
+    assert.match(b.result.content[0].text, /address the reader as "cô\/chú"/);
+    const k = await call(c, 'vi_check', { docs: [{ id: 'e', text: 'Chào cô/chú.', ctx: { words: 50 } }] });
+    assert.ok(body(k).findings.some(f => f.code === 'DOC_SHORT' && f.severity === 'error'));
+    assert.equal((await call(c, 'vi_brief', { format: 'nope' })).result.isError, true);
   } finally { c.close(); }
 });
 

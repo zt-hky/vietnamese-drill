@@ -1,6 +1,48 @@
-# Evals: what v2 improves, and what it does not
+# Evals: what the skill improves, and what it does not
 
-Measured 2026-11-01. Generator: Gemini 3.8 Flash (low thinking). Judges: Claude Sonnet 5.5 and GPT-6 Sol, blind pairwise, order randomised per item. Every number below comes from these scripts; rerun them yourself.
+## v3 (2026-12-23): documents
+
+Generator: Claude Sonnet 5.5 (low thinking). Judge: Claude Opus 5.5, then Sonnet 5.5 as a second opinion; blind, every pair judged twice with the sides swapped, a split verdict counts as a tie.
+
+```bash
+node evals/docs.mjs write && node evals/docs.mjs score
+node evals/docs.mjs judge                                       # VI_JUDGE=<model> for another judge; "judge B" for the rejected design
+```
+
+`docs.json`: 35 tasks (texts of all three conditions in `results/docs-heldout.json`; A = plain, C = skill) (35 formats, 21 industries, 21 audiences) written by a model that saw only ids and names, never the briefs, limits or phrase lists. Both sides get the same request: format, word range, reader, facts. `docs-dev.json` (36 tasks) was used for tuning.
+
+| Held-out, 35 documents | plain | skill |
+|---|---|---|
+| inside the requested word range | 17 | **29** |
+| findings by `vi_check` | 70 | **12** |
+| documents without findings | 3 | **23** |
+| Opus: would publish (9 ties) | 7 | **19** |
+| Opus: facts (27 ties) | 3 | 5 |
+| Opus: fits the reader (15 ties) | 10 | 10 |
+| Opus: reads more naturally (16 ties) | **16** | 3 |
+| Sonnet: would publish (15 ties) | 5 | **15** |
+| Sonnet: reads more naturally (25 ties) | 6 | 4 |
+
+The first two rows partly measure the skill against its own rules. The judge rows do not. **Naturalness is a loss with one judge and a near tie with the other**: cutting a text to length costs flow.
+
+**What failed first.** The obvious design, giving the model the full brief before it writes, lost badly on the development set: 32 : 2 for the plain text. Causes, in the order found:
+1. checklists of what an industry "must" mention made the model pad texts and leave 86 `[cần bổ sung]` placeholders in 36 documents;
+2. sentence limits taken from UI voices gave clipped prose (median 11 chữ per sentence; Vietnamese docs of Kubernetes and React have a median of 18-19);
+3. notes to the editor ended up inside the document.
+
+Fixing those reached 14 : 8, but the first held-out run still lost (17 : 10 overall, 22 : 7 on naturalness). An ablation on the development set showed why: *any* brief before the draft hurt, while a free draft edited against the checker did not. The skill now works that way (write, check, edit), and the table above is the second run on the held-out set. The set was not used for tuning, but it was looked at once before, so treat the result as slightly optimistic.
+
+**UI strings, regression check after the glossary doubled** (Sonnet 5.5, 188 held-out strings, 1 run): industry terms 80.4% → 94.6%, all terms 85.1% → 93.8%, avoid forms 0 and 0.
+
+**Stock phrases on human text** (`cliche-fp.mjs`): at least one hit in 30 of 964 published documents (3.1%, 1.2 million chữ), mostly "một cách hiệu quả" and "đóng vai trò quan trọng trong việc". One phrase, "có thể nói rằng", was removed as a false positive.
+
+**ui-ext, 3,881 mined rows**: Opus 5.5 read all of them and flagged 293 (7.5%) as wrong, odd or too narrow; all were dropped, 3,588 kept.
+
+---
+
+# v2 (2026-11-01): UI strings
+
+Generator: Gemini 3.8 Flash (low thinking). Judges: Claude Sonnet 5.5 and GPT-6 Sol, blind pairwise, order randomised per item. Every number below comes from these scripts; rerun them yourself.
 
 ```bash
 node evals/make-sets.mjs

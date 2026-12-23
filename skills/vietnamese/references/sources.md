@@ -1,9 +1,9 @@
 # Scope, limits and sources
 
 ## Components
-- skills/vietnamese: one portable Agent Skill. SKILL.md is a router; modes/ui.md, modes/replies.md, modes/review.md are sub-skills loaded on demand.
-- skills/vietnamese/scripts/vi.mjs (+ glossary.mjs): offline CLI `check`, `lookup`, `route`, `packs`, `build-index`. Node.js only, no dependencies, no network; reads only glossary/ and a project TSV you pass.
-- mcp/server.mjs (+ .mcp.json): zero-dependency MCP stdio server exposing the CLI's `lookup` and `check` as tools `vi_lookup` / `vi_check` (read-only, offline, same code path as the CLI). Used by Claude Code (plugin), Codex, Cursor and any MCP client; the skill works without it.
+- skills/vietnamese: one portable Agent Skill. SKILL.md is a router; modes/ui.md, modes/docs.md, modes/replies.md, modes/review.md are sub-skills loaded on demand.
+- skills/vietnamese/scripts/vi.mjs (+ glossary.mjs, voice.mjs): offline CLI `check`, `lookup`, `brief`, `formats`, `voices`, `route`, `packs`, `build-index`. Node.js only, no dependencies, no network; reads only glossary/ and a project TSV you pass.
+- mcp/server.mjs (+ .mcp.json): zero-dependency MCP stdio server exposing the CLI's `lookup`, `brief` and `check` as tools `vi_lookup` / `vi_brief` / `vi_check` (read-only, offline, same code path as the CLI). Used by Claude Code (plugin), Codex, Cursor and any MCP client; the skill works without it.
 - rules/vietnamese.md, agents/vietnamese-reviewer.md: oh-my-pi (OMP) plugin extras: always-on routing rule and the reviewer subagent (pin a cheaper model in OMP config; falls back to the `smol` role).
 
 ## Checker coverage
@@ -46,7 +46,7 @@ Validation and results: ../../../evals/README.md. Maintainers: rerun `evals/` af
 - Independent spot check: GPT-6 Sol rated 210 random domain rows: 85.7% standard, 13.3% acceptable, 1.0% wrong (both wrong rows fixed). Microsoft Terminology agrees with only 20–57% of covered rows per pack; it is dated and Windows-centric, so it is not used as ground truth for industry terms.
 - `src`: `D,V` = drafted and cross-reviewed. Treat packs as strong defaults, not law; a project glossary overrides them. Known soft spots (per drafter notes): region-dependent words (máy lạnh/điều hòa, ngò/rau mùi), brand-specific labels (Shopee "xu", VNeID "ví giấy tờ"), administrative units after the 2025 reorganisation.
 
-### ui-ext (glossary/ui-ext.tsv, 3,499 phrases)
+### ui-ext, first round (glossary/ui-ext.tsv, 3,499 phrases)
 Mined automatically from aligned Android (AOSP) and Firefox for Android strings: 1–4-word labels, translation consistent in ≥70% of occurrences, single words need ≥3 occurrences, brand strings and placeholders excluded, nothing that duplicates core or a pack. Shipped professional translations; GPT spot check of 60 rows: 70% standard, 27% acceptable, 3% awkward. Used for lookup only (optional phrasing), never for lint.
 
 ### UI surfaces (glossary/surfaces.tsv, 35 slots)
@@ -54,3 +54,25 @@ Hard limits from platform documentation: App Store name and subtitle 30, Google 
 
 ### Routing
 Deterministic: each pack is scored by its matches in the batch (multi-word alias 2, single word 1); aliases that are also generic UI phrases (core/ui-ext) do not count. Threshold 1 for batches of ≤3 strings, else 2; packs within 34% of the best score, at most 3. Measured on 297 independent strings: batch-level top-1 21/21; single-string top-1 66%, correct pack among those selected 76%, generic strings falsely routed 2/25.
+
+## v3 data (2026-12-23): documents and voices
+
+### Formats (glossary/formats.tsv, 68 document types)
+Word ranges, section lists and speech rates are editorial (`E`) defaults. Hard limits and official layouts have a source (key in the `src` column):
+- `ND30` Nghị định 30/2020/NĐ-CP on administrative documents (layout, Phụ lục I and III): https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-30-2020-nd-cp-30858.htm. It does not define "đơn" or the inner sections of a "kế hoạch"; those rows are editorial.
+- `GAds` https://support.google.com/google-ads/answer/7684791 · `X` https://docs.x.com/fundamentals/counting-characters · `Thr` https://developers.facebook.com/documentation/threads/posts · `IG` https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media · `TT` https://developers.tiktok.com/doc/content-posting-api-reference-direct-post · `YT` https://developers.google.com/youtube/data/reference/rest/v3/videos · `GP` https://support.google.com/googleplay/android-developer/answer/9859348 · `AS` https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
+- `ZBS` Zalo template content rules: https://zalo.solutions/news/quy-dinh-chung-khi-kiem-duyet-mau-tin-zns/xdygqtrjjm97k28rsh07wr72. Its character limits come from a partner page (NXLINK), not from Zalo.
+- `LQC` advertising law on "nhất / số một / duy nhất" (secondary source) · `LBVNTD` Luật 19/2023/QH15 · `BLDS` cited by name only. Not legal advice; check the current text before you rely on it.
+- No official length limit was found for LinkedIn posts, Facebook posts and Zalo OA broadcasts, so those cells are empty.
+
+### Voices (glossary/voices/, 28 products, 21 industries, 31 audiences)
+Drafted by a model, edited by hand, editorial throughout: these are defaults for address term, formality, sentence length, emoji and jargon, not survey results. Merge order is in `scripts/voice.mjs`: the reader decides the address term, the strictest limit wins, formality never drops more than one step below the industry, and contracts, policies and administrative documents ignore voice. Every row's good example passes the checker (tests/vi.test.mjs). A project style guide overrides all of it.
+
+### Stock phrases (glossary/cliches.tsv)
+Phrases that generated and marketing Vietnamese overuses. Editorial; false-positive rate on human text is in evals/README.md.
+
+### ui-ext, second round (7,087 phrases, +3,588)
+Mined from the open and local sources listed in `data/sources.json` (keys in the `src` column): labels of 1-4 words, one translation in ≥70% of occurrences, and at least two independent translation teams or three occurrences. Only the short term pair is kept, never running text. A model read all 3,881 candidates and 293 were dropped. Lookup only, never lint.
+
+### Dataset
+Sources, licences, filters and counts: `data/README.md` in the repository. It is not installed with the skill.

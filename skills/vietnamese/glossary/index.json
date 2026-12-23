@@ -1,7 +1,7 @@
 {
  "version": 2,
  "core": 330,
- "uiExt": 3499,
+ "uiExt": 7087,
  "domains": [
   {
    "id": "accounting",
@@ -256,5 +256,5 @@
    ]
   }
  ],
- "total": 7858
+ "total": 11446
 }

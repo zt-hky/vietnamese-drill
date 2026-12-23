@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs';
 import { lintPair, reverseHints, lookup, route, resolvePacks, index, loadPack, domainIds } from './glossary.mjs';
 import { writeFileSync } from 'node:fs';
 import { checkSurface, specLines, surfaceIds, getSurface, graphemes } from './surfaces.mjs';
+import { brief, checkDoc, voiceRows, SIZES } from './voice.mjs';
 import { fileURLToPath } from 'node:url';
 
-// CLI + library: check (lint), lookup (glossary slice), route (pick domain packs), packs (list), build-index.
+// CLI + library: check (lint strings or documents), lookup (glossary slice), brief (format + size + voice), route, packs, formats, voices, build-index.
 // Read-only except build-index; no network, no dependencies, no automatic rewrites.
 const MAX = 200000;
 const tokens = text => [...text.matchAll(/\{\{\s*([\w.]+)\s*\}\}|\$\{\s*([\w.]+)\s*\}|\{([\w.]+)\}|%(?:\d+\$)?[sdif]/g)].map(m => m[1] ? `mustache:${m[1]}` : m[2] ? `template:${m[2]}` : m[3] ? `brace:${m[3]}` : m[0]).sort();
@@ -22,7 +23,7 @@ const SEV = { error: 0, warning: 1, info: 2 };
 
 export function check(input) {
   if (!input || typeof input.text !== 'string' || input.text.length > MAX) throw new Error('text must be a string of at most 200000 UTF-16 units');
-  const { text, sourceText, mode = 'text', limit = 30, projectGlossary, glossary = true, domains } = input;
+  const { text, sourceText, mode = 'text', limit = 30, projectGlossary, glossary = true, domains, prose: isProse = false } = input;
   if (!['text', 'json'].includes(mode)) throw new Error('mode must be text or json');
   if (sourceText !== undefined && (typeof sourceText !== 'string' || sourceText.length > MAX)) throw new Error('invalid sourceText');
   if (projectGlossary !== undefined && (typeof projectGlossary !== 'string' || projectGlossary.length > MAX)) throw new Error('invalid projectGlossary');
@@ -66,7 +67,7 @@ export function check(input) {
     if (/\b(?:quý khách|quý vị)\b/iu.test(prose) && /\bbạn\b/iu.test(prose)) add('ADDRESS_MIX', 'warning', path, 'Mixed address terms (bạn vs quý khách/quý vị) in one string; follow the product rule');
     if (G) {
       const origText = typeof original === 'string' ? original : undefined;
-      const res = origText !== undefined ? lintPair(origText, prose, G) : reverseHints(prose, G);
+      const res = origText !== undefined ? lintPair(origText, prose, G) : reverseHints(prose, G, isProse ? 2 : 1);
       for (const r of res) add(r.code, r.severity, path, r.message);
     }
   }
@@ -113,6 +114,27 @@ export function checkItems(input) {
   return { status, ...(hint && { hint }), domains, findings: findings.slice(0, limit), total: findings.length, truncated: findings.length > limit, lengths: Object.fromEntries(items.filter(i => typeof i.tgt === 'string').map(i => [i.id, graphemes(i.tgt.trim())])) };
 }
 
+// Documents: [{id, text, src?, ctx:{format,size,words,product,industry,audience,address,max}}]. Length, rhythm, structure, voice, plus the text lint.
+export function checkDocs(input) {
+  const { docs } = input;
+  if (!Array.isArray(docs) || !docs.length || docs.length > 200) throw new Error('docs must be 1..200 of {id, text, src?, ctx?}');
+  const findings = [], stats = {};
+  for (const d of docs) {
+    if (typeof d.text !== 'string' || !d.text.trim()) { findings.push({ code: 'MISSING_TEXT', severity: 'error', path: d.id, message: 'text missing' }); continue; }
+    const domains = input.domains ?? (d.ctx?.industry && domainIds().includes(d.ctx.industry) ? [d.ctx.industry] : ['none']);
+    const lint = check({ text: d.text, sourceText: d.src, domains, projectGlossary: input.projectGlossary, limit: 100, prose: true });
+    // checkDoc reports address mixing with counts; drop the string-level duplicate.
+    for (const f of lint.findings) if (f.code !== 'ADDRESS_MIX' && f.code !== 'TITLE_CASE') findings.push({ ...f, path: d.id });
+    try { const r = checkDoc(d.text, d.ctx); stats[d.id] = r.stats; for (const f of r.findings) findings.push({ ...f, path: d.id }); }
+    catch (e) { findings.push({ code: 'CTX', severity: 'error', path: d.id, message: e.message }); }
+  }
+  findings.sort((a, b) => SEV[a.severity] - SEV[b.severity]);
+  const limit = input.limit ?? 60;
+  const status = findings.some(f => f.severity === 'error') ? 'error' : findings.some(f => f.severity === 'warning') ? 'warning' : 'clean';
+  const noFormat = docs.filter(d => !d.ctx?.format && !d.ctx?.words).map(d => d.id);
+  return { status, ...(noFormat.length && { hint: `Length and structure NOT checked for ${noFormat.slice(0, 8).join(', ')}: pass ctx.format (and size) or ctx.words.` }), findings: findings.slice(0, limit), total: findings.length, truncated: findings.length > limit, stats };
+}
+
 export function buildIndex() {
   const domains = domainIds().map(id => {
     const p = loadPack(id);
@@ -126,13 +148,20 @@ export function buildIndex() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const HELP = 'usage: node vi.mjs <check|lookup|route|packs|surfaces|build-index> [--domains a,b] [--glossary project.tsv] [--json] < request.json';
+  const HELP = 'usage: node vi.mjs <check|lookup|route|packs|surfaces|formats|voices|build-index> [--domains a,b] [--glossary project.tsv] [--json] < request.json\n       node vi.mjs brief [--format id] [--size xs|s|m|l|xl] [--words n] [--product id] [--industry id] [--audience id] [--address term]';
   try {
     const args = process.argv.slice(2);
     const cmd = args[0] && !args[0].startsWith('-') ? args.shift() : 'check';
     const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
     if (cmd === 'packs') { const ix = index(); console.log(args.includes('--json') ? JSON.stringify(ix) : `core ${ix.core ?? '?'} · ui-ext ${ix.uiExt ?? '?'} · total ${ix.total ?? '?'}\n` + ix.domains.map(d => `${d.id} (${d.terms ?? '?'}): ${(d.cats || []).join(', ')}`).join('\n')); process.exit(0); }
     if (cmd === 'surfaces') { const ids = surfaceIds(); console.log(args.includes('--full') ? specLines(ids).join('\n') : ids.map(id => { const x = getSurface(id); return `${id} ≤${x.max ?? '-'}${x.hard ? ` (hard ${x.hard})` : ''}`; }).join(' · ')); process.exit(0); }
+    if (cmd === 'formats') { console.log(voiceRows('format').map(f => `${f.id} [${f.group}] ${f.name_vi}: ${SIZES.filter(s => f[s]).map(s => `${s} ${f[s].join('–')}`).join(', ')}${f.hard_chars ? ` (hard ${f.hard_chars} chars)` : ''}`).join('\n')); process.exit(0); }
+    if (cmd === 'voices') { console.log(['product', 'industry', 'audience'].map(k => `${k}: ${voiceRows(k).map(r => `${r.id} (${r.name_vi})`).join(', ')}`).join('\n')); process.exit(0); }
+    if (cmd === 'brief') {
+      const ctx = Object.fromEntries(['format', 'size', 'product', 'industry', 'audience', 'address'].map(k => [k, opt(`--${k}`)]).filter(x => x[1]));
+      if (opt('--words')) ctx.words = opt('--words').includes('-') ? opt('--words').split('-').map(Number) : Number(opt('--words'));
+      const r = brief(ctx); console.log(args.includes('--json') ? JSON.stringify(r.voice) : r.text); process.exit(0);
+    }
     if (cmd === 'build-index') { console.log(JSON.stringify(buildIndex())); process.exit(0); }
     if (cmd === 'help' || args.includes('--help')) { console.log(HELP); process.exit(0); }
     const projectGlossary = opt('--glossary') ? readFileSync(opt('--glossary'), 'utf8') : undefined;
@@ -149,7 +178,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const strings = Array.isArray(req.strings) ? req.strings.map(s => s.src ?? s.text ?? '') : [req.text ?? req.src ?? ''];
       console.log(JSON.stringify(route(strings)));
     } else if (cmd === 'check') {
-      const result = Array.isArray(req.items) ? checkItems(req) : { ...check(req), hint: TEXT_HINT };
+      const result = Array.isArray(req.docs) ? checkDocs(req) : Array.isArray(req.items) ? checkItems(req) : { ...check(req), hint: TEXT_HINT };
       console.log(JSON.stringify(result));
       process.exitCode = result.status === 'error' ? 1 : 0;
     } else throw new Error(`unknown command ${cmd}; ${HELP}`);

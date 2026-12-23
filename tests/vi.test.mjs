@@ -1,7 +1,9 @@
 // Run: node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { check, checkItems, lookupRequest } from '../skills/vietnamese/scripts/vi.mjs';
+import { check, checkDocs, checkItems, lookupRequest } from '../skills/vietnamese/scripts/vi.mjs';
+import { domainIds } from '../skills/vietnamese/scripts/glossary.mjs';
+import { brief, measure, resolveVoice, voiceIds, voiceRows, SIZES } from '../skills/vietnamese/scripts/voice.mjs';
 
 const codes = x => check(x).findings.map(f => f.code);
 const itemCodes = (items, id) => checkItems({ items }).findings.filter(f => f.path === id).map(f => f.code);
@@ -54,4 +56,72 @@ test('a clean check on generic surface defaults says so; a project max silences 
   const strict = checkItems({ items: [{ id: 'b', src: 'File a claim', tgt, ctx: { surface: 'button', max: 16 } }] });
   assert.equal(strict.hint, undefined);
   assert.ok(strict.findings.some(f => f.code === 'LENGTH_OVER' && f.severity === 'error'));
+});
+
+const doc = (text, ctx, id = 'd') => checkDocs({ docs: [{ id, text, ctx }] });
+const docCodes = (text, ctx) => doc(text, ctx).findings.map(f => f.code);
+
+test('voice tables are well formed: every row resolves, sizes ascend, industries match the glossary packs', () => {
+  for (const f of voiceRows('format')) {
+    let prev = 0;
+    for (const s of SIZES) if (f[s]) { assert.ok(f[s][0] > prev && f[s][1] >= f[s][0], `${f.id} ${s}`); prev = f[s][1]; assert.ok(brief({ format: f.id, size: s }).text.includes(f.name_vi)); }
+    assert.ok(f[f.default], `${f.id}: default size exists`);
+  }
+  assert.deepEqual(voiceIds('industry').sort(), domainIds().sort());
+  for (const k of ['product', 'industry', 'audience']) for (const r of voiceRows(k)) {
+    const hit = doc(r.ok, { [k]: r.id }).findings.filter(f => ['VOICE_AVOID', 'CLICHE', 'ADDRESS_MIX', 'ADDRESS_VOICE', 'EMOJI'].includes(f.code));
+    assert.deepEqual(hit, [], `${k} ${r.id}: its own good example must pass`);
+  }
+});
+
+test('the stricter side wins when voices disagree: money copy stays plain for Gen Z', () => {
+  const v = resolveVoice({ format: 'email_transactional', product: 'e_wallet', industry: 'fintech', audience: 'gen_z' });
+  assert.equal(v.address, 'bạn');
+  assert.equal(v.emoji, 'none');
+  assert.equal(v.self, 'chúng tôi');
+  assert.ok(v.formality >= 3);
+  assert.ok(resolveVoice({ product: 'e_wallet', audience: 'gen_z' }).sentMax <= 14, 'UI strings: strictest limit');
+  assert.ok(v.sentMax >= 20, 'documents: the format sets the sentence length');
+  assert.ok(resolveVoice({ format: 'email_transactional', audience: 'older_adults' }).sentMax <= 14, 'readers who struggle still get short sentences');
+});
+
+test('contracts and official documents keep their register whatever the voice', () => {
+  const v = resolveVoice({ format: 'gov_cong_van', product: 'mobile_game', audience: 'gen_z' });
+  assert.equal(v.formality, 5);
+  assert.equal(v.address, null);
+  assert.ok(docCodes('Kính gửi bạn 🎉', { format: 'gov_cong_van', audience: 'gen_z' }).includes('REGISTER'));
+});
+
+test('document length: a requested word count is a hard requirement, a size bucket warns first', () => {
+  const words = n => Array.from({ length: n }, () => 'chữ').join(' ') + '.';
+  assert.equal(doc(words(100), { words: 100 }).status, 'clean');
+  assert.equal(doc(words(130), { words: 100 }).findings[0].severity, 'error');
+  const [lo, hi] = resolveVoice({ format: 'email_transactional', size: 's' }).words;
+  const over = n => doc(words(n), { format: 'email_transactional', size: 's' }).findings.find(f => f.code === 'DOC_LONG')?.severity;
+  assert.equal(over(hi), undefined);
+  assert.equal(over(hi + 1), 'warning');
+  assert.equal(over(hi * 2), 'error');
+  assert.ok(docCodes(words(Math.floor(lo / 2)), { format: 'email_transactional', size: 's' }).includes('DOC_SHORT'));
+});
+
+test('unknown ids and missing sizes are reported per document, not thrown', () => {
+  const r = checkDocs({ docs: [{ id: 'a', text: 'Xin chào.', ctx: { format: 'nope' } }, { id: 'b', text: 'Xin chào.', ctx: { format: 'landing_hero', size: 'xl' } }, { id: 'c', text: '' }] });
+  assert.deepEqual(r.findings.map(f => [f.path, f.code]).sort(), [['a', 'CTX'], ['b', 'CTX'], ['c', 'MISSING_TEXT']]);
+});
+
+test('sentence split: numbers, abbreviations and lists do not break the count', () => {
+  const m = measure('Phí là 1.500.000 ₫ tại TP. Hồ Chí Minh. Trả trước 23:00!\n\n- Bước một\n- Bước hai\n\n```\nnpm run x. Y.\n```');
+  assert.equal(m.sentences, 4);
+  assert.equal(m.paragraphs, 1);
+});
+
+test('prose is not flagged for syllables inside other words, but stock phrases are', () => {
+  assert.ok(!docCodes('Nhóm nghiên cứu đã công bố kết quả.', { words: [1, 50] }).includes('GLOSSARY_AVOID_TARGET'));
+  const c = docCodes('Trong thời đại công nghệ số, hãy cùng khám phá tính năng này.', { words: [1, 50] });
+  assert.equal(c.filter(x => x === 'CLICHE').length, 2);
+});
+
+test('address term: mixing is flagged, "bạn bè" is not an address', () => {
+  assert.ok(docCodes('Quý khách vui lòng chờ. Bạn sẽ nhận tin nhắn.', { words: [1, 50] }).includes('ADDRESS_MIX'));
+  assert.ok(!docCodes('Quý khách mời bạn bè cùng tham gia.', { words: [1, 50] }).includes('ADDRESS_MIX'));
 });
