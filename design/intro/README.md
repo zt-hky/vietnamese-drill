@@ -1,6 +1,6 @@
 # Phim giới thiệu
 
-64 giây, 1920×1080, 30 khung/giây, có nhạc và hiệu ứng, không lời đọc. Dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), GSAP và Three.js. Xem trên [YouTube](https://youtu.be/GVfKTLPSSrc) hoặc tải [`assets/film.mp4`](../../assets/film.mp4).
+64 giây, 1920×1080, 30 khung/giây, có nhạc và hiệu ứng, không lời đọc. Dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), GSAP và Three.js. Xem trên [YouTube](https://youtu.be/GVfKTLPSSrc).
 
 Dấu nặng màu hồng là nhân vật chính. Nó đứng đầu mỗi yêu cầu gửi cho Claude, rồi lần lượt thành dấu tích, dấu chữ "Việt", con dấu, tô phở, ly cà phê, mặt trời và cuối cùng rơi xuống dưới chữ ê để thành logo.
 
@@ -44,21 +44,13 @@ python3 kit/title/build.py          # s1-title.html; cần fonttools, uharfbuzz,
 python3 kit/finale/build.py         # s8-many.html, s9-mark.html; thêm --cards để lấy lại chữ từ bảng thuật ngữ
 ```
 
-Xuất bản nhẹ:
+`renders/film.mp4` là bản gốc khoảng 200 MB, tải thẳng lên YouTube.
+
+Ảnh bìa: `tools/thumbnail.py` tạo một trang HTML (cần fonttools, uharfbuzz, brotli), chụp trang đó ở 1280×720, tỉ lệ 2. README không nhúng được trình phát YouTube, nên dùng ảnh bìa có nút phát, bấm vào là mở video:
 
 ```bash
-X="-c:v libx264 -preset veryslow -tune animation -pix_fmt yuv420p -b:v 1050k"
-ffmpeg -i renders/film.mp4 $X -pass 1 -an -f null -
-ffmpeg -i renders/film.mp4 $X -pass 2 -maxrate 6M -bufsize 12M -c:a aac -b:a 128k -movflags +faststart ../../assets/film.mp4
-```
-
-Ảnh bìa YouTube: `python3 tools/thumbnail.py renders/thumbnail.html` (cần fonttools, uharfbuzz, brotli), rồi chụp trang đó ở 1280×720, tỉ lệ 2.
-
-Trình phát trong README: GitHub chỉ phát video được đính kèm, tối đa 10 MB, và lấy khung đầu làm ảnh bìa. Thay khung 0 của phim bằng ảnh bìa, đính kèm vào một issue, rồi đặt link `user-attachments` trên một dòng riêng trong README:
-
-```bash
-ffmpeg -i ../../assets/film.mp4 -i thumbnail.jpg -filter_complex "[1:v]scale=1920:1080:out_color_matrix=bt709:out_range=tv,format=yuv420p[t];[0:v][t]overlay=enable='eq(n,0)',format=yuv420p[v]" -map "[v]" -map 0:a -c:v libx264 -preset slow -b:v 1050k -c:a copy -movflags +faststart renders/vietnamese-drill.mp4
-gh issue create --title "Phim giới thiệu" --body "" --attach renders/vietnamese-drill.mp4
+python3 tools/thumbnail.py renders/thumbnail.html           # ảnh bìa trên YouTube
+python3 tools/thumbnail.py renders/youtube.html --play      # assets/youtube.webp của README
 ```
 
 ## Giấy phép

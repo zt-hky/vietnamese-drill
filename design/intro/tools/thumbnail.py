@@ -1,5 +1,6 @@
 """YouTube thumbnail (2560x1440): the heavy dot of "Việt" is a bowl of phở.
-Usage: thumbnail.py OUT.html   then screenshot it at 1280x720, device scale 2."""
+Usage: thumbnail.py OUT.html [--play]   then screenshot it at 1280x720, device scale 2.
+--play adds the play button of the README cover, which links to the video."""
 import html, os, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 INTRO = os.path.dirname(HERE)
@@ -46,4 +47,7 @@ body = f'''<svg width="0" height="0" class="a">{defs}</svg>
 <div class="a" style="left:{L:.1f}px;top:{T:.1f}px;filter:drop-shadow(0 18px 30px #0a127066)">{svg((dot,))}</div>
 <div class="a" style="left:{cx-D/2:.1f}px;top:{cy-D/2:.1f}px;width:{D}px;height:{D}px;border-radius:50%;box-shadow:0 26px 44px #060c5599,0 6px 14px #060c5580"></div>
 <img class="a" src="{img('pho-bo-1.webp')}" style="left:{cx-D/2:.1f}px;top:{cy-D/2:.1f}px;width:{D}px;height:{D}px;filter:saturate(1.3) contrast(1.06) brightness(1.06)">'''
+if '--play' in sys.argv:
+    body += '''
+<svg class="a" style="left:962px;top:508px;filter:drop-shadow(0 16px 26px #060c5588)" width="204" height="144" viewBox="0 0 68 48"><path fill="#f03" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3S12.7.3 7.5 1.700a8.500 8.500 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.400 16.300a8.500 8.500 0 0 0 6 6C12.700 47.700 34 47.700 34 47.700s21.300 0 26.500-1.400a8.500 8.500 0 0 0 6-6C67.900 35 67.900 24 67.900 24s0-11-1.400-16.300z"/><path fill="#fff" d="M27.200 34.200 45 24 27.200 13.800z"/></svg>'''
 open(out, 'w', encoding='utf8').write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body>{body}</body>')
