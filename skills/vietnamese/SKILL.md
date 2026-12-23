@@ -1,6 +1,6 @@
 ---
 name: vietnamese
-description: "Vietnamese (tiếng Việt): write, translate or review UI strings, errors, notifications, i18n files (vi.json, vi-VN) AND documents of any length (email, blog, landing page, docs, report, contract, công văn, social post), with a voice per product, industry and audience, and how the agent replies in Vietnamese. Glossary, 68 document formats and 80 voices are retrieved by script, never loaded whole."
+description: "Vietnamese (tiếng Việt): write, translate or review UI strings, errors, notifications, i18n files (vi.json, vi-VN) AND documents of any length (email, blog, landing page, docs, report, contract, công văn, social post), with a voice per product, industry and audience, and how the agent replies in Vietnamese. Glossary, 70 document formats and 80 voices are retrieved by script, never loaded whole."
 ---
 # Vietnamese (router)
 

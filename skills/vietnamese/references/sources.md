@@ -55,9 +55,9 @@ Hard limits from platform documentation: App Store name and subtitle 30, Google 
 ### Routing
 Deterministic: each pack is scored by its matches in the batch (multi-word alias 2, single word 1); aliases that are also generic UI phrases (core/ui-ext) do not count. Threshold 1 for batches of ≤3 strings, else 2; packs within 34% of the best score, at most 3. Measured on 297 independent strings: batch-level top-1 21/21; single-string top-1 66%, correct pack among those selected 76%, generic strings falsely routed 2/25.
 
-## v3 data (2026-12-23): documents and voices
+## v2.1.3 data (2026-12-23): documents and voices
 
-### Formats (glossary/formats.tsv, 68 document types)
+### Formats (glossary/formats.tsv, 70 document types)
 Word ranges, section lists and speech rates are editorial (`E`) defaults. Hard limits and official layouts have a source (key in the `src` column):
 - `ND30` Nghị định 30/2020/NĐ-CP on administrative documents (layout, Phụ lục I and III): https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-30-2020-nd-cp-30858.htm. It does not define "đơn" or the inner sections of a "kế hoạch"; those rows are editorial.
 - `GAds` https://support.google.com/google-ads/answer/7684791 · `X` https://docs.x.com/fundamentals/counting-characters · `Thr` https://developers.facebook.com/documentation/threads/posts · `IG` https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media · `TT` https://developers.tiktok.com/doc/content-posting-api-reference-direct-post · `YT` https://developers.google.com/youtube/data/reference/rest/v3/videos · `GP` https://support.google.com/googleplay/android-developer/answer/9859348 · `AS` https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information

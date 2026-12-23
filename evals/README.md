@@ -1,6 +1,6 @@
 # Evals: what the skill improves, and what it does not
 
-## v3 (2026-12-23): documents, through the real MCP server
+## v2.1.3 (2026-12-23): documents, through the real MCP server
 
 Writers: Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 (low thinking), each in the same agent (`omp`), once alone and once with this repo's MCP server connected. The second prompt only adds "Dùng MCP vietnamese-drill khi viết."; what the model calls is up to it. Both sides get the same request: format, word range, reader, facts.
 Judges: Opus 5.5 and Sonnet 5.5, blind, every pair judged twice with the sides swapped; a split verdict is a tie.
@@ -42,7 +42,7 @@ The held-out set was run twice. After the first run the genre hints were extende
 - *Haiku and facts*: to stay inside the length it drops a fact more often than it does alone.
 - *Notes in the text*: 1 of 108 texts still opened with a remark to itself (Sonnet, h22). There is no reliable check for this.
 
-**How it got here.** The first v3 design was measured by pasting the brief into a prompt, and lost on naturalness 16 : 3. The advice drawn from that ("write freely first, look at the brief later") did not survive real agents: they read the brief first whatever they are told, and Sonnet skipped `vi_check` in 68 of 71 texts. So the brief itself had to produce good prose. Dev set, naturalness with the Opus judge, plain : MCP:
+**How it got here.** The first design was measured by pasting the brief into a prompt, and lost on naturalness 16 : 3. The advice drawn from that ("write freely first, look at the brief later") did not survive real agents: they read the brief first whatever they are told, and Sonnet skipped `vi_check` in 68 of 71 texts. So the brief itself had to produce good prose. Dev set, naturalness with the Opus judge, plain : MCP:
 
 | Brief | Haiku | Sonnet | Opus | What happened |
 |---|---|---|---|---|

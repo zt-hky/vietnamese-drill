@@ -110,6 +110,8 @@ const GENRE = {
   landing_hero: 'Tiêu đề là một câu có động từ, một câu phụ, rồi nút hành động đứng riêng một dòng.',
   landing_page: 'Tiêu đề chính, câu phụ, vài mục ngắn có tiêu đề riêng nói lợi ích trước rồi mới tới thông số; giá và ưu đãi nổi bật, nút hành động đứng riêng một dòng.',
   landing_faq: 'Mỗi mục là một câu hỏi đủ ý, đúng như người đọc sẽ hỏi, trả lời thẳng ngay câu đầu. Cách liên hệ là một câu hỏi riêng, không ghép vào câu khác.',
+  about_page: 'Câu đầu nói mình là ai, làm gì, cho ai. Kể một chi tiết có thật (nơi chốn, năm, con người, cách làm) thay cho lời tự khen, rồi kết bằng một lời mời giản dị.',
+  restaurant_menu: 'Chia theo nhóm món như khách vẫn gọi. Mỗi món: tên món, một câu ngắn nói nguyên liệu chính, cách nấu, ăn kèm gì, rồi giá; các món viết cùng một kiểu. Món cay, món chay thì ghi rõ.',
   product_description: 'Mỗi tính năng đi kèm điều nó giúp người dùng; thông số để thành danh sách.',
   email_sales_outreach: 'Có dòng tiêu đề, lời chào đúng người hoặc bộ phận nhận. Người ký tự giới thiệu mình là ai và viết vì sao, xưng "tôi" hoặc "chúng tôi", không gọi mình là "ông", "bà"; kết bằng một lời mời nhẹ nhàng, dễ nhận lời.',
   email_internal: 'Có dòng tiêu đề, lời chào, việc cần làm và hạn nói ngay ở đầu, các bước để thành danh sách, kết bằng người liên hệ. Gửi cả công ty thì lịch sự, không thêm "nhé", "nha".',
@@ -148,9 +150,9 @@ export function brief(ctx = {}) {
     else L.push(PROSE.has(f.id) ? 'Viết thành bài văn xuôi liền mạch, có mở, có kết, không chia vụn thành mục.' : GENRE[f.id] ?? (f.id.endsWith('_faq') ? GENRE.landing_faq : SHAPE[f.group]));
   } else L.push(`Giọng văn${reader ? ` cho ${reader}` : ''}${about ? ` (${about})` : ''}: mỗi câu trên giao diện tối đa ${v.sentMax} chữ, emoji ${v.emoji === 'none' ? 'không dùng' : v.emoji === 'rare' ? 'rất ít' : 'được dùng'}. Tránh: ${spread(v, 'avoid', 8).join('; ')}.`);
   if (THIRD_PERSON.has(f?.id)) L.push('Viết ở ngôi thứ ba, gọi tên đơn vị; không gọi người đọc, không xưng "chúng tôi" trừ trong lời trích dẫn.');
-  else if (!v.locked) L.push(`Giọng ${TONE[v.formality]}.${v.address && v.address !== 'none' ? ` Thường gọi người đọc là "${spoken(v.address)}", thống nhất cả bài; người nhận có tên hoặc là một đơn vị thì gọi đúng như thế ("ông Nguyễn Văn Bình", "Quý công ty").` : ''}${v.self ? ` Xưng "${v.self}" khi cần.` : ''}${v.audience?.ok ? ` Nghe như: "${spoken(v.audience.ok)}"` : ''}`);
+  else if (!v.locked) L.push(`Giọng ${TONE[v.formality]}.${v.address && v.address !== 'none' ? ` Thường gọi người đọc là "${spoken(v.address)}", thống nhất cả bài; người nhận có tên hoặc là một đơn vị thì gọi đúng như thế ("ông Nguyễn Văn Bình", "Quý công ty").` : ''}${v.self ? ` Xưng ${v.self === 'brand' ? 'bằng tên thương hiệu' : `"${v.self}"`} khi cần.` : ''}${v.audience?.ok ? ` Nghe như: "${spoken(v.audience.ok)}"` : ''}`);
   if (f) {
-    if (CONVERSATIONAL.has(f.group) && !THIRD_PERSON.has(f.id)) L.push(...flow(v.formality >= 4));
+    if (CONVERSATIONAL.has(f.group) && !THIRD_PERSON.has(f.id) && f.id !== 'restaurant_menu') L.push(...flow(v.formality >= 4));
     L.push('Dùng dữ kiện được giao và nói đúng ý, không thêm điều mình đoán. Thiếu chỗ thì bỏ hẳn một ý phụ; đừng cắt cụt câu, đừng bỏ từ nối và lời mời lịch sự cho vừa.');
     const c = Object.fromEntries(['format', 'size', 'words', 'product', 'industry', 'audience', 'address'].filter(k => ctx[k]).map(k => [k, ctx[k]]));
     L.push(`Viết xong, trước khi giao, bắt buộc kiểm tra bằng vi_check: {"docs":[{"id":"1","text":"<bài viết>","facts":["<từng dữ kiện được giao>"],"ctx":${JSON.stringify(c)}}]}. Chỉ sửa chỗ bị báo, các câu khác giữ nguyên từng chữ, sửa xong kiểm tra lại một lần. Tin nhắn giao bài bắt đầu bằng chữ đầu tiên của bài, không có lời dẫn, ghi chú hay lời tự nhắc mình đang sửa gì.`);

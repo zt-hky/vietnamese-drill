@@ -147,3 +147,7 @@ test('address term: mixing is flagged, "bạn bè" is not an address', () => {
   assert.ok(docCodes('Quý khách vui lòng chờ. Bạn sẽ nhận tin nhắn.', { words: [1, 50] }).includes('ADDRESS_MIX'));
   assert.ok(!docCodes('Quý khách mời bạn bè cùng tham gia.', { words: [1, 50] }).includes('ADDRESS_MIX'));
 });
+
+test('brief speaks Vietnamese only: no table value such as "brand" reaches the writer', () => {
+  assert.ok(!brief({ format: 'restaurant_menu', industry: 'food' }).text.includes('"brand"'));
+});
