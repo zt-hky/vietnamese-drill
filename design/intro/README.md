@@ -1,6 +1,6 @@
 # Phim giới thiệu
 
-64 giây, 1920×1080, 30 khung/giây, có nhạc và hiệu ứng, không lời đọc. Dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), GSAP và Three.js. Bản phát hành: [`assets/film.mp4`](../../assets/film.mp4).
+64 giây, 1920×1080, 30 khung/giây, có nhạc và hiệu ứng, không lời đọc. Dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), GSAP và Three.js. Xem trên [YouTube](https://youtu.be/GVfKTLPSSrc) hoặc tải [`assets/film.mp4`](../../assets/film.mp4).
 
 Dấu nặng màu hồng là nhân vật chính. Nó đứng đầu mỗi yêu cầu gửi cho Claude, rồi lần lượt thành dấu tích, dấu chữ "Việt", con dấu, tô phở, ly cà phê, mặt trời và cuối cùng rơi xuống dưới chữ ê để thành logo.
 
@@ -56,6 +56,8 @@ mkdir -p renders/teaser
 ffmpeg -i renders/film.mp4 -an -vf "select='$T',setpts=N/30/TB,fps=12.5,scale=880:-2:flags=lanczos" renders/teaser/%03d.png
 python3 tools/teaser.py renders/teaser ../../assets/film.webp 55
 ```
+
+Ảnh bìa YouTube: `python3 tools/thumbnail.py renders/thumbnail.html` (cần fonttools, uharfbuzz, brotli), rồi chụp trang đó ở 1280×720, tỉ lệ 2.
 
 ## Giấy phép
 
