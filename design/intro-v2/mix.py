@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Mix music + SFX cues into the 116.000 s master track (48 kHz stereo WAV), loop-safe.
+"""Mix music + SFX cues into the 332.000 s master track (48 kHz stereo WAV), loop-safe.
 
     python mix.py cues.json [-o out.wav] [--music assets/audio/music.ogg] [--sfx assets/audio/sfx]
-                            [--lufs -14.5] [--tp -1] [--duration 116] [--no-wrap]
+                            [--lufs -14.5] [--tp -1] [--duration 332] [--no-wrap]
 
 cues.json: a list of
     {"t": 26.0, "sfx": "dot_drop", "gain": -3}
   t       time (s) of the PICTURE event; the sfx transient (sfx/manifest.json "transient_s") is aligned there
   sfx     file stem in the sfx folder (stamp, dot_drop, key_1, glass_whoosh_m, ...)
   gain    dB on top of the sfx's default_gain_db (default 0)
+  pan     optional -1 (left) .. 1 (right), equal power
   duck    optional dB the music is pushed down under this cue (default: manifest "duck_db"; 0 = none)
   align   optional "onset" to align the first audible sample instead of the transient
 
@@ -116,7 +117,7 @@ def main():
     ap.add_argument('--music', default=os.path.join(HERE, 'assets/audio/music.ogg'))
     ap.add_argument('--sfx', default=os.path.join(HERE, 'assets/audio/sfx'))
     ap.add_argument('--lufs', type=float, default=-14.5); ap.add_argument('--tp', type=float, default=-1.0)
-    ap.add_argument('--duration', type=float, default=116.0)
+    ap.add_argument('--duration', type=float, default=332.0)
     ap.add_argument('--no-wrap', action='store_true', help='linear timeline: cut sfx at the ends, fade out the last 20 ms')
     a = ap.parse_args()
     wrap = not a.no_wrap
@@ -135,7 +136,8 @@ def main():
         anchor = e['onset_s'] if c.get('align') == 'onset' else e['transient_s']
         start = int(round((c['t'] - anchor) * SR))
         g = db(e.get('default_gain_db', 0) + c.get('gain', 0))
-        add_at(sfx_bus, w * g, start, wrap)
+        th = (c.get('pan', 0) + 1) * np.pi / 4                    # equal-power balance, unity at the centre
+        add_at(sfx_bus, w * g * np.sqrt(2) * [np.cos(th), np.sin(th)], start, wrap)
         duck.append((c['t'], c['duck'] if 'duck' in c else e.get('duck_db', 0.0)))
         placed.append(dict(t=c['t'], sfx=name, start_sample=start, event_sample=start + int(round(anchor * SR)),
                            gain_db=round(e.get('default_gain_db', 0) + c.get('gain', 0), 2), wraps=bool(start < 0 or start + len(w) > n)))

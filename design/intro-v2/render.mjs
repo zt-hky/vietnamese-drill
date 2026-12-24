@@ -10,7 +10,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 
-const FPS = 60, SUB = process.env.DRAFT ? 1 : 4, PART = +(process.env.PART || (SUB > 1 ? 2 : 30));
+const FPS = 60, SUB = process.env.DRAFT ? 1 : 4, PART = +(process.env.PART || (SUB > 1 ? 2 : 60));
 const html = readFileSync("index.html", "utf8");
 const scenes = [...html.matchAll(/data-composition-src="compositions\/([\w-]+)\.html" data-start="([\d.]+)" data-duration="([\d.]+)"/g)].map(([, id, a, d]) => ({ id, a: +a, b: +a + +d }));
 const only = process.argv.slice(2), draft = "renders/draft", dir = SUB > 1 ? "renders/final" : draft;

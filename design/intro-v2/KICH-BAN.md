@@ -1,38 +1,41 @@
-# Kịch bản phim v2
+# Kịch bản phim
 
-116 giây, 1920×1080, 60 khung/giây, có nhạc và hiệu ứng, không lời đọc. Khung cuối trùng khung đầu, nhạc cũng nối vòng, nên phim lặp mà không thấy vết cắt.
+332 giây, 1920×1080, 60 khung/giây, có nhạc và hiệu ứng, không lời đọc. Khung cuối trùng khung đầu, nhạc cũng nối vòng, nên phim lặp mà không thấy vết cắt.
 
-**Một câu:** cùng một AI agent, cùng một câu lệnh, thêm skill này thì tiếng Việt viết ra dùng được ngay.
+**Một câu:** AI làm app rất nhanh, nhưng chữ tiếng Việt trong app thì chưa ổn; thêm skill này, chính AI đó sửa lại được ngay.
 
-**Người xem phải nhớ ba điều:** đây là skill cài vào AI agent (Claude Code, Codex, Cursor, Antigravity); có skill thì agent làm thêm hai việc là hiểu người đọc trước khi viết và tự kiểm trước khi giao; cài bằng một lệnh.
+**Người xem phải nhớ ba điều:** đây là skill cài vào AI agent (Claude, ChatGPT, Grok Build, Antigravity), cài ngay trong app; bên trong có ba công cụ: tra từ trong ngành, dặn cách viết theo người đọc, quét và chỉ lỗi; ghép loại nội dung, ngành, người đọc, độ dài là ra nội dung hợp, từ một nút bấm đến công văn.
+
+## Nguyên tắc hình ảnh
+
+- Chỉ có giao diện đồ họa, đều là nền sáng. Không có terminal.
+- Khung cửa sổ macOS 27 (Liquid Glass) và Windows 11 26H2. Tên người dùng, tên máy đều là tên giả.
+- Chữ trong cửa sổ to như khi phóng to app, đứng yên đủ lâu để đọc hết.
+- Mọi chữ do AI viết là kết quả chạy thật, nguyên văn, lưu trong `content/`. Trước và sau cùng model, cùng yêu cầu.
 
 ## Mạch chuyện
 
-Một nhóm nhỏ làm app đặt lịch khám. Mọi yêu cầu trong phim đều là việc của họ. Phần đầu tối và lạnh, không có màu hồng. Dấu nặng màu hồng chỉ xuất hiện khi skill xuất hiện, từ đó màu sắc mở ra.
+| # | Cảnh | Giây | Trên màn hình | Chữ lớn |
+|---|---|---|---|---|
+| 1 | a1-ask | 0–10 | Cận cảnh ô nhập của Claude, con trỏ nhấp nháy. Ô nhập nhấc khỏi cửa sổ thành một phiến dày giữa nền màu, câu yêu cầu được gõ trên đó: "Làm web đặt lịch khám cho Phòng khám An Bình". Phiến hạ về chỗ cũ trong cửa sổ Claude trên macOS. Bấm gửi. | |
+| 2 | a2-build | 10–30 | Claude đọc file, viết code. Khung Browser mở ra bên phải; trang web hiện dần từng phần theo đúng lúc Claude viết: đầu trang, thẻ bác sĩ, giờ khám, form. Trang hoàn chỉnh, con trỏ chuột bấm thử: chọn bác sĩ, chọn giờ, đặt lịch. | Claude làm xong cả web |
+| 3 | a3-copy | 30–50 | Lao vào trang web. Từng câu chữ nhấc khỏi trang, đứng yên cho người xem đọc: "Lịch hẹn của bạn đã được lưu thành công!", "Khả dụng vào ngày khám", "Không còn khung giờ trống trong ngày này." | Web chạy tốt. Chữ thì chưa. → Dịch từng chữ → Đọc không hiểu → Báo lỗi, không chỉ cách |
+| 4 | b1-mark | 50–60 | Nền trống. Từng chữ bay xuyên qua ống kính, xếp thành một dòng thiếu đúng dấu nặng. Dấu nặng màu hồng rơi xuống, "Viêt" thành "Việt", cả màn hình bừng lên màu cobalt. Logo của skill hiện ra. | AI giỏi đủ thứ, chỉ kém tiếng Viêt → vietnamese-drill. Skill tiếng Việt cho AI agent |
+| 5 | b2-merge | 60–70 | Logo Claude thật lớn trên phiến kính. Logo skill bay tới, nhập vào làm một. Phiến kính hạ xuống thành biểu tượng Claude trên Dock của macOS; cửa sổ Claude bung ra từ đó, viền kính Liquid Glass. | Dạy Claude viết tiếng Việt |
+| 6 | b3-install | 70–82 | Trang Plugins của Claude: Add → Add marketplace → `zt-hky/vietnamese-drill` → Sync → Add. Hiện dòng "Vietnamese drill is added and ready to use." | Cài ngay trong app |
+| 7 | c1-skill | 82–100 | Quay lại phiên làm web. Gõ: "Dùng skill vietnamese, sửa lại chữ trong app này cho bệnh nhân dễ đọc." Dòng "Ran skill vietnamese" và "Used vi_lookup" lần lượt nhấc ra, ba thuật ngữ ngành y hiện bên dưới. | Đọc skill trước khi viết → Tra đúng từ ngành y |
+| 8 | c2-apply | 100–140 | Từng dòng sửa trong `vi.json` bay từ Claude sang trang web, mỗi câu nhấc khỏi trang, lật từ chữ cũ sang chữ mới rồi dừng lại cho đọc: tiêu đề, báo hết giờ trống, đặt lịch xong, hai nút trên phiếu hẹn, chú thích của nút. Cuối cảnh: cả trang với 18 câu mới. | Sửa tới đâu, app đổi tới đó → Báo lỗi kèm cách xử lý → Nói như người Việt → Đọc là hiểu → 18 câu dễ đọc hơn |
+| 9 | t1-tools | 140–160 | Bên trong skill: ba phiến kính, mỗi phiến một công cụ. `vi_lookup`: 11.446 thuật ngữ, 21 ngành. `vi_brief`: 70 loại văn bản, 31 nhóm người đọc. `vi_check`: quét từng câu, chỉ chỗ sai. | Ba công cụ bên trong → Tra đúng từ trong ngành → Dặn viết sao cho hợp người đọc → Quét lỗi, chỉ chỗ sửa |
+| 10 | t2-assemble | 160–204 | Bốn khối ghép: loại nội dung, ngành, người đọc, độ dài. Cùng lời nhắc lịch khám răng, chỉ thay khối "người đọc": Gen Z, người cao tuổi, bố mẹ trẻ, ra ba tin nhắn khác giọng. Rồi thay mọi khối: nút bấm, màn hình trống, thông báo ngân hàng, thực đơn, thông báo của trường học. Mỗi ngành một thế giới riêng: thùng hàng, đồng xu, bàn gỗ quán phở, lớp học. Cuối cảnh, tất cả bay thành đường hầm hàng trăm mẩu chữ. | Đổi người đọc, đổi giọng → Đổi khối nào, nội dung đổi theo → Từ một nút bấm đến văn bản hành chính |
+| 11 | t3-check | 204–228 | Bản nháp năm câu lỗi. `vi_check` quét qua, từng cờ lỗi bật lên, câu được sửa ngay tại chỗ, quét lại thì sạch. | Quét từng câu, chỉ đúng chỗ sai → Sửa xong, quét lại: sạch lỗi |
+| 12 | c3-agents | 228–234 | Logo Claude tách ra thành bốn: Claude, ChatGPT, Grok Build, Antigravity. | Dùng ngay trong agent bạn quen |
+| 13 | c4-chatgpt | 234–258 | ChatGPT trên Windows 11. "Viết thông báo cho bệnh nhân: từ 01/08 đổi được giờ khám ngay trên app, chậm nhất 2 tiếng trước giờ khám." Trước: cả trang "Kính gửi Quý bệnh nhân…". Sau: hai câu. | Hỏi hai ý, nhận cả trang → 221 chữ còn 27, đủ hai ý |
+| 14 | c5-grok | 258–280 | Grok Build trên macOS: dịch thông báo cho dev, giữ nguyên build, log, merge, push. | Từ dev quen dùng thì giữ nguyên |
+| 15 | c6-antigravity | 280–302 | Antigravity trên Windows 11: bài Facebook mở lớp vẽ. Emoji rụng khỏi bài, tờ bài đổi thành tấm áp phích hồng mang nguyên bài viết mới. | Bớt màu mè, thêm lời mời |
+| 16 | d2-proof | 302–316 | Ba con số đo được, từng số một. | 79 → 106 bài đúng độ dài. 106 → 40 lỗi. 80,4% → 94,6% đúng thuật ngữ. |
+| 17 | e1-end | 316–326 | Logo, cách cài, địa chỉ GitHub. | Miễn phí, mã nguồn mở |
+| 18 | e2-loop | 326–332 | Máy lao vào ô nhập trống của Claude: đúng khung hình đầu phim. | |
 
-Mọi chữ do AI viết trong phim là kết quả chạy thật, nguyên văn, lưu trong `content/`. Trước và sau luôn cùng model, cùng câu lệnh.
+## Âm thanh
 
-| # | Giây | Trên màn hình | Chữ lớn |
-|---|---|---|---|
-| 1 | 0–6 | Cận cảnh ô nhập của Claude Code, con trỏ nhấp nháy trong nền tối. Câu lệnh được gõ ra: "Viết thông báo cho bệnh nhân: từ 01/08 đổi được giờ khám ngay trên app, chậm nhất 2 tiếng trước giờ khám." Máy lùi dần cho thấy cả cửa sổ. Enter. | |
-| 2 | 6–16 | Câu trả lời đổ xuống thành cả trang "Kính gửi Quý bệnh nhân…". Người dùng gõ tiếp "Dài quá, ngắn lại đi", rồi "Vẫn sến, viết cho tự nhiên hơn". Lượt thứ ba mới được. | Hỏi hai ý, nhận cả trang. → Ba lượt mới dùng được. |
-| 3 | 16–24 | Bốn câu khác bay ra từ bốn chỗ: lời giải thích lỗi, nút trong app, thông báo, công cụ CI. Chúng chồng lên nhau, chật khung, rồi tắt phụt. | Đọc xong vẫn chưa hiểu. Sai từ trong ngành. Dài dòng. Dịch từng chữ. |
-| 4 | 24–30 | Im lặng, nền tối, một dòng chữ thiếu đúng dấu nặng: "Agent giỏi đủ thứ, chỉ kém tiếng Viêt". Dấu nặng màu hồng rơi xuống thành "Việt", nền bừng lên màu cobalt. Logo hiện ra. | vietnamese-drill. Skill tiếng Việt cho AI agent |
-| 5 | 30–38 | Terminal chạy `npx skills add zt-hky/vietnamese-drill`. Dấu hồng tách làm bốn, rơi vào ô nhập của Claude Code, Codex, Cursor, Antigravity. | Cài một lệnh → Dùng ngay trong agent bạn quen |
-| 6 | 38–62 | Lại Claude Code, vẫn câu lệnh đó. Dòng `Skill(vietnamese)` hiện ra. Máy lao vào từng dòng công cụ: bản tóm tắt người đọc, rồi bước kiểm tra. Cả trang chữ cũ co lại thành hai câu, thành một thông báo bằng kính. | Vẫn câu đó, giờ có skill → Skill dạy cách viết, MCP lo tra và kiểm → Hiểu người đọc trước khi viết → Tự kiểm trước khi giao → 221 chữ còn 27. Đủ hai ý. |
-| 7 | 62–78 | Codex: "$vietnamese Dịch locales/en.json sang tiếng Việt". Máy bay qua kho thuật ngữ, nhặt đúng "lịch khám", "giấy chuyển tuyến". File vi.json viết ra tới đâu, app phòng khám đổi chữ tới đó. | 11.446 thuật ngữ, 21 ngành → Một khái niệm, một cách gọi |
-| 8 | 78–84 | Cursor: dịch thông báo cho dev, giữ nguyên log, merge, push. | Từ dev quen dùng thì giữ nguyên |
-| 9 | 84–92 | Antigravity: bài Facebook mở lớp vẽ. Mưa emoji rơi hết, còn lại một bài đọc là muốn đến. | Bớt màu mè, thêm lời mời |
-| 10 | 92–100 | Sản phẩm bay ra khỏi cửa sổ agent: thực đơn quán phở, công văn đóng dấu, tin nhắc tái khám, rồi cả đường hầm văn bản. | 70 loại văn bản. 21 ngành. 31 nhóm người đọc. |
-| 11 | 100–106 | Ba con số đo được. | 79 → 106 bài đúng độ dài. 106 → 40 lỗi. 80,4% → 94,6% đúng thuật ngữ. |
-| 12 | 106–112 | Logo, lệnh cài, địa chỉ GitHub. | Miễn phí, mã nguồn mở |
-| 13 | 112–116 | Con trỏ trong ô lệnh nhấp nháy. Máy lao vào con trỏ, màu cobalt chìm về nền tối. Còn lại ô nhập trống của Claude Code: đúng khung hình đầu phim. | |
-
-## Học từ các phim ra mắt khác
-
-- Tính năng của Linear, "Open in AI tools": khung đầu hóa ra là một phần của giao diện. Phim này mở bằng con trỏ, lùi ra mới thấy là agent.
-- Slack, "So Yeah, We Tried Slack": gọi tên đúng một nỗi khổ cụ thể, rồi rẽ bằng một câu. Ở đây là cảnh nhắc AI viết lại ba lần.
-- Dia: một vật đi xuyên suốt nối các cảnh. Ở đây là dấu nặng.
-- Notion desktop: muốn nói nhanh hơn thì đặt bản cũ cạnh bản mới, có bộ đếm. Ở đây là 221 chữ và 27 chữ.
-- Webflow, "Agent presence": giới thiệu ký hiệu một mình trước, sau đó người xem tự nhận ra nó trong màn hình đông.
-- Phần lớn phim được xem khi tắt tiếng, nên chữ trên màn hình phải tự kể được chuyện.
+Mỗi loại chuyển động có tiếng riêng, đúng chất liệu trên hình: gõ phím, bấm chuột, thẻ giấy, kính chạm kính, hạt cườm rơi, con dấu, tờ giấy lật, thông báo của app. Không lặp một tiếng "whoosh" cho mọi cú máy; cú máy nhỏ thì để nhạc dẫn.

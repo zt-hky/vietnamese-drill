@@ -1,0 +1,16 @@
+<template>
+  <div id="b3-install-root" data-composition-id="b3-install" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap></div>
+  <script>
+    let built;
+    ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["b3-install-build"] = new Promise((r) => (built = r));
+    (async () => {
+      const ID = "b3-install", START = (window.FILM_START || {})[ID] ?? 66;
+      await (window.__CLAUDE_LOAD = window.__CLAUDE_LOAD || new Promise((ok) => { const s = document.createElement("script"); s.src = "compositions/claude-shared.js"; s.onload = ok; document.head.appendChild(s); }));
+      await window.CLAUDE.build(document.getElementById(ID + "-root"), ID, START, START + 12);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 12 });
+      (window.__timelines = window.__timelines || {})[ID] = tl;
+      built();
+    })();
+  </script>
+</template>

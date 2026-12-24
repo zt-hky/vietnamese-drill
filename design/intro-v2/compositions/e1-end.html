@@ -5,244 +5,117 @@
     #e1-lift { position: absolute; inset: 0; opacity: 0; background: radial-gradient(40% 46% at 50% 48%, rgba(150, 172, 255, .5) 0%, rgba(43, 63, 242, 0) 100%); }
     .e1-ring { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; border-radius: 50%; visibility: hidden;
       background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0) 0 89%, rgba(150, 170, 255, .20) 94%, rgba(255, 255, 255, .62) 97.6%, rgba(255, 190, 220, .30) 99%, rgba(255, 255, 255, 0) 100%); }
-    #e1-bsh { position: absolute; left: 0; top: 0; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(6, 10, 100, .55) 0%, rgba(6, 10, 100, .22) 45%, rgba(6, 10, 100, 0) 70%); }
+    #e1-was { position: absolute; left: 840px; top: 460px; width: 240px; height: 200px; -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); }
     #e1-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    @font-face { font-family: "e1-mono"; font-weight: 400; src: url("ui/claude/fonts/JetBrainsMono-Regular.subset.woff2") format("woff2"); }
-    #e1-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
-    .e1-svg { position: absolute; left: 0; top: 0; width: 241px; height: 475px; overflow: visible; transform-origin: 0 0; }
-    .e1-row { position: absolute; left: 0; top: 0; white-space: nowrap; }
-    #e1-word { font-size: 136px; font-weight: 800; font-stretch: 100%; letter-spacing: -.04em; line-height: 160px; }
-    #e1-tag { font-size: 54px; font-weight: 540; letter-spacing: -.015em; line-height: 70px; color: rgba(255, 255, 255, .88); }
-    #e1-free { font-size: 48px; font-weight: 700; letter-spacing: -.02em; line-height: 62px; color: #fff; }
-    #e1-url { font-size: 44px; font-weight: 560; letter-spacing: -.01em; line-height: 58px; color: rgba(255, 255, 255, .92); }
-    .e1-wl, .e1-tl { position: absolute; top: 0; opacity: 0; }
-    #e1-pill { position: absolute; left: 0; top: 0; box-sizing: border-box; border: 3.8667px solid rgba(255, 255, 255, .22); border-radius: 48px; background: rgba(12, 14, 96, .34); box-shadow: 0 28px 64px -22px rgba(8, 8, 60, .6); }
-    .e1-mono { position: absolute; top: 0; height: 77.333px; line-height: 77.333px; font: 400 58px/77.333px "e1-mono", ui-monospace, monospace; font-variant-ligatures: none; font-kerning: none; white-space: pre; letter-spacing: 0; color: #ececec; }
-    #e1-cmd em { font-style: normal; color: rgba(236, 236, 236, .58); }
-    #e1-caret { position: absolute; top: 0; width: 34.8px; height: 77.333px; background: #ececec; }
-
   </style>
   <div id="e1-end-root" data-composition-id="e1-end" data-width="1920" data-height="1080">
     <div id="e1-bg"></div>
     <div id="e1-lift"></div>
     <div class="e1-ring" id="e1-ring"></div>
     <div class="e1-ring" id="e1-ring2"></div>
-    <div id="e1-bsh"></div>
+    <div id="e1-host" data-layout-allow-overflow data-layout-allow-overlap></div>
     <canvas id="e1-gl" width="1920" height="1080"></canvas>
-    <div id="e1-cam" data-layout-allow-overflow data-layout-allow-overlap>
-      <div class="e1-row" id="e1-word">vietnamese-drill</div>
-      <div class="e1-row" id="e1-tag">Skill tiếng Việt cho AI agent</div>
-      <div id="e1-pill"></div>
-      <div class="e1-mono" id="e1-prm">❯</div>
-      <div class="e1-mono" id="e1-cmd"><b id="e1-cmdt" style="font-weight: inherit"></b></div>
-      <div id="e1-caret"></div>
-      <div class="e1-row" id="e1-free">Miễn phí, mã nguồn mở</div>
-      <div class="e1-row" id="e1-url">github.com/zt-hky/vietnamese-drill</div>
-      <svg id="e1-body" class="e1-svg" viewBox="0 0 241 475" aria-label="ê"><path d="M120.6 390.2Q84.9 390.2 59.7 377.1Q34.5 364 21.2 340.4Q7.9 316.8 7.9 285.4Q7.9 251.6 21.7 227.5Q35.6 203.3 60.8 190.4Q85.9 177.5 119.7 177.5Q159.2 177.5 184.9 193.3Q210.5 209 221.9 236.8Q233.3 264.6 229.3 300.8H81.3Q81.3 312.8 86.5 321.2Q91.6 329.5 100.9 333.7Q110.2 338 122.5 338Q136.3 338 145.6 333.2Q154.9 328.4 157.9 320.9H227.6Q224.3 342.4 209.9 357.8Q195.5 373.3 172.6 381.8Q149.7 390.2 120.6 390.2ZM80.4 264.6 76 259.5H162.4L157.6 264.3Q157.9 252.6 153.4 244.7Q148.9 236.7 140.4 232.6Q131.8 228.4 119.7 228.4Q107.5 228.4 98.8 232.8Q90 237.2 85.3 245.3Q80.5 253.5 80.4 264.6Z" fill="#fff" /></svg>
-      <svg id="e1-hat" class="e1-svg" viewBox="0 0 241 475"><defs><filter id="e1-glh" x="-80%" y="-80%" width="260%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="18.94" result="sb"/><feOffset in="sb" dy="45.47" result="so"/><feFlood flood-color="#0a0930" flood-opacity=".09"/><feComposite in2="so" operator="in" result="shadow"/><feMorphology in="SourceAlpha" operator="erode" radius="7.58" result="e0"/><feGaussianBlur in="e0" stdDeviation="8.34" result="cb"/><feOffset in="cb" dx="7.58" dy="41.68" result="co"/><feFlood flood-color="#ff7aa8" flood-opacity=".22"/><feComposite in2="co" operator="in" result="caustic"/><feOffset in="SourceAlpha" dx="-3.41" dy="-1.89" result="l1"/><feComposite in="l1" in2="SourceAlpha" operator="out" result="l2"/><feFlood flood-color="#bcc6ff" flood-opacity=".75"/><feComposite in2="l2" operator="in" result="fl"/><feOffset in="SourceAlpha" dx="3.41" dy="1.89" result="r1"/><feComposite in="r1" in2="SourceAlpha" operator="out" result="r2"/><feFlood flood-color="#ff2f7d" flood-opacity=".6"/><feComposite in2="r2" operator="in" result="fr"/><feMerge result="fringe"><feMergeNode in="fl"/><feMergeNode in="fr"/></feMerge><feGaussianBlur in="fringe" stdDeviation="1.33" result="fringeb"/><feGaussianBlur in="SourceAlpha" stdDeviation="9.85" result="bump"/><feDiffuseLighting in="bump" surfaceScale="18.94" diffuseConstant="1.5" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting><feComponentTransfer in="dif" result="dif2"><feFuncR type="linear" slope=".16" intercept=".82"/><feFuncG type="linear" slope=".16" intercept=".82"/><feFuncB type="linear" slope=".16" intercept=".82"/></feComponentTransfer><feBlend in="SourceGraphic" in2="dif2" mode="multiply" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="body"/><feOffset in="e0" dx="9.09" dy="9.09" result="g1"/><feComposite in="e0" in2="g1" operator="out" result="g2"/><feGaussianBlur in="g2" stdDeviation="3.79" result="g3"/><feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="g3" operator="in" result="glow"/><feSpecularLighting in="bump" surfaceScale="22.73" specularConstant="1.3" specularExponent="38" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting><feComposite in="spec" in2="SourceAlpha" operator="in" result="lit"/><feMerge result="m1"><feMergeNode in="shadow"/><feMergeNode in="caustic"/><feMergeNode in="fringeb"/><feMergeNode in="body"/><feMergeNode in="glow"/></feMerge><feComposite in="lit" in2="m1" operator="arithmetic" k2="1" k3="1"/></filter>
-        <linearGradient id="e1-sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-        <clipPath id="e1-hclip"><path d="M36.6 159.2 82.4 103.1H155.9L201.7 159.2H142.5L119.2 131.4L95.8 159.2Z" /></clipPath></defs>
-        <path d="M36.6 159.2 82.4 103.1H155.9L201.7 159.2H142.5L119.2 131.4L95.8 159.2Z" fill="#ff7aa8" filter="url(#e1-glh)" /><g clip-path="url(#e1-hclip)" style="mix-blend-mode: screen"><rect id="e1-sw-h" x="-10" y="60" width="90" height="140" fill="url(#e1-sw)" transform="skewX(-24)" /></g>
-      </svg>
-
-    </div>
+    <img id="e1-was" src="assets/img/bead.png" alt="">
   </div>
   <script>
     (() => {
       let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["e1-end-build"] = new Promise((r) => (built = r));
       (async () => {
-        await Promise.all([document.fonts.load('800 136px "Mona Sans"', "vietnamese-drill"), document.fonts.load('540 54px "Mona Sans"', "Skill tiếng Việt cho AI agent"), document.fonts.load('700 48px "Mona Sans"', "Miễn phí, mã nguồn mở"), document.fonts.load('560 44px "Mona Sans"', "github.com/zt-hky/vietnamese-drill"), document.fonts.load('400 58px "e1-mono"', "❯ npx skills add zt-hky/vietnamese-drill")]);
-        // ---- shared helpers (pasted into b1-mark and e1-end) ----
+        const load = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+        await new Promise((ok) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "ui/claudeapp/claudeapp.css"; l.onload = ok; l.onerror = ok; document.head.appendChild(l); });
+        await load("ui/claudeapp/logo/brand.js"); await load("ui/claudeapp/logo/endcard.js");
         const $ = (s) => document.querySelector(s);
         const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
         const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
-        // Logo glyph units (../../assets/logo.svg): e body bbox x 7.9-230.3, y 177.5-390.2; hat y 103.1-159.2; dot centre (120.8, 432), 69.4 x 58.3.
-        const LG = { pvx: 119.1, pvy: 283.85, dx: 120.8, dy: 432, dw: 69.4, dh: 58.3, w: 241, h: 475, top: 103.1, bot: 461.2, left: 7.9, right: 230.3 };
-        // A transform {cx, cy, s, rot}: logo pivot (centre of the e) at screen (cx, cy), scale s, rotation rot (deg, clockwise).
-        const markCss = (m) => `translate(${m.cx.toFixed(2)}px, ${m.cy.toFixed(2)}px) rotate(${(m.rot || 0).toFixed(3)}deg) scale(${m.s.toFixed(5)}) translate(${-LG.pvx}px, ${-LG.pvy}px)`;
-        const markPt = (m, u, v) => { const a = ((m.rot || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), x = (u - LG.pvx) * m.s, y = (v - LG.pvy) * m.s; return [m.cx + x * c - y * s, m.cy + x * s + y * c]; };
-        // Splits an element's text into absolutely positioned letters at their measured positions (kerning kept). Returns the letter elements.
-        function splitLetters(el, cls) {
-          const node = el.firstChild, text = node.textContent, box = el.getBoundingClientRect(), out = [], r = document.createRange();
-          const pos = [];
-          for (let i = 0; i < text.length; i++) { r.setStart(node, i); r.setEnd(node, i + 1); const b = r.getBoundingClientRect(); pos.push(b.left - box.left); }
-          const w = box.width, h = box.height; el.textContent = ""; el.style.width = w + "px"; el.style.height = h + "px";
-          for (let i = 0; i < text.length; i++) {
-            if (text[i] === " ") continue;
-            const s = document.createElement("span"); s.className = cls; s.textContent = text[i]; s.style.left = pos[i].toFixed(2) + "px"; el.appendChild(s); out.push(s);
-          }
-          return out;
-        }
-                
-        /* ===== LAYOUT CONSTANTS (state of e1-end at 112.0; 1920x1080 px, film time; e2-loop rebuilds this lock-up from the same shared code) =====
-           Grid: 1 terminal px = GRID 3.8667 lock-up px (mono font 58 px = JetBrains Mono 15 px x GRID; cell 34.8 x 77.33; pill height = 2 terminal rows).
-           Unscaled layout (camera k = 1): mark scale 0.95 (closing pose 1.153), mark pivot P1 = (409.64, 342.71); row left 304; word x 568 y 223 (136 px / 800); tag x 575 y 389 (54 px / 540)
-             pill  x 203, y 581.19, 1514.8 x 158.53, border 3.8667 px rgba(255,255,255,.22), radius 48, fill rgba(12,14,96,.34); its top/bottom borders become the Claude Code rules
-             prompt "❯" x 247 (cell), command x 316.6 (38 cells, "npx skills add " dim), text row top Yc = 619.86, height 77.33
-             CARET (white #ececec block, a terminal cell): x 1639, y 619.86, 34.8 x 77.33;  free y 783.7 (48 px / 700, centred), url y 851.7 (44 px / 560, centred)
-           Camera at 112.0 (drift finished, velocity 0): k = 1.035 about F = (1029.64, 551.85):  screen = 960 + k (x - 1029.64), 540 + k (y - 551.85)
-             => CARET on screen at 112.0: x 1590.7, y 610.4, 36.0 x 80.0;  bead centre (409.64 + 1.7 x 0.95, 342.71 + 148.15 x 0.95) mapped the same way, oblate 33.6 x 28.2 x k
-           Background #e1-bg (cobalt gradient identical to d2-proof / b1-mark). WebGL bead: environmentRotation.y 0.6 rad at 112.0, pitch 0, CSS shadow blob at 0.5.
-           Caret blink: beat phase ph = ((f - 106) / 0.5) mod 1; on when ph < 0.5 (fades out over ph 0.50 - 0.58). At 112.0 ph = 0: ON; e1's last frame is OFF (cadence continues in e2).
-           Hat light sweep finished at 111.7. Nothing else moves at 112.0.
-        */
-        const F0 = (window.FILM_START || {})["e1-end"] ?? 106;
-// ---- end lock-up (shared by e1-end and e2-loop; e1 = scene id). Layout px at camera k = 1; 1 terminal px = GRID lock-up px. ----
-const word = $("#e1-word"), tag = $("#e1-tag"), pill = $("#e1-pill"), free = $("#e1-free"), url = $("#e1-url");
-const cmdt = $("#e1-cmdt"), caret = $("#e1-caret"), cmd = $("#e1-cmd"), prm = $("#e1-prm"), cam = $("#e1-cam");
-const bodyEl = $("#e1-body"), hatEl = $("#e1-hat"), swh = $("#e1-sw-h");
-const FULL = "npx skills add zt-hky/vietnamese-drill", DIM = 15, NC = FULL.length;
-const GRID = 58 / 15, CELL = 34.8, LH = (58 * 20) / 15, RULE = GRID, PADL = 44;
-const wl = splitLetters(word, "e1-wl"), tl_ = splitLetters(tag, "e1-tl");
-const S0 = 1.153, S1 = 0.95, GAP = 60;
-const markW = (LG.right - LG.left) * S1, markH = (LG.bot - LG.top) * S1;
-const colW = Math.max(word.offsetWidth, tag.offsetWidth);
-const rowL = Math.round((1920 - (markW + GAP + colW)) / 2), colX = rowL + markW + GAP;
-const PW = 2 * PADL + CELL * (2 + NC + 1), PH = 116 + RULE + 38.667 + 0;
-const HF = 62, HU = 58, g1 = 70, g2 = 44, g3 = 6;
-const stackH = markH + g1 + PH + g2 + HF + g3 + HU, top0 = Math.round((1080 - stackH) / 2);
-const Ymark = top0, PT = Ymark + markH + g1, PL = Math.round((1920 - PW) / 2), Yc = PT + 38.667;
-const Y = { word: Ymark + markH / 2 - 118, tag: Ymark + markH / 2 - 118 + 166, free: PT + PH + g2, url: PT + PH + g2 + HF + g3 };
-const PRX = PL + PADL, CMDX = PRX + 2 * CELL, CARX = (n) => CMDX + CELL * n;
-const CARET = { x: CARX(NC), y: Yc, w: CELL, h: LH };
-Object.assign(word.style, { left: colX - 7 + "px", top: Y.word + "px" }); Object.assign(tag.style, { left: colX + "px", top: Y.tag + "px" });
-Object.assign(free.style, { left: Math.round(960 - free.offsetWidth / 2) + "px", top: Y.free + "px" });
-Object.assign(url.style, { left: Math.round(960 - url.offsetWidth / 2) + "px", top: Y.url + "px" });
-Object.assign(pill.style, { left: PL + "px", top: PT + "px", width: PW + "px", height: PH + "px" });
-Object.assign(prm.style, { left: PRX + "px", top: Yc + "px" }); Object.assign(cmd.style, { left: CMDX + "px", top: Yc + "px" });
-Object.assign(caret.style, { top: Yc + "px" });
-const P0 = { s: S0, rot: 0 }; // closing pose: the bead (dot of the mark) at the frame centre
-{ const o = markPt({ cx: 0, cy: 0, s: S0, rot: 0 }, LG.dx, LG.dy); P0.cx = 960 - o[0]; P0.cy = 540 - o[1]; }
-const P1 = { s: S1, rot: 0, cx: rowL - LG.left * S1 + LG.pvx * S1, cy: Ymark + (LG.pvy - LG.top) * S1 };
-// camera drift 108.6 - 112.0 toward the caret, velocity 0 at 112.0; cam = {k, fx, fy}: screen = 960 + k (x - fx), 540 + k (y - fy)
-const DRIFT0 = 108.6, DRIFT1 = 112.0, DK = 0.035, DF = 0.1;
-const camAt = (f) => {
-  const u = clamp((f - DRIFT0) / (DRIFT1 - DRIFT0)), e = (1 - Math.cos(Math.PI * u)) / 2;
-  const cx = CARET.x + CARET.w / 2, cy = CARET.y + CARET.h / 2;
-  return { k: 1 + DK * e, fx: mix(960, cx, DF * e), fy: mix(540, cy, DF * e) };
-};
-const scr = (c, x, y) => [960 + c.k * (x - c.fx), 540 + c.k * (y - c.fy)];
-const setCmd = (n) => { if (cmdt.dataset.n !== String(n)) { cmdt.dataset.n = n; cmdt.innerHTML = `<em>${FULL.slice(0, Math.min(n, DIM))}</em>${FULL.slice(DIM, Math.max(DIM, n))}`; } caret.style.left = CARX(n) + "px"; };
-
-        // ---- timeline (film seconds)
-        const HIT = 106.0, HAT_AT = 106.5, SLIDE0 = 106.72, SLIDE1 = 107.5;
+        const { LG } = BRAND;
+        const F0 = (window.FILM_START || {})["e1-end"] ?? 256;
+        const EC = await ENDCARD.build($("#e1-host"), "e1"), { el, wl, tl, geo, markCss, markPt } = EC;
+        const { P0, P1, S0, S1 } = geo, FLAT = LG.dh / LG.dw;
+        // ---- timeline (scene seconds)
+        const HIT = 0.5, SW0 = 0.55, HAT0 = 0.66, HAT_AT = 1.0, SLIDE0 = 1.22, SLIDE1 = 2.0, TY0 = 2.8, TY1 = 4.3, CUR0 = 3.9, CUR1 = 4.8, PRESS = 4.95;
         const slideE = E("power3.inOut");
         const pose = (f) => {
           const u = clamp((f - SLIDE0) / (SLIDE1 - SLIDE0)), p = slideE(u), a = Math.sin(Math.PI * p);
           const m = { s: mix(S0, S1, p), cx: mix(P0.cx, P1.cx, p), cy: mix(P0.cy, P1.cy, p) - 36 * a, rot: -4 * a };
-          // the e feels the hat land and the slide stop
           if (f >= HAT_AT && f < SLIDE0) m.cy += 5 * Math.exp(-(f - HAT_AT) * 14) * Math.sin(Math.min((f - HAT_AT) * 40, Math.PI));
           return m;
         };
-        // ---- bead on its own stage: same scene set-up as d2-proof, so the hand-off frame is identical
-        const bsh = $("#e1-bsh");
-        const THREE = window.THREE, D0 = 1080 / (2 * Math.tan((14 * Math.PI) / 180) * 80), PITCH0 = 50;
-        const TGT0 = [0, 3.7 * Math.cos((PITCH0 * Math.PI) / 180), -3.7 * Math.sin((PITCH0 * Math.PI) / 180)];
-        const pitchAt = (f) => mix(PITCH0, 0, E("power2.inOut")(clamp((f - 106.05) / 0.95)));
-        const S = KIT.stage($("#e1-gl"), { start: F0, end: F0 + 6.01, fov: 28, env: { ground: "#8d9bff", floor: "#0c1370", strips: 1.05 }, exposure: 1.0, render: (t) => drawBead(F0 + t) });
-        const { scene } = S;
-        S.renderer.shadowMap.type = THREE.VSMShadowMap;
-        scene.add(new THREE.HemisphereLight("#cfd6ff", "#2431b8", 0.3));
-        const key = KIT.key({ pos: [-4, 15, 8], intensity: 3.0, size: 17, soft: 14, color: "#fff4ee" });
-        key.shadow.blurSamples = 25; key.shadow.bias = -0.0006;
-        scene.add(key, key.target);
-        const rimP = new THREE.DirectionalLight("#ff8fb6", 1.1); rimP.position.set(9, 4, -8); scene.add(rimP);
-        const rimC = new THREE.DirectionalLight("#7f8dff", 1.3); rimC.position.set(-10, 3, -6); scene.add(rimC);
-        const floorM = KIT.shadowPlane(120, 0.3); floorM.rotation.x = -Math.PI / 2; floorM.material.color.set("#050a6e"); scene.add(floorM);
-                const bead = new THREE.Mesh(new THREE.SphereGeometry(0.5, 64, 40), new THREE.MeshPhysicalMaterial({ color: "#ff7aa8", roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, emissive: "#ff3d80", emissiveIntensity: 0.16, envMapIntensity: 1.15 }));
-        bead.castShadow = true; scene.add(bead);
-        const beadState = (f) => {
-          const c = camAt(f), m = pose(f), [bx, by] = markPt(m, LG.dx, LG.dy), [sx, sy] = scr(c, bx, by);
-          const t = f - HIT;
-          // the chord: a swell and a spring; then the dot flattens into the mark's oblate bead
-          const swell = t >= 0 ? 1 + 0.2 * (1 - Math.exp(-t * 45)) * Math.exp(-t * 7) * Math.cos(t * 17) : 1;
-          const flat = mix(1, LG.dh / LG.dw, E("power2.inOut")(clamp((f - 106.3) / 0.5)));
-          const r = (LG.dw / 2) * m.s * c.k;
-          // squash when the hat lands
-          const th = f - HAT_AT, q = th >= 0 ? Math.exp(-th * 11) * Math.cos(th * 30) : 0;
-          return { sx, sy, rx: r * swell * (1 + 0.14 * q), ry: r * swell * flat * (1 - 0.16 * q), c };
-        };
+        // ---- the bead
+        const S = BRAND.beads($("#e1-gl"), F0, F0 + 10.01, 1, (f) => drawBead(f - F0));
         function drawBead(f) {
-          const b = beadState(f), pitch = pitchAt(f), p = (pitch * Math.PI) / 180;
-          S.look({ target: TGT0, yaw: 0, pitch, dist: D0 });
-          const up = [0, Math.cos(p), -Math.sin(p)], U = 1 / 80, dx = (b.sx - 960) * U, dy = -(b.sy - 540) * U;
-          bead.position.set(TGT0[0] + dx, TGT0[1] + up[1] * dy, TGT0[2] + up[2] * dy);
-          bead.scale.set(b.rx / 40, b.ry / 40, b.ry / 40);
-          const lv = sstep(0, 1, 1 - pitch / PITCH0), fl = 1 - sstep(0.15, 0.6, 1 - pitch / PITCH0);
-          floorM.material.opacity = 0.3 * fl * sstep(HIT, HIT + 0.25, f); floorM.visible = fl > 0.003;
-          bsh.style.opacity = (0.5 * lv).toFixed(3); bsh.style.transform = `translate(${(b.sx + 6).toFixed(1)}px, ${(b.sy + b.ry * 0.9).toFixed(1)}px) scale(${(b.rx / 40).toFixed(3)}, ${(b.ry / 40 * 0.5).toFixed(3)})`;
-          S.scene.environmentRotation && S.scene.environmentRotation.set(0, 0.6 * (1 - Math.cos(Math.PI * clamp((f - 108.0) / 4.0))) / 2, 0);
+          const m = pose(f), [bx, by] = markPt(m, LG.dx, LG.dy), t = f - HIT;
+          const swell = t >= 0 ? 1 + 0.2 * (1 - Math.exp(-t * 45)) * Math.exp(-t * 7) * Math.cos(t * 17) : 1;
+          const flat = mix(1, FLAT, E("power2.inOut")(clamp((f - 0.8) / 0.5)));
+          const r = (LG.dw / 2) * m.s, th = f - HAT_AT, q = th >= 0 ? Math.exp(-th * 11) * Math.cos(th * 30) : 0;
+          S.bead(0, bx, by, r * swell * (1 + 0.14 * q), r * swell * flat * (1 - 0.16 * q), 1, true);
+          S.ground.visible = true;
+          if (S.scene.environmentRotation) S.scene.environmentRotation.set(0, 0.6 * (1 - Math.cos(Math.PI * clamp((f - 1) / 4))) / 2, 0);
         }
         S.ready();
 
         const ring = $("#e1-ring"), ring2 = $("#e1-ring2"), lift = $("#e1-lift");
-        const kr = KIT.rng(2024);
-        const tType = []; { let t = 107.5; for (let i = 0; i < NC; i++) { tType.push(t); t += 0.011 + 0.011 * kr(); } }
-        const TYPE_END = tType[NC - 1];
+        const kr = KIT.rng(2024), tType = []; { let t = TY0; const n = geo.FULL.length, base = (TY1 - TY0) / n; for (let i = 0; i < n; i++) { tType.push(t); t += base * (0.6 + 0.8 * kr()); } const k = (TY1 - TY0) / (t - TY0); for (let i = 0; i < n; i++) tType[i] = TY0 + (tType[i] - TY0) * k; }
+        const rowAt = { word: 1.38, tag: 1.5 };
+        const was = $("#e1-was"); // the bead as d2-proof lit it, dissolving into this scene's own
+        await was.decode();
         function render(f) {
-          const c = camAt(f);
-          cam.style.transform = `translate(960px, 540px) scale(${c.k.toFixed(5)}) translate(${-c.fx.toFixed(2)}px, ${-c.fy.toFixed(2)}px)`;
-          // the chord's ring of light, from the bead
+          was.style.opacity = (1 - sstep(0, 0.4, f)).toFixed(3); was.style.visibility = f < 0.4 ? "inherit" : "hidden";
           const hitP = [960, 540], R1 = 1500 * E("power2.out")(clamp((f - HIT) / 0.8)), R2 = 1500 * E("power2.out")(clamp((f - HIT - 0.12) / 0.8));
-          for (const [el, r, o] of [[ring, R1, 0.55], [ring2, R2 * 0.8, 0.28]]) {
-            const vis = f >= HIT && r > 2 && r < 1480;
-            el.style.visibility = vis ? "inherit" : "hidden";
-            if (vis) { el.style.transform = `translate(${hitP[0] - 1000}px, ${hitP[1] - 1000}px) scale(${(r / 1000).toFixed(4)})`; el.style.opacity = (o * Math.min(1, (f - HIT) * 14) * (1 - E("power2.in")(clamp((f - HIT) / 0.85)))).toFixed(3); }
+          for (const [e, r, o] of [[ring, R1, 0.55], [ring2, R2 * 0.8, 0.28]]) {
+            const vis = f >= HIT && r > 2 && r < 1480; e.style.visibility = vis ? "inherit" : "hidden";
+            if (vis) { e.style.transform = `translate(${hitP[0] - 1000}px, ${hitP[1] - 1000}px) scale(${(r / 1000).toFixed(4)})`; e.style.opacity = (o * Math.min(1, (f - HIT) * 14) * (1 - E("power2.in")(clamp((f - HIT) / 0.85)))).toFixed(3); }
           }
           lift.style.opacity = (0.55 * Math.exp(-(f - HIT) * 3.2) * sstep(HIT, HIT + 0.25, f)).toFixed(3);
-          // the e: closes around the bead, a conic sweep from just above it, clockwise
-          const m = pose(f);
-          const sw = clamp((f - 106.05) / 0.6), swE = E("power2.inOut")(sw), pct = swE * 112 - 9;
-          const grow = mix(1.85, 1, E("power3.out")(clamp((f - 106.05) / 0.65)));
-          bodyEl.style.transform = markCss({ ...m, s: m.s * grow });
-          bodyEl.style.opacity = f >= 106.05 ? "1" : "0";
+          // the e closes around the bead (conic sweep, clockwise), then the hat falls on the beat
+          const m = pose(f), sw = clamp((f - SW0) / 0.6), pct = E("power2.inOut")(sw) * 112 - 9;
+          const grow = mix(1.85, 1, E("power3.out")(clamp((f - SW0) / 0.65)));
+          el.body.style.transform = markCss({ ...m, s: m.s * grow }); el.body.style.opacity = f >= SW0 ? "1" : "0";
           const mk = `conic-gradient(from 188deg at ${LG.pvx}px ${LG.pvy}px, #000 ${pct.toFixed(2)}%, transparent ${(pct + 9).toFixed(2)}%)`;
-          bodyEl.style.maskImage = bodyEl.style.webkitMaskImage = pct >= 100 ? "none" : mk;
-          bodyEl.style.filter = f < 106.65 ? `blur(${((1 - E("power2.out")(clamp((f - 106.05) / 0.45))) * 8).toFixed(2)}px)` : "none";
-          // the hat: falls in from above and lands on the beat
-          const fu = clamp((f - 106.16) / 0.34), fe = E("power3.in")(fu), HC = [119.2, 131.1];
-          const th = f - HAT_AT, sp = th >= 0 ? 1 - spring(th, { zeta: 0.38, freq: 3.4 }) : 0;
-          const hy = -(1 - fe) * 640, hs = 1 + 1.1 * (1 - fe), hr = -16 * (1 - fe) * (1 - fe);
-          const sxq = 1 + 0.18 * sp, syq = 1 - 0.22 * sp;
-          hatEl.style.transform = markCss(m) + ` translate(${HC[0]}px, ${(HC[1] + hy + 28 * 0).toFixed(1)}px) rotate(${hr.toFixed(2)}deg) scale(${(hs * sxq).toFixed(4)}, ${(hs * syq).toFixed(4)}) translate(${-HC[0]}px, ${-HC[1]}px)`;
-          hatEl.style.opacity = f >= 106.16 ? "1" : "0";
-          hatEl.style.filter = fu < 1 ? `blur(${((1 - fe) * 7).toFixed(2)}px)` : "none";
-          const swS = f < 108.5 ? 106.52 : f < 110.5 ? 109.2 : 110.9; // light passes over the hat on landing, then twice while the lock-up holds
-          swh.setAttribute("x", mix(-10, 340, E("power2.inOut")(clamp((f - swS) / 0.8))).toFixed(2));
-          // word and tag slide out from behind the mark; the pill opens from its centre; free and url rise
-          const ROWSA = { word, tag }, rowAt = { word: 106.88, tag: 107.0 };
-          for (const k in ROWSA) {
-            const el = ROWSA[k], u = clamp((f - rowAt[k]) / 0.55), e = E("expo.out")(u), slide = 340 * (1 - e);
-            const rl = colX + (k === "word" ? -7 : 0) + slide, cl = Math.max(0, m.cx + (LG.right - LG.pvx) * m.s + 20 - rl);
-            el.style.clipPath = cl > 0.5 ? `inset(-30px -30px -30px ${cl.toFixed(1)}px)` : "none";
-            el.style.transform = `translate(${slide.toFixed(2)}px, 0px)`;
-            el.style.visibility = u > 0 ? "inherit" : "hidden";
+          el.body.style.maskImage = el.body.style.webkitMaskImage = pct >= 100 ? "none" : mk;
+          el.body.style.filter = f < SW0 + 0.6 ? `blur(${((1 - E("power2.out")(clamp((f - SW0) / 0.45))) * 8).toFixed(2)}px)` : "none";
+          const fu = clamp((f - HAT0) / 0.34), fe = E("power3.in")(fu), HC = [119.2, 131.1], th = f - HAT_AT, sp = th >= 0 ? 1 - spring(th, { zeta: 0.38, freq: 3.4 }) : 0;
+          const hy = -(1 - fe) * 640, hs = 1 + 1.1 * (1 - fe), hr = -16 * (1 - fe) * (1 - fe), sxq = 1 + 0.18 * sp, syq = 1 - 0.22 * sp;
+          el.hat.style.transform = markCss(m) + ` translate(${HC[0]}px, ${(HC[1] + hy).toFixed(1)}px) rotate(${hr.toFixed(2)}deg) scale(${(hs * sxq).toFixed(4)}, ${(hs * syq).toFixed(4)}) translate(${-HC[0]}px, ${-HC[1]}px)`;
+          el.hat.style.opacity = f >= HAT0 ? "1" : "0"; el.hat.style.filter = fu < 1 ? `blur(${((1 - fe) * 7).toFixed(2)}px)` : "none";
+          const swS = f < 2.4 ? 1.02 : 2.6; // light passes over the hat on landing, once more while the card holds
+          el["sw-h"].setAttribute("x", mix(-10, 340, E("power2.inOut")(clamp((f - swS) / 0.8))).toFixed(2));
+          // word and tag slide out from behind the mark
+          for (const k of ["word", "tag"]) {
+            const e = el[k], u = clamp((f - rowAt[k]) / 0.6), ee = E("expo.out")(u), slide = 340 * (1 - ee);
+            const rl = geo.colX + (k === "word" ? -7 : 0) + slide, cl = Math.max(0, m.cx + (LG.right - LG.pvx) * m.s + 20 - rl);
+            e.style.clipPath = cl > 0.5 ? `inset(-30px -30px -30px ${cl.toFixed(1)}px)` : "none"; e.style.transform = `translate(${slide.toFixed(2)}px, 0px)`; e.style.visibility = u > 0 ? "inherit" : "hidden";
           }
-          { const u = clamp((f - 107.12) / 0.55), e = E("expo.out")(u), ty = `translateY(${(30 * (1 - e)).toFixed(2)}px)`;
-            pill.style.clipPath = e < 0.999 ? `inset(0 ${((1 - e) * 50).toFixed(2)}% 0 ${((1 - e) * 50).toFixed(2)}% round 48px)` : "none";
-            pill.style.opacity = clamp(u * 5).toFixed(3); pill.style.visibility = u > 0 ? "inherit" : "hidden";
-            pill.style.transform = prm.style.transform = cmd.style.transform = caret.style.transform = ty;
-            prm.style.opacity = cmd.style.opacity = clamp((u - 0.35) * 4).toFixed(3);
+          const lett = (arr, t0, step, w) => arr.forEach((e, i) => { const u = (f - (t0 + i * step)) / w; e.style.opacity = clamp(u * 4).toFixed(3); e.style.filter = u < 1 ? `blur(${((1 - clamp(u)) * 10).toFixed(2)}px)` : "none"; });
+          lett(wl, 1.4, 0.012, 0.35); lett(tl, 1.52, 0.007, 0.35);
+          // the install hint: field and button rise, the repo is typed, the pointer comes in and presses Add
+          const fu2 = clamp((f - 2.0) / 0.7), fe2 = E("expo.out")(fu2), ty = `translateY(${(34 * (1 - fe2)).toFixed(2)}px)`;
+          for (const k of ["title", "field", "btn"]) { const e = el[k]; e.style.opacity = clamp(fu2 * 3).toFixed(3); e.style.visibility = fu2 > 0 ? "inherit" : "hidden"; e.style.transform = ty; e.style.filter = fu2 < 1 ? `blur(${((1 - fe2) * 8).toFixed(2)}px)` : "none"; }
+          el.field.style.clipPath = fu2 < 0.999 ? `inset(0 ${((1 - fe2) * 50).toFixed(2)}% 0 ${((1 - fe2) * 50).toFixed(2)}% round 30px)` : "none";
+          let n = 0; for (let i = 0; i < tType.length; i++) if (f >= tType[i]) n = i + 1;
+          EC.setText(n);
+          const typing = f >= TY0 - 0.35 && f < 4.7;
+          el.fc.style.visibility = typing ? "inherit" : "hidden"; el.fc.style.opacity = (f < TY1 + 0.1 ? 1 : (((f - TY1) / 0.5) % 1 + 1) % 1 < 0.5 ? 1 : 0).toFixed(0);
+          const ph = sstep(4.7, 5.3, f);
+          el.field.style.borderColor = `rgb(${Math.round(mix(91, 220, ph))},${Math.round(mix(141, 218, ph))},${Math.round(mix(239, 212, ph))})`;
+          el.field.style.boxShadow = `0 0 0 ${(8 * (1 - ph)).toFixed(2)}px rgba(160, 190, 255, ${(0.38 * (1 - ph)).toFixed(3)}), 0 30px 60px -24px rgba(8, 10, 90, .55)`;
+          // pointer: arrives along a soft arc, presses
+          const cu = E("power2.inOut")(clamp((f - CUR0) / (CUR1 - CUR0))), [rx, ry] = geo.CUR.rest, [fx, fy] = geo.CUR.from;
+          const cx = mix(fx, rx, cu), cy = mix(fy, ry, cu) - 90 * Math.sin(Math.PI * cu) * (1 - cu);
+          const pr = Math.max(0, 1 - Math.abs(f - PRESS) / 0.14), pu = f < PRESS ? 0 : 1 - E("power2.out")(clamp((f - PRESS) / 0.25)) * 0, pv = Math.pow(pr, 0.8);
+          el.cur.style.opacity = clamp((f - CUR0) / 0.25).toFixed(3); el.cur.style.visibility = f >= CUR0 ? "inherit" : "hidden";
+          el.cur.style.transform = `translate(${(cx - 3).toFixed(2)}px, ${(cy - 2.5).toFixed(2)}px) scale(${(1 - 0.1 * pv).toFixed(3)})`;
+          el.btn.style.transform = (fu2 < 1 ? ty : "") + ` scale(${(1 - 0.06 * pv).toFixed(4)})`;
+          el.btn.style.background = `rgb(${Math.round(20 + 28 * (1 - pv) * 0)},${Math.round(20 + 28 * (1 - pv) * 0)},${Math.round(19 + 28 * (1 - pv) * 0)})`;
+          if (pv > 0.01) el.btn.style.background = `rgb(${Math.round(20 + 38 * pv)},${Math.round(20 + 38 * pv)},${Math.round(19 + 38 * pv)})`;
+          for (const [k, t0] of [["free", 2.7], ["url", 2.85]]) {
+            const u = clamp((f - t0) / 0.6), e = E("expo.out")(u);
+            el[k].style.transform = `translateY(${(26 * (1 - e)).toFixed(2)}px)`; el[k].style.opacity = clamp(u * 3).toFixed(3); el[k].style.visibility = u > 0 ? "inherit" : "hidden"; el[k].style.filter = u < 1 ? `blur(${((1 - e) * 8).toFixed(2)}px)` : "none";
           }
-          for (const [el, t0] of [[free, 107.72], [url, 107.84]]) {
-            const u = clamp((f - t0) / 0.55), e = E("expo.out")(u);
-            el.style.transform = `translateY(${(26 * (1 - e)).toFixed(2)}px)`; el.style.opacity = clamp(u * 3).toFixed(3);
-            el.style.visibility = u > 0 ? "inherit" : "hidden"; el.style.filter = u < 1 ? `blur(${((1 - e) * 8).toFixed(2)}px)` : "none";
-          }
-          const lett = (arr, t0, step, w) => arr.forEach((el, i) => { const u = (f - (t0 + i * step)) / w; el.style.opacity = clamp(u * 4).toFixed(3); el.style.filter = u < 1 ? `blur(${((1 - clamp(u)) * 10).toFixed(2)}px)` : "none"; });
-          lett(wl, 106.9, 0.012, 0.3); lett(tl_, 107.02, 0.007, 0.3);
-          // the command is typed
-          let n = 0; for (let i = 0; i < NC; i++) if (f >= tType[i]) n = i + 1;
-          setCmd(n);
-          // block caret: solid while typing, then once a beat (on for the first half of each beat; on at 112.0)
-          const typing = f < TYPE_END + 0.12, ph = (((f - 106) / 0.5) % 1 + 1) % 1;
-          caret.style.opacity = (f < 107.46 ? 0 : typing || ph < 0.5 ? 1 : 1 - clamp((ph - 0.5) / 0.08)).toFixed(3);
         }
-        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
-        tl.to(clock, { t: 6, duration: 6, ease: "none", onUpdate: () => render(F0 + clock.t) }, 0);
-        render(F0);
-        window.__e1 = { CARET, camAt, S0, S1, rowL, colX, Y, PL, PT, PW, PH, Yc, PRX, CMDX, P0, P1 };
-        (window.__timelines = window.__timelines || {})["e1-end"] = tl;
+        const tlm = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tlm.to(clock, { t: 10, duration: 10, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        render(0);
+        (window.__timelines = window.__timelines || {})["e1-end"] = tlm;
         built();
       })();
     })();

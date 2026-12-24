@@ -196,6 +196,16 @@
    "page": "https://unsplash.com/photos/R53t-Tg6J4c",
    "licence": "Unsplash License",
    "licenceUrl": "https://unsplash.com/license"
+  },
+  {
+   "file": "img/wood-table.jpg",
+   "description": "TEXTURE: warm brown wooden table top planks from above",
+   "title": "brown wooden surface",
+   "author": "Jon Moore",
+   "page": "https://unsplash.com/photos/5fIoyoKlz7A",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "location": "Broad Ripple, Indianapolis, United States"
   }
  ],
  "emoji": {
@@ -214,14 +224,12 @@
    "img/emoji/bread.png",
    "img/emoji/calendar.png",
    "img/emoji/check-mark-button.png",
-   "img/emoji/cloud.png",
    "img/emoji/crayon.png",
    "img/emoji/croissant.png",
    "img/emoji/direct-hit.png",
    "img/emoji/envelope.png",
    "img/emoji/framed-picture.png",
    "img/emoji/gear.png",
-   "img/emoji/giraffe.png",
    "img/emoji/girl.png",
    "img/emoji/glowing-star.png",
    "img/emoji/graduation-cap.png",
@@ -232,7 +240,6 @@
    "img/emoji/house-with-garden.png",
    "img/emoji/key.png",
    "img/emoji/lotus.png",
-   "img/emoji/luggage.png",
    "img/emoji/megaphone.png",
    "img/emoji/memo.png",
    "img/emoji/money-bag.png",

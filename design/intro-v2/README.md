@@ -1,29 +1,38 @@
 # Phim giới thiệu, bản 2
 
-116 giây, 1920×1080, 60 khung/giây, có nhạc và hiệu ứng, không lời đọc. Khung cuối trùng khung đầu, nhạc cũng nối vòng. Dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), GSAP và Three.js. Kịch bản từng giây: [`KICH-BAN.md`](KICH-BAN.md). Bản 1 nằm ở [`../intro/`](../intro/).
+5 phút 32 giây, 1920×1080, 60 khung/giây, có nhạc và hiệu ứng, không lời đọc. Khung cuối trùng khung đầu, nhạc cũng nối vòng. Dựng bằng [HyperFrames](https://github.com/heygen-com/hyperframes), GSAP và Three.js. Kịch bản từng cảnh: [`KICH-BAN.md`](KICH-BAN.md). Bản 1 nằm ở [`../intro/`](../intro/).
 
-Phim kể một chuyện: cùng agent, cùng model, cùng câu lệnh, chỉ khác có skill hay không.
+Phim kể một chuyện: Claude làm xong một web đặt lịch khám, web chạy tốt nhưng chữ thì chưa. Thêm skill, vẫn model đó, chữ trên web được sửa lại. Sau đó là ba công cụ bên trong, bộ ghép loại nội dung × ngành × người đọc × độ dài, bộ quét lỗi, rồi ChatGPT, Grok Build và Antigravity.
 
 ## Chữ trong phim lấy từ đâu
 
-Chữ do AI viết là kết quả chạy thật, giữ nguyên văn, lưu trong [`content/`](content/). Ba con số cuối phim lấy từ [`evals/`](../../evals/).
+Chữ do AI viết là kết quả chạy thật của Claude Opus 5.5, giữ nguyên văn, lưu trong [`content/`](content/). Cửa sổ ChatGPT, Grok Build và Antigravity cũng hiện các kết quả này, skill chưa được chạy trên model riêng của từng app. Ba con số cuối phim lấy từ [`evals/`](../../evals/).
 
-| Cảnh | Người viết |
+| Cảnh | Nguồn |
 | --- | --- |
-| Claude Code, chưa có skill và có skill | Claude Opus 5.5, cùng câu lệnh |
-| Bốn câu ở giây 16–24 | Các lượt chạy không có skill, trong đó một câu từ bộ đo [`evals/`](../../evals/) |
-| Codex, Cursor, Antigravity | Claude Opus 5.5 với skill này. Chưa chạy trên GPT, dù cửa sổ Codex ghi model mặc định của app |
+| Web đặt lịch khám và 18 câu được sửa | [`content/app/`](content/app/), `09-app-khong-skill.md`, `10-app-co-skill.txt` |
+| Bộ ghép: ba tin nhắn, nút bấm, màn hình trống, thông báo, thực đơn, văn bản trường học | `11-lap-rap.md` |
+| Quét lỗi | `12-vi-check.json`, chạy `vi_check` |
+| ChatGPT | `01-khong-skill-claude.md`, `04-co-skill-claude.txt` |
+| Grok Build | `messages.ts`, `07-dev-co-skill.txt` |
+| Antigravity | `05-facebook-khong-skill.md`, `08-facebook-co-skill.txt` |
 
-## Giao diện các agent
+Tên người, phòng khám, số điện thoại và tên máy trong phim đều là tên đặt ra.
+
+## Giao diện
+
+Tất cả là cửa sổ app dựng lại bằng HTML, nền sáng, chữ phóng to để đọc được trong video.
 
 | Thư mục | Cách làm |
 | --- | --- |
-| `ui/claude` | Quay Claude Code 2.1.357 chạy thật trong terminal, lưu từng ô chữ rồi phát lại. Lời của model được nạp lại từ kết quả chạy thật ở trên. Lệnh `npx skills add` cũng quay thật |
-| `ui/codex` | Dựng lại từ màu, chữ, icon trong bản cài chính thức và ảnh chụp trên trang tài liệu |
-| `ui/cursor` | Dựng lại từ theme, font, icon trong bản cài chính thức |
-| `ui/antigravity` | Dựng lại từ theme trong bản cài chính thức và ảnh chụp trên trang tài liệu |
+| `ui/frame` | Khung cửa sổ macOS 27 (Liquid Glass) và Windows 11 |
+| `ui/claudeapp` | Claude Desktop, tab Code. Dựng theo ảnh chụp bản cài thật |
+| `ui/chatgpt` | Ứng dụng ChatGPT mới trên Windows 11. Chữ và logo theo bản cài, bố cục theo ảnh trên trang chính thức |
+| `ui/grokbuild` | Grok Build (tên mới của Cursor) trên macOS, theo theme và icon trong bản cài gần nhất |
+| `ui/antigravity` | Antigravity trên Windows 11, theo ảnh trên trang chính thức |
+| `ui/clinicapp` | Web đặt lịch khám do Claude viết, chuyển từ `content/app` |
 
-Mỗi thư mục có `REF.md` ghi nguồn và những chỗ chưa khớp. Tên và giao diện sản phẩm thuộc về chủ của chúng. Phim này không do Anthropic, OpenAI, Cursor hay Google làm hoặc tài trợ.
+Trừ `ui/frame`, mỗi thư mục có `REF.md` ghi nguồn và những chỗ chưa khớp. Tên và giao diện sản phẩm thuộc về chủ của chúng. Phim này không do Anthropic, OpenAI, SpaceXAI, Google, Apple hay Microsoft làm hoặc tài trợ.
 
 ## Dựng lại
 
@@ -48,6 +57,6 @@ Bản cuối vẽ 240 hình mỗi giây rồi gộp bốn hình thành một khu
 - Hiệu ứng: một phần từ Pixabay (Pixabay Content Licence), phần còn lại tự tổng hợp bằng `tools/make_sfx.py`. Chi tiết trong [`assets/audio/credits.json`](assets/audio/credits.json).
 - Ảnh: Unsplash License, tác giả từng ảnh trong [`assets/credits.json`](assets/credits.json).
 - Emoji: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT), Noto Color Emoji của Google (SIL OFL 1.1).
-- Font: Mona Sans, Inter, JetBrains Mono, Maple Mono, Noto Sans Symbols 2, Google Sans, Google Sans Code (SIL OFL 1.1); Tinos (Apache-2.0); DejaVu Sans Mono (Bitstream Vera License).
-- Icon: Codicons của Microsoft (CC BY 4.0), Seti UI (MIT), Lucide (ISC). Icon trong `ui/codex` lấy từ trang tài liệu của OpenAI, chỉ để dựng lại giao diện.
+- Font: Mona Sans, Inter, Source Serif 4, Be Vietnam Pro, JetBrains Mono, Google Sans, Google Sans Code (SIL OFL 1.1); Tinos (Apache-2.0); DejaVu Sans Mono (Bitstream Vera License).
+- Icon: Codicons của Microsoft (CC BY 4.0), Seti UI (MIT), Lucide (ISC).
 - Three.js: MIT. GSAP: GSAP Standard License. HyperFrames: Apache-2.0. Cả ba tải qua npm khi build, không nằm trong repo.

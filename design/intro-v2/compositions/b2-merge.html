@@ -1,0 +1,288 @@
+<template>
+  <style>
+    #b2-merge-root { position: absolute; inset: 0; overflow: hidden; background: #eef0fb; color: #12103a; font-family: "Mona Sans"; }
+    #b2-world { position: absolute; inset: 0; }
+    #b2-desk { position: absolute; inset: 0; opacity: 0; transform-origin: 960px 700px; }
+    #b2-wall { position: absolute; inset: 0; }
+    #b2-menu { position: absolute; left: 0; top: 0; width: 1920px; height: 54px; display: flex; align-items: center; padding: 0 30px; gap: 34px; font: 600 25px/54px "Mona Sans", sans-serif; letter-spacing: -.01em; color: #1b1d33;
+      background: rgba(255, 255, 255, .5); backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); box-shadow: inset 0 -1.5px 0 rgba(255, 255, 255, .7), 0 1px 0 rgba(40, 50, 120, .08); }
+    #b2-menu b { font-weight: 800; } #b2-menu span { font-weight: 560; }
+    #b2-menu .r { margin-left: auto; display: flex; align-items: center; gap: 26px; font-weight: 560; }
+    #b2-dock { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; height: 132px; padding: 0 22px; border-radius: 48px;
+      background: rgba(255, 255, 255, .46); backdrop-filter: blur(34px) saturate(1.9); -webkit-backdrop-filter: blur(34px) saturate(1.9);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8), inset 0 14px 22px -10px rgba(255, 255, 255, .9), inset 0 -10px 20px -12px rgba(110, 130, 230, .45), 0 34px 70px -22px rgba(24, 36, 120, .42); }
+    .b2-ic { flex: none; width: 104px; height: 104px; margin: 0 9px; position: relative; }
+    .b2-ic svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(20, 30, 100, .22)); }
+    #b2-gap { flex: none; width: 0; height: 104px; }
+    #b2-dockclaude { position: absolute; width: 104px; height: 104px; left: 0; top: 0; opacity: 0; }
+    #b2-glass { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: visible; }
+    #b2-spark { position: absolute; left: 0; top: 0; width: 600px; height: 600px; transform-origin: 0 0; }
+    #b2-spark > div { position: absolute; left: 110px; top: 110px; width: 380px; height: 380px; filter: drop-shadow(0 14px 22px rgba(160, 70, 30, .28)); }
+    #b2-tilec { position: absolute; left: 0; top: 0; width: 241px; height: 475px; overflow: visible; transform-origin: 0 0; }
+    #b2-cap { position: absolute; left: 0; width: 1920px; top: 836px; text-align: center; font-size: 100px; font-weight: 740; font-stretch: 100%; letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; color: #12103a; }
+    #b2-cap b { display: inline-block; font-weight: inherit; }
+    #b2-pins { position: absolute; inset: 0; overflow: hidden; }
+    #b2-shade { width: 1000px; height: 620px; border-radius: 22px; box-shadow: 0 2px 5px rgba(24,28,70,.10), 0 18px 40px -12px rgba(24,28,70,.20), 0 60px 110px -30px rgba(24,28,70,.30); opacity: 0; }
+    #b2-sgl, #b2-sl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #b2-slabglass { position: absolute; left: 0; top: 0; width: 600px; height: 600px; border-radius: 134px; transform-origin: 0 0; opacity: 0;
+      backdrop-filter: blur(16px) saturate(1.9) brightness(1.05); -webkit-backdrop-filter: blur(16px) saturate(1.9) brightness(1.05);
+      background: radial-gradient(90% 70% at 22% 14%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%), linear-gradient(150deg, rgba(255,166,120,.62) 0%, rgba(255,176,138,.30) 42%, rgba(255,122,168,.34) 78%, rgba(150,120,255,.40) 100%); }
+    #b2-disc { position: absolute; left: 960px; top: 540px; width: 2000px; height: 2000px; margin: -1000px 0 0 -1000px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ffc0d6 0%, #ff7aa8 38%, #ff6a9c 100%); }
+    #b2-winpin { position: absolute; left: 0; top: 0; width: 1000px; height: 620px; transform-origin: 0 0; opacity: 0; will-change: transform; }
+    #b2-win { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #fff; }
+    #b2-rim { position: absolute; left: 0; top: 0; width: 1000px; height: 620px; transform-origin: 0 0; border-radius: 22px; pointer-events: none; opacity: 0; }
+    #b2-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  </style>
+  <div id="b2-merge-root" data-composition-id="b2-merge" data-width="1920" data-height="1080">
+    <div id="b2-world"></div>
+    <div id="b2-desk" data-layout-allow-overflow>
+      <svg id="b2-wall" viewBox="0 0 1920 1080" preserveAspectRatio="none"><defs>
+        <linearGradient id="b2-w0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8ff"/><stop offset="1" stop-color="#e6e9fb"/></linearGradient>
+        <linearGradient id="b2-w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3ff2" stop-opacity=".92"/><stop offset="1" stop-color="#7d8dff" stop-opacity=".75"/></linearGradient>
+        <linearGradient id="b2-w2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".9"/><stop offset="1" stop-color="#ffc4d8" stop-opacity=".8"/></linearGradient>
+        <linearGradient id="b2-w3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4ff"/></linearGradient>
+        <filter id="b2-wb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <rect width="1920" height="1080" fill="url(#b2-w0)"/>
+        <g filter="url(#b2-wb)">
+          <path d="M-100 760 C 300 520 620 980 1000 720 S 1700 360 2050 560 L2050 1180 L-100 1180Z" fill="url(#b2-w1)"/>
+          <path d="M-100 900 C 360 700 700 1100 1120 880 S 1740 640 2050 760 L2050 1180 L-100 1180Z" fill="url(#b2-w3)" opacity=".85"/>
+          <path d="M1100 -60 C 1300 260 1600 120 1760 380 S 2000 560 2050 480 L2050 -60Z" fill="url(#b2-w2)"/>
+          <path d="M-60 -60 L 760 -60 C 600 160 300 120 140 330 S -60 480 -60 420Z" fill="url(#b2-w3)" opacity=".9"/>
+          <path d="M-100 330 C 200 220 420 420 700 300 S 1180 40 1400 -80 L 1500 -80 C 1220 120 960 420 640 480 S 100 520 -100 560Z" fill="#ffffff" opacity=".55"/>
+        </g></svg>
+      <div id="b2-menu"><b>Claude</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+        <div class="r"><svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="#1b1d33" stroke-width="3" stroke-linecap="round"><path d="M3 9a20 20 0 0 1 28 0M8 14.5a13 13 0 0 1 18 0M13 20a6 6 0 0 1 8 0"/><circle cx="17" cy="23" r="1.4" fill="#1b1d33"/></svg>
+          <svg width="46" height="24" viewBox="0 0 46 24" fill="none"><rect x="1.5" y="3" width="38" height="18" rx="5.5" stroke="#1b1d33" stroke-opacity=".6" stroke-width="2.4"/><rect x="5" y="6.5" width="26" height="11" rx="3" fill="#1b1d33"/><path d="M42.5 9v6" stroke="#1b1d33" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span>Thu 9:41 AM</span></div></div>
+      <div id="b2-dock"><div id="b2-icons"></div></div>
+    </div>
+    <canvas id="b2-sgl" width="1920" height="1080"></canvas>
+    <div id="b2-pins" data-layout-allow-overflow data-layout-allow-overlap><div id="b2-shade"></div><div id="b2-winpin"><div id="b2-win"></div></div><div id="b2-rim"></div></div>
+    <div id="b2-slabglass"></div>
+    <svg id="b2-glass" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+      <defs>
+        <filter id="b2g" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="bl"/>
+          <feColorMatrix in="bl" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -12" result="goo"/>
+          <feColorMatrix in="goo" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1.05 0 0 0 1.25" result="tint"/>
+          <feComposite in="tint" in2="goo" operator="in" result="body0"/>
+          <feGaussianBlur in="goo" stdDeviation="9" result="bump"/>
+          <feDiffuseLighting in="bump" surfaceScale="18" diffuseConstant="1.1" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>
+          <feComponentTransfer in="dif" result="dif2"><feFuncR type="linear" slope=".34" intercept=".7"/><feFuncG type="linear" slope=".34" intercept=".7"/><feFuncB type="linear" slope=".34" intercept=".7"/></feComponentTransfer>
+          <feBlend in="body0" in2="dif2" mode="multiply" result="sh"/>
+          <feComposite in="sh" in2="body0" operator="in" result="body"/>
+          <feSpecularLighting in="bump" surfaceScale="22" specularConstant="1.25" specularExponent="26" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="46"/></feSpecularLighting>
+          <feComponentTransfer in="spec" result="spec2"><feFuncR type="linear" slope="2.2" intercept="-.42"/><feFuncG type="linear" slope="2.2" intercept="-.42"/><feFuncB type="linear" slope="2.2" intercept="-.42"/><feFuncA type="linear" slope="2.2" intercept="-.42"/></feComponentTransfer><feComposite in="spec2" in2="goo" operator="in" result="lit"/>
+          <feOffset in="goo" dy="7" result="o1"/><feComposite in="goo" in2="o1" operator="out" result="r1"/>
+          <feFlood flood-color="#ffffff" flood-opacity=".95"/><feComposite in2="r1" operator="in" result="toprim"/>
+          <feGaussianBlur in="toprim" stdDeviation="1.2" result="toprimb"/>
+          <feOffset in="goo" dx="-4" dy="-6" result="o2"/><feComposite in="goo" in2="o2" operator="out" result="r2"/>
+          <feFlood flood-color="#9fb0ff" flood-opacity=".55"/><feComposite in2="r2" operator="in" result="botrim"/>
+          <feGaussianBlur in="botrim" stdDeviation="2" result="botrimb"/>
+          <feOffset in="goo" dy="20" result="o3"/><feComposite in="o3" in2="goo" operator="out" result="r3"/>
+          <feFlood flood-color="#aab6f2" flood-opacity=".8"/><feComposite in2="r3" operator="in" result="edge"/>
+          <feGaussianBlur in="edge" stdDeviation="1.4" result="edgeb"/>
+          <feGaussianBlur in="goo" stdDeviation="26" result="sb"/><feOffset in="sb" dy="40" result="so"/>
+          <feFlood flood-color="#1a2784" flood-opacity=".24"/><feComposite in2="so" operator="in" result="shadow0"/><feComposite in="shadow0" in2="goo" operator="out" result="shadow"/>
+          <feMorphology in="goo" operator="erode" radius="9" result="e0"/><feGaussianBlur in="e0" stdDeviation="10" result="cb"/><feOffset in="cb" dx="10" dy="34" result="co"/><feFlood flood-color="#ff8fb6" flood-opacity=".08"/><feComposite in2="co" operator="in" result="caus0"/><feComposite in="caus0" in2="goo" operator="in" result="caus"/><feOffset in="e0" dx="12" dy="12" result="g1"/><feComposite in="e0" in2="g1" operator="out" result="g2"/><feGaussianBlur in="g2" stdDeviation="5" result="g3"/><feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="g3" operator="in" result="glow"/>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="edgeb"/><feMergeNode in="body"/><feMergeNode in="caus"/><feMergeNode in="glow"/><feMergeNode in="botrimb"/><feMergeNode in="lit"/><feMergeNode in="toprimb"/></feMerge>
+        </filter></defs>
+      <clipPath id="b2-sc"><rect x="-300" y="-300" width="600" height="600" rx="134"/></clipPath><linearGradient id="b2-st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <g filter="url(#b2g)"><g id="b2-gs"><rect id="b2-slab" x="-300" y="-300" width="600" height="600" rx="134" fill="#ffe3d4"/></g><g id="b2-gt"><rect id="b2-tile" x="-1" y="-1" width="2" height="2" rx="0.22" fill="#2b3ff2"/></g></g>
+      <g id="b2-gst"><g clip-path="url(#b2-sc)" style="mix-blend-mode: soft-light"><rect id="b2-st1" x="-420" y="-420" width="120" height="840" fill="url(#b2-st)" transform="skewX(-24)"/><rect id="b2-st2" x="-190" y="-420" width="46" height="840" fill="url(#b2-st)" opacity=".8" transform="skewX(-24)"/></g></g>
+    </svg>
+    <div id="b2-spark"><div></div></div>
+    <svg id="b2-tilec" viewBox="0 0 241 475" aria-label="ê"></svg>
+    <div id="b2-cap"><b>Dạy</b> <b>Claude</b> <b>viết</b> <b>tiếng</b> <b>Việt</b></div>
+    <canvas id="b2-gl" width="1920" height="1080"></canvas>
+    <div id="b2-disc"></div>
+  </div>
+  <script>
+    (() => {
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["b2-merge-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const load = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+        await load("ui/claudeapp/logo/brand.js");
+        { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "ui/frame/frame.css"; document.head.appendChild(l); const l2 = document.createElement("link"); l2.rel = "stylesheet"; l2.href = "ui/claudeapp/claudeapp.css"; document.head.appendChild(l2); }
+        await load("ui/frame/frame.js"); await load("ui/claudeapp/claudeapp.js"); await load("ui/claudeapp/open-shot.js"); await load("compositions/world.js"); await load("compositions/claude-shared.js");
+        await Promise.all([document.fonts.load('800 136px "Mona Sans"', "vietnamese-drill"), document.fonts.load('540 54px "Mona Sans"', "Skill tiếng Việt cho AI agent"), document.fonts.load('740 100px "Mona Sans"', "Dạy Claude viết tiếng Việt"), document.fonts.load('600 25px "Mona Sans"', "Claude File Edit View Window Help")]);
+        const $ = (s) => document.querySelector(s);
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+        const { LG, P } = BRAND;
+        const markCss = (m) => `translate(${m.cx.toFixed(2)}px, ${m.cy.toFixed(2)}px) rotate(${(m.rot || 0).toFixed(3)}deg) scale(${m.s.toFixed(5)}) translate(${-LG.pvx}px, ${-LG.pvy}px)`;
+        const markPt = (m, u, v) => { const a = ((m.rot || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), x = (u - LG.pvx) * m.s, y = (v - LG.pvy) * m.s; return [m.cx + x * c - y * s, m.cy + x * s + y * c]; };
+        function splitLetters(el, cls) {
+          const node = el.firstChild, text = node.textContent, box = el.getBoundingClientRect(), out = [], r = document.createRange(), pos = [];
+          for (let i = 0; i < text.length; i++) { r.setStart(node, i); r.setEnd(node, i + 1); pos.push(r.getBoundingClientRect().left - box.left); }
+          const w = box.width, h = box.height; el.textContent = ""; el.style.width = w + "px"; el.style.height = h + "px";
+          for (let i = 0; i < text.length; i++) {
+            if (text[i] === " ") continue;
+            const s = document.createElement("span"); s.className = cls; s.textContent = text[i]; s.style.left = pos[i].toFixed(2) + "px"; el.appendChild(s); out.push(s);
+          }
+          return out;
+        }
+        const F0 = (window.FILM_START || {})["b2-merge"] ?? 56;
+
+        const tc = $("#b2-tilec"), O = window.OPEN;
+        tc.innerHTML = `<defs>${BRAND.filter("b2gl")}<linearGradient id="b2-sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${P.body}" fill="#fff"/><path d="${P.hat}" fill="#ff7aa8" filter="url(#b2gl)"/>`;
+        const S1 = 1.2;
+
+        // ---- stations
+        const SL = { cx: 640, cy: 450 };                       // Claude slab centre (600 x 600)
+        const TILE = 512, T_IDLE = { cx: 1400, cy: 450, s: 0.55 }; // skill tile at the right (282 px)
+        const T_NEAR = { cx: 1096, cy: 450, s: 0.55 }, T_IN = { cx: 700, cy: 500, s: 0.4 };
+        const NEST = [SL.cx + 150, SL.cy + 150], NR = [58, 50];  // the bead's nest, in the starburst's lower right
+        const DOCK = { cx: 960, cy: 1080 - 26 - 66 };             // Claude icon centre in the dock (104 px)
+        const tileAt = (f) => {
+          if (f < 3.0) return { ...T_IDLE, cy: T_IDLE.cy + (f < 1.0 ? 0 : 7 * Math.sin((f - 1.0) * 3.1) * clamp((f - 1.0) / 0.8)), rot: 0, g: f < 1.0 ? 0.05 : mix(0.05, 1, spring(f - 1.0, { zeta: 0.62, freq: 1.5 })) };
+          if (f < 3.9) { const p = E("power2.inOut")((f - 3.0) / 0.9); return { cx: mix(T_IDLE.cx, T_NEAR.cx, p), cy: mix(T_IDLE.cy + 7 * Math.sin(2 * 3.1), T_NEAR.cy, p), s: T_NEAR.s, rot: 0, g: 1 }; }
+          const p = E("power3.inOut")(clamp((f - 3.9) / 0.9));
+          return { cx: mix(T_NEAR.cx, T_IN.cx, p), cy: mix(T_NEAR.cy, T_IN.cy, p), s: mix(T_NEAR.s, T_IN.s, p), rot: 0, g: 1 };
+        };
+        const slabAt = (f) => ({ s: mix(0.04, 1, spring(f - 1.6, { zeta: 0.72, freq: 1.5 })) });
+        // the dock phase: the glass layer shrinks about the slab centre onto the dock icon
+        const dockP = (f) => E("power3.inOut")(clamp((f - 6.5) / 1.0));
+        const layerT = (f) => { const p = dockP(f), s = mix(1, 104 / 600, p); return { s, x: mix(SL.cx, DOCK.cx, p), y: mix(SL.cy, DOCK.cy, E("power2.in")(p) * 0.35 + p * 0.65) }; };
+
+        // ---- desktop: dock icons drawn here (generic, no third-party marks)
+        const icn = (bg, body) => `<svg viewBox="0 0 100 100"><defs><linearGradient id="b2-ig${icn.n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="22.4" fill="url(#b2-ig${icn.n++})"/><rect width="100" height="100" rx="22.4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>${body}</svg>`; icn.n = 0;
+        const ICONS = [
+          icn(["#8fd0ff", "#3f8bf0"], `<path d="M22 36h22l6 7h28v30a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5z" fill="#fff"/>`),
+          icn(["#e9f3ff", "#b9d6ff"], `<circle cx="50" cy="50" r="27" fill="none" stroke="#2f6fe0" stroke-width="5"/><ellipse cx="50" cy="50" rx="11" ry="27" fill="none" stroke="#2f6fe0" stroke-width="4"/><path d="M23 50h54" stroke="#2f6fe0" stroke-width="4"/>`),
+          icn(["#7fc8ff", "#2f7cf0"], `<rect x="21" y="30" width="58" height="42" rx="7" fill="#fff"/><path d="M24 36l26 20 26-20" fill="none" stroke="#2f7cf0" stroke-width="5" stroke-linejoin="round"/>`),
+          icn(["#ffffff", "#eef0f7"], `<rect width="100" height="30" rx="22.4" fill="#ff5a5f" opacity="0"/><path d="M0 22.4a22.4 22.4 0 0 1 22.4-22.4h55.2a22.4 22.4 0 0 1 22.4 22.4v6H0z" fill="#ff5a5f"/><text x="50" y="77" font-family="Mona Sans" font-weight="700" font-size="42" text-anchor="middle" fill="#2a2d3d">24</text>`),
+          null,
+          icn(["#ffe98a", "#ffc83d"], `<rect x="24" y="26" width="52" height="48" rx="8" fill="#fff"/><path d="M33 40h34M33 51h34M33 62h20" stroke="#e8a317" stroke-width="4.5" stroke-linecap="round"/>`),
+          icn(["#ff9ab8", "#f0457a"], `<path d="M40 70V32l28-6v36" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34" cy="70" r="8" fill="#fff"/><circle cx="62" cy="62" r="8" fill="#fff"/>`),
+          icn(["#9df0b8", "#2fc46a"], `<path d="M24 30a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H48L34 77V64h-2a8 8 0 0 1-8-8z" fill="#fff"/>`),
+          icn(["#dfe3ee", "#a7aec4"], `<circle cx="50" cy="50" r="22" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="8.6 6.9"/><circle cx="50" cy="50" r="16" fill="#fff"/><circle cx="50" cy="50" r="7" fill="#a7aec4"/>`),
+        ];
+        const icons = $("#b2-icons"); icons.style.display = "flex"; icons.style.alignItems = "center";
+        ICONS.forEach((svg, i) => {
+          const d = document.createElement("div");
+          if (svg) { d.className = "b2-ic"; d.innerHTML = svg; } else { d.id = "b2-gap"; d.innerHTML = ""; d.className = "b2-slot"; }
+          icons.appendChild(d);
+        });
+        const gap = $("#b2-gap"), dockClaude = document.createElement("div"); dockClaude.id = "b2-dockclaude"; gap.appendChild(dockClaude);
+        dockClaude.innerHTML = BRAND.claudeTile("b2dc");
+        gap.style.position = "relative";
+
+        // ---- Claude window
+        const winpin = $("#b2-winpin"), rim = $("#b2-rim"), win = $("#b2-win");
+        if (window.UI && UI.claudeapp) { try { window.__b2app = UI.claudeapp.mount(win, CLAUDE.OPTS); window.__b2app.set({ view: "plugins" }); } catch (e) { console.warn("claudeapp mount", e); } }
+        if (!window.__b2app) win.innerHTML = `<div style="position:absolute;left:0;right:0;top:0;height:54px;background:#f4f2ee"></div><div style="position:absolute;left:44px;top:120px;font:700 40px 'Mona Sans';color:#3a3a38">Claude</div>`;
+        const WIN = { s0: 0.104, s1: 1.76, c0: [960, DOCK.cy], c1: [960, 540] };
+
+        // ---- spark and slab content
+        $("#b2-spark > div").innerHTML = BRAND.claudeMark("#d97757");
+        const glass = $("#b2-glass"), spark = $("#b2-spark"), slab = $("#b2-slab"), gs = $("#b2-gs"), gt = $("#b2-gt"), tile = $("#b2-tile");
+        const cap = [...document.querySelectorAll("#b2-cap b")], capEl = $("#b2-cap");
+
+        // ---- the world behind everything (shared with b3) and the 3D stage that carries the window
+        const world = WORLD.mount($("#b2-world"), WORLD.CLAUDE);
+        const Sg = KIT.stage($("#b2-sgl"), { start: F0, end: F0 + 10.01, fov: O.FOV, env: {}, shadows: false, render: (t) => stageAt(t) });
+        const TH = Sg.THREE, g = new TH.Group(); Sg.scene.add(g);
+        const slab3 = new TH.Mesh(KIT.card(O.W, O.H, { r: 0.22, depth: 0.12, bevel: 0.012 }), new TH.MeshPhysicalMaterial({ color: "#f3f4fa", roughness: 0.25, metalness: 0, clearcoat: 1, envMapIntensity: 0.9 }));
+        slab3.position.z = -0.085; g.add(slab3); Sg.scene.add(KIT.key({ intensity: 1.4 }));
+        Sg.pin($("#b2-shade"), g, O.W, O.H, { offset: [0, 0, -0.05] }); Sg.pin($("#b2-winpin"), g, O.W, O.H); Sg.pin($("#b2-rim"), g, O.W, O.H);
+        const WS = O.windowShot(), WU = 176;                 // screen px per world unit at the window shot
+        function stageAt(f) {
+          // camera drifts (parallax for the world) and settles on the exact window shot that b3 opens on
+          const k = 1 - E("power2.inOut")(clamp(f / 8.4)), wob = Math.sin(f * 0.7);
+          Sg.look({ ...WS, yaw: WS.yaw + k * (-9 + 3 * wob), pitch: WS.pitch + k * (3.5 + 1.5 * Math.cos(f * 0.5)), dist: WS.dist * (1 + 0.16 * k) });
+          // the window plane: springs out of the dock icon, exactly as the 2D version did
+          const sp = spring(f - 8.15, { zeta: 0.8, freq: 1.05 }), sc = mix(WIN.s0, WIN.s1, sp) / 1.76, cx = mix(WIN.c0[0], WIN.c1[0], sp), cy = mix(WIN.c0[1], WIN.c1[1], sp);
+          g.position.set((cx - 960) / WU, -(cy - 540) / WU, 0); g.scale.setScalar(Math.max(sc, 0.01)); g.visible = f >= 8.17;
+          Sg.camera.updateMatrixWorld();
+          world.set(F0 + f, Sg.camera, 1);
+        }
+        Sg.ready();
+        // ---- bead
+        const S = BRAND.beads($("#b2-gl"), F0, F0 + 10.01, 1, (f) => drawBead(f - F0));
+        const bead = (f) => {
+          const t = tileAt(f), p = markPt(t, LG.dx, LG.dy);
+          let sx = p[0], sy = p[1], rx = (LG.dw / 2) * t.s, ry = (LG.dh / 2) * t.s;
+          const toTile = f < 3.0 ? 0 : 1;
+          if (f >= 4.1) {                               // nest: the bead rolls to the starburst and drops in
+            const u = E("power2.inOut")(clamp((f - 4.1) / 0.8)), hop = Math.sin(Math.PI * u) * 46, d = clamp((f - 4.9) / 1);
+            sx = mix(sx, NEST[0], u); sy = mix(sy, NEST[1], u) - hop;
+            rx = mix(rx, NR[0], u); ry = mix(ry, NR[1], u);
+            const q = f > 4.9 ? Math.exp(-(f - 4.9) * 12) * Math.cos((f - 4.9) * 30) : 0; rx *= 1 + 0.16 * q; ry *= 1 - 0.18 * q;
+          }
+          if (f >= 6.5) { const L = layerT(f); sx = L.x + (sx - SL.cx) * L.s; sy = L.y + (sy - SL.cy) * L.s; rx *= L.s; ry *= L.s; }
+          if (f >= 8.1) { const k = 1 - E("power2.in")(clamp((f - 8.1) / 0.35)); rx *= k; ry *= k; }
+          return { sx, sy, rx, ry, show: f >= 1.0 };
+        };
+        function drawBead(f) {
+          let b = bead(f);
+          // the dock icon bounces
+          if (f >= 7.7 && f < 8.2) b = { ...b, sy: b.sy - bounceY(f) };
+          S.bead(0, b.sx, b.sy, b.rx, b.ry, 1, b.show && f < 8.5); S.ground.visible = f < 6.5;
+          if (S.scene.environmentRotation) S.scene.environmentRotation.set(0, 0.5 * Math.sin(f * 0.5), 0);
+        }
+        const bounceY = (f) => { const u = clamp((f - 7.7) / 0.5); return 54 * Math.sin(Math.PI * Math.pow(u, 0.78)) * (1 - 0.12 * u); };
+        S.ready();
+
+        const desk = $("#b2-desk"), disc = $("#b2-disc"), sglass = $("#b2-slabglass"), shade = $("#b2-shade");
+        const bp = markPt({ ...T_IDLE, rot: 0 }, LG.dx, LG.dy), FLATR = LG.dh / LG.dw, RB = (LG.dw / 2) * T_IDLE.s;
+        function render(f) {
+          // the pink flood of b1 shrinks as a circle into the skill tile's dot and reveals the world
+          const du = E("power3.inOut")(clamp((f - 0.1) / 1.0)), dr = mix(1500, RB, du), fl = mix(1, FLATR, E("power2.in")(du));
+          disc.style.visibility = f < 1.1 ? "inherit" : "hidden";
+          disc.style.transform = `translate(${(bp[0] - 960) * du}px, ${(bp[1] - 540) * du}px) scale(${(dr / 1000).toFixed(4)}, ${(dr * fl / 1000).toFixed(4)})`;
+          // the skill tile: a cobalt glass drop forms behind the mark
+          const t = tileAt(f), tsz = TILE * t.s * t.g;
+          const tin = f < 0.9 ? 0 : 1;
+          const gtx = `translate(${t.cx.toFixed(2)} ${t.cy.toFixed(2)}) rotate(${(t.rot || 0).toFixed(3)}) scale(${(tsz / 2).toFixed(3)})`;
+          gt.setAttribute("transform", gtx);
+          tile.setAttribute("rx", "0.224"); tile.setAttribute("display", f >= 0.75 && tsz > 4 ? "inline" : "none");
+          const tint = sstep(4.0, 4.9, f);                                // the cobalt thins out inside the slab
+          tile.setAttribute("fill", `rgb(${Math.round(mix(43, 255, tint))},${Math.round(mix(63, 255, tint))},${Math.round(mix(242, 255, tint))})`);
+          // slab grows from a drop
+          const sl = slabAt(f);
+          gs.setAttribute("transform", `translate(${SL.cx} ${SL.cy}) scale(${sl.s.toFixed(4)})`); $("#b2-gst").setAttribute("transform", `translate(${SL.cx} ${SL.cy}) scale(${sl.s.toFixed(4)})`); { const sx = mix(-60, 330, E("power2.inOut")(clamp((f - 2.3) / 1.0))), sx2 = sx + 150; $("#b2-st1").setAttribute("x", (sx - 420).toFixed(1)); $("#b2-st2").setAttribute("x", (sx2 - 420 + 130).toFixed(1)); $("#b2-gst").setAttribute("display", f >= 1.7 ? "inline" : "none"); } slab.setAttribute("display", f >= 1.6 ? "inline" : "none");
+          // whole glass layer to the dock
+          const L = layerT(f), lt = `translate(${(L.x - SL.cx * L.s).toFixed(2)}px, ${(L.y - SL.cy * L.s).toFixed(2)}px) scale(${L.s.toFixed(5)})`;
+          glass.style.transform = lt; glass.style.opacity = (1 - sstep(7.25, 7.55, f)).toFixed(3); glass.style.visibility = f >= 7.6 ? "hidden" : "inherit";
+          glass.style.display = f < 0.7 ? "none" : "block";
+          sglass.style.opacity = (sl.s > 0.05 && f < 7.6 ? mix(0, 1, sstep(1.6, 2.0, f)) * (1 - sstep(7.2, 7.55, f)) : 0).toFixed(3);
+          sglass.style.transform = `translate(${(L.x - 300 * L.s * sl.s).toFixed(2)}px, ${(L.y - 300 * L.s * sl.s).toFixed(2)}px) scale(${(L.s * sl.s).toFixed(5)})`;
+          spark.style.transform = `translate(${(L.x - 300 * L.s).toFixed(2)}px, ${(L.y - 300 * L.s).toFixed(2)}px) scale(${L.s.toFixed(5)})`;
+          spark.style.opacity = (sstep(1.7, 2.1, f) * (1 - sstep(7.0, 7.3, f))).toFixed(3);
+          spark.firstChild.style.transform = `scale(${mix(0.3, 1, E("back.out(1.4)")(clamp((f - 1.9) / 0.7))).toFixed(4)})`; spark.firstChild.style.transformOrigin = "190px 190px";
+          // the mark (ê) sits in the tile, fades as the drop sinks
+          const mo = sstep(1.25, 1.7, f) * (1 - sstep(4.0, 4.5, f));
+          tc.style.opacity = mo.toFixed(3); tc.style.visibility = mo > 0.002 ? "inherit" : "hidden";
+          tc.style.transform = markCss(t);
+          // caption
+          cap.forEach((el, i) => { const u = (f - (3.4 + i * 0.07)) / 0.4, o = clamp(u) * (1 - sstep(6.5, 6.8, f)); el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${((1 - E("power2.out")(clamp(u))) * 22).toFixed(2)}px)`; el.style.filter = u < 1 || f > 6.5 ? `blur(${((1 - clamp(u)) * 8 + sstep(6.5, 6.8, f) * 6).toFixed(2)}px)` : "none"; });
+          capEl.style.visibility = f > 3.3 && f < 6.85 ? "inherit" : "hidden";
+          // desktop
+          const dk = sstep(6.55, 7.25, f), fall = E("power2.inOut")(clamp((f - 8.6) / 1.1));
+          desk.style.opacity = (dk * (1 - fall)).toFixed(3);
+          desk.style.visibility = dk * (1 - fall) > 0.002 ? "inherit" : "hidden";
+          desk.style.transform = `scale(${(mix(1.04, 1, dk) * mix(1, 0.86, fall)).toFixed(4)}) translateY(${(fall * 70).toFixed(1)}px)`;
+          desk.style.filter = fall > 0.01 ? `blur(${(fall * 10).toFixed(2)}px)` : "none";
+          gap.style.width = (0 + 122 * E("power2.inOut")(clamp((f - 6.7) / 0.9))).toFixed(2) + "px";
+          const dcA = sstep(7.15, 7.5, f);
+          dockClaude.style.opacity = dcA.toFixed(3); dockClaude.style.left = "9px";
+          dockClaude.style.transform = `translateY(${(-(f >= 7.7 && f < 8.2 ? bounceY(f) : 0)).toFixed(2)}px) scale(${(1 + 0.08 * (f >= 7.3 && f < 7.7 ? Math.exp(-(f - 7.3) * 14) * Math.cos((f - 7.3) * 36) : 0)).toFixed(4)})`;
+          // window plane (3D stage): springs out of the icon; opacity and the glass rim here, transform in stageAt
+          const w0 = 8.15, wv = f >= w0 + 0.02;
+          winpin.style.opacity = wv ? clamp((f - w0) / 0.16).toFixed(3) : "0"; shade.style.opacity = wv ? clamp((f - w0) / 0.3).toFixed(3) : "0";
+          const rimA = wv ? (1 - sstep(8.9, 9.9, f)) : 0;
+          rim.style.opacity = rimA.toFixed(3); rim.style.visibility = rimA > 0.003 ? "inherit" : "hidden";
+          const bw = 1 / Math.max(mix(WIN.s0, WIN.s1, spring(f - w0, { zeta: 0.8, freq: 1.05 })), 0.05);
+          rim.style.boxShadow = `inset 0 0 0 ${(2.2 * bw).toFixed(2)}px rgba(255,255,255,.95), inset 0 0 ${(26 * bw).toFixed(1)}px ${(8 * bw).toFixed(1)}px rgba(255,255,255,.7), inset ${(5 * bw).toFixed(1)}px ${(6 * bw).toFixed(1)}px ${(10 * bw).toFixed(1)}px -${(2 * bw).toFixed(1)}px rgba(255,122,168,.6), inset -${(5 * bw).toFixed(1)}px -${(6 * bw).toFixed(1)}px ${(10 * bw).toFixed(1)}px -${(2 * bw).toFixed(1)}px rgba(120,150,255,.7), 0 ${(40 * bw).toFixed(1)}px ${(80 * bw).toFixed(1)}px -${(20 * bw).toFixed(1)}px rgba(25,35,130,.45)`; rim.style.background = `linear-gradient(135deg, rgba(255,255,255,${(0.16 * rimA).toFixed(3)}), rgba(255,255,255,0) 40%)`;
+          win.style.boxShadow = "none";
+        }
+        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tl.to(clock, { t: 10, duration: 10, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        render(0);
+        (window.__timelines = window.__timelines || {})["b2-merge"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

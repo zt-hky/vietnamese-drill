@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8"><title>UI.chatgpt demo</title>
+<link rel="stylesheet" href="../frame/frame.css"><link rel="stylesheet" href="chatgpt.css">
+<script src="../frame/frame.js"></script><script src="chatgpt.js"></script>
+<style>
+ body{margin:0;background:#dfe3f2;font:13px system-ui,sans-serif}
+ #bar{position:fixed;z-index:9;left:0;right:0;top:0;height:34px;background:#12103a;color:#fff;display:flex;gap:6px;align-items:center;padding:0 10px}
+ #bar button{font:inherit;border:0;border-radius:6px;padding:4px 10px;background:#2b3ff2;color:#fff;cursor:pointer}
+ #bar button.on{background:#ff7aa8;color:#12103a}
+ #stage{padding:40px 10px 10px}
+ .sheet{display:grid;grid-template-columns:repeat(3,500px);gap:10px}
+ .sheet .cell{position:relative;width:500px;height:310px;overflow:hidden}
+ .sheet .in{width:1000px;height:620px;transform:scale(.5);transform-origin:0 0}
+ .sheet .tag{position:absolute;left:6px;bottom:4px;background:#12103a;color:#fff;border-radius:4px;padding:2px 8px;font:12px system-ui;z-index:9}
+</style>
+<div id="bar"></div><div id="stage"></div>
+<script>
+/* states are continuous: typed 0..1, sent 0..1, variant, tools 0..3, worked 0..1, answer 0..1, t */
+var STATES={
+ empty:   {typed:0, sent:0, caret:1},
+ typing:  {typed:.4, sent:0, caret:1},
+ typed:   {typed:1, sent:0, caret:1},
+ sent:    {typed:1, sent:1, variant:'without', answer:0},
+ stream:  {typed:1, sent:1, variant:'without', answer:.45},
+ page:    {typed:1, sent:1, variant:'without', answer:1},
+ tools:   {typed:1, sent:1, variant:'with', tools:1.6, t:.4},
+ toolsdone:{typed:1, sent:1, variant:'with', tools:3, worked:1, answer:0},
+ short:   {typed:1, sent:1, variant:'with', tools:3, worked:1, answer:1}
+};
+var q=new URLSearchParams(location.search), stage=document.getElementById('stage'), bar=document.getElementById('bar');
+function mk(host,k){ var w=UI.chatgpt.mount(host,{width:1000,height:620,tileSrc:'tile.svg'}); w.set(STATES[k]); return w; }
+if(q.get('sheet')){
+  bar.style.display='none'; stage.className='sheet'; stage.style.padding='6px';
+  Object.keys(STATES).forEach(function(k){ var c=document.createElement('div'); c.className='cell'; var i=document.createElement('div'); i.className='in'; c.appendChild(i); var t=document.createElement('span'); t.className='tag'; t.textContent=k; c.appendChild(t); stage.appendChild(c); mk(i,k); });
+}else{
+  if(q.get('bare')){bar.style.display='none';stage.style.padding=0;}
+  var host=document.createElement('div'); stage.appendChild(host);
+  var w=window.w=mk(host,q.get('s')||'empty');
+  Object.keys(STATES).forEach(function(k){ var b=document.createElement('button'); b.textContent=k; b.onclick=function(){w.set(STATES[k])}; bar.appendChild(b); });
+  if(q.get('j')) w.set(JSON.parse(q.get('j')));
+}
+</script>

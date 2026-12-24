@@ -1,0 +1,18 @@
+/* Window chrome shared by every app window of the film. Light only. */
+.frame-lights { display: inline-flex; gap: 9px; align-items: center; }
+.frame-lights i { display: block; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
+.frame-lights i:nth-child(1) { background: #ff5f57; }
+.frame-lights i:nth-child(2) { background: #febc2e; }
+.frame-lights i:nth-child(3) { background: #28c840; }
+.frame-caption { position: absolute; top: 0; right: 0; display: flex; height: var(--frame-bar, 40px); }
+.frame-caption i { display: grid; place-items: center; width: 46px; height: 100%; }
+.frame-caption svg { width: 10px; height: 10px; fill: none; stroke: #1b1b1b; stroke-width: 1; }
+/* put on the app root: outer shape and rim of the window */
+.frame-mac { border-radius: 22px; overflow: hidden; }
+.frame-win { border-radius: 8px; overflow: hidden; }
+.frame-mac::after, .frame-win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 99; }
+.frame-mac::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1.5px 1px rgba(255, 255, 255, .95), inset 0 0 0 1.5px rgba(20, 20, 50, .07); }
+.frame-win::after { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .13); }
+/* macOS 27 Liquid Glass panel (sidebar, toolbar capsule, Dock): needs something behind it to bend */
+.frame-glass { background: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34)); backdrop-filter: blur(26px) saturate(1.7) brightness(1.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), inset 1.5px 1.5px 1.5px -.5px rgba(255, 255, 255, .95), inset -1.5px -1.5px 1.5px -.5px rgba(255, 255, 255, .7), 0 10px 30px -10px rgba(20, 24, 80, .22); }

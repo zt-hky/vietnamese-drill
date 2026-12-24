@@ -1,0 +1,351 @@
+<template>
+  <style>
+    @font-face { font-family: "T3 Inter"; font-weight: 100 900; src: url("assets/img/a3-inter.ttf") format("truetype"); }
+    #t3-check-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; font-family: "Mona Sans"; color: #12103a; }
+    #t3-bg { position: absolute; inset: 0; background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%), #2b3ff2; }
+    #t3-mist { position: absolute; inset: 0; background: #eef0fb; opacity: 0; }
+    #t3-fields { position: absolute; inset: 0; }
+    #t3-wrap { position: absolute; inset: 0; }
+    #t3-sheet { position: absolute; left: 190px; top: 170px; width: 900px; transform-style: preserve-3d; visibility: hidden; font-family: "T3 Inter"; }
+    #t3-face { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 34px; background: linear-gradient(180deg, #ffffff, #fbfbff); transform: translateZ(44px);
+      box-shadow: inset 0 0 0 2px #fff, 0 0 0 1.5px rgba(43, 63, 242, .08), 0 60px 90px -40px rgba(30, 40, 160, .38), 0 20px 40px -20px rgba(30, 40, 160, .20); }
+    .t3-ed { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: linear-gradient(90deg, #aebfff, #f1f4ff 50%, #b9c8ff); }
+    #t3-edl, #t3-edr { width: 44px; transform: rotateY(-90deg); }
+    #t3-edt, #t3-edb { height: 44px; transform: rotateX(90deg); background: linear-gradient(180deg, #aebfff, #f1f4ff 50%, #b9c8ff); }
+    #t3-was { position: absolute; left: 840px; top: 460px; width: 240px; height: 200px; -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); }
+    #t3-bead { position: absolute; left: 920px; top: 500px; width: 80px; height: 80px; border-radius: 50%; will-change: transform;
+      background: radial-gradient(circle at 34% 28%, #ffd3e2 0%, #ff8fb6 30%, #ff7aa8 52%, #ee5a92 100%); box-shadow: inset -6px -8px 14px rgba(190, 40, 100, .35), inset 5px 6px 10px rgba(255, 255, 255, .45), 0 18px 30px -10px rgba(6, 10, 100, .5); }
+    #t3-green { position: absolute; inset: 0; background: #0b7a5e; visibility: hidden; }
+    #t3-fields i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 18%, transparent) 72%, transparent 100%); }
+    #t3-head { position: absolute; left: 0; top: 0; width: 900px; height: 84px; border-bottom: 2px solid #e8ebf8; }
+    #t3-head b { position: absolute; left: 64px; top: 0; line-height: 84px; font-size: 46px; font-weight: 640; letter-spacing: -.02em; color: #12103a; }
+    #t3-head i { position: absolute; top: 30px; width: 24px; height: 24px; border-radius: 50%; background: #dfe4fa; }
+    .t3-row { position: absolute; left: 0; width: 900px; display: flex; align-items: center; padding-left: 64px; }
+    .t3-c { position: relative; transform-origin: 0 50%; }
+    .t3-halo { position: absolute; inset: -6px -10px; border-radius: 32px; border: 4px solid #d6263c; opacity: 0; pointer-events: none; }
+    .t3-line { display: flex; align-items: center; height: 54px; line-height: 54px; white-space: pre; position: relative; }
+    .t3-btn { display: inline-flex; align-items: center; height: 88px; padding: 0 46px; border-radius: 26px; font-size: 44px; font-weight: 600; letter-spacing: -.01em; }
+    .t3-fill { background: #2b3ff2; color: #fff; box-shadow: 0 14px 24px -12px rgba(43, 63, 242, .7); }
+    .t3-outline { background: #fff; color: #2b3ff2; box-shadow: inset 0 0 0 3.5px #2b3ff2; }
+    .t3-soft { background: #e3e8ff; color: #2b3ff2; }
+    .t3-label { font-size: 48px; font-weight: 520; letter-spacing: -.015em; color: #12103a; }
+    .t3-gl { position: relative; display: inline-block; height: 54px; }
+    .t3-gl span { position: absolute; left: 0; top: 0; }
+    .t3-clipw { display: inline-block; overflow: hidden; height: 54px; white-space: pre; }
+    .t3-chip { position: absolute; left: 0; top: -5px; height: 64px; line-height: 64px; padding: 0 14px; border-radius: 16px; background: #e0e6ff; color: #2b3ff2; font-weight: 640; font-size: 40px; box-shadow: inset 0 0 0 3px #b7c3ff, 0 10px 14px -8px rgba(43, 63, 242, .5); white-space: pre; }
+    .t3-slotbox { position: absolute; left: 0; top: -5px; height: 64px; border-radius: 16px; border: 3.5px dashed #2b3ff2; opacity: 0; }
+    .t3-fl { position: relative; display: inline-block; height: 54px; perspective: 380px; }
+    .t3-fl div { position: absolute; left: 0; width: 100%; height: 27px; overflow: hidden; }
+    .t3-fl div span { position: absolute; left: 50%; transform: translateX(-50%); line-height: 54px; white-space: pre; }
+    .t3-ft { top: 0; border-radius: 9px 9px 0 0; transform-origin: 50% 100%; }
+    .t3-fb { top: 27px; border-radius: 0 0 9px 9px; transform-origin: 50% 0; }
+    .t3-ft span { top: 0; } .t3-fb span { top: -27px; }
+    .t3-toast { position: relative; width: 800px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 3px #e4e8fa, 0 22px 30px -18px rgba(30, 40, 160, .35); font-size: 37px; font-weight: 500; letter-spacing: -.01em; line-height: 50px; color: #12103a; }
+    .t3-ic { position: absolute; left: 26px; top: 50%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: #e8960c; color: #fff; text-align: center; font-weight: 800; font-size: 34px; line-height: 52px; }
+    .t3-tl { position: absolute; white-space: pre; left: 100px; }
+    .t3-rollw { display: inline-block; height: 54px; overflow: hidden; position: relative; }
+    .t3-roll { position: absolute; left: 0; top: 0; }
+    .t3-roll div { height: 54px; line-height: 54px; }
+    #t3-bar { position: absolute; left: 70px; top: 0; width: 1100px; height: 76px; margin-top: -38px; opacity: 0; border-radius: 38px; will-change: transform;
+      background: linear-gradient(180deg, rgba(255, 140, 190, .0) 0%, rgba(255, 140, 190, .38) 14%, rgba(255, 255, 255, .0) 34%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, 0) 66%, rgba(70, 100, 255, .38) 86%, rgba(70, 100, 255, 0) 100%);
+      box-shadow: 0 0 40px 10px rgba(180, 196, 255, .45), inset 0 0 0 2px rgba(255, 255, 255, .85); }
+    #t3-bar::after { content: ""; position: absolute; left: 24px; right: 24px; top: 31px; height: 14px; border-radius: 7px; background: rgba(255, 255, 255, .95); filter: blur(3px); }
+    .t3-flag { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; }
+    .t3-pole { position: absolute; left: 1196px; width: 110px; height: 140px; transform-origin: 14px 134px; }
+    .t3-pill { position: absolute; height: 78px; border-radius: 26px; background: #fff; padding: 0 22px; line-height: 78px; font-size: 42px; font-weight: 660; letter-spacing: -.02em; white-space: nowrap; transform-origin: 0 50%; box-shadow: 0 20px 30px -16px rgba(30, 40, 160, .35); }
+    .t3-tick { position: absolute; width: 78px; height: 78px; border-radius: 50%; background: #0b7a5e; opacity: 0; visibility: hidden; box-shadow: 0 14px 20px -10px rgba(11, 122, 94, .6); }
+    .t3-cap { position: absolute; left: 100px; top: 36px; font-size: 62px; line-height: 80px; font-weight: 740; letter-spacing: -.035em; white-space: nowrap; color: #12103a; opacity: 0; }
+    #t3-count { position: absolute; right: 100px; top: 26px; display: flex; align-items: baseline; gap: 20px; white-space: nowrap; opacity: 0; }
+    #t3-num { display: inline-block; font-size: 100px; line-height: 100px; font-weight: 800; letter-spacing: -.04em; color: #12103a; transform-origin: 50% 80%; }
+    #t3-cl { font-size: 52px; line-height: 64px; font-weight: 640; letter-spacing: -.025em; color: #12103a; }
+    #t3-meas { position: absolute; left: -9999px; top: 0; white-space: pre; font-family: "T3 Inter"; }
+  </style>
+  <div id="t3-check-root" data-composition-id="t3-check" data-width="1920" data-height="1080">
+    <div id="t3-bg"></div>
+    <div id="t3-mist"></div>
+    <div id="t3-fields"><i style="--c: rgba(43, 63, 242, .62)"></i><i style="--c: rgba(255, 122, 168, .6)"></i><i style="--c: rgba(11, 122, 94, .34)"></i><i style="--c: rgba(255, 122, 168, .55)"></i><i style="--c: rgba(43, 63, 242, .6)"></i><i style="--c: rgba(255, 122, 168, .6)"></i><i style="--c: rgba(11, 122, 94, .32)"></i><i style="--c: rgba(43, 63, 242, .62)"></i></div>
+    <div id="t3-bead"></div>
+    <img id="t3-was" src="assets/img/bead.png" alt="">
+    <div id="t3-wrap" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="t3-sheet"><div id="t3-face"><div id="t3-head"><b>Bản nháp</b><i style="right:64px"></i><i style="right:104px"></i><i style="right:144px"></i></div></div><div class="t3-ed" id="t3-edl"></div><div class="t3-ed" id="t3-edr"></div><div class="t3-ed" id="t3-edt"></div><div class="t3-ed" id="t3-edb"></div></div>
+      <div id="t3-bar"></div>
+    </div>
+    <div class="t3-cap" id="t3-cap1">Quét từng câu, chỉ đúng chỗ sai</div>
+    <div class="t3-cap" id="t3-cap2">Sửa xong, quét lại: sạch lỗi</div>
+    <div id="t3-count"><span id="t3-num">0</span><span id="t3-cl">chỗ cần sửa</span></div>
+    <div id="t3-green"></div>
+    <div id="t3-meas"></div>
+  </div>
+  <script>
+    (() => {
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["t3-check-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const items = await (await fetch("content/12-vi-check.json")).json().then((j) => j.items).catch(() => null);
+        const ITEMS = items || [];
+        await Promise.all([
+          document.fonts.load('600 42px "T3 Inter"', "Lưu Các Thay Đổi Hủy bỏ cuộc hẹn lịch khám Đăng kí ký"),
+          document.fonts.load('520 46px "T3 Inter"', "Hôm nay còn chỗ trống {count}"),
+          document.fonts.load('500 40px "T3 Inter"', "Đã xảy ra lỗi không mong muốn trong quá trình xử lý yêu cầu của bạn. Vui lòng thử lại."),
+          document.fonts.load('640 46px "T3 Inter"', "Bản nháp"),
+          document.fonts.load('740 62px "Mona Sans"', "Quét từng câu, chỉ đúng chỗ sai Sửa xong, quét lại: sạch lỗi"),
+          document.fonts.load('800 100px "Mona Sans"', "0123456789"),
+          document.fonts.load('640 52px "Mona Sans"', "chỗ cần sửa"),
+          document.fonts.load('660 42px "Mona Sans"', "Viết hoa sai kiểu Mất số {count} Chưa đúng từ ngành y Quá dài: 67/60 ký tự Chưa đúng từ chuẩn"),
+        ]);
+        const $ = (s) => document.querySelector(s);
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const ease = (n, a, b, t) => E(n)(clamp((t - a) / (b - a)));
+        const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+        const mk = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+        const meas = $("#t3-meas");
+        const mw = (text, font) => { meas.style.font = font; meas.textContent = text; return meas.getBoundingClientRect().width; };
+        const FB = '600 42px "T3 Inter"', FL = '520 46px "T3 Inter"', FT = '500 37px "T3 Inter"';
+        const sheet = $("#t3-sheet"), face = $("#t3-face"), bead = $("#t3-bead"), green = $("#t3-green");
+
+        // ---- data (content/12-vi-check.json, verbatim) ----
+        const D = {
+          nut_luu: { src: "Lưu Các Thay Đổi", finding: "Viết hoa sai kiểu", sev: "warning", fixed: "Lưu thay đổi" },
+          gio_trong: { src: "Hôm nay còn chỗ trống", finding: "Mất số {count}", sev: "error", fixed: "Hôm nay còn {count} chỗ" },
+          huy: { src: "Hủy bỏ cuộc hẹn", finding: "Chưa đúng từ ngành y", sev: "info", fixed: "Hủy lịch khám" },
+          loi_mang: { src: "Đã xảy ra lỗi không mong muốn trong quá trình xử lý yêu cầu của bạn", finding: "Quá dài: 67/60 ký tự", sev: "warning", fixed: "Đã xảy ra lỗi. Vui lòng thử lại." },
+          dk: { src: "Đăng kí", finding: "Chưa đúng từ chuẩn", sev: "info", fixed: "Đăng ký" },
+        };
+        const KEYS = ["nut_luu", "gio_trong", "huy", "loi_mang", "dk"];
+        // sanity: the json on disk is the source of truth for the strings used above
+        ITEMS.forEach((it) => { const d = D[it.id]; if (d) { d.finding = it.finding; d.sev = it.severity; d.src = it.tgt; d.fixed = it.fixed; } });
+        const SEV = { error: "#d6263c", warning: "#e08a00", info: "#2b3ff2" };
+
+        // ---- rows ----
+        const SP = mw(" ", FB), SPL = mw(" ", FL), SPT = mw(" ", FT);
+        const rows = KEYS.map((k, i) => { const r = mk("div", "t3-row", face); const c = mk("div", "t3-c", r); const halo = mk("div", "t3-halo", c); return { r, c, halo }; });
+
+        // row 0: button, capitals sink
+        const R0 = rows[0], b0 = mk("div", "t3-btn t3-fill", R0.c), l0 = mk("div", "t3-line", b0);
+        mk("span", "", l0, "Lưu"); mk("span", "", l0).style.width = SP + "px";
+        const cacW = mw("Các ", FB), cac = mk("span", "t3-clipw", l0, "Các "); cac.style.width = cacW + "px";
+        const glyph = (parent, A, a, rest, font) => { const g = mk("span", "t3-gl", parent); const sa = mk("span", "", g, A), sb = mk("span", "", g, a); mk("span", "", parent, rest); return { g, sa, sb, wa: mw(A, font), wb: mw(a, font) }; };
+        const gT = glyph(l0, "T", "t", "hay", FB);
+        mk("span", "", l0).style.width = SP + "px";
+        const gD = glyph(l0, "Đ", "đ", "ổi", FB);
+        R0.halo.style.inset = "-6px -10px";
+
+        // row 1: label, {count} tile
+        const R1 = rows[1], l1 = mk("div", "t3-line t3-label", R1.c);
+        mk("span", "", l1, "Hôm nay còn ");
+        const chipTxt = "{count}", chipW = mw(chipTxt, '640 40px "T3 Inter"') + 28;
+        const slot = mk("span", "t3-clipw", l1); slot.style.overflow = "visible"; slot.style.position = "relative";
+        const slotBox = mk("span", "t3-slotbox", slot); slotBox.style.width = chipW + "px";
+        const chip = mk("span", "t3-chip", slot, chipTxt);
+        mk("span", "", l1, "chỗ");
+        const trW = mw(" trống", FL), tr = mk("span", "t3-clipw", l1, " trống"); tr.style.width = trW + "px";
+
+        // row 2: outline button, two split-flaps
+        const R2 = rows[2], b2 = mk("div", "t3-btn t3-outline", R2.c), l2 = mk("div", "t3-line", b2);
+        mk("span", "", l2, "Hủy "); 
+        const flap = (parent, oldT, newT) => {
+          const f = mk("span", "t3-fl", parent), pad = 12;
+          const ft = mk("div", "t3-ft", f), fb = mk("div", "t3-fb", f);               // static: top shows NEW, bottom shows OLD
+          mk("span", "", ft, newT); mk("span", "", fb, oldT);
+          const kt = mk("div", "t3-ft", f), kb = mk("div", "t3-fb", f);               // moving: top OLD falls, bottom NEW falls
+          mk("span", "", kt, oldT); mk("span", "", kb, newT);
+          return { f, ft, fb, kt, kb, wo: mw(oldT, FB), wn: mw(newT, FB), pad };
+        };
+        const fl1 = flap(l2, "bỏ cuộc", "lịch"); mk("span", "", l2).style.width = SP + "px"; const fl2 = flap(l2, "hẹn", "khám");
+
+        // row 3: toast, long sentence folds shorter
+        const R3 = rows[3], toast = mk("div", "t3-toast", R3.c);
+        const L1 = "Đã xảy ra lỗi không mong muốn trong", L2 = "quá trình xử lý yêu cầu của bạn", NEWT = D.loi_mang.fixed;
+        mk("div", "t3-ic", toast, "!");
+        const wl1 = mw(L1, FT);
+        const tline2 = mk("div", "t3-tl", toast, L2); tline2.style.transformOrigin = "50% 0"; tline2.style.perspective = "0";
+        const tlw = mk("div", "t3-tl", toast); tlw.style.perspective = "900px"; tlw.style.width = wl1 + "px"; tlw.style.height = "50px";
+        const lhalf = mk("div", "", tlw); Object.assign(lhalf.style, { position: "absolute", left: 0, top: 0, width: wl1 / 2 + "px", height: "50px", overflow: "hidden", whiteSpace: "pre" }); lhalf.textContent = L1;
+        const rhalf = mk("div", "", tlw); Object.assign(rhalf.style, { position: "absolute", left: wl1 / 2 + "px", top: 0, width: wl1 / 2 + "px", height: "50px", transformOrigin: "0 50%", transformStyle: "preserve-3d" });
+        const rface = mk("div", "", rhalf); Object.assign(rface.style, { position: "absolute", left: 0, top: 0, width: "100%", height: "100%", overflow: "hidden", backfaceVisibility: "hidden", whiteSpace: "pre" });
+        const rtext = mk("span", "", rface, L1); Object.assign(rtext.style, { position: "absolute", left: -wl1 / 2 + "px", top: 0 });
+        const rback = mk("div", "", rhalf); Object.assign(rback.style, { position: "absolute", left: 0, top: 0, width: "100%", height: "100%", transform: "rotateY(180deg)", backfaceVisibility: "hidden", background: "linear-gradient(90deg, #dde3fb, #f4f6ff)", borderRadius: "0 8px 8px 0" });
+        const tnew = mk("div", "t3-tl", toast, NEWT); tnew.style.opacity = 0; tnew.style.transformOrigin = "0 50%";
+
+        // row 4: soft button, letter rolls i -> y
+        const R4 = rows[4], b4 = mk("div", "t3-btn t3-soft", R4.c), l4 = mk("div", "t3-line", b4);
+        mk("span", "", l4, "Đăng k");
+        const rwA = mw("í", FB), rwB = mw("ý", FB), rollw = mk("span", "t3-rollw", l4), roll = mk("div", "t3-roll", rollw); mk("div", "", roll, "í"); mk("div", "", roll, "ý");
+
+        // ---- flags, ticks ----
+        const wrap = $("#t3-wrap"), bar = $("#t3-bar");
+        const flags = KEYS.map((k, i) => {
+          const g = mk("div", "t3-flag", wrap), col = SEV[D[k].sev];
+          const pole = mk("div", "t3-pole", g, `<svg width="110" height="140" viewBox="0 0 110 140"><rect x="10" y="6" width="9" height="130" rx="4.5" fill="#12103a"/><path class="pen" d="M19 12 L96 30 L19 62 Z" fill="${col}"/><circle cx="14.5" cy="8" r="9" fill="#12103a"/></svg>`);
+          const pill = mk("div", "t3-pill", g, D[k].finding); pill.style.boxShadow = `inset 0 0 0 4px ${col}, 0 20px 30px -16px rgba(30,40,160,.35)`;
+          const tick = mk("div", "t3-tick", wrap, `<svg width="78" height="78" viewBox="0 0 78 78"><path d="M21 40 L34 53 L58 26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+          return { g, pole, pill, tick, pen: pole.querySelector(".pen"), col, pw: mw(D[k].finding, '660 42px "Mona Sans"') };
+        });
+        // measure pill width via Mona Sans (not Inter)
+        flags.forEach((f, i) => { meas.style.fontFamily = '"Mona Sans"'; f.pw = f.pill.offsetWidth; meas.style.fontFamily = ""; f.pill.style.width = (f.pw) + "px"; });
+
+        // ---- timeline constants ----
+        const SC = 1.2, SY = 134, HEAD = 84, PAD = 12, RH = 112, T0H = 164, T1H = 114;
+        const FIXA = [8.6, 10.1, 11.6, 13.1, 14.7], LIE = [9.75, 11.15, 12.85, 14.65, 15.75];
+        const P1 = [2.2, 6.6], P2 = [16.1, 16.9], YB0 = 250, YB1 = 990;
+        const barY = (t, P) => mix(YB0, YB1, ease("power1.inOut", P[0], P[1], t));
+        const centres0 = []; { let y = HEAD; [RH, RH, RH, T0H, RH].forEach((h) => { centres0.push(SY + SC * (y + h / 2)); y += h; }); }
+        const POP = centres0.map((c) => { let tt = P1[1]; for (let t = P1[0]; t < P1[1]; t += 0.004) if (barY(t, P1) >= c - 14) { tt = t; break; } return tt; });
+        const CAP = [[1.15, 15.8], [16.1, 19.3]];
+
+        const BL = [[-120, -80, 1100, 0, 1.0], [1560, -100, 1000, 0, 0.7], [1500, 760, 1150, 0, 1.2], [-160, 700, 1000, 0, 0.6], [820, 380, 900, 0, 0.4], [1000, -240, 900, 0, 0.9], [300, 280, 900, 0, 1.1], [1300, 380, 1000, 0, 0.5]];
+        const blobs = [...document.querySelectorAll("#t3-fields i")];
+        function layout(t) {
+          const k4 = ease("power2.inOut", 13.2, 13.9, t), th = mix(T0H, T1H, k4);
+          const hs = [RH, RH, RH, th, RH]; let y = HEAD; const cy = [];
+          rows.forEach((r, i) => { r.r.style.top = y + "px"; r.r.style.height = hs[i] + "px"; cy.push(SY + SC * (y + hs[i] / 2)); y += hs[i]; });
+          { const H = y + PAD, W0 = 900; sheet.style.height = H + "px"; const ed = (id) => $("#t3-ed" + id).style; ed("l").top = "30px"; ed("l").height = (H - 60) + "px"; ed("r").left = W0 + "px"; ed("r").top = "30px"; ed("r").height = (H - 60) + "px"; ed("t").left = "30px"; ed("t").width = (W0 - 60) + "px"; ed("b").left = "30px"; ed("b").top = H + "px"; ed("b").width = (W0 - 60) + "px"; } sheet.style.top = (SY + (SC - 1) / 2 * (y + PAD)) + "px";
+          toast.style.height = (th - 28) + "px";
+          return { cy, th };
+        }
+
+        const was = $("#t3-was"); // the bead as t2-assemble lit it, dissolving into this scene's own
+        await was.decode();
+        function render(t, W) {
+          was.style.opacity = (1 - sstep(0, 0.26, W)).toFixed(3); was.style.visibility = W < 0.26 ? "inherit" : "hidden";
+          // world: the light base with colour blobs (film 1 recipe), revealed by the shrinking pink circle
+          const sw = 1 - spring(t - 0.3, { zeta: 0.82, freq: 1.0 });
+          const showW = W >= 0.9 && W < 23.15;
+          $("#t3-mist").style.opacity = showW ? "1" : "0";
+          $("#t3-fields").style.visibility = showW ? "inherit" : "hidden";
+          BL.forEach((b, k) => { const el = blobs[k], dr = 1 + b[4] * 0.25; el.style.transform = `translate(${(b[0] + Math.sin(W * 0.13 + k * 1.7) * 46 * dr + sw * b[4] * -520).toFixed(1)}px, ${(b[1] + Math.cos(W * 0.11 + k) * 34 * dr + sw * b[4] * 180).toFixed(1)}px) scale(${(b[2] / 100).toFixed(3)})`; });
+          // the pink bead rushes into the lens, floods the frame, then shrinks as a circle
+          { const rush = ease("power3.in", 0.38, 0.98, W), shrink = ease("power3.inOut", 1.02, 1.95, W);
+            const ant = 1 - 0.1 * sstep(0.22, 0.38, W) * (1 - sstep(0.38, 0.42, W));
+            const sc = W < 0.38 ? ant : (1 + rush * 70) * (1 - shrink);
+            bead.style.transform = `scale(${Math.max(sc, 0).toFixed(4)})`; bead.style.visibility = sc > 0.001 && W < 2.0 ? "inherit" : "hidden"; }
+
+          const { cy, th } = layout(t);
+          // sheet float in / out
+          const u = spring(t - 0.3, { zeta: 0.8, freq: 1.0 }), ex = ease("power3.in", 22.45, 23.0, W), settled = sstep(1.6, 2.4, t);
+          const dx = (1 - u) * -520, dy = (1 - u) * -240 + ex * -90 + Math.sin(t * 1.1) * 4 * settled, rx = (1 - u) * 24 + ex * -18, ry = (1 - u) * -78 + Math.sin(t * 0.7) * 1.1 * settled, dz = (1 - u) * -760 + ex * -260;
+          sheet.style.visibility = W >= 0.9 && ex < 0.995 ? "inherit" : "hidden";
+          sheet.style.transform = `perspective(1900px) translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, ${dz.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${SC})`;
+
+          // light bar
+          const p1 = t >= P1[0] - 0.4 && t <= P1[1] + 0.5, p2 = t >= P2[0] - 0.3 && t <= P2[1] + 0.4, P = p2 ? P2 : P1;
+          const by = barY(t, P), bo = p1 || p2 ? (p2 ? sstep(P2[0] - 0.25, P2[0], t) * (1 - sstep(P2[1], P2[1] + 0.3, t)) : sstep(P1[0] - 0.35, P1[0], t) * (1 - sstep(P1[1], P1[1] + 0.4, t))) : 0;
+          bar.style.opacity = (bo * (1 - ex)).toFixed(3); bar.style.transform = `translateY(${by.toFixed(2)}px) translateX(${((Math.sin(t * 0.8) * 4)).toFixed(2)}px)`; bar.style.visibility = bo > 0.001 ? "inherit" : "hidden";
+
+          // rows: refraction under the bar, severity halo
+          rows.forEach((r, i) => {
+            const yc = cy[i], d = Math.abs(by - yc), k = Math.exp(-(d * d) / (2 * 46 * 46)) * bo;
+            r.c.style.transform = `scale(${(1 + 0.04 * k).toFixed(4)}, ${(1 + 0.16 * k).toFixed(4)})`;
+            const pu = t >= POP[i] ? spring(t - POP[i], { zeta: 0.6, freq: 2 }) : 0, fixed = sstep(LIE[i] - 0.5, LIE[i], t);
+            const second = p2 ? Math.exp(-(d * d) / (2 * 60 * 60)) * bo * 0.55 : 0;
+            r.halo.style.borderColor = fixed > 0.5 || second > 0.01 ? "#0b7a5e" : SEV[D[KEYS[i]].sev];
+            r.halo.style.opacity = Math.max(clamp(pu) * (1 - fixed) * 0.95, second * (t > LIE[4] ? 1 : 0)).toFixed(3);
+          });
+
+          // fix 1: capitals sink
+          { const kC = ease("power2.inOut", 8.7, 9.4, t), kT = ease("power2.in", 8.8, 9.45, t), kD = ease("power2.in", 9.0, 9.65, t);
+            cac.style.width = (cacW * (1 - kC)).toFixed(2) + "px"; cac.style.opacity = (1 - clamp(kC * 1.6)).toFixed(3);
+            [[gT, kT], [gD, kD]].forEach(([g, k]) => {
+              g.g.style.width = mix(g.wa, g.wb, k).toFixed(2) + "px";
+              g.sa.style.transform = `translateY(${(k * 30).toFixed(2)}px) scale(${(1 - 0.35 * k).toFixed(3)})`; g.sa.style.opacity = (1 - clamp(k * 1.25)).toFixed(3);
+              g.sb.style.transform = `translateY(${(-(1 - k) * 22).toFixed(2)}px)`; g.sb.style.opacity = clamp((k - 0.25) / 0.75).toFixed(3);
+            });
+          }
+          // fix 2: {count} tile drops into its slot
+          { const kS = ease("power2.inOut", 10.1, 10.55, t), td = t - 10.45, drop = td < 0 ? 0 : td < 0.34 ? ease("power2.in", 0, 0.34, td) : 1;
+            slot.style.width = ((chipW + SPL) * kS).toFixed(2) + "px";
+            slotBox.style.opacity = (kS * (1 - sstep(10.75, 10.95, t))).toFixed(3);
+            const bounce = td > 0.34 ? Math.exp(-(td - 0.34) * 9) * Math.sin((td - 0.34) * 26) : 0;
+            chip.style.transform = `translateY(${((1 - drop) * -340 - bounce * 12).toFixed(2)}px) scale(${(1 + 0.0 + 0.08 * bounce).toFixed(3)}, ${(1 - 0.16 * Math.max(0, bounce)).toFixed(3)})`;
+            chip.style.opacity = t < 10.4 ? 0 : 1; chip.style.transformOrigin = "50% 100%";
+            const kTr = ease("power2.inOut", 10.9, 11.3, t); tr.style.width = (trW * (1 - kTr)).toFixed(2) + "px"; tr.style.opacity = (1 - clamp(kTr * 1.5)).toFixed(3);
+          }
+          // fix 3: split-flaps
+          { const flip = (F, a, b) => {
+              const ph1 = ease("power2.in", a, a + 0.28, t), ph2 = ease("power2.out", a + 0.28, b, t), bg = sstep(a - 0.12, a, t) * (1 - sstep(b + 0.05, b + 0.25, t));
+              const wmax = Math.max(F.wo, F.wn), shrink = ease("power2.inOut", b + 0.1, b + 0.5, t);
+              const w = t < a - 0.12 ? F.wo : mix(mix(F.wo, wmax + F.pad * 2, sstep(a - 0.12, a, t)), F.wn, shrink);
+              const wEnd = t > b + 0.5 ? F.wn : w;
+              F.f.style.width = wEnd.toFixed(2) + "px";
+              const col = `rgba(226,231,255,${(bg * 1).toFixed(3)})`;
+              [F.ft, F.fb, F.kt, F.kb].forEach((e) => (e.style.background = col));
+              F.kt.style.transform = `rotateX(${(-90 * ph1).toFixed(2)}deg)`; F.kt.style.visibility = ph1 < 0.999 ? "inherit" : "hidden";
+              F.kb.style.transform = `rotateX(${(90 * (1 - ph2)).toFixed(2)}deg)`; F.kb.style.visibility = ph1 >= 0.999 ? "inherit" : "hidden";
+              F.kt.style.zIndex = 3; F.kb.style.zIndex = 3;
+              const started = t >= a, landed = ph2 >= 0.999;
+              F.ft.style.visibility = started ? "inherit" : "hidden"; F.fb.style.visibility = landed ? "hidden" : "inherit"; if (!started) { F.kb.style.visibility = "hidden"; }
+              // seam
+              [F.ft, F.fb].forEach((e) => (e.style.boxShadow = bg > 0.01 ? `inset 0 0 0 1px rgba(43,63,242,${(0.12 * bg).toFixed(3)})` : "none"));
+            };
+            flip(fl1, 11.7, 12.3); flip(fl2, 11.95, 12.55); }
+          // fix 4: toast folds, then the long line folds in half, the short one opens
+          { const kF = ease("power2.in", 13.2, 13.8, t), tx = 18;
+            tline2.style.top = (tx + 50) + "px"; tline2.style.transform = `perspective(700px) rotateX(${(-100 * kF).toFixed(2)}deg)`; tline2.style.opacity = (1 - sstep(13.65, 13.85, t)).toFixed(3);
+            tlw.style.top = tx + "px"; tnew.style.top = tx + "px";
+            const kR = ease("power2.inOut", 13.85, 14.4, t);
+            rhalf.style.transform = `rotateY(${(-180 * kR).toFixed(2)}deg)`;
+            tlw.style.opacity = (1 - sstep(14.3, 14.55, t)).toFixed(3);
+            const kN = ease("power3.out", 14.25, 14.7, t); tnew.style.opacity = clamp(kN * 2).toFixed(3); tnew.style.transform = `scaleX(${mix(0.45, 1, kN).toFixed(4)})`;
+          }
+          // fix 5: the letter rolls
+          { const kr = t < 14.8 ? 0 : t < 15.45 ? ease("back.inOut(1.5)", 14.8, 15.45, t) : 1;
+            roll.style.transform = `translateY(${(-54 * kr).toFixed(2)}px)`; rollw.style.width = mix(rwA, rwB, clamp(kr)).toFixed(2) + "px"; }
+
+          // flags and ticks
+          let remaining = 0;
+          flags.forEach((f, i) => {
+            const popped = t >= POP[i], lie = t >= LIE[i];
+            if (popped && !lie) remaining++; if (popped && !lie && false) remaining++;
+            const base = cy[i] + 40, x = 1196;
+            const su = popped ? spring(t - POP[i], { zeta: 0.42, freq: 2.3 }) : 0, pu = popped ? spring(t - POP[i] - 0.1, { zeta: 0.55, freq: 2.1 }) : 0;
+            const lu = ease("power3.in", LIE[i], LIE[i] + 0.38, t), gone = sstep(LIE[i] + 0.25, LIE[i] + 0.45, t);
+            f.g.style.visibility = popped && gone < 0.999 && ex < 0.99 ? "inherit" : "hidden"; f.g.style.opacity = ((1 - gone) * (1 - ex)).toFixed(3);
+            f.pole.style.top = (base - 134) + "px";
+            const wave = Math.sin((t - POP[i]) * 7 + i);
+            f.pen.setAttribute("d", `M19 12 L${(96 + 4 * wave).toFixed(1)} ${(30 + 3 * wave).toFixed(1)} L19 62 Z`);
+            f.pole.style.transform = `scale(${(clamp(su, 0, 1.3) * 0.78).toFixed(4)}) rotate(${(lu * 92).toFixed(2)}deg)`;
+            f.pole.style.transformOrigin = "14.5px 134px";
+            const pl = ease("power2.in", LIE[i], LIE[i] + 0.25, t);
+            f.pill.style.left = (x + 92) + "px"; f.pill.style.top = (cy[i] - 39) + "px";
+            f.pill.style.transform = `scale(${(clamp(pu, 0, 1.15) * (1 - pl)).toFixed(4)}) translateX(${(pl * -30).toFixed(2)}px)`;
+            // tick
+            const tu = t >= LIE[i] + 0.3 ? spring(t - LIE[i] - 0.3, { zeta: 0.55, freq: 2.2 }) : 0;
+            f.tick.style.left = (x + 4) + "px"; f.tick.style.top = (cy[i] - 39) + "px";
+            const last = i === 4, fl2 = last ? ease("power3.in", 22.55, 23.15, W) : 0;
+            f.tick.style.visibility = tu > 0.001 && (last ? W < 23.2 : ex < 0.99) ? "inherit" : "hidden"; f.tick.style.opacity = (last ? 1 : 1 - ex).toFixed(3); f.tick.style.transform = `scale(${(clamp(tu, 0, 1.25) * (1 + fl2 * 48)).toFixed(4)})`; f.tick.style.zIndex = last ? 20 : 1; f.tick.firstChild.style.opacity = (1 - clamp(fl2 * 2.5)).toFixed(3);
+          });
+          // counter
+          { const nPop = POP.filter((p) => t >= p).length, nLie = LIE.filter((p) => t >= p).length, n = nPop - nLie;
+            const lastChange = Math.max(...POP.concat(LIE).filter((p) => t >= p), -9);
+            const numEl = $("#t3-num"); if (numEl.dataset.n !== String(n)) { numEl.dataset.n = n; numEl.textContent = n; }
+            const bump = spring(t - lastChange, { zeta: 0.45, freq: 2.6 }) ;
+            numEl.style.transform = `scale(${(1 + 0.3 * (1 - bump) * (lastChange > 0 ? 1 : 0)).toFixed(4)})`;
+            const green = sstep(LIE[4], LIE[4] + 0.4, t);
+            numEl.style.color = green > 0.5 ? "#0b7a5e" : "#12103a"; $("#t3-cl").style.color = green > 0.5 ? "#0b7a5e" : "#12103a";
+            const co = $("#t3-count"); const vi = sstep(P1[0] - 0.1, P1[0] + 0.35, t) * (1 - ex);
+            co.style.opacity = vi.toFixed(3); co.style.transform = `translateY(${((1 - sstep(P1[0] - 0.1, P1[0] + 0.45, t)) * 24).toFixed(2)}px)`;
+          }
+          // exit: the last tick has flooded the frame green, then the circle shrinks away to the cobalt
+          { const tcx = 1196 + 4 + 39, tcy = cy[4], sh = ease("power3.inOut", 23.2, 23.92, W), R = 2000 * (1 - sh), cx = mix(tcx, 960, sh), cyy = mix(tcy, 540, sh);
+            green.style.visibility = W >= 23.12 && R > 1 ? "inherit" : "hidden"; green.style.clipPath = `circle(${R.toFixed(1)}px at ${cx.toFixed(1)}px ${cyy.toFixed(1)}px)`; }
+          // captions
+          [$("#t3-cap1"), $("#t3-cap2")].forEach((c, i) => {
+            const [a, b] = CAP[i], v = ease("power2.out", a, a + 0.45, t) * (1 - ease("power2.in", b - 0.35, b, t));
+            c.style.opacity = v.toFixed(3); c.style.visibility = v > 0.002 ? "inherit" : "hidden";
+            c.style.transform = `translateY(${((1 - ease("power3.out", a, a + 0.55, t)) * 28 - ease("power2.in", b - 0.35, b, t) * 14).toFixed(2)}px)`;
+          });
+        }
+        // 24 s scene. Wall seconds -> design seconds: the bead opening, each fix 1.6 s with a 0.4 s rest, a still end, then the green match cut
+        const SEG = [[0, 0.9, 0.25, 0.25], [0.9, 2.8, 0.25, 2.2], [2.8, 9.2, 2.2, 8.6]];
+        for (let i = 0; i < 5; i++) { const n0 = 9.2 + 2.0 * i, o0 = 8.6 + 1.5 * i; SEG.push([n0, n0 + 1.6, o0, o0 + 1.5], [n0 + 1.6, n0 + 2.0, o0 + 1.5, o0 + 1.5]); }
+        SEG.push([19.2, 22.5, 16.1, 19.4], [22.5, 24.0, 19.4, 19.4]);
+        const design = (tf) => { for (const [n0, n1, o0, o1] of SEG) if (tf <= n1) return mix(o0, o1, clamp((tf - n0) / (n1 - n0))); return 19.4; };
+        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tl.to(clock, { t: 24, duration: 24, ease: "none", onUpdate: () => render(design(clock.t), clock.t) }, 0);
+        render(0.25, 0);
+        window.__t3 = { POP, LIE, FIXA };
+        (window.__timelines = window.__timelines || {})["t3-check"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

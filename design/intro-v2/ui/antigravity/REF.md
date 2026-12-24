@@ -1,25 +1,30 @@
 # UI.antigravity: sources
 
-Target: Antigravity App 2.43 (the agent-first desktop app, not the IDE), Software Engineering layout, dark theme. Rebuilt from official screenshots plus shipped assets. The app itself is login-gated (Google sign-in), so there is no live capture.
+Target: Antigravity App 2.43.0 (released 2026-12-22, "Latest" in the official changelog; the agent-first desktop app, not the IDE), light theme, Windows 11 frame (`opts.os = 'win'`, default; `'mac'` gives the macOS traffic lights). Mount size 1000x620 CSS px, sidebar collapsed, answer text 18px (the app zoomed in, ~30px on the frame at 1.7x). The app is login-gated (Google sign-in), so there is no live capture; the vendor package 2.43.0 was only unpacked, never run for this rework.
 
 | Part | Source |
 |---|---|
-| Layout, colours, radii, spacing | measured from the official docs screenshots (dark, default): `antigravity.google/docs` images `ag-kw-artifact-comment.png` (1600x900, 1:1), `ag-overview-panel.png` (2x), `ag-app-hero-browser-dark.png` (1920x1080) |
-| Font | Google Sans (npm `@fontsource/google-sans`, woff2 latin/latin-ext/vietnamese 400/500/600/700) at 14px, the default in Settings > Appearance. Google Sans Code (`@fontsource/google-sans-code`) is bundled for code spans |
-| Icons | Lucide (npm `lucide-static`), the set the app uses; paths embedded in `antigravity.js` |
-| Model chip `Claude Opus 5.5` + muted effort `High` (`opts.model`, `opts.effort`): the picker lists models as name + effort (docs/models: Claude Opus 5.5, efforts Low/Medium/High/Max, High first). No icon: the Claude picker icon was not found in any official asset. Permission "Request Review", placeholder `Ask anything, @ to mention, / for actions`, "New Conversation", "Automations", "Customizations", "Projects", "Settings", "Worked for Ns" | strings from the same screenshots / docs / app binary strings |
-| Gemini sparkle | four-point star in the Gemini blue-purple-pink gradient (rebuilt, not a vector from the app) |
-| Emoji | Noto Color Emoji subset (only the 17 emoji used, COLRv1, 11 KB woff2) in `fonts/noto-color-emoji-subset.woff2`, made with fonttools from the system font |
-| Post text | `content/05-facebook-khong-skill.md` (without) and `content/08-facebook-co-skill.txt` (with, up to the closing `---`; the hashtag line is shown unless `hashtags:false`, which drops it when it is the last paragraph) |
+| Logo `logo.svg` | official press kit, `antigravity.google/assets/brand/logos/antigravity-symbol-full-color.svg` (byte-identical vector, filters and masks kept). Same mark as the site's favicon (`/favicon.svg`) and the app's `icon.png` |
+| App tile `tile.svg` | the same vector centred on a white rounded square (radius 23%), made for this film; used in the Windows title bar |
+| Light palette and geometry | official light marketing screenshots of 2.4x: `antigravity.google/assets/image/product/v2/app-neon.webp` (new-conversation screen, light: warm off-white `#f5f3ef`..`#fbf9f7` surface, `#f2f0ee` chrome, white composer r~22, grey strip `#ececea` under it with `Local` / `New Worktree`, dark round send button with the audio-spark glyph, model chip `Gemini Neon` + chevron, placeholder `Ask anything, @ to mention, / for actions`) and `product/antigravity-2/hero.jpg` (composer, project chip `Project One`). Sampled greys are in `antigravity.css` |
+| Conversation layout | official docs screenshots (dark, same structure): right-aligned rounded user bubble, `Worked for Ns >` header, steps list, answer in the centre column, copy/thumbs row, composer docked at the bottom. Colours mapped to the light tokens above |
+| Model chip | `Gemini Neon` (top of the model selector and default for new conversations per docs/models). Effort is muted text after the name (`opts.effort`, empty by default as in the light screenshot) |
+| Title bar | back / forward / panel-left / search icons and the breadcrumb `project / conversation` follow the 2.4x screenshots; Windows caption buttons come from `ui/frame` (`customWindowControls` in the package shows the app draws its own controls on Windows) |
+| Font | Google Sans (npm `@fontsource/google-sans`, open licence, woff2 latin/latin-ext/vietnamese 400-700), the default in Settings > Appearance |
+| Icons | Lucide (npm `lucide-static`), the set the app uses; paths embedded in `antigravity.js` (plus a hand-drawn `audio-spark` for the send button) |
+| Emoji | Noto Color Emoji subset (the emoji used in the post, `fonts/noto-color-emoji-subset.woff2`) |
+| Post text | `content/05-facebook-khong-skill.md` (without, between the `---` lines) and `content/08-facebook-co-skill.txt` (with, up to the closing `---`; the hashtag line is dropped with `hashtags:false`). Both verified equal to the embedded strings |
 
-- `variant:'without'` shows only a collapsed `Worked for 9s >` (no skill, no MCP rows); `variant:'with'` shows `vi_brief` and `vi_check`.
+- `variant:'without'` shows only a collapsed `Worked for 9s >`; `variant:'with'` shows `vi_brief` and `vi_check` rows.
+- States: `typed` 0..1, `sent` 0..1, `step` 0..2, `answer` 0..1, `variant`, `expanded`, `hashtags`. `rect()` keys: composer, caret, bubble, surface, steps, step:n, answer, answer:n.
 
 ## Inferred (not seen in a screenshot)
-- Tool rows `Ran MCP tool  vi_brief  vietnamese-drill`: the wording comes from the binary strings ("Running MCP tool", "MCP tool: %s/%s") and the row grammar of the real "Analyzed README.md #L1-178" rows. The default "Default summaries" setting would show only a collapsed `Worked for Ns >`; the expanded form is used so the tools are visible (`expanded:false` shows the collapsed header).
-- Project name `lop-ve-cho-be`, the conversation titles, the "14s" and "now" labels: invented placeholders for sidebar content.
-- New-conversation screen: project chip above a centred composer, after `agp-app-neon.webp`.
+- Every light-theme conversation view (bubble, steps, answer, action row): no official light screenshot of a conversation exists; tokens are the light analogues of the dark ones in the docs images.
+- Rows `Ran MCP tool  vi_brief  vietnamese-drill`: wording from the package strings ("Running MCP tool", "MCP tool: %s/%s"). The default "Default" conversation-steps setting would show only a collapsed `Worked for Ns >`; the expanded form is used so the tools are visible.
+- The collapsed-sidebar surface (plain rounded panel on the chrome colour), the project name `lop-ve-cho-be`, the conversation title, `Worked for 14s`: placeholders.
+- The title-bar app tile on Windows.
 
 ## Known differences
-- Not a live capture. Glyph rasterisation is Chromium on Linux, so hinting is not identical to the real app on macOS.
-- Composer is 792px wide, the real one ~774px at the same scale.
-- Dark only.
+- Not a live capture. Glyph rasterisation is Chromium on Linux.
+- The composer is 660px wide in a 1000px window (real: about half the window); chosen so text reads big.
+- `compare.png`: left the real light screenshot (macOS frame, magnified), right ours at the same text scale; the real one has a bigger composer padding and a 2-chip worktree strip.

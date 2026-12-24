@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8"><title>UI.clinicapp demo</title>
+<link rel="stylesheet" href="clinicapp.css"><script src="clinicapp.js"></script>
+<style>
+ body{margin:0;background:#c9ccd3;font:13px system-ui,sans-serif}
+ .cell{position:relative;display:inline-block;margin:8px;vertical-align:top}
+ .cell .tag{position:absolute;left:6px;top:6px;z-index:99;background:#12103a;color:#fff;border-radius:4px;padding:2px 8px;font:12px system-ui}
+ #ctl{position:fixed;z-index:999;right:8px;top:8px;background:#12103a;color:#fff;padding:8px;border-radius:8px;display:flex;gap:8px;align-items:center}
+</style>
+<div id="stage"></div>
+<script>
+UI.clinicapp.fonts().then(function(){
+/* ?w=590&h=528&layout=narrow|wide&s=<json state>           one app, with a copy slider
+   ?sheet=1&w=..&h=..  &cells=<json [[label,state],...]>      contact sheet                          */
+var q=new URLSearchParams(location.search), W=+(q.get('w')||590), H=+(q.get('h')||528), L=q.get('layout')||undefined;
+var stage=document.getElementById('stage');
+function cell(label,state){var c=document.createElement('div');c.className='cell';var t=document.createElement('span');t.className='tag';t.textContent=label;c.appendChild(t);stage.appendChild(c);
+  var a=UI.clinicapp.mount(c,{width:W,height:H,layout:L});a.set(state);return a;}
+if(q.get('sheet')){
+  var cells=JSON.parse(q.get('cells')||'[["empty",{"view":"empty"}],["form",{"view":"form"}]]');
+  cells.forEach(function(c){cell(c[0],c[1]);});
+}else{
+  var st=JSON.parse(q.get('s')||'{"view":"empty","all":0}');
+  var a=cell('app',st); window.a=a;
+  var ctl=document.createElement('div');ctl.id='ctl';ctl.innerHTML='copy <input type=range min=0 max=1 step=.01 value='+(st.all||0)+' id=r> scroll <input type=range min=0 max=2000 step=1 value='+(st.scroll||0)+' id=sc>';
+  document.body.appendChild(ctl);
+  function up(){st.all=+document.getElementById('r').value;st.scroll=+document.getElementById('sc').value;a.set(st);}
+  ctl.oninput=up;
+}
+});
+</script>

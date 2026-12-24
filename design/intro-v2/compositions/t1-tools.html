@@ -1,0 +1,399 @@
+<template>
+  <style>
+    @font-face { font-family: "T1 Inter"; font-weight: 100 900; src: url("assets/img/a3-inter.ttf") format("truetype"); }
+    #t1-tools-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; font-family: "Mona Sans"; color: #12103a; }
+    #t1-bg { position: absolute; inset: 0; background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%), #2b3ff2; }
+    #t1-mist { position: absolute; inset: 0; opacity: 0; background: #eef0fb; }
+    #t1-fields { position: absolute; inset: 0; }
+    #t1-fields i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 18%, transparent) 72%, transparent 100%); }
+    #t1-stage { position: absolute; inset: 0; perspective: 2000px; perspective-origin: 960px 540px; }
+    #t1-world { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+    .t1-g { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+
+    /* ---- the case (logo tile) ---- */
+    #t1-glow { position: absolute; left: -330px; top: -330px; width: 660px; height: 660px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(214, 222, 255, .55) 34%, rgba(214, 222, 255, 0) 70%); }
+    .t1-half { position: absolute; left: -170px; width: 340px; height: 170px; overflow: hidden; backface-visibility: hidden;
+      background: linear-gradient(160deg, #ffffff 0%, #e6ebff 100%); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .95), inset 0 -26px 50px rgba(120, 140, 255, .22), 0 40px 80px -30px rgba(6, 10, 110, .55); }
+    #t1-ht { top: -170px; border-radius: 90px 90px 0 0; transform-origin: 50% 100%; }
+    #t1-hb { top: 0; border-radius: 0 0 90px 90px; transform-origin: 50% 0%; }
+    .t1-half svg { position: absolute; overflow: visible; }
+    #t1-seam { position: absolute; left: -170px; top: -3px; width: 340px; height: 6px; opacity: 0; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 30%, #fff 70%, rgba(255,255,255,0)); filter: blur(2px); }
+
+    /* ---- slabs: 1240 x 640 glass, 80 thick ---- */
+    .t1-slab { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; visibility: hidden; }
+    .t1-face { position: absolute; backface-visibility: hidden; }
+    .t1-front { left: -620px; top: -320px; width: 1240px; height: 640px; border-radius: 56px; overflow: hidden; transform: translateZ(70px);
+      background: linear-gradient(150deg, rgba(255, 255, 255, .74) 0%, rgba(236, 242, 255, .60) 46%, rgba(190, 206, 255, .70) 100%);
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .98), inset 5px 5px 0 6px rgba(255, 150, 196, .20), inset -5px -5px 0 6px rgba(70, 100, 255, .20), inset 0 0 70px 10px rgba(255, 255, 255, .55), inset 0 -50px 90px rgba(110, 130, 255, .22); }
+    .t1-sheen { position: absolute; inset: -10%; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .85) 50%, rgba(255, 255, 255, 0) 62%); mix-blend-mode: soft-light; opacity: .9; }
+    .t1-back { left: -620px; top: -320px; width: 1240px; height: 640px; border-radius: 56px; transform: rotateY(180deg) translateZ(70px); background: rgba(176, 194, 255, .6); }
+    .t1-side { background: linear-gradient(90deg, rgba(130, 156, 255, .85) 0%, rgba(236, 242, 255, .9) 45%, rgba(150, 172, 255, .85) 100%); }
+    .t1-sl { left: -70px; top: -320px; width: 140px; height: 640px; transform: rotateY(-90deg) translateZ(620px); }
+    .t1-sr { left: -70px; top: -320px; width: 140px; height: 640px; transform: rotateY(90deg) translateZ(620px); }
+    .t1-st { left: -620px; top: -70px; width: 1240px; height: 140px; transform: rotateX(90deg) translateZ(320px); background: linear-gradient(180deg, rgba(150, 172, 255, .92), rgba(244, 246, 255, .95) 50%, rgba(170, 188, 255, .92)); }
+    .t1-sb { left: -620px; top: -70px; width: 1240px; height: 140px; transform: rotateX(-90deg) translateZ(320px); background: linear-gradient(180deg, rgba(170, 188, 255, .92), rgba(120, 140, 255, .92)); }
+    .t1-shadow { position: absolute; left: -860px; top: 316px; width: 1720px; height: 150px; background: radial-gradient(50% 50% at 50% 50%, rgba(6, 10, 100, .42) 0%, rgba(6, 10, 100, .16) 45%, rgba(6, 10, 100, 0) 100%); transform: translateZ(-30px); }
+    .t1-fillmist { position: absolute; inset: 0; background: #eef0fb; opacity: 0; }
+
+    .t1-name { position: absolute; left: 64px; top: 22px; font-size: 100px; line-height: 128px; font-weight: 760; letter-spacing: -.035em; white-space: nowrap; color: #12103a; }
+    .t1-mech { position: absolute; left: 40px; top: 162px; width: 1160px; height: 440px; }
+
+    /* lookup */
+    .lk-card { position: absolute; top: 96px; width: 62px; height: 260px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 3px #c5cffb, 0 6px 14px -6px rgba(30, 40, 160, .35); transform-origin: 50% 100%; z-index: 1; }
+    .lk-card i { position: absolute; left: 0; top: 0; width: 100%; height: 26px; border-radius: 14px 14px 0 0; background: #0b7a5e; opacity: .85; }
+    .lk-card b { position: absolute; left: 12px; width: 38px; height: 7px; border-radius: 4px; background: #dbe1fb; }
+    .lk-drawer { position: absolute; left: 0; top: 318px; width: 1160px; height: 122px; border-radius: 36px; z-index: 4; background: linear-gradient(180deg, rgba(232, 237, 255, .98) 0%, rgba(201, 212, 255, .98) 100%); box-shadow: inset 0 0 0 4px #fff, 0 14px 30px -12px rgba(30, 40, 160, .55); }
+    .lk-drawer span { position: absolute; left: 50%; top: 40px; width: 220px; height: 34px; margin-left: -110px; border-radius: 17px; background: linear-gradient(180deg, #8f9fff, #b3beff); box-shadow: inset 0 3px 5px rgba(20, 30, 140, .45), 0 2px 0 #fff; }
+    .lk-big { position: absolute; left: 190px; top: 0; width: 860px; height: 350px; border-radius: 32px; background: #fff; overflow: hidden; z-index: 2; transform: translateY(340px); visibility: hidden;
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .55), 0 30px 50px -18px rgba(6, 10, 100, .6); }
+    .lk-tab { position: absolute; left: 0; top: 0; width: 100%; height: 68px; background: rgba(0, 0, 0, .14); color: var(--ink); font-size: 46px; line-height: 68px; font-weight: 740; letter-spacing: -.02em; padding-left: 36px; }
+    .lk-in { position: absolute; left: 0; top: 68px; width: 100%; bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+    .lk-en { font-size: 54px; line-height: 66px; font-weight: 560; letter-spacing: -.015em; color: var(--ink); opacity: .78; white-space: nowrap; }
+    .lk-vi { font-size: 88px; line-height: 108px; font-weight: 780; letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
+    .lk-vi em { font-style: normal; background: linear-gradient(180deg, transparent 64%, var(--hl) 64%, var(--hl) 92%, transparent 92%); }
+
+    /* check */
+    .ck-bar { position: absolute; left: 20px; height: 38px; border-radius: 19px; background: #d3daf8; }
+    .ck-btn { position: absolute; left: 20px; top: 132px; width: 570px; height: 116px; border-radius: 34px; background: #2b3ff2; color: #fff; font-family: "T1 Inter"; font-size: 56px; line-height: 116px; font-weight: 620; letter-spacing: -.015em; text-align: center; white-space: nowrap; box-shadow: 0 18px 28px -14px rgba(43, 63, 242, .7); transform-origin: 0 50%; }
+    .ck-halo { position: absolute; left: 8px; top: 120px; width: 594px; height: 140px; border-radius: 44px; border: 5px solid #e08a00; opacity: 0; }
+    .ck-beam { position: absolute; left: -30px; top: 0; width: 1220px; height: 140px; margin-top: -70px; opacity: 0; z-index: 3;
+      background: linear-gradient(180deg, rgba(120, 140, 255, 0) 0%, rgba(120, 150, 255, .30) 18%, rgba(255, 255, 255, .92) 44%, rgba(255, 255, 255, .98) 52%, rgba(150, 170, 255, .34) 82%, rgba(120, 140, 255, 0) 100%); border-radius: 70px; }
+    .ck-beam::before, .ck-beam::after { content: ""; position: absolute; left: 36px; right: 36px; height: 5px; border-radius: 3px; }
+    .ck-beam::before { top: 24%; background: rgba(255, 122, 168, .55); filter: blur(1.5px); }
+    .ck-beam::after { bottom: 24%; background: rgba(43, 63, 242, .55); filter: blur(1.5px); }
+    .ck-flag { position: absolute; z-index: 4; left: 0; top: 0; opacity: 0; transform-origin: 14px 150px; }
+    .ck-pill { position: absolute; z-index: 4; left: 700px; top: 150px; height: 92px; line-height: 92px; padding: 0 28px; border-radius: 30px; background: #fff; font-size: 46px; font-weight: 680; letter-spacing: -.02em; white-space: nowrap; color: #12103a; box-shadow: inset 0 0 0 5px #e08a00, 0 20px 30px -16px rgba(30, 40, 160, .35); transform-origin: 0 50%; opacity: 0; }
+
+    /* brief */
+    .br-svg { position: absolute; left: 0; top: 0; width: 1160px; height: 440px; overflow: visible; }
+    .br-lab { position: absolute; left: 0; top: 352px; width: 360px; height: 76px; text-align: center; }
+    .br-lab span { position: absolute; left: 50%; top: 0; transform: translateX(-50%); height: 76px; line-height: 76px; padding: 0 30px; border-radius: 38px; background: #ff7aa8; color: #12103a; font-size: 50px; font-weight: 740; letter-spacing: -.025em; white-space: nowrap; opacity: 0; box-shadow: 0 14px 22px -12px rgba(190, 40, 100, .6); }
+    .br-clip { position: absolute; left: 640px; top: 0; width: 520px; height: 352px; overflow: hidden; }
+    .br-note { position: absolute; left: 20px; top: 20px; width: 480px; height: 320px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 4px #ffc2d6, 0 22px 34px -16px rgba(150, 40, 90, .45); transform-origin: 50% 100%; overflow: hidden; }
+    .br-note .hd { position: absolute; left: 0; top: 0; width: 100%; height: 50px; background: #ff7aa8; }
+    .br-ln { position: absolute; left: 30px; width: 440px; height: 70px; overflow: hidden; }
+    .br-ln span { position: absolute; left: 0; top: 0; font-size: 45px; line-height: 70px; font-weight: 640; letter-spacing: -.02em; white-space: nowrap; color: #12103a; opacity: 0; }
+    .br-slot { position: absolute; left: 630px; top: 348px; width: 540px; height: 30px; border-radius: 15px; z-index: 3; background: linear-gradient(180deg, #8f9fff, #b3beff); box-shadow: inset 0 4px 6px rgba(20, 30, 140, .5), 0 2px 0 #fff; }
+
+    /* screen overlay */
+    #t1-title { position: absolute; left: 0; top: 150px; width: 1920px; text-align: center; font-size: 132px; line-height: 160px; font-weight: 740; letter-spacing: -.035em; color: #fff; white-space: nowrap; opacity: 0; }
+    #t1-title span { display: inline-block; opacity: 0; }
+    .t1-plate { position: absolute; left: 160px; width: 1600px; border-radius: 56px; opacity: 0; visibility: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .97) 0%, rgba(240, 243, 255, .96) 100%); box-shadow: inset 0 0 0 3px #fff, 0 40px 80px -30px rgba(6, 10, 110, .55), 0 0 0 1.5px rgba(43, 63, 242, .10); text-align: center; }
+    .t1-cap { position: absolute; left: 0; right: 0; top: 26px; font-size: 72px; line-height: 90px; font-weight: 740; letter-spacing: -.035em; color: #12103a; white-space: nowrap; }
+    .t1-figs { position: absolute; left: 0; right: 0; top: 124px; display: flex; justify-content: center; align-items: baseline; gap: 100px; white-space: nowrap; }
+    .t1-fig b { font-size: 100px; line-height: 116px; font-weight: 800; letter-spacing: -.04em; color: #2b3ff2; margin-right: 22px; }
+    .t1-fig u { text-decoration: none; font-size: 54px; line-height: 66px; font-weight: 600; letter-spacing: -.02em; color: #4b4873; }
+    #t1-flat { position: absolute; inset: 0; background: #eef0fb; opacity: 0; visibility: hidden; }
+  </style>
+  <div id="t1-tools-root" data-composition-id="t1-tools" data-width="1920" data-height="1080">
+    <div id="t1-bg"></div>
+    <div id="t1-mist"></div>
+    <div id="t1-fields"><i style="--c: rgba(120, 140, 255, .7)"></i><i style="--c: rgba(255, 122, 168, .42)"></i><i style="--c: rgba(160, 120, 255, .5)"></i><i style="--c: rgba(90, 120, 255, .8)"></i><i style="--c: rgba(255, 122, 168, .36)"></i><i style="--c: rgba(130, 150, 255, .7)"></i><i style="--c: rgba(11, 122, 94, .26)"></i><i style="--c: rgba(160, 120, 255, .45)"></i></div>
+    <div id="t1-stage" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="t1-world">
+        <div class="t1-g" id="t1-case">
+          <div id="t1-glow"></div>
+          <div class="t1-half" id="t1-ht"></div>
+          <div class="t1-half" id="t1-hb"></div>
+          <div id="t1-seam"></div>
+        </div>
+        <div class="t1-slab" id="t1-s0">
+          <div class="t1-shadow"></div>
+          <div class="t1-face t1-back"></div><div class="t1-face t1-side t1-sl"></div><div class="t1-face t1-side t1-sr"></div><div class="t1-face t1-st"></div><div class="t1-face t1-sb"></div>
+          <div class="t1-face t1-front">
+            <div class="t1-sheen"></div>
+            <div class="t1-name">vi_lookup</div>
+            <div class="t1-mech" id="t1-m0">
+              <div id="lk-cards"></div>
+              <div id="lk-bigs" style="position:absolute;left:0;top:0;width:1160px;height:344px;overflow:hidden"></div>
+              <div class="lk-drawer"><span></span></div>
+            </div>
+            <div class="t1-fillmist"></div>
+          </div>
+        </div>
+        <div class="t1-slab" id="t1-s1">
+          <div class="t1-shadow"></div>
+          <div class="t1-face t1-back"></div><div class="t1-face t1-side t1-sl"></div><div class="t1-face t1-side t1-sr"></div><div class="t1-face t1-st"></div><div class="t1-face t1-sb"></div>
+          <div class="t1-face t1-front">
+            <div class="t1-sheen"></div>
+            <div class="t1-name">vi_check</div>
+            <div class="t1-mech" id="t1-m1">
+              <div class="ck-bar" style="top:16px;width:760px"></div>
+              <div class="ck-bar" style="top:76px;width:560px"></div>
+              <div class="ck-halo" id="ck-halo"></div>
+              <div class="ck-btn" id="ck-btn">Lưu Các Thay Đổi</div>
+              <div class="ck-bar" style="top:300px;width:680px"></div>
+              <div class="ck-bar" style="top:362px;width:460px"></div>
+              <div class="ck-flag" id="ck-flag" style="left:600px;top:70px">
+                <svg width="190" height="190" viewBox="0 0 190 190"><rect x="10" y="10" width="10" height="170" rx="5" fill="#12103a"/><path id="ck-pen" d="M20 16 L150 44 L20 90 Z" fill="#e08a00"/><circle cx="15" cy="12" r="11" fill="#12103a"/></svg>
+              </div>
+              <div class="ck-pill" id="ck-pill">Viết hoa sai kiểu</div>
+              <div class="ck-beam" id="ck-beam"></div>
+            </div>
+            <div class="t1-fillmist"></div>
+          </div>
+        </div>
+        <div class="t1-slab" id="t1-s2">
+          <div class="t1-shadow"></div>
+          <div class="t1-face t1-back"></div><div class="t1-face t1-side t1-sl"></div><div class="t1-face t1-side t1-sr"></div><div class="t1-face t1-st"></div><div class="t1-face t1-sb"></div>
+          <div class="t1-face t1-front">
+            <div class="t1-sheen"></div>
+            <div class="t1-name">vi_brief</div>
+            <div class="t1-mech" id="t1-m2">
+              <svg class="br-svg" viewBox="0 0 1160 440">
+                <defs>
+                  <radialGradient id="br-kn" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6ddff"/></radialGradient>
+                  <filter id="br-sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#1e28a0" flood-opacity=".35"/></filter>
+                </defs>
+                <g id="br-v0"><!-- Gen Z -->
+                  <path d="M40 350 C40 240 100 212 180 212 C260 212 320 240 320 350 Z" fill="#ff7aa8"/>
+                  <circle cx="180" cy="132" r="64" fill="#ffd1df"/>
+                  <path d="M114 118 C116 66 150 52 182 52 C216 52 246 70 246 118 C226 92 196 84 114 118Z" fill="#12103a"/>
+                  <path d="M104 122 C104 62 144 40 180 40 C218 40 258 62 256 122" fill="none" stroke="#2b3ff2" stroke-width="13" stroke-linecap="round"/>
+                  <rect x="88" y="108" width="28" height="56" rx="14" fill="#2b3ff2"/><rect x="244" y="108" width="28" height="56" rx="14" fill="#2b3ff2"/>
+                  <circle cx="157" cy="140" r="7" fill="#12103a"/><circle cx="203" cy="140" r="7" fill="#12103a"/>
+                  <path d="M156 164 Q180 184 204 164" fill="none" stroke="#12103a" stroke-width="7" stroke-linecap="round"/>
+                </g>
+                <g id="br-v1"><!-- older adult -->
+                  <path d="M40 350 C40 240 100 212 180 212 C260 212 320 240 320 350 Z" fill="#ff7aa8"/>
+                  <circle cx="180" cy="132" r="64" fill="#ffd1df"/>
+                  <path d="M116 112 C118 70 146 62 180 62 C214 62 242 70 244 112 C226 92 196 86 116 112Z" fill="#d9dce8"/>
+                  <circle cx="153" cy="138" r="24" fill="none" stroke="#12103a" stroke-width="6"/><circle cx="207" cy="138" r="24" fill="none" stroke="#12103a" stroke-width="6"/><path d="M177 136 H183" stroke="#12103a" stroke-width="6"/>
+                  <circle cx="153" cy="138" r="5.5" fill="#12103a"/><circle cx="207" cy="138" r="5.5" fill="#12103a"/>
+                  <path d="M158 168 Q180 182 202 168" fill="none" stroke="#12103a" stroke-width="7" stroke-linecap="round"/>
+                </g>
+                <g id="br-v2"><!-- young parent with a child -->
+                  <path d="M40 350 C40 240 100 212 180 212 C260 212 320 240 320 350 Z" fill="#ff7aa8"/>
+                  <circle cx="170" cy="130" r="64" fill="#ffd1df"/>
+                  <path d="M104 118 C104 64 140 50 172 50 C208 50 238 70 236 118 C222 92 190 82 104 118Z" fill="#5a3347"/>
+                  <circle cx="148" cy="138" r="7" fill="#12103a"/><circle cx="194" cy="138" r="7" fill="#12103a"/>
+                  <path d="M146 162 Q170 182 194 162" fill="none" stroke="#12103a" stroke-width="7" stroke-linecap="round"/>
+                  <circle cx="276" cy="238" r="40" fill="#ffe3ec" stroke="#fff" stroke-width="5"/><circle cx="264" cy="234" r="5" fill="#12103a"/><circle cx="290" cy="234" r="5" fill="#12103a"/><path d="M265 252 Q277 262 289 252" fill="none" stroke="#12103a" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M246 214 C250 196 262 192 276 194 C290 192 302 198 304 212" fill="#12103a" opacity=".0"/>
+                </g>
+                <g id="br-dial" transform="translate(470 180)">
+                  <circle r="136" fill="#fff" stroke="#dbe1fb" stroke-width="7"/>
+                  <g id="br-ticks"></g>
+                  <g id="br-knob" filter="url(#br-sh)"><circle r="88" fill="url(#br-kn)" stroke="#fff" stroke-width="5"/><rect x="-7" y="-80" width="14" height="52" rx="7" fill="#ff7aa8"/></g>
+                </g>
+                <g transform="translate(336 330) scale(1.6)"><circle r="26" fill="#fff" stroke="#b9c5ff" stroke-width="4"/><circle cx="-9" cy="-5" r="3.6" fill="#12103a"/><circle cx="9" cy="-5" r="3.6" fill="#12103a"/><path d="M-10 10H10" stroke="#12103a" stroke-width="4.5" stroke-linecap="round"/></g>
+                <g transform="translate(604 330) scale(1.6)"><circle r="26" fill="#fff" stroke="#b9c5ff" stroke-width="4"/><circle cx="-9" cy="-5" r="3.6" fill="#12103a"/><circle cx="9" cy="-5" r="3.6" fill="#12103a"/><path d="M-12 6Q0 20 12 6" fill="none" stroke="#12103a" stroke-width="4.5" stroke-linecap="round"/></g>
+              </svg>
+              <div class="br-lab"><span id="br-l0">Gen Z</span><span id="br-l1">Người cao tuổi</span><span id="br-l2">Bố mẹ trẻ</span></div>
+              <div class="br-clip"><div class="br-note" id="br-note"><div class="hd"></div>
+                <div class="br-ln" style="top:70px" id="br-r0"></div><div class="br-ln" style="top:148px" id="br-r1"></div><div class="br-ln" style="top:226px" id="br-r2"></div></div></div>
+              <div class="br-slot"></div>
+            </div>
+            <div class="t1-fillmist" id="t1-fm2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="t1-title"><span>Ba</span> <span>công</span> <span>cụ</span> <span>bên</span> <span>trong</span></div>
+    <div class="t1-plate" id="t1-p0" style="top:744px;height:252px"><div class="t1-cap">Tra đúng từ trong ngành</div>
+      <div class="t1-figs"><div class="t1-fig"><b>11.446</b><u>thuật ngữ</u></div><div class="t1-fig"><b>21</b><u>ngành</u></div></div></div>
+    <div class="t1-plate" id="t1-p1" style="top:790px;height:150px"><div class="t1-cap" style="top:30px">Quét lỗi, chỉ chỗ sửa</div></div>
+    <div class="t1-plate" id="t1-p2" style="top:744px;height:252px"><div class="t1-cap">Dặn viết sao cho hợp người đọc</div>
+      <div class="t1-figs"><div class="t1-fig"><b>70</b><u>loại văn bản</u></div><div class="t1-fig"><b>31</b><u>nhóm người đọc</u></div></div></div>
+    <div id="t1-flat"></div>
+  </div>
+  <script>
+    (() => {
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["t1-tools-build"] = new Promise((r) => (built = r));
+      (async () => {
+        await Promise.all([
+          document.fonts.load('760 100px "Mona Sans"', "vi_lookup vi_check vi_brief"),
+          document.fonts.load('740 132px "Mona Sans"', "Ba công cụ bên trong"),
+          document.fonts.load('740 72px "Mona Sans"', "Tra đúng từ trong ngành Quét lỗi, chỉ chỗ sửa Dặn viết sao cho hợp người đọc"),
+          document.fonts.load('800 100px "Mona Sans"', "11.446 21 70 31"),
+          document.fonts.load('600 54px "Mona Sans"', "thuật ngữ ngành loại văn bản nhóm người đọc"),
+          document.fonts.load('560 54px "Mona Sans"', "referral letter overdraft out of stock report card tracking number"),
+          document.fonts.load('780 88px "Mona Sans"', "giấy chuyển tuyến thấu chi hết hàng phiếu điểm mã vận đơn"),
+          document.fonts.load('740 46px "Mona Sans"', "Y tế Ngân hàng Thương mại điện tử Giáo dục Logistics"),
+          document.fonts.load('680 46px "Mona Sans"', "Viết hoa sai kiểu"),
+          document.fonts.load('620 56px "T1 Inter"', "Lưu Các Thay Đổi"),
+          document.fonts.load('740 50px "Mona Sans"', "Gen Z Người cao tuổi Bố mẹ trẻ"),
+          document.fonts.load('640 46px "Mona Sans"', "Độ dài: 26–60 chữ Gọi: “bạn” “cô chú” Giọng: gần gũi trang trọng"),
+        ]);
+        const $ = (s) => document.querySelector(s);
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const ease = (n, a, b, t) => E(n)(clamp((t - a) / (b - a)));
+        const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+
+        // ---------- build ----------
+        const LOGO_BODY = "M120.6 390.2Q84.9 390.2 59.7 377.1Q34.5 364 21.2 340.4Q7.9 316.8 7.9 285.4Q7.9 251.6 21.7 227.5Q35.6 203.3 60.8 190.4Q85.9 177.5 119.7 177.5Q159.2 177.5 184.9 193.3Q210.5 209 221.9 236.8Q233.3 264.6 229.3 300.8H81.3Q81.3 312.8 86.5 321.2Q91.6 329.5 100.9 333.7Q110.2 338 122.5 338Q136.3 338 145.6 333.2Q154.9 328.4 157.9 320.9H227.6Q224.3 342.4 209.9 357.8Q195.5 373.3 172.6 381.8Q149.7 390.2 120.6 390.2ZM80.4 264.6 76 259.5H162.4L157.6 264.3Q157.9 252.6 153.4 244.7Q148.9 236.7 140.4 232.6Q131.8 228.4 119.7 228.4Q107.5 228.4 98.8 232.8Q90 237.2 85.3 245.3Q80.5 253.5 80.4 264.6Z";
+        const LOGO_HAT = "M36.6 159.2 82.4 103.1H155.9L201.7 159.2H142.5L119.2 131.4L95.8 159.2Z";
+        const K = 0.6, LX = 170 - 119.1 * K, LY = 170 - 282 * K;
+        const logoSvg = (dy) => `<svg width="${241 * K}" height="${475 * K}" viewBox="0 0 241 475" style="left:${LX}px;top:${LY + dy}px"><path d="${LOGO_BODY}" fill="#2b3ff2"/><path d="${LOGO_HAT}" fill="#ff7aa8"/><ellipse cx="120.8" cy="432" rx="34.7" ry="29.1" fill="#ff7aa8"/></svg>`;
+        $("#t1-ht").innerHTML = logoSvg(0); $("#t1-hb").innerHTML = logoSvg(-170);
+
+        // lookup: a drawer of cards, then real glossary pairs stand up one by one (vi_lookup, packs healthcare / fintech / ecommerce / education / logistics)
+        const NC = 22, cards = [], cardsEl = $("#lk-cards");
+        for (let i = 0; i < NC; i++) {
+          const c = document.createElement("div"); c.className = "lk-card"; c.style.left = (26 + i * 50) + "px";
+          c.innerHTML = `<i></i><b style="top:50px"></b><b style="top:72px;width:26px"></b>`; cardsEl.appendChild(c); cards.push(c);
+        }
+        const PAIRS = [["Y tế", "referral letter", "giấy chuyển tuyến", "#0b7a5e", "#ffffff", "rgba(255,255,255,.28)"], ["Ngân hàng", "overdraft", "thấu chi", "#ff7aa8", "#12103a", "rgba(255,255,255,.45)"], ["Giáo dục", "report card", "phiếu điểm", "#8b6bff", "#ffffff", "rgba(255,255,255,.28)"], ["Thương mại điện tử", "out of stock", "hết hàng", "#ffd23f", "#12103a", "rgba(255,255,255,.55)"], ["Logistics", "tracking number", "mã vận đơn", "#ff7a59", "#12103a", "rgba(255,255,255,.45)"]];
+        const BT = [4.95, 6.05, 7.15, 8.25]; // four cards; the fifth industry stays in the drawer (4 + held last)
+        const PAIR4 = [PAIRS[0], PAIRS[1], PAIRS[3], PAIRS[4]];
+        const bigsEl = $("#lk-bigs"), bigs = PAIR4.map(([ind, en, vi, bg, ink, hl]) => {
+          const b = document.createElement("div"); b.className = "lk-big"; b.style.background = bg; b.style.setProperty("--ink", ink); b.style.setProperty("--hl", hl);
+          b.innerHTML = `<div class="lk-tab">${ind}</div><div class="lk-in"><div class="lk-en">${en}</div><svg style="color:${ink};opacity:.8" width="52" height="46" viewBox="0 0 52 46"><path d="M26 4V34M12 22 26 36 40 22" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lk-vi"><em>${vi}</em></div></div>`;
+          bigsEl.appendChild(b); return b;
+        });
+        // brief dial
+        const ticksEl = $("#br-ticks"), tickEls = [];
+        for (let i = 0; i < 15; i++) {
+          const a = -135 + i * (270 / 14), r = (a * Math.PI) / 180, ln = document.createElementNS("http://www.w3.org/2000/svg", "line"), r0 = 104, r1 = i % 7 === 0 ? 126 : 118;
+          ln.setAttribute("x1", (Math.sin(r) * r0).toFixed(2)); ln.setAttribute("y1", (-Math.cos(r) * r0).toFixed(2)); ln.setAttribute("x2", (Math.sin(r) * r1).toFixed(2)); ln.setAttribute("y2", (-Math.cos(r) * r1).toFixed(2));
+          ln.setAttribute("stroke-width", "8"); ln.setAttribute("stroke-linecap", "round"); ticksEl.appendChild(ln); tickEls.push([ln, a]);
+        }
+        // real vi_brief lines (format zalo_oa_message, size s, industry healthcare)
+        const NOTE = [
+          ["Độ dài: 26–60 chữ", "Gọi: “bạn”", "Giọng: gần gũi"],
+          ["Độ dài: 26–60 chữ", "Gọi: “cô chú”", "Giọng: trang trọng"],
+          ["Độ dài: 26–60 chữ", "Gọi: “bạn”", "Giọng: gần gũi"],
+        ];
+        const noteRows = [0, 1, 2].map((r) => { const host = $("#br-r" + r); return NOTE.map((n) => { const sp = document.createElement("span"); sp.textContent = n[r]; host.appendChild(sp); return sp; }); });
+        const DIALA = [58, -62, 14], SB = [14.5, 16.0, 17.5];
+
+        // ---------- timeline ----------
+        const SLAB = [{ x: -1400, yaw: 12, d: 0.62 }, { x: 0, yaw: 0, d: 0.52 }, { x: 1400, yaw: -12, d: 0.62 }];
+        const P = 2000;
+        const camTrack = KIT.track([
+          [0, [1.3, 0, 0, 0]], [0.35, [1.3, 0, 0, 0]],
+          [1.6, [0.43, 0, -50, 0], "power2.inOut"], [4.2, [0.43, 0, -50, 0]],
+          [4.62, [0.5, -760, 40, 16], "power3.in"], [5.1, [1, -1400, 135, 8], "power3.out"], [9.2, [1, -1400, 135, 8]],
+          [9.62, [0.5, -700, 40, -20], "power3.in"], [10.1, [1, 0, 135, 0], "power3.out"], [14.1, [1, 0, 135, 0]],
+          [14.52, [0.5, 700, 40, 20], "power3.in"], [15.0, [1, 1400, 135, -8], "power3.out"], [19.2, [1, 1400, 135, -8]],
+          [20, [2.3, 1400, 0, 0], "power3.inOut"],
+        ]);
+        const BL = [[-200, -150, 1100, 1.0], [1500, -200, 1000, 0.7], [1550, 700, 1200, 1.3], [-250, 650, 1100, 0.6], [780, 250, 800, 0.4], [900, -300, 900, 0.9], [300, 300, 900, 1.1], [1200, 420, 1000, 0.5]];
+        const fieldEls = [...document.querySelectorAll("#t1-fields i")];
+        const world = $("#t1-world");
+        const slabs = SLAB.map((s, i) => ({ faces: [...document.querySelectorAll("#t1-s" + i + " .t1-face, #t1-s" + i + " .t1-shadow")], el: $("#t1-s" + i), mech: $("#t1-m" + i), name: $("#t1-s" + i + " .t1-name"), sheen: $("#t1-s" + i + " .t1-sheen"), fill: $("#t1-s" + i + " .t1-fillmist") }));
+        const title = $("#t1-title"), tw = [...title.children];
+        const plates = [$("#t1-p0"), $("#t1-p1"), $("#t1-p2")];
+        const PL = [[4.55, 9.15], [9.55, 14.05], [14.5, 19.1]];
+        const mist = $("#t1-mist"), fields = $("#t1-fields"), flat = $("#t1-flat");
+        const ht = $("#t1-ht"), hb = $("#t1-hb"), glow = $("#t1-glow"), seam = $("#t1-seam"), caseG = $("#t1-case");
+        const BEAM = [10.3, 12.1], beamY = (t) => mix(-80, 520, ease("sine.inOut", BEAM[0], BEAM[1], t));
+        const FY = 190; let tPop = BEAM[1]; for (let t = BEAM[0]; t < BEAM[1]; t += 0.005) if (beamY(t) >= FY) { tPop = t; break; }
+
+        function render(t) {
+          const endFade = sstep(18.9, 19.8, t); mist.style.opacity = "0"; fields.style.opacity = (sstep(0, 1.6, t) * (1 - endFade)).toFixed(4);
+          const [s, tx, ty, yaw] = camTrack(t), zc = P * (1 - 1 / s);
+          BL.forEach((b, k) => { fieldEls[k].style.transform = `translate(${(b[0] - tx * b[3] * 0.18 + Math.sin(t * 0.15 + k * 1.9) * 40).toFixed(1)}px, ${(b[1] + Math.cos(t * 0.12 + k) * 30 - (ty - 0) * b[3] * 0.1).toFixed(1)}px) scale(${(b[2] / 100).toFixed(3)})`; });
+          world.style.transform = `translateZ(${zc.toFixed(2)}px) rotateY(${yaw.toFixed(3)}deg) translate3d(${(-tx).toFixed(2)}px, ${(-ty).toFixed(2)}px, 0)`;
+
+          // case
+          const pop = spring(t - 0.02, { zeta: 0.7, freq: 1.7 }), op = ease("power3.out", 0.42, 0.95, t);
+          const csc = t < 0.02 ? 0 : mix(0.55, 1, pop) * (1 + 0.04 * Math.sin(Math.PI * clamp((t - 0.4) / 0.4)));
+          caseG.style.transform = `translate3d(0,0,80px) scale(${csc.toFixed(4)})`;
+          caseG.style.visibility = t < 0.02 || t > 1.45 ? "hidden" : "inherit";
+          ht.style.transform = `rotateX(${(op * 112).toFixed(2)}deg)`; hb.style.transform = `rotateX(${(-op * 112).toFixed(2)}deg)`;
+          const fade = 1 - ease("power2.in", 0.85, 1.3, t);
+          ht.style.opacity = hb.style.opacity = (clamp(pop * 3) * fade).toFixed(3);
+          glow.style.opacity = (ease("power2.out", 0.4, 0.8, t) * (1 - ease("power2.inOut", 0.9, 1.5, t))).toFixed(3);
+          glow.style.transform = `scale(${mix(0.4, 1.5, ease("power2.out", 0.4, 1.3, t)).toFixed(3)})`;
+          seam.style.opacity = (sstep(0.3, 0.45, t) * (1 - sstep(0.45, 0.7, t)) * 0.9).toFixed(3);
+
+          // slabs
+          slabs.forEach((sl, i) => {
+            const S = SLAB[i], u = spring(t - S.d, { zeta: 0.8, freq: 1.15 });
+            let yawI = S.yaw * u; const sc = mix(0.3, 1, u);
+            if (i === 2) yawI = S.yaw * u * (1 - ease("power3.inOut", 19.2, 20, t));
+            sl.el.style.visibility = t < S.d ? "hidden" : "inherit";
+            sl.el.style.transform = `translate3d(${(S.x * u).toFixed(2)}px, ${mix(40, 0, u).toFixed(2)}px, ${mix(-40, 0, u).toFixed(2)}px) rotateY(${yawI.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+            const inn = ease("power2.out", S.d + 0.05, S.d + 0.5, t);
+            sl.mech.style.opacity = sl.name.style.opacity = inn.toFixed(3);
+            sl.sheen.style.transform = `translateX(${mix(-60, 60, ((t * 0.09 + i * 0.33) % 1)).toFixed(2)}%)`;
+          });
+          { const sc2 = camTrack(t); slabs.forEach((sl, i) => { const near = clamp(1 - Math.abs(sc2[1] - SLAB[i].x) / 900), o = 1 - (1 - near) * sstep(0.5, 0.95, sc2[0]) * (1 - sstep(1.8, 2.1, sc2[0])); sl.faces.forEach((f) => (f.style.opacity = o.toFixed(3))); }); }
+          const gone = ease("power2.inOut", 19.35, 19.75, t), fm = ease("power2.inOut", 19.45, 19.95, t);
+          slabs[2].mech.style.opacity = (ease("power2.out", 1.12, 1.62, t) * (1 - gone)).toFixed(3);
+          slabs[2].name.style.opacity = (ease("power2.out", 1.12, 1.62, t) * (1 - gone)).toFixed(3);
+          slabs[2].fill.style.opacity = fm.toFixed(3);
+          flat.style.visibility = t > 19.92 ? "inherit" : "hidden"; flat.style.opacity = sstep(19.92, 19.99, t).toFixed(3);
+
+          // title
+          const tIn = [1.05, 1.5], tOut = [4.0, 4.4];
+          title.style.opacity = (t < tIn[0] || t > tOut[1] ? 0 : 1 - ease("power2.in", tOut[0], tOut[1], t)).toFixed(3);
+          tw.forEach((w, i) => { const u = ease("power3.out", tIn[0] + i * 0.07, tIn[0] + i * 0.07 + 0.5, t); w.style.opacity = clamp(u * 2).toFixed(3); w.style.transform = `translateY(${((1 - u) * 36).toFixed(2)}px)`; });
+          title.style.transform = `translateY(${(-ease("power2.in", tOut[0], tOut[1], t) * 24).toFixed(2)}px)`;
+
+          // plates
+          plates.forEach((p, i) => {
+            const [a, b] = PL[i], v = ease("power3.out", a, a + 0.45, t) * (1 - ease("power2.in", b - 0.25, b, t));
+            p.style.visibility = v > 0.002 ? "inherit" : "hidden"; p.style.opacity = v.toFixed(3);
+            p.style.transform = `translateY(${((1 - ease("power3.out", a, a + 0.55, t)) * 60 + ease("power2.in", b - 0.25, b, t) * 20).toFixed(2)}px)`;
+          });
+
+          // ---- lookup ----
+          { const R0 = 4.15, RD = 0.8;
+            cards.forEach((c, i) => {
+              const x = ((t - R0) / RD) * (NC + 8) - i; let b = 0;
+              if (x > 0 && x < 8) b = Math.sin((Math.PI * x) / 8) ** 2;
+              c.style.transform = `translateY(${(-34 * b).toFixed(2)}px) rotate(${(-24 * b).toFixed(2)}deg)`;
+            });
+            bigs.forEach((b, k) => {
+              const t0 = BT[k], tn = k < bigs.length - 1 ? BT[k + 1] : 99;
+              const up = t >= t0 ? spring(t - t0, { zeta: 0.78, freq: 1.25 }) : 0, down = 0;
+              const y = t < t0 ? 340 : mix(340, 0, up) + down * 340;
+              b.style.visibility = t >= t0 && down < 0.999 ? "inherit" : "hidden";
+              let nk = 0; for (let j = k + 1; j < BT.length; j++) nk += ease("power3.out", BT[j] - 0.05, BT[j] + 0.55, t);
+              b.style.transform = `translate(${(-66 * nk).toFixed(2)}px, ${(y - 12 * nk).toFixed(2)}px) rotate(${(-5.2 * nk).toFixed(2)}deg) scale(${mix(0.92, 1, clamp(up, 0, 1.05)).toFixed(4)})`;
+              b.style.zIndex = 2 + k;
+              b.style.transformOrigin = "50% 100%";
+            });
+          }
+          // ---- check ----
+          { const by = beamY(t), bo = ease("power2.out", BEAM[0] - 0.3, BEAM[0], t) * (1 - ease("power2.in", BEAM[1], BEAM[1] + 0.35, t));
+            const beam = $("#ck-beam"); beam.style.opacity = bo.toFixed(3); beam.style.transform = `translateY(${by.toFixed(2)}px)`;
+            const d = Math.abs(by - FY), k = Math.exp(-(d * d) / (2 * 60 * 60)) * bo;
+            $("#ck-btn").style.transform = `scale(${(1 + 0.03 * k).toFixed(4)}, ${(1 + 0.14 * k).toFixed(4)})`;
+            const tt = t - tPop, fp = tt >= 0 ? spring(tt, { zeta: 0.42, freq: 2.3 }) : 0, pp = tt >= 0.1 ? spring(tt - 0.1, { zeta: 0.55, freq: 2.1 }) : 0;
+            $("#ck-halo").style.opacity = clamp(fp).toFixed(3);
+            const fl = $("#ck-flag"); fl.style.opacity = tt >= 0 ? "1" : "0"; fl.style.transform = `scale(${clamp(fp, 0, 1.25).toFixed(4)}) rotate(${(-6 * (1 - clamp(fp))).toFixed(2)}deg)`;
+            const wave = Math.sin((t - tPop) * 7);
+            $("#ck-pen").setAttribute("d", `M20 16 L${(150 + 5 * wave).toFixed(1)} ${(44 + 4 * wave).toFixed(1)} L20 90 Z`);
+            const pill = $("#ck-pill"); pill.style.opacity = tt >= 0.1 ? "1" : "0"; pill.style.transform = `scale(${clamp(pp, 0, 1.12).toFixed(4)})`;
+          }
+          // ---- brief ----
+          { const stepAt = SB.map((s0) => t - s0); let cur = -1; SB.forEach((s0, i) => { if (t >= s0) cur = i; });
+            // figure and label crossfade
+            for (let v = 0; v < 3; v++) {
+              const a = v === 0 ? 0.9 : SB[v], b = v < 2 ? SB[v + 1] : 99;
+              const inn = t >= a ? spring(t - a, { zeta: 0.7, freq: 1.7 }) : 0, out = ease("power2.in", b - 0.02, b + 0.3, t);
+              const o = clamp(inn * 3) * (1 - out);
+              const g = $("#br-v" + v); g.style.opacity = o.toFixed(3);
+              g.setAttribute("transform", `translate(${(mix(60, 0, clamp(inn, 0, 1.1)) - out * 60).toFixed(2)} ${(2.5 * Math.sin(t * 1.7 + v)).toFixed(2)})`);
+              const l = $("#br-l" + v); l.style.opacity = o.toFixed(3); l.style.transform = `translateX(-50%) scale(${mix(0.9, 1, clamp(inn, 0, 1.1)).toFixed(3)})`;
+            }
+            // dial
+            const aPrev = cur <= 0 ? -100 : DIALA[cur - 1], aNext = cur < 0 ? -100 : DIALA[cur], s0 = cur < 0 ? 0 : SB[cur];
+            const dialA = cur < 0 ? -100 + 3 * Math.sin(t * 1.5) : mix(aPrev, aNext, ease("power3.inOut", s0 + 0.1, s0 + 0.75, t));
+            $("#br-knob").setAttribute("transform", `rotate(${dialA.toFixed(2)})`);
+            tickEls.forEach(([ln, a]) => ln.setAttribute("stroke", a <= dialA + 0.1 ? "#ff7aa8" : "#d3daf8"));
+            // note: slides out of the slot at the first step, lines re-roll with each reader
+            const nu = ease("power3.out", SB[0] + 0.5, SB[0] + 1.2, t), bob = t > SB[0] + 1.2 ? Math.sin((t - SB[0] - 1.2) * 2.6) * 4 : 0;
+            $("#br-note").style.transform = `translateY(${(mix(380, 0, nu) + bob).toFixed(2)}px) rotate(${mix(0, 2.5, nu).toFixed(2)}deg)`;
+            noteRows.forEach((row, r) => row.forEach((sp, v) => {
+              const dl = r * 0.12, a = SB[v] + 0.55 + dl, b = v < 2 ? SB[v + 1] + 0.55 + dl - 0.2 : 99;
+              const inn = v === 0 ? ease("power3.out", a, a + 0.4, t) : ease("power2.out", a - 0.2 + 0.18, a - 0.2 + 0.5, t), out = ease("power2.in", b, b + 0.18, t);
+              if (v === 0 && r === 0) { sp.style.opacity = "1"; sp.style.transform = "none"; return; }
+              if (r === 0) { sp.style.opacity = "0"; return; }
+              sp.style.opacity = inn > 0.001 && out < 0.999 ? "1" : "0"; sp.style.transform = `perspective(600px) rotateX(${(out * 90 - (1 - inn) * 90).toFixed(2)}deg)`;
+            }));
+          }
+        }
+        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tl.to(clock, { t: 20, duration: 20, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        render(0);
+        (window.__timelines = window.__timelines || {})["t1-tools"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

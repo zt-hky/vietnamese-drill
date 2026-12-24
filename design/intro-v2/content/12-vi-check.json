@@ -1,0 +1,60 @@
+{
+ "note": "Bản nháp mẫu, vi_check chạy thật: 1 error, 2 warning, 4 info; sau khi sửa: clean, 0 finding",
+ "items": [
+  {
+   "id": "nut_luu",
+   "src": "Save changes",
+   "tgt": "Lưu Các Thay Đổi",
+   "ctx": {
+    "surface": "button"
+   },
+   "finding": "Viết hoa sai kiểu",
+   "severity": "warning",
+   "fixed": "Lưu thay đổi"
+  },
+  {
+   "id": "gio_trong",
+   "src": "{count} slots left today",
+   "tgt": "Hôm nay còn chỗ trống",
+   "ctx": {
+    "surface": "label"
+   },
+   "finding": "Mất số {count}",
+   "severity": "error",
+   "fixed": "Hôm nay còn {count} chỗ"
+  },
+  {
+   "id": "huy",
+   "src": "Cancel appointment",
+   "tgt": "Hủy bỏ cuộc hẹn",
+   "ctx": {
+    "surface": "button"
+   },
+   "finding": "Chưa đúng từ ngành y",
+   "severity": "info",
+   "fixed": "Hủy lịch khám"
+  },
+  {
+   "id": "loi_mang",
+   "src": "Something went wrong. Try again.",
+   "tgt": "Đã xảy ra lỗi không mong muốn trong quá trình xử lý yêu cầu của bạn",
+   "ctx": {
+    "surface": "toast"
+   },
+   "finding": "Quá dài: 67/60 ký tự",
+   "severity": "warning",
+   "fixed": "Đã xảy ra lỗi. Vui lòng thử lại."
+  },
+  {
+   "id": "dk",
+   "src": "Sign up",
+   "tgt": "Đăng kí",
+   "ctx": {
+    "surface": "button"
+   },
+   "finding": "Chưa đúng từ chuẩn",
+   "severity": "info",
+   "fixed": "Đăng ký"
+  }
+ ]
+}

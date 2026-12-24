@@ -1,0 +1,46 @@
+##### Dùng skill vietnamese, sửa lại chữ trong app này cho bệnh nhân dễ đọc.
+CALL> read {"path": "skill://vietnamese"}
+CALL> bash {"command": "ls; rg -l \"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]\" -g '!node_modules' | head -50"}
+RES< [Skill file: skills/vietnamese/SKILL.md] | --- | name: vietnamese | description: "Vietnamese (tiếng Việt) for software: write, translate or review UI strings, errors, notifications, i18n files (vi.json, vi-VN), U
+RES< app.js | index.html | locales | styles.css | app.js | locales/vi.json | 
+CALL> bash {"command": "cat locales/vi.json; ls locales; cat README* 2>/dev/null; grep -n \"[ạảấầđếềệọộớờụủứừữ]\" app.js index.html | head -40; cat skills/vietnamese/modes/review.md"}
+RES< { |   "appointments": "Lịch hẹn", |   "book_appointment": "Đặt lịch khám", |   "upcoming_appointment": "Lịch hẹn sắp tới", |   "cancel_appointment": "Hủy lịch hẹn", |   "upload_referral": "Tải lên giấy chuyển tuyến", |   "insurance_card": "Thẻ bảo hiểm y tế", |   "choose_do
+CALL> bash {"command": "grep -n \"t('\\|t(\\\"\\|data-i18n\" app.js index.html | head -60; echo '{\"strings\":[\"Upload referral\",\"Check in\",\"Insurance card\",\"Booking failed\",\"Cancel appointment\",\"Results ready\"]}' > /tmp/i.json; mcp__vietnamese_drill_vi_lookup -j '{\"strings\":[\"Upload referral letter\",\"Check in\",\"Health insurance card\",\"Booking failed\",\"Cancel appointment\",\"Test results ready\",\"Optional\",\"Available on appointment day\"],\"domains\":[\"healthcare\"]}'"}
+RES< app.js:69:  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = tr(el.dataset.i18n); }); | app.js:199:  const btn = e.target.closest('.slot'); | app.js:263:  const btn = e.target.closest('[data-action]'); | app.js:265:  const id = btn.closest
+CALL> bash {"command": "cd /tmp; jq -n --argjson e \"$(cat locales/en.json)\" '{domains:[\"healthcare\"],strings:[$e|to_entries[]|{id:.key,src:.value}]}' > l.json; mcp__vietnamese_drill_vi_lookup @l.json; grep -n \"tr('\" app.js | head -30"}
+RES< Packs: healthcare, core. Industry and project terms: use them. Core/ui-ext lines: defaults for short labels and buttons; inside a sentence use the idiomatic word for the context (nộp bài, nộp phí, biên bản) and check the note. Never use an avoid form. Write na
+CALL> eval {"language": "py", "code": "import json\np='locales/vi.json'\ns=open(p).read()\nnew={\"appointments\":\"Lịch khám\",\"upcoming_appointment\":\"Lịch khám sắp tới\",\"cancel_appointment\":\"Hủy lịch khám\",\n\"booking_failed\":\"Có lỗi nên chưa làm được. Bạn hãy thử lại sau ít phút.\",\"booking_saved\":\"Bạn đã đặt lịch khám xong.\",\n\"no_appointments\":\"Bạn chưa có lịch khám nào.\",\"check_in\":\"Báo đã đến\",\"results_ready\":\"Đã có kết quả xét nghiệm. Bạn có thể xem ngay.\",\n\"tagline\":\"Đặt lịch khám vào giờ bạn rảnh\",\"hero_text\":\"Bạn chỉ cần chọn bác sĩ và giờ khám. Phòng khám sẽ lo phần còn lại.\",\n\"pick_time\":\"Chọn ngày và giờ khám\",\"referral_hint\":\"Ảnh chụp hoặc tệp PDF\",\"fill_required\":\"Bạn chưa điền đủ. Hãy chọn bác sĩ, giờ khám, rồi nhập họ tên và số điện thoại.\",\n\"closed_sunday\":\"Chủ nhật phòng khám nghỉ. Bạn hãy chọn ngày khá
+RES< {"status":"warning","hint":"NOT verified against the project's limits: 18 item(s) used GENERIC surface defaults (no ctx.max): appointments, upcoming_appointment, cancel_appointment, booking_failed, booking_saved, no_appointments, check_in, results_ready, …. Re
+CALL> bash {"command": "mcp__vietnamese_drill_vi_check @/tmp/c.json | jq -c '.findings[]|[.severity,.code,.path,.message]'"}
+RES< ["warning","TITLE_CASE","booking_saved","UI strings use sentence case in vi-VN (only first word capitalized, plus proper nouns)"] | ["warning","TITLE_CASE","check_in","UI strings use sentence case in vi-VN (only first word capitalized, plus proper nouns)"] | ["war
+CALL> bash {"command": "sd 'Bạn chưa điền đủ. Hãy chọn bác sĩ, giờ khám, rồi nhập họ tên và số điện thoại.' 'Hãy chọn bác sĩ, giờ khám và nhập họ tên, số điện thoại.' locales/vi.json && jq -r .fill_required locales/vi.json | wc -m"}
+RES< 57 |  |  | [took 1.21s]
+TEXT> Mình đã viết lại 18 câu chữ trong `locales/vi.json` cho bệnh nhân dễ hiểu hơn. Mình dùng skill vietnamese để tra bảng thuật ngữ y tế trước khi sửa. Mình chưa mở app để xem chữ mới hiện ra thế nào.
+
+**Những gì đã đổi:**
+- **Đổi "lịch hẹn" thành "lịch khám"** ở các mục: "Lịch khám", "Lịch khám sắp tới", "Hủy lịch khám". Bảng thuật ngữ khuyên dùng "lịch khám" khi nói về việc đi khám bệnh.
+- **Bỏ chữ khó hiểu:**
+  - "Làm thủ tục tại phòng khám" → "Báo đã đến", và "Đã làm thủ tục" → "Đã báo đến".
+  - "Khả dụng vào ngày khám" → "Chỉ bấm được vào đúng ngày khám".
+  - "PDF, JPG hoặc PNG" → "Ảnh chụp hoặc tệp PDF".
+- **Thông báo lỗi nói rõ phải làm gì tiếp:**
+  - "Chủ nhật phòng khám nghỉ. Bạn hãy chọn ngày khác."
+  - "Ngày này đã kín lịch. Bạn hãy chọn ngày khác."
+  - "Có lỗi nên chưa làm được. Bạn hãy thử lại sau ít phút."
+  - "Hãy chọn bác sĩ, giờ khám và nhập họ tên, số điện thoại." Câu này mình rút gọn để vừa khung thông báo nhỏ hiện ở góc màn hình.
+- **Câu ngắn, giọng thân thiện hơn:**
+  - "Bạn đã đặt lịch khám xong."
+  - "Đã có kết quả xét nghiệm. Bạn có thể xem ngay."
+  - "Bạn có chắc muốn hủy lịch khám này không?"
+  - Tiêu đề trang chủ: "Đặt lịch khám vào giờ bạn rảnh".
+  - Đoạn giới thiệu bên dưới: "Bạn chỉ cần chọn bác sĩ và giờ khám. Phòng khám sẽ lo phần còn lại."
+
+Những chữ vốn đã rõ thì mình giữ nguyên, như tên chuyên khoa, "Họ và tên", "Số điện thoại", "Thẻ bảo hiểm y tế".
+
+**Kết quả kiểm tra:** file JSON vẫn đọc được bình thường, và công cụ `vi_check` của skill không báo lỗi nào. Vẫn còn vài cảnh báo, mình thấy không cần sửa:
+- Hai cảnh báo nhắc chỉ viết hoa chữ đầu câu ("Báo đã đến", "Bạn đã đặt…"). Hai câu này vốn chỉ viết hoa chữ đầu, nên cảnh báo bị sai.
+- Một cảnh báo chê câu kết quả xét nghiệm quá dài. Công cụ tưởng đây là nhãn trạng thái ngắn, nhưng trong app đây là một dòng thông báo nên dài vậy vẫn ổn.
+- Một cảnh báo nhắc thêm dấu chấm sau "Ảnh chụp hoặc tệp PDF". Đây chỉ là gợi ý ngắn, không phải câu, nên mình không thêm.
+- Một cảnh báo nói "Bạn chưa có lịch khám nào." thiếu bước tiếp theo. Ngay bên dưới đã có nút "Đặt lịch khám", nên mình để nguyên.
+
+Repo không ghi giới hạn số ký tự cho các ô chữ, nên độ dài chỉ được so với mức chung của công cụ. Bạn nên mở app kiểm tra xem các nút nhỏ, như "Báo đã đến" và "Hủy lịch khám", có bị tràn chữ không.

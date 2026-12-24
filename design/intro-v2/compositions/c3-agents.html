@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #c3-agents-root { position: absolute; inset: 0; overflow: hidden; background: #2b3ff2; color: #fff; font-family: "Mona Sans"; }
+    #c3-bg { position: absolute; inset: 0; background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%), #2b3ff2; }
+    .c3-tile { position: absolute; left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 22.4%; transform-origin: 50% 50%; will-change: transform;
+      box-shadow: 0 34px 60px -22px rgba(6, 10, 100, .62), 0 10px 22px -8px rgba(6, 10, 100, .35); background: #fff; }
+    #c3-stage { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 960px 540px; }
+    .c3-tile { transform-style: preserve-3d; }
+    .c3-d { position: absolute; inset: 0; border-radius: inherit; }
+    .c3-tile > .c3-art { position: absolute; inset: 0; }
+    .c3-tile > .c3-art > svg, .c3-tile > .c3-art > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .c3-tile::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+      background: linear-gradient(155deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 38%, rgba(30, 40, 160, 0) 70%, rgba(30, 40, 160, .10) 100%); }
+    .c3-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7), inset 0 3px 2px rgba(255, 255, 255, .95), inset 0 -5px 7px rgba(110, 125, 230, .30); }
+    .c3-name { position: absolute; left: 0; top: 0; width: 520px; margin-left: -260px; text-align: center; font-size: 60px; font-weight: 700; font-stretch: 100%; letter-spacing: -.03em; line-height: 72px; white-space: nowrap; color: #fff; }
+    #c3-cap { position: absolute; left: 0; width: 1920px; top: 786px; text-align: center; font-size: 100px; font-weight: 740; font-stretch: 100%; letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; color: #fff; text-shadow: 0 4px 30px rgba(6, 8, 70, .35); }
+    #c3-cap b { display: inline-block; font-weight: inherit; }
+    #c3-ring { position: absolute; left: 0; top: 0; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0) 0 76%, rgba(255, 190, 220, .55) 90%, rgba(255, 255, 255, 0) 100%); }
+    #c3-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 50; }
+    #c3-white { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; }
+  </style>
+  <div id="c3-agents-root" data-composition-id="c3-agents" data-width="1920" data-height="1080">
+    <div id="c3-bg"></div>
+    <div id="c3-stage" data-layout-allow-overflow data-layout-allow-overlap></div>
+    <div id="c3-cap"><b>Dùng</b> <b>ngay</b> <b>trong</b> <b>agent</b> <b>bạn</b> <b>quen</b></div>
+    <canvas id="c3-gl" width="1920" height="1080"></canvas>
+    <div id="c3-white"></div>
+  </div>
+  <script>
+    (() => {
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["c3-agents-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const load = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+        await load("ui/claudeapp/logo/brand.js");
+        await Promise.all([document.fonts.load('700 60px "Mona Sans"', "Claude ChatGPT Grok Build Antigravity"), document.fonts.load('740 100px "Mona Sans"', "Dùng ngay trong agent bạn quen")]);
+        const $ = (s) => document.querySelector(s);
+        const { clamp, mix, spring } = KIT, E = (n) => gsap.parseEase(n);
+        const sstep = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+        const F0 = (window.FILM_START || {})["c3-agents"] ?? 188;
+        const T = 300, CY = 380, CX0 = 960, SLOTS = [315, 745, 1175, 1605], NAMES = ["Claude", "ChatGPT", "Grok Build", "Antigravity"];
+        const SRC = [null, "ui/chatgpt/tile.svg", "ui/grokbuild/tile.svg", "ui/antigravity/tile.svg"];
+        const stage = $("#c3-stage");
+        const tiles = NAMES.map((n, i) => {
+          const el = document.createElement("div"); el.className = "c3-tile";
+          const art = document.createElement("div"); art.className = "c3-art"; el.appendChild(art);
+          if (i === 0) art.innerHTML = BRAND.claudeTile("c3c"); else { const im = new Image(); im.src = SRC[i]; art.appendChild(im); }
+          for (let k = 1; k <= 7; k++) { const d = document.createElement("div"); d.className = "c3-d"; d.style.transform = `translateZ(${-k * 4}px)`; d.style.background = `rgb(${Math.round(236 - k * 9)},${Math.round(240 - k * 9)},${Math.round(255 - k * 5)})`; el.insertBefore(d, art); }
+          const nm = document.createElement("div"); nm.className = "c3-name"; nm.textContent = n;
+          stage.appendChild(el); stage.appendChild(nm);
+          return { el, nm, art };
+        });
+        // draw order: Claude on top of the others while they are stacked
+        tiles.forEach((t, i) => { t.el.style.zIndex = 10 - i; t.nm.style.zIndex = 5; });
+        await Promise.all(tiles.slice(1).map((t) => t.art.firstChild.decode().catch(() => {})));
+        const cap = [...document.querySelectorAll("#c3-cap b")], white = $("#c3-white"), ring = $("#c3-ring");
+        // ---- timeline (scene seconds)
+        const FORM = 0.3, SPLIT = 1.4, LAND = [2.5, 3.0, 3.5, 4.0], FLY0 = 5.2, FLY1 = 6.0;
+        const NEST = [0.25 * T, 0.25 * T], NR = [0.097 * T, 0.083 * T];
+        const slotAt = (i, f) => {
+          const u = clamp((f - (SPLIT + i * 0.09)) / 1.15), p = E("power3.inOut")(u);
+          return { x: mix(CX0, SLOTS[i], p), p, u };
+        };
+        function tilePose(i, f) {
+          let { x, p, u } = slotAt(i, f), y = CY, s = 1, sx = 1, sy = 1, o = 1, z = 0, rx = 0, ry = 0, rz = 0;
+          // thick tiles tumble in through the lens and settle: Claude first at the centre, the others when the stack opens
+          const t0 = i === 0 ? 0 : SPLIT + i * 0.09, tu = clamp((f - t0) / (i === 0 ? 1.15 : 1.25)), te = E("expo.out")(tu), tr = 1 - te, sg = i % 2 ? 1 : -1, wob = tu >= 1 ? 0 : Math.sin(tu * Math.PI * 3) * 0.06 * tr;
+          o = f < t0 ? 0 : clamp((f - t0) / 0.08);
+          z = 1000 * tr * tr; rx = sg * 300 * tr + 40 * wob * sg; ry = -sg * (i === 0 ? 360 : 540) * tr; rz = sg * 22 * tr * tr; if (i > 0) y = CY - 60 * tr;
+          // each landing presses its tile a little
+          const li = LAND[i], q = f >= li ? Math.exp(-(f - li) * 9) * Math.sin(Math.min((f - li) * 20, Math.PI * 3)) : 0;
+          y += 7 * q * (f - li < 0.5 ? 1 : 0); s *= 1 - 0.012 * q;
+          // the final flight: ChatGPT to the lens, the others fall away
+          const fl = clamp((f - FLY0) / (FLY1 - FLY0));
+          if (i === 1) { const e = E("power3.in")(fl); s *= Math.exp(Math.log(8.6) * e); x = mix(x, 960, E("power2.inOut")(fl)); y = mix(y, 540, E("power2.inOut")(fl)); sx = sy = 1; }
+          else { const e = E("power2.in")(clamp((f - FLY0) / 0.55)); s *= mix(1, 0.86, e); o *= 1 - e; y += 24 * e; }
+          return { x, y, s, sx, sy, o, z, rx, ry, rz };
+        }
+        // ---- beads: bead 0 sits in the Claude tile, lifts off at the split, then one lands in each tile in turn
+        const S = BRAND.beads($("#c3-gl"), F0, F0 + 6.01, 4, (f) => drawBeads(f - F0), { shadow: 0.0 });
+        const FALLD = 0.6, TOPS = -300;
+        function beadFor(i, f) {
+          const P = tilePose(i, f), nx = P.x + NEST[0] * P.s, ny = P.y + NEST[1] * P.s;
+          const hide = { show: false };
+          const li = LAND[i];
+          if (i === 0 && f < li) {
+            // sits on Claude's tile until the split, then lifts off out of the top of the frame
+            const t0 = SPLIT - 0.05;
+            if (f < FORM + 0.25) return hide;
+            if (f < t0) { const pp = clamp((f - FORM - 0.25) / 0.3), a = 1 - spring(f - FORM - 0.25, { zeta: 0.6, freq: 2 }); return { show: true, sx: nx, sy: ny - 140 * a * (1 - clamp((f - FORM - 0.25) / 0.45)), rx: NR[0] * P.s, ry: NR[1] * P.s, f: 1 }; }
+            const u = clamp((f - t0) / 0.9), e = E("power2.in")(u);
+            if (u >= 1) return hide;
+            return { show: true, sx: mix(nx, nx + 60, e), sy: mix(ny, -260, e), rx: NR[0] * P.s * (1 + 1.8 * e), ry: NR[1] * P.s * (1 + 1.8 * e), f: 1 + 2 * e };
+          }
+          if (f < li - FALLD) return hide;
+          if (f < li) {
+            const tau = (f - (li - FALLD)) / FALLD, y = TOPS + (ny - TOPS) * tau * tau, x = nx + 120 * (1 - tau) * (1 - tau), near = Math.pow(1 - tau, 1.5), ff = 1 + 2.2 * near;
+            return { show: true, sx: x, sy: y, rx: NR[0] * ff, ry: NR[1] * ff * (1 + 0.1 * tau * tau * tau), f: ff, blur: 8 * near };
+          }
+          const t = f - li, q = Math.exp(-t * 13) * Math.cos(t * 34);
+          let k = 1;
+          if (i === 1) k = 1 - E("power2.in")(clamp((f - (FLY0 + 0.25)) / 0.4));
+          return { show: k > 0, sx: nx, sy: ny, rx: NR[0] * P.s * (1 + 0.26 * q) * k, ry: NR[1] * P.s * (1 - 0.24 * q) * k, f: 1 };
+        }
+        const glc = $("#c3-gl");
+        function drawBeads(f) {
+          for (let i = 0; i < 4; i++) { const b = beadFor(i, f); S.bead(i, b.sx || 0, b.sy || 0, b.rx || 0, b.ry || 0, b.f || 1, b.show); }
+          S.ground.visible = false;
+          if (S.scene.environmentRotation) S.scene.environmentRotation.set(0, 0.4 * Math.sin(f * 0.6), 0);
+        }
+        S.ready();
+
+        function render(f) {
+          tiles.forEach((t, i) => {
+            const p = tilePose(i, f);
+            t.el.style.opacity = p.o.toFixed(3); t.el.style.visibility = p.o > 0.002 ? "inherit" : "hidden";
+            t.el.style.transform = `translate3d(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px, ${p.z.toFixed(1)}px) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) rotateZ(${p.rz.toFixed(2)}deg) scale(${(p.s * p.sx).toFixed(4)}, ${(p.s * p.sy).toFixed(4)})`;
+            const u = f - (2.75 + i * 0.12), e = E("power2.out")(clamp(u / 0.5)), fl = i === 1 ? 1 - E("power2.in")(clamp((f - FLY0) / 0.4)) : 1 - E("power2.in")(clamp((f - FLY0) / 0.4));
+            t.nm.style.left = SLOTS[i] + "px"; t.nm.style.top = CY + T / 2 + 36 + "px";
+            t.nm.style.opacity = (clamp(u / 0.35) * fl).toFixed(3); t.nm.style.transform = `translateY(${((1 - e) * 24).toFixed(2)}px)`;
+            t.nm.style.filter = u < 0.5 ? `blur(${((1 - e) * 7).toFixed(2)}px)` : "none";
+            // the ChatGPT logo melts into white as the tile fills the frame
+            if (i === 1) { t.art.style.opacity = (1 - sstep(5.55, 5.9, f)).toFixed(3); }
+          });
+          cap.forEach((el, i) => { const u = (f - (2.0 + i * 0.07)) / 0.4, o = clamp(u) * (1 - sstep(5.2, 5.5, f)); el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${((1 - E("power2.out")(clamp(u))) * 22).toFixed(2)}px)`; el.style.filter = u < 1 ? `blur(${((1 - clamp(u)) * 8).toFixed(2)}px)` : "none"; });
+          white.style.opacity = sstep(5.78, 5.98, f).toFixed(3);
+        }
+        const tl = gsap.timeline({ paused: true }), clock = { t: 0 };
+        tl.to(clock, { t: 6, duration: 6, ease: "none", onUpdate: () => render(clock.t) }, 0);
+        render(0);
+        (window.__timelines = window.__timelines || {})["c3-agents"] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

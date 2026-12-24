@@ -1,0 +1,370 @@
+<template>
+  <style>
+    #c5-grok-root { position: absolute; inset: 0; overflow: hidden; background: #eef0fb; }
+    #c5-mist, #c5-vmist { position: absolute; inset: 0; background: radial-gradient(70% 80% at 30% 14%, #ffffff 0%, rgba(255, 255, 255, 0) 62%), radial-gradient(60% 70% at 88% 94%, #dfe3fa 0%, rgba(223, 227, 250, 0) 70%), #eef0fb; }
+    #c5-fields { position: absolute; inset: 0; overflow: hidden; }
+    #c5-fields i, #c5-vf i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; transform-origin: 0 0; border-radius: 50%; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 18%, transparent) 72%, transparent 100%); }
+    .c5-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c5-gl { z-index: 2; }
+    #c5-pins { position: absolute; inset: 0; overflow: hidden; z-index: 3; }
+    #c5-gl2 { z-index: 4; pointer-events: none; }
+    #c5-win { position: absolute; width: 1000px; height: 620px; will-change: transform; border-radius: 22px; overflow: hidden; }
+    #c5-ui { position: absolute; inset: 0; }
+    #c5-glare { position: absolute; left: -40%; top: -30%; width: 60%; height: 160%; pointer-events: none; z-index: 120; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.10) 45%, rgba(255,255,255,.2) 50%, rgba(255,255,255,.10) 55%, rgba(255,255,255,0) 100%); }
+    #c5-cap { position: absolute; left: 0; width: 1920px; top: 872px; text-align: center; font-size: 100px; font-weight: 740; font-stretch: 100%; letter-spacing: -.035em; line-height: 1.22; color: #12103a; white-space: nowrap; z-index: 5; text-shadow: 0 2px 24px rgba(238, 240, 251, .9); }
+    #c5-veil { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+    #c5-veil > * { position: absolute; inset: 0; overflow: hidden; }
+    #c5-veil i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; transform-origin: 0 0; border-radius: 50%; }
+    #c5-sheet { position: absolute; width: 684px; height: 338px; overflow: hidden; background: #fff; will-change: transform; }
+    #c5-sheet-ui { position: absolute; left: -316px; top: -136px; width: 1000px; height: 620px; }
+    #c5-sheet .grokbuild-ln[data-k="_open"], #c5-sheet .grokbuild-ln[data-k="_close"] { display: none; }
+    #c5-cap b { display: inline-block; font-weight: inherit; }
+  </style>
+  <div id="c5-grok-root" data-composition-id="c5-grok" data-width="1920" data-height="1080" data-motion-blur="on">
+    <div id="c5-mist"></div>
+    <div id="c5-fields"></div>
+    <canvas class="c5-gl" id="c5-gl" width="1920" height="1080"></canvas>
+    <div id="c5-pins" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c5-win"><div id="c5-ui"></div><i id="c5-glare"></i></div>
+      <div id="c5-veil"></div>
+      <div id="c5-sheet"><div id="c5-sheet-ui"></div></div>
+    </div>
+    <canvas class="c5-gl" id="c5-gl2" width="1920" height="1080"></canvas>
+    <div id="c5-cap"><b>Từ</b> <b>dev</b> <b>quen</b> <b>dùng</b> <b>thì</b> <b>giữ</b> <b>nguyên</b></div>
+  </div>
+  <script>
+(() => {
+  const ID = "c5-grok", START = (window.FILM_START || {})[ID] ?? 258, LEN = 22;
+  let built; ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["c5-build"] = new Promise((r) => (built = r));
+  const E = (n) => gsap.parseEase(n);
+  const $ = (s) => document.querySelector(s);
+  const PX = 0.01, TAN14 = Math.tan((14 * Math.PI) / 180), FOC = 540 / TAN14;
+  const distFor = (s) => 540 / (100 * s * TAN14);   // camera distance at which 1 css px of the window is s screen px
+  const upp = (d) => (d * TAN14) / 540;             // world units per screen px at distance d
+  const sstep = (a, b, x) => { const u = KIT.clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+  const css = (x, y) => [(x - 500) * PX, (310 - y) * PX];   // window css px -> world (window centre = origin)
+  const DEPTH = 0.5, BEV = 0.02, ZF = DEPTH / 2 + BEV + 0.002; // window face z in world once yaw = 180
+
+  // the real cube logo (ui/grokbuild/logo.svg), viewBox 670.617 351 258.759 298
+  const CUBE = "M924.213 422.328L806.122 354.147C802.329 351.956 797.653 351.956 793.861 354.147L675.775 422.328C672.588 424.17 670.617 427.572 670.617 431.257V568.738C670.617 572.423 672.583 575.829 675.775 577.667L793.866 645.847C797.659 648.038 802.335 648.038 806.127 645.847L924.218 577.667C927.405 575.824 929.376 572.423 929.376 568.738V431.257C929.376 427.572 927.41 424.165 924.218 422.328H924.213ZM916.799 436.768L802.801 634.219C802.029 635.547 799.994 635.006 799.994 633.463V504.178C799.994 501.596 798.612 499.207 796.373 497.906L684.41 433.265C683.081 432.494 683.622 430.459 685.165 430.459H913.162C916.398 430.459 918.422 433.967 916.805 436.774H916.799V436.768Z";
+
+  function loadUI(name) {
+    return new Promise((ok) => {
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = `ui/${name}/${name}.css`;
+      l.onload = () => { const s = document.createElement("script"); s.src = `ui/${name}/${name}.js`; s.onload = ok; document.head.appendChild(s); };
+      document.head.appendChild(l);
+    });
+  }
+
+  (async () => {
+    const THREE = window.THREE, { track, clamp, mix, spring } = KIT;
+    await loadUI("frame"); await loadUI("grokbuild");
+    await Promise.all(["740 96px 'Mona Sans'", "820 100px 'Mona Sans'", "16px codicon", "16px seti", "14px 'JetBrains Mono'", "14px 'DejaVu Sans Mono'", "14px Inter", "600 14px Inter"].map((f) => document.fonts.load(f, "Grok Build Từ dev quen dùng thì giữ nguyên Không build được ệ")));
+    await document.fonts.ready;
+
+    // ------------------------------------------------------------------ the window and its measurements (offset geometry: valid under any transform)
+    const win = $("#c5-win"), ui = UI.grokbuild.mount($("#c5-ui"));
+    const KEYS = ["buildFailed", "sessionExpired", "retrying", "mergeConflict", "deployed"];
+    ui.set({ typed: 1, sent: 0, step: 0, diff: 0, done: false });
+    const R = { composer: ui.rect("composer") };
+    ui.set({ typed: 1, sent: 1, step: 3, diff: 1, done: false, lift: 0 });
+    R.user = ui.rect("user"); R.chat = ui.rect("chat");
+    R.line = Object.fromEntries(KEYS.map((k) => [k, ui.rect("line:" + k)]));
+    R.kw = Object.fromEntries(["build", "log", "merge", "push"].map((w) => [w, ui.rect("kw:" + w)]));
+    ui.set({ typed: 0, sent: 0, step: 0, diff: 0, done: false, lift: 0 });
+    // the diff alone, lifted out of the window as a thick sheet: a second copy of the same UI, cropped to file header + diff rows
+    const ui2 = UI.grokbuild.mount($("#c5-sheet-ui"));
+    ui2.set({ typed: 1, sent: 1, step: 3, diff: 1, done: false, lift: 0 });
+    const SW = 684, SHF = 338, SX0 = 316, SY0 = ui2.rect("file").y;   // sheet = window css rect (316, SY0, 684, 338)
+    const R2 = { kw: Object.fromEntries(["build", "log", "merge", "push"].map((w) => [w, ui2.rect("kw:" + w)])), rm: { buildFailed: ui2.rect("rm:buildFailed"), mergeConflict: ui2.rect("rm:mergeConflict") } };
+    ui2.set({ typed: 0, sent: 0, step: 0, diff: 0, done: false, lift: 0 });
+
+    // ------------------------------------------------------------------ stages: A under the window pin, B (tiles) above it, same camera
+    const lookWith = (S, c) => S.look({ target: [c.tx, c.ty, 0], yaw: c.yaw, pitch: c.pitch, dist: c.dist });
+    const A = KIT.stage($("#c5-gl"), { start: START, end: START + LEN, fov: 28, env: { ground: "#ffffff", floor: "#9aa3dc" }, exposure: 1.0, render: renderA });
+    const B = KIT.stage($("#c5-gl2"), { start: START, end: START + LEN, fov: 28, env: { ground: "#ffffff", floor: "#aab2e8" }, shadows: false, render: renderB });
+    const { scene } = A;
+    scene.add(new THREE.HemisphereLight("#ffffff", "#b4bbf0", 1.0));
+    const rimC = new THREE.DirectionalLight("#9aa8ff", 1.0); rimC.position.set(-8, -3, -6); scene.add(rimC);
+    const rimP = new THREE.DirectionalLight("#ffb0cb", 0.8); rimP.position.set(8, 4, -6); scene.add(rimP);
+    A.renderer.shadowMap.type = THREE.VSMShadowMap;
+    const key = KIT.key({ pos: [-2.5, 3.5, 16], intensity: 1.5, size: 14, soft: 40 }); key.shadow.blurSamples = 25; scene.add(key, key.target);
+    const wall = KIT.shadowPlane(160, 0.2); wall.material.color.set("#2a3190"); wall.position.set(0, 0, -3.2); scene.add(wall);
+
+    // window slab: pale glass edge, invisible caps; the Grok face is the back face (yaw 180 = frontal)
+    const G = new THREE.Group(); scene.add(G);
+    {
+      const geo = KIT.card(10 - 2 * BEV, 6.2 - 2 * BEV, { r: 0.22 - BEV, depth: DEPTH, bevel: BEV, segments: 32 });
+      geo.translate(0, 0, DEPTH / 2);
+      const cap = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+      const side = new THREE.MeshPhysicalMaterial({ color: "#ffffff", emissive: "#d6dcff", emissiveIntensity: 0.5, roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.5, iridescence: 0.3, iridescenceIOR: 1.3 });
+      const m = new THREE.Mesh(geo, [cap, side]); m.castShadow = true; G.add(m);
+    }
+    const P = new THREE.Object3D(); P.rotation.y = Math.PI; P.position.z = -ZF; G.add(P);
+    A.pin(win, P, 10, 6.2);
+
+    // the name, large, standing behind the window: cube + "Grok Build" (Mona Sans), solid ink
+    const GLY = {"upm":1000,"cap":729,"g":{"G":{"adv":818,"c":[["M",373,-10],["Q",296,-10,233.0,15.0],["Q",170,40,125.0,87.5],["Q",80,135,55.5,202.0],["Q",31,269,31,354],["Q",31,445,58.0,516.5],["Q",85,588,135.5,637.5],["Q",186,687,255.5,713.0],["Q",325,739,411,739],["Q",509,739,584.0,707.5],["Q",659,676,706.0,618.5],["Q",753,561,763,482],["L",580,482],["Q",571,514,546.5,537.0],["Q",522,560,487.5,573.0],["Q",453,586,410,586],["Q",345,586,301.5,557.5],["Q",258,529,236.5,478.0],["Q",215,427,215,359],["Q",215,304,228.5,263.0],["Q",242,222,267.0,194.0],["Q",292,166,327.0,152.0],["Q",362,138,405,138],["Q",457,138,497.0,156.0],["Q",537,174,559,206],["Q",579,236,581,275],["L",395,275],["L",395,403],["L",771,403],["L",771,0],["L",628,0],["L",621,104],["L",614,104],["Q",598,70,562.0,44.5],["Q",526,19,477.0,4.5],["Q",428,-10,373,-10],["Z"]]},"r":{"adv":418,"c":[["M",58.4,0],["L",58.4,540.1],["L",211.3,540.1],["L",217.9,457.6],["L",224.1,457.6],["Q",242.0,509.3,280.6,528.2],["Q",319.1,547.1,368.3,547.1],["Q",377.3,547.1,384.4,547.1],["Q",391.6,547.0,398.6,546.9],["L",398.6,388.3],["Q",393.3,388.4,384.4,388.5],["Q",375.6,388.6,365.0,388.6],["Q",314.3,388.6,284.3,374.4],["Q",254.3,360.3,241.1,333.6],["Q",228.0,306.9,227.3,268.3],["L",227.3,0],["Z"]]},"o":{"adv":605,"c":[["M",302.9,-9.7],["Q",241,-9.7,190.9,8.9],["Q",140.9,27.4,104.5,63.8],["Q",68.1,100.1,48.5,152.1],["Q",28.9,204.0,28.9,269.9],["Q",28.9,354.0,61.1,416.6],["Q",93.3,479.3,154.7,514.6],["Q",216.1,549.9,302.9,549.9],["Q",364.6,549.9,414.6,531.3],["Q",464.7,512.7,500.9,476.4],["Q",537.1,440.0,556.8,388.4],["Q",576.4,336.9,576.4,270.0],["Q",576.4,186.9,544.3,123.9],["Q",512.1,60.9,451.2,25.6],["Q",390.3,-9.7,302.9,-9.7],["Z"],["M",302.7,126.6],["Q",333.7,126.6,357.0,141.7],["Q",380.3,156.9,392.9,188.7],["Q",405.6,220.6,405.6,270.0],["Q",405.6,307.4,398.4,334.5],["Q",391.3,361.6,377.6,379.3],["Q",364.0,397.0,345.4,405.4],["Q",326.7,413.7,302.9,413.7],["Q",271.9,413.7,248.5,398.5],["Q",225.1,383.3,212.4,351.9],["Q",199.7,320.4,199.7,269.9],["Q",199.7,232.6,206.9,205.5],["Q",214.0,178.4,227.7,160.9],["Q",241.4,143.3,260.6,134.9],["Q",279.7,126.6,302.7,126.6],["Z"]]},"k":{"adv":633,"c":[["M",58.4,0],["L",58.4,729],["L",230.0,729],["L",230.0,332.3],["L",273.0,383.9],["L",413.0,540.1],["L",620.6,540.1],["L",413.3,325.1],["L",623.1,0],["L",424.1,0],["L",326.7,155.7],["L",294.7,212.6],["L",230.0,148.4],["L",230.0,0],["Z"]]},"B":{"adv":708,"c":[["M",64,0],["L",64,729],["L",433,729],["Q",546,729,602.0,677.5],["Q",658,626,658,541],["Q",658,500,642.5,468.0],["Q",627,436,599.0,414.0],["Q",571,392,532,383],["L",531,376],["Q",582,368,614.0,344.5],["Q",646,321,661.5,286.5],["Q",677,252,677,210],["Q",677,140,645.5,93.0],["Q",614,46,555.0,23.0],["Q",496,0,410,0],["Z"],["M",238,136],["L",389,136],["Q",446,136,470.5,159.5],["Q",495,183,495,221],["Q",495,266,467.5,286.5],["Q",440,307,394,307],["L",238,307],["Z"],["M",238,438],["L",386,438],["Q",418,438,438.0,448.0],["Q",458,458,467.5,475.5],["Q",477,493,477,517],["Q",477,556,451.5,574.5],["Q",426,593,383,593],["L",238,593],["Z"]]},"u":{"adv":640,"c":[["M",241.7,-9.7],["Q",178.9,-9.7,135.9,14.6],["Q",92.9,38.9,71.5,86.4],["Q",50.1,133.9,50.1,201.4],["L",50.1,540.1],["L",219.1,540.1],["L",219.1,247.0],["Q",219.1,207.9,228.4,181.4],["Q",237.6,154.9,257.6,141.0],["Q",277.7,127.1,309.7,127.1],["Q",343.1,127.1,365.9,143.0],["Q",388.7,158.9,400.7,184.1],["Q",412.7,209.3,412.7,237.9],["L",412.7,540.1],["L",581.7,540.1],["L",581.7,0],["L",419.1,0],["L",412.7,93.6],["L",405.3,93.6],["Q",386.0,43.1,341.8,16.7],["Q",297.6,-9.7,241.7,-9.7],["Z"]]},"i":{"adv":286,"c":[["M",58.4,0],["L",58.4,540.1],["L",227.4,540.1],["L",227.4,0],["Z"],["M",143.4,594.1],["Q",105.1,594.1,80.4,613.9],["Q",55.7,633.6,55.7,669.7],["Q",55.7,706.0,80.4,725.6],["Q",105.1,745.3,143.4,745.3],["Q",181.8,745.3,206.5,725.6],["Q",231.1,706.0,231.1,669.7],["Q",231.1,633.6,206.5,613.9],["Q",181.8,594.1,143.4,594.1],["Z"]]},"l":{"adv":286,"c":[["M",58.4,0],["L",58.4,729],["L",227.4,729],["L",227.4,0],["Z"]]},"d":{"adv":645,"c":[["M",250.6,-9.7],["Q",201.7,-9.7,161.3,9.2],["Q",120.9,28.1,91.9,63.9],["Q",62.9,99.7,47.4,151.8],["Q",31.9,203.9,31.9,270.1],["Q",31.9,359.1,59.4,421.7],["Q",86.9,484.3,135.9,517.1],["Q",184.9,550.0,250.6,550.0],["Q",289.3,550.0,321.5,538.3],["Q",353.7,526.6,376.9,505.4],["Q",400.1,484.1,410.6,455.4],["L",417.7,455.4],["L",417.7,729],["L",586.7,729],["L",586.7,0],["L",425.9,0],["L",419.6,85.0],["L",410.6,85.0],["Q",394.9,42.4,351.6,16.4],["Q",308.3,-9.7,250.6,-9.7],["Z"],["M",312.6,126.3],["Q",348.6,126.3,371.8,141.5],["Q",395.0,156.7,406.4,183.7],["Q",417.7,210.7,417.7,245.4],["L",417.7,295],["Q",417.7,331.4,405.5,358.1],["Q",393.3,384.7,370.5,399.4],["Q",347.7,414.1,316.9,414.1],["Q",278.0,414.1,253.1,396.5],["Q",228.3,378.9,216.4,346.6],["Q",204.4,314.3,204.4,270.1],["Q",204.4,227.1,215.5,194.4],["Q",226.6,161.6,250.6,143.9],["Q",274.6,126.3,312.6,126.3],["Z"]]}}};
+    // outlines (SVG-style cmds, y up) -> three Shapes; the biggest contour tells us the winding of "solid"
+    function shapesOf(subs) {
+      const sp = new THREE.ShapePath(); sp.subPaths = subs.map((q) => q);
+      let best = 0, sign = 1;
+      for (const q of subs) { const pts = q.getPoints(); let a2 = 0; for (let i = 0; i < pts.length; i++) { const u = pts[i], v = pts[(i + 1) % pts.length]; a2 += u.x * v.y - v.x * u.y; } if (Math.abs(a2) > best) { best = Math.abs(a2); sign = Math.sign(a2); } }
+      return sp.toShapes(sign > 0);
+    }
+    function glyphSubs(cmds) {
+      const subs = []; let cur = null;
+      for (const c of cmds) {
+        if (c[0] === "M") { cur = new THREE.Path(); cur.moveTo(c[1], c[2]); subs.push(cur); }
+        else if (c[0] === "L") cur.lineTo(c[1], c[2]);
+        else if (c[0] === "Q") cur.quadraticCurveTo(c[1], c[2], c[3], c[4]);
+      }
+      return subs;
+    }
+    function cubeSubs() {
+      const subs = []; let cur = null, x = 0, y = 0;
+      for (const m of CUBE.matchAll(/([MLCVHZ])([^MLCVHZ]*)/g)) {
+        const n = m[2].trim() ? m[2].trim().split(/[\s,]+/).map(Number) : [];
+        if (m[1] === "M") { x = n[0]; y = n[1]; cur = new THREE.Path(); cur.moveTo(x, -y); subs.push(cur); }
+        else if (m[1] === "L") { x = n[0]; y = n[1]; cur.lineTo(x, -y); }
+        else if (m[1] === "V") { y = n[0]; cur.lineTo(x, -y); }
+        else if (m[1] === "H") { x = n[0]; cur.lineTo(x, -y); }
+        else if (m[1] === "C") { cur.bezierCurveTo(n[0], -n[1], n[2], -n[3], n[4], -n[5]); x = n[4]; y = n[5]; }
+      }
+      return subs;
+    }
+    const S0 = 1.2, D0 = distFor(S0), TY0 = 0.45;
+    const NAME = new THREE.Group(); scene.add(NAME);
+    const EM = 1.2, NK = EM / 1000, NDEPTH = 0.3, LS = -18;
+    const INK = "#12103a";
+    const frontMat = () => new THREE.MeshBasicMaterial({ color: INK, toneMapped: false, transparent: true });
+    const sideMat = () => new THREE.MeshStandardMaterial({ color: "#0c0a30", roughness: 0.9, metalness: 0, envMapIntensity: 0.3, transparent: true });
+    const pieces = [];
+    {
+      const text = "Grok Build", capH = 729 * NK;
+      const cubeH = capH * 1.08, cubeW = cubeH * (258.759 / 298), gap = EM * 0.2;
+      let adv = 0; for (const ch of text) adv += ch === " " ? 250 + LS : GLY.g[ch].adv + LS;
+      const total = cubeW + gap + adv * NK, x0 = -total / 2;
+      const flat = (k, depth) => ({ depth: depth / k, bevelEnabled: false, curveSegments: 12 });
+      // cube: thick flat-ink hexagon with the white arrow laid on its front face
+      {
+        const all = cubeSubs(), k = cubeH / 298, g = new THREE.Group();
+        const hexG = new THREE.ExtrudeGeometry(new THREE.Shape(all[0].getPoints(24)), flat(k, NDEPTH));
+        const arrG = new THREE.ExtrudeGeometry(new THREE.Shape(all[1].getPoints(24)), flat(k, 0.01));
+        const fm = frontMat(), sm = sideMat(), wm = new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false, transparent: true });
+        const mb = new THREE.Mesh(hexG, [fm, sm]), mi = new THREE.Mesh(arrG, wm);
+        mi.position.z = (NDEPTH + 0.004) / k; g.add(mb, mi);
+        g.scale.setScalar(k);
+        const wrap = new THREE.Group(); wrap.add(g); g.position.set(-670.617 * k, 649 * k, 0); wrap.position.set(x0, 0, 0);
+        NAME.add(wrap); pieces.push({ o: wrap, cx: x0 + cubeW / 2, cube: true, mats: [fm, sm, wm] });
+      }
+      let px = x0 + cubeW + gap;
+      for (const ch of text) {
+        if (ch === " ") { px += (250 + LS) * NK; continue; }
+        const gl = GLY.g[ch], geo = new THREE.ExtrudeGeometry(shapesOf(glyphSubs(gl.c)), flat(NK, NDEPTH)); geo.scale(NK, NK, NK);
+        const fm = frontMat(), sm = sideMat(), m = new THREE.Mesh(geo, [fm, sm]);
+        const wrap = new THREE.Group(); wrap.add(m); wrap.position.set(px, 0, 0); NAME.add(wrap);
+        pieces.push({ o: wrap, cx: px + gl.adv * NK / 2, mats: [fm, sm] }); px += (gl.adv + LS) * NK;
+      }
+    }
+    const NZ = 0.25, nameBase = 3.1 + 0.17;
+    NAME.position.set(0, nameBase, NZ);
+    // each piece arrives from near the camera on its own spin, springs in, rests
+    const rng = KIT.rng(5);
+    pieces.forEach((q, i) => { q.t0 = 0.3 + i * 0.075; q.dx = (rng() - 0.5) * 7; q.dy = -2.5 - rng() * 2.5; q.rx = (rng() - 0.5) * 4.5; q.ry = (rng() > 0.5 ? 1 : -1) * (2.2 + rng() * 2); q.rz = (rng() - 0.5) * 1.6; });
+    function animName(t) {
+      NAME.visible = t > 0.25 && t < 8.2;
+      for (const q of pieces) {
+        const u = t - q.t0, vis = u > 0;
+        q.o.visible = vis; if (!vis) continue;
+        const e = 1 - spring(u, { zeta: 0.62, freq: 1.35 }), a = clamp(u / 0.14);
+        q.o.position.z = 11 * e; q.o.position.x = q.dx * e + (q.o.userData.x0 === undefined ? (q.o.userData.x0 = q.o.position.x) : q.o.userData.x0);
+        q.o.position.y = q.dy * e;
+        q.o.rotation.set(q.rx * e, q.ry * e, q.rz * e);
+        for (const m of q.mats) m.opacity = a;
+      }
+    }
+
+    // ------------------------------------------------------------------ the four glass tiles (stage B)
+    B.scene.add(new THREE.HemisphereLight("#ffffff", "#aab2e8", 0.9));
+    const kb = KIT.key({ pos: [1.5, 2.6, 10], intensity: 1.5, size: 6, soft: 8 }); B.scene.add(kb, kb.target); kb.castShadow = false;
+    const SC = 2.3;   // camera scale while the sheet is read: 1 css px = 2.3 screen px
+    const TD = 0.2, TK = 16, KS = 1.78, KCOL = "#2b3ff2";
+    function shadowTex() {
+      const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+      const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(20,24,90,.6)"); r.addColorStop(0.5, "rgba(20,24,90,.26)"); r.addColorStop(1, "rgba(20,24,90,0)");
+      g.fillStyle = r; g.fillRect(0, 0, 128, 128); return KIT.texture(c);
+    }
+    const shTex = shadowTex();
+    // the old English line of each pair shows its word; the key lands on that word (never on the Vietnamese line)
+    const RM = { build: ["buildFailed", "Build failed. Check the logs.", "Build"], log: ["buildFailed", "Build failed. Check the logs.", "logs"], merge: ["mergeConflict", "Merge conflict in 3 files. Resolve them before you push.", "Merge"], push: ["mergeConflict", "Merge conflict in 3 files. Resolve them before you push.", "push"] };
+    const rmR = {}; for (const w in RM) rmR[w] = R2.rm[RM[w][0]];
+    const tiles = ["build", "log", "merge", "push"].map((w, i) => {
+      const r = R2.kw[w], cx = r.x + r.w / 2, cy = r.y + r.h / 2, tw = (r.w + 8) * PX, th = (r.h + 2) * PX;
+      const grp = new THREE.Group(); B.scene.add(grp);
+      const body = new THREE.Mesh(new KIT.RoundedBoxGeometry(tw, th, TD, 6, th * 0.3), new THREE.MeshPhysicalMaterial({ color: KCOL, emissive: "#1a2bd0", emissiveIntensity: 0.25, roughness: 0.2, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.8, transparent: true }));
+      grp.add(body);
+      const cv = document.createElement("canvas"); cv.width = Math.round((r.w + 8) * TK); cv.height = Math.round((r.h + 2) * TK);
+      const g = cv.getContext("2d"); g.font = `600 ${13.5 * TK}px "JetBrains Mono"`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff";
+      g.fillText(w, cv.width / 2, cv.height / 2 + TK * 0.5);
+      const tt = KIT.texture(cv); tt.generateMipmaps = true; tt.minFilter = THREE.LinearMipmapLinearFilter;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(tw, th), new THREE.MeshBasicMaterial({ map: tt, transparent: true, toneMapped: false, depthWrite: false }));
+      face.position.z = TD / 2 + 0.003; grp.add(face);
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(tw * 1.9, th * 2.6), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, toneMapped: false })); B.scene.add(sh);
+      const [x, y] = css(cx, cy);
+      // target: centre of the same word on the red English line
+      const rr = rmR[w], str = RM[w][1], idx = str.indexOf(RM[w][2]), cw = rr.w / (str.length + 2);
+      const cxm = 658 + (960 - 110) / SC - tw / PX * KS / 2;   // keep the key (96+ px) inside the frame at the sheet's camera scale
+      const [x1, y1] = css(Math.min(rr.x + cw * (1 + idx + RM[w][2].length / 2), cxm), rr.y + rr.h / 2);
+      return { w, grp, body, face, sh, x, y, x1, y1, tw, th, i, dir: i % 2 ? -1 : 1 };
+    });
+
+    // ------------------------------------------------------------------ the diff sheet: page = DOM pinned in stage A, chunky glass edge + contact shadow = stage B
+    const ZS_REST = 0.95, ZW = ZF + 0.02, SBEV = 0.06, SD = 0.42, SR = 0.16;
+    const SCX = (SX0 + SW / 2 - 500) * PX, STOP = (310 - SY0) * PX;
+    const sheetEl = $("#c5-sheet"), winEl = $("#c5-win"), veilEl = $("#c5-veil");
+    const pinObj = new THREE.Object3D(); scene.add(pinObj);
+    A.pin(sheetEl, pinObj, SW * PX, SHF * PX, { cull: false });
+    const capM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true });
+    const edgeM = new THREE.MeshPhysicalMaterial({ color: "#f4f5ff", roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.7, iridescence: 0.3, iridescenceIOR: 1.3, transparent: true });
+    const sheetMesh = new THREE.Mesh(new THREE.BufferGeometry(), [capM, edgeM]); B.scene.add(sheetMesh);
+    let sheetQ = -1;
+    function setSheetH(h) {
+      const q = Math.round(h * 2) / 2; if (q === sheetQ) return; sheetQ = q;
+      sheetMesh.geometry.dispose();
+      sheetMesh.geometry = KIT.card(SW * PX - 2 * SBEV, q * PX - 2 * SBEV, { r: SR - SBEV, depth: SD, bevel: SBEV, segments: 10 });
+    }
+    const sheetShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, toneMapped: false })); B.scene.add(sheetShadow);
+    const T2 = { in: 8.95, up0: 9.0, up1: 9.9, veil0: 9.0, veil1: 9.7, down0: 20.2, down1: 20.85 };
+    function sheetAt(t) {
+      const up = E("power3.out")(clamp((t - T2.up0) / (T2.up1 - T2.up0))), dn = E("power2.inOut")(clamp((t - T2.down0) / (T2.down1 - T2.down0)));
+      const lft = up * (1 - dn), vo = E("power2.inOut")(clamp((t - T2.veil0) / (T2.veil1 - T2.veil0))) * (1 - E("power2.inOut")(clamp((t - T2.down0) / (T2.down1 - T2.down0 - 0.1))));
+      let rows = 5; for (let i = 0; i < 5; i++) { const u = clamp((t - lineAt(i) + 0.05) / 0.35); rows += u * u * (3 - 2 * u); }
+      const vis = clamp((t - T2.in) / 0.3) * (1 - clamp((t - (T2.down1 - 0.25)) / 0.25));
+      return { zs: ZW + (ZS_REST - ZW) * lft, lft, vo, vis, h: Math.min(SHF, 41 + 28 * rows + 16) };
+    }
+
+    // ------------------------------------------------------------------ colour fields far behind (mist world, low opacity), parallax with the camera
+    const AMB = "rgba(255,176,46,.58)", COR = "rgba(255,122,89,.56)", PNK = "rgba(255,122,168,.58)";
+    const FIELDS = [[-15, 6, -30, 15, AMB], [17, 2, -34, 15, PNK], [-4, -9, -28, 12, COR], [10, 12, -30, 12, AMB], [-14, 16, -32, 13, PNK], [16, 22, -34, 14, COR],
+      [-10, 28, -30, 12, AMB], [12, 34, -32, 13, PNK], [-16, 40, -34, 14, COR], [14, 46, -30, 12, AMB], [-9, -2, -33, 13, COR], [9, -14, -30, 12, PNK], [22, -8, -34, 12, AMB], [-24, -6, -34, 12, PNK]];
+    const fieldHost = $("#c5-fields"); fieldHost.innerHTML = FIELDS.map((f) => `<i style="--c:${f[4]}"></i>`).join("");
+    const fieldEls = [...fieldHost.children], tmpV = new THREE.Vector3();
+    const vmist = $("#c5-mist").cloneNode(); vmist.id = "c5-vmist"; veilEl.appendChild(vmist);
+    const vf = document.createElement("div"); vf.id = "c5-vf"; vf.innerHTML = fieldHost.innerHTML; veilEl.appendChild(vf);
+    const fieldEls2 = [...vf.children];
+    function placeFields(S, t) {
+      const bl = E("power2.out")(clamp((t - 0.15) / 1.5));
+      FIELDS.forEach((f, i) => {
+        const el = fieldEls[i], el2 = fieldEls2[i]; el.style.opacity = el2.style.opacity = bl.toFixed(3);
+        tmpV.set(f[0] + 1.6 * Math.sin(t * 0.21 + i * 1.7), f[1] + 1.1 * Math.cos(t * 0.17 + i * 2.3), f[2]).applyMatrix4(S.camera.matrixWorldInverse);
+        if (tmpV.z > -1) { el.style.visibility = el2.style.visibility = "hidden"; return; }
+        const d = -tmpV.z, rad = (f[3] * (0.45 + 0.55 * bl) * FOC) / d, x = 960 + (tmpV.x * FOC) / d, y = 540 - (tmpV.y * FOC) / d;
+        el.style.visibility = el2.style.visibility = x + rad < 0 || x - rad > 1920 || y + rad < 0 || y - rad > 1080 ? "hidden" : "inherit";
+        el.style.transform = el2.style.transform = `translate(${(x - rad).toFixed(1)}px, ${(y - rad).toFixed(1)}px) scale(${((2 * rad) / 100).toFixed(4)})`;
+      });
+    }
+
+    // ------------------------------------------------------------------ timeline (scene seconds; film = +START)
+    const T = { typeA: 2.8, typeB: 3.6, sent: 5.0, steps: 5.8, diff0: 9.9, lineStep: 1.6, lineDur: 0.6, ok: 16.9, lift0: 16.95, capIn: 16.7, whip: 21.2 };
+    const lineAt = (i) => T.diff0 + i * T.lineStep;
+    // spin: critically damped, edge-on (yaw 90) at 300 deg/s -> frontal (yaw 180)
+    const OM = 5, SB = 300 - OM * 90;
+    const theta = (t) => 180 + (-90 + SB * t) * Math.exp(-OM * t);
+
+    const bc = R.line.buildFailed, dc = R.line.deployed;
+    const blockMid = (bc.y + dc.y + dc.h) / 2;
+    const view = (x, y, s, yaw, pitch = 0) => { const [tx, ty] = css(x, y); return [tx, ty, yaw, pitch, Math.log(distFor(s))]; };
+    // sheet shot: square on, the sheet's top edge 70 px below the frame top, centred on the sheet (plane at ZS_REST)
+    const viewS = (s) => { const [tx, ty] = css(SX0 + SW / 2, SY0 + 470 / s); return [tx, ty, 0, 0, Math.log(distFor(s) + ZS_REST)]; };
+    const camKeys = [
+      [0, [0, 0, 0, 0, Math.log(distFor(1.12))]],
+      [1.4, [0, TY0, -2, 0, Math.log(D0)], "power2.inOut"],
+      [2.2, [0, TY0, -2, 0, Math.log(D0)], "none"],
+      [3.1, view(205, 512, 3.0, -5, 0.5), "power3.inOut"],
+      [4.9, view(205, 512, 3.0, -5, 0.5), "none"],
+      [5.7, view(190, 300, 2.3, -3), "power3.inOut"],
+      [9.0, view(190, 300, 2.3, -3), "none"],
+      [9.9, viewS(SC), "power3.inOut"],
+      [20.3, viewS(SC + 0.04), "power1.inOut"],
+      [21.2, view(660, blockMid + 51 + 40, 2.0, -1, 0), "power2.inOut"],
+    ];
+    const camTrack = track(camKeys);
+    const WHIPA = (5000 * 0.8) / (3 * 200) ; // world units the camera rises: 5000 px/s at the cut at 200 px per unit
+    const whipY = (t) => WHIPA * Math.pow(clamp((t - T.whip) / (LEN - T.whip)), 3);
+    function cam(t) { const k = camTrack(t); return { tx: k[0], ty: k[1] + whipY(t), yaw: k[2], pitch: k[3], dist: Math.exp(k[4]) }; }
+
+    // captions
+    const capEl = $("#c5-cap"), capWords = [...capEl.children];
+
+    // ------------------------------------------------------------------ per frame
+    function uiAt(t) {
+      let p = 0; for (let i = 0; i < 5; i++) p += clamp((t - lineAt(i)) / T.lineDur);
+      const st = { typed: clamp((t - T.typeA) / (T.typeB - T.typeA)), sent: clamp((t - T.sent) / 0.4), step: 3 * clamp((t - T.steps) / 1.2), diff: p / 5, ok: t > T.ok, done: clamp((t - 7.9) / 0.9), keep: false, lift: 0 };
+      ui.set(st); if (t > T2.in - 0.1) ui2.set(st);
+    }
+    const FLY = 1.5, lift = (i, t) => clamp((t - T.lift0 - i * 0.16) / FLY);
+    function renderA(t, S) {
+      const c = cam(t); lookWith(S, c);
+      uiAt(t);
+      G.rotation.y = (theta(t) * Math.PI) / 180;
+      key.position.set(c.tx - 2.5, c.ty + 3.5, 16); key.target.position.set(c.tx, c.ty, 0);
+      S.scene.environmentRotation.y = 0.5 + t * 0.1;
+      placeFields(S, t);
+      animName(t);
+      const sh = sheetAt(t);
+      pinObj.position.set(SCX, (310 - (SY0 + SHF / 2)) * PX, sh.zs);
+      sheetEl.style.opacity = sh.vis.toFixed(3);
+      sheetEl.style.clipPath = `inset(0px 0px ${(SHF - sh.h).toFixed(1)}px 0px round ${SR * 100 - 2}px)`;
+      veilEl.style.opacity = (0.86 * sh.vo).toFixed(3);
+      winEl.style.filter = sh.vo > 0.003 ? `blur(${(sh.vo * 10).toFixed(1)}px)` : "none";
+      // caption: in on a beat, holds, then rides the whip down with the world
+      const ci = t - T.capIn;
+      capWords.forEach((w, i) => { const p = clamp((ci - i * 0.07) / 0.2); w.style.opacity = p.toFixed(3); w.style.filter = p < 1 ? `blur(${((1 - p) * 10).toFixed(2)}px)` : "none"; w.style.transform = `translateY(${((1 - p) * 14).toFixed(2)}px)`; });
+      const pxu = 540 / (c.dist * TAN14);
+      capEl.style.transform = `translateY(${(whipY(t) * pxu).toFixed(1)}px)`;
+      $("#c5-glare").style.transform = `translateX(${(t * 200).toFixed(1)}px) skewX(-12deg)`;
+    }
+    function renderB(t, S) {
+      lookWith(S, cam(t));
+      const sh = sheetAt(t), zs = sh.zs;
+      sheetMesh.visible = sheetShadow.visible = sh.vis > 0.002;
+      if (sheetMesh.visible) {
+        setSheetH(sh.h);
+        sheetMesh.position.set(SCX, STOP - sh.h * PX / 2, zs - SBEV);
+        edgeM.opacity = sh.vis;
+        const lf = sh.lft;
+        sheetShadow.scale.set(SW * PX * (1.25 + 0.2 * lf), sh.h * PX * 1.35 + 0.9, 1);
+        sheetShadow.position.set(SCX + 0.12 * lf, STOP - sh.h * PX / 2 - 0.1 - 0.5 * lf, ZW + 0.01);
+        sheetShadow.material.opacity = 0.7 * sh.vis * (0.15 + 0.85 * lf);
+      }
+      tiles.forEach((q) => {
+        const u = lift(q.i, t), vis = u > 0.001;
+        q.grp.visible = q.sh.visible = vis; if (!vis) return;
+        const sm = u * u * (3 - 2 * u), sm2 = 1 - Math.pow(1 - u, 3), arc = Math.pow(Math.sin(Math.PI * u), 1.15);
+        const born = clamp(u / 0.08), sw = Math.sin((t * 0.55 + q.i * 0.27) * Math.PI * 2), rest = clamp((u - 0.85) / 0.15);
+        const hov = 0.17 + 0.012 * sw * rest, h = hov * sm2 + 2.5 * arc;
+        const sc = 1 + (KS - 1) * sm2 + 0.22 * arc;
+        q.grp.position.set(mix(q.x, q.x1, sm), mix(q.y, q.y1, sm) + 0.02 * sw * rest, zs + TD * sc / 2 + h);
+        q.grp.rotation.set(-0.14 * sm2 - 0.5 * arc * q.dir + 0.02 * sw * rest, q.dir * Math.PI * 2 * (1 - sm2) + 0.1 * sm2 * q.dir, 0.25 * arc * q.dir * (1 - sm2) * 0 + 0.025 * q.dir * sm2 + 0.45 * q.dir * arc);
+        q.grp.scale.setScalar(sc);
+        const fo = 1 - clamp((t - 20.45) / 0.35);
+        q.body.material.opacity = born * fo; q.face.material.opacity = born * fo;
+        q.sh.position.set(mix(q.x, q.x1, sm) + (0.05 + 0.2 * h) * sc, mix(q.y, q.y1, sm) - (0.07 + 0.3 * h) * sc, zs + 0.004);
+        q.sh.scale.setScalar((1 + 0.55 * h) * sc * 0.62);
+        q.sh.material.opacity = born * fo * 0.85 / (1 + 0.9 * h);
+      });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: LEN });
+    A.ready(); B.ready();
+    await window.__hf.buildReady["kit" + START + A.renderer.domElement.id];
+    await window.__hf.buildReady["kit" + START + B.renderer.domElement.id];
+    (window.__timelines = window.__timelines || {})[ID] = tl;
+    window.__c5 = { ui, R, cam, theta, tiles, T };
+    built();
+  })();
+})();
+  </script>
+</template>

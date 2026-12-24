@@ -1,0 +1,77 @@
+/* UI.chatgpt: ChatGPT desktop app (Chat view), Windows 11 26H2 frame, light. Inter stands in for OpenAI Sans (not redistributable). */
+@font-face { font-family: "ChatGPTSans"; font-weight: 100 900; src: url("fonts/Inter.ttf") format("truetype"); }
+.chatgpt-root, .chatgpt-root * { box-sizing: border-box; margin: 0; padding: 0; }
+.chatgpt-root { position: relative; overflow: hidden; background: #fff; color: #0d0d0d; font-family: "ChatGPTSans", "Inter", "Segoe UI", sans-serif; font-size: 17px; line-height: 1.5; letter-spacing: -.011em; font-variant-ligatures: none; -webkit-font-smoothing: antialiased; --frame-bar: 40px; }
+.chatgpt-pagehost { overflow: visible; background: transparent; position: relative; }
+.chatgpt-ic { display: inline-flex; width: 20px; height: 20px; flex: none; align-items: center; justify-content: center; }
+.chatgpt-ic svg { width: 100%; height: 100%; display: block; }
+.chatgpt-bar { position: absolute; left: 0; top: 0; right: 0; height: 40px; background: #f9f9f9; display: flex; align-items: center; z-index: 5; }
+.chatgpt-appic { width: 20px; height: 20px; margin-left: 14px; display: inline-block; flex: none; }
+.chatgpt-appic img, .chatgpt-appic svg { width: 100%; height: 100%; display: block; }
+.chatgpt-menu { display: flex; gap: 2px; margin-left: 12px; font-size: 14px; color: #2b2b2b; letter-spacing: 0; }
+.chatgpt-menu span { padding: 4px 10px; border-radius: 6px; }
+.chatgpt-sidebar { position: absolute; left: 0; top: 40px; width: 236px; bottom: 0; background: #f9f9f9; padding: 0 10px; border-right: 1px solid #ececec; }
+.chatgpt-sb-head { display: flex; align-items: center; height: 56px; padding: 0 8px; gap: 6px; }
+.chatgpt-sb-head .nm { font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+.chatgpt-sb-head .chv { width: 16px; height: 16px; color: #6b6b6b; transform: rotate(0deg); }
+.chatgpt-sb-head .sp, .chatgpt-crow .sp { flex: 1; }
+.chatgpt-sb-head .hb { width: 22px; height: 22px; color: #5d5d5d; margin-left: 6px; }
+.chatgpt-sb-row { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 10px; border-radius: 10px; font-size: 17px; }
+.chatgpt-sb-row .chatgpt-ic { width: 21px; height: 21px; color: #2b2b2b; }
+.chatgpt-sb-label { padding: 20px 10px 6px; font-size: 15px; font-weight: 600; color: #3a3a3a; }
+.chatgpt-sb-recent { display: flex; align-items: center; height: 40px; padding: 0 10px; border-radius: 10px; font-size: 16.5px; white-space: nowrap; overflow: hidden; }
+.chatgpt-sb-recent span { overflow: hidden; text-overflow: ellipsis; }
+.chatgpt-sb-recent[data-newchat] { background: #ececec; }
+.chatgpt-main { position: absolute; top: 40px; background: #fff; }
+.chatgpt-top { position: absolute; left: 0; right: 0; top: 0; height: 52px; display: flex; align-items: center; justify-content: center; }
+.chatgpt-seg { display: inline-flex; padding: 3px; background: #f1f1f1; border-radius: 999px; font-size: 15.5px; font-weight: 550; color: #6b6b6b; }
+.chatgpt-seg span { padding: 4px 18px; border-radius: 999px; }
+.chatgpt-seg .on { background: #fff; color: #0d0d0d; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.chatgpt-hero { position: absolute; left: 0; right: 0; text-align: center; font-size: 32px; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; }
+.chatgpt-thread { position: absolute; overflow: hidden; }
+.chatgpt-fade { position: absolute; left: 0; right: 0; height: 18px; background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none; }
+.chatgpt-col { position: absolute; top: 12px; padding-bottom: 8px; }
+.chatgpt-pagehost .chatgpt-col { position: relative; top: 0; }
+.chatgpt-bubble-row { display: flex; justify-content: flex-end; padding-top: 6px; margin-bottom: 22px; }
+.chatgpt-bubble { max-width: 470px; background: #f4f4f4; border-radius: 22px; padding: 12px 18px; font-size: 18px; line-height: 1.5; }
+.chatgpt-tools { margin-bottom: 4px; }
+.chatgpt-tool { display: flex; align-items: center; gap: 12px; height: 36px; overflow: hidden; font-size: 17px; color: #5d5d5d; white-space: nowrap; }
+.chatgpt-tool .chatgpt-ic { width: 18px; height: 18px; }
+.chatgpt-tool .ok { color: #0d0d0d; }
+.chatgpt-tool .chatgpt-tv { font-weight: 450; }
+.chatgpt-tool .sh { color: transparent; background-image: linear-gradient(90deg, #5d5d5d 0%, #5d5d5d 35%, #0d0d0d 50%, #5d5d5d 65%, #5d5d5d 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
+.chatgpt-td { color: #0d0d0d; font-weight: 550; }
+.chatgpt-srv { font-size: 14px; color: #6b6b6b; background: #f1f1f1; border-radius: 999px; padding: 1px 10px; line-height: 22px; }
+.chatgpt-spin { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2px solid #d9d9d9; border-top-color: #0d0d0d; }
+.chatgpt-worked { display: flex; align-items: center; gap: 8px; height: 40px; overflow: hidden; font-size: 15px; color: #6b6b6b; position: relative; margin-top: 2px; }
+.chatgpt-worked .ch { width: 14px; height: 14px; transform: rotate(-90deg); }
+.chatgpt-worked i { position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: #ececec; }
+.chatgpt-answer { font-size: 18px; line-height: 1.62; margin-top: 6px; }
+.chatgpt-answer p { margin: 0 0 14px; }
+.chatgpt-answer strong { font-weight: 650; }
+.chatgpt-answer ol, .chatgpt-answer ul { list-style: none; margin: 0 0 14px; }
+.chatgpt-answer li { display: flex; gap: 10px; margin: 0 0 4px; }
+.chatgpt-answer .chatgpt-mk { flex: none; min-width: 22px; text-align: right; }
+.chatgpt-answer ul .chatgpt-mk { text-align: center; }
+.chatgpt-actions { display: none; gap: 6px; margin: 2px 0 0 -8px; color: #5d5d5d; }
+.chatgpt-actions .chatgpt-ic { width: 32px; height: 32px; padding: 6px; border-radius: 8px; }
+.chatgpt-composer { position: absolute; background: #fff; border: 1px solid #e3e3e3; border-radius: 30px; box-shadow: 0 2px 8px rgba(0, 0, 0, .06), 0 0 0 .5px rgba(0, 0, 0, .02); display: flex; align-items: center; padding: 0 12px; min-height: 66px; }
+.chatgpt-ctext { flex: 1; font-size: 18px; line-height: 27px; padding: 0 8px; color: #0d0d0d; min-height: 27px; order: 1; position: relative; }
+.chatgpt-ctext .ph { color: #8f8f8f; }
+.chatgpt-caret { display: inline-block; width: 2px; height: 23px; background: #0d0d0d; vertical-align: -5px; margin: 0 1px 0 0; }
+.chatgpt-ctext .chatgpt-caret.lead { position: absolute; left: 8px; top: 2px; margin: 0; }
+.chatgpt-crow { display: contents; }
+.chatgpt-plus { order: 0; display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; color: #2b2b2b; flex: none; }
+.chatgpt-plus .chatgpt-ic { width: 22px; height: 22px; }
+.chatgpt-mic { order: 2; display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; color: #2b2b2b; flex: none; }
+.chatgpt-mic .chatgpt-ic { width: 22px; height: 22px; }
+.chatgpt-send { order: 3; display: inline-flex; width: 40px; height: 40px; border-radius: 50%; background: #0d0d0d; color: #fff; align-items: center; justify-content: center; flex: none; margin-left: 2px; opacity: .22; }
+.chatgpt-send.on { opacity: 1; }
+.chatgpt-send .chatgpt-ic { width: 20px; height: 20px; }
+.chatgpt-composer.stack { display: grid; grid-template-columns: 40px 1fr 40px 40px; grid-template-rows: auto 48px; padding: 16px 12px 8px; align-items: center; }
+.chatgpt-composer.stack .chatgpt-ctext { grid-column: 1 / -1; grid-row: 1; padding: 0 8px 6px; }
+.chatgpt-composer.stack .chatgpt-plus { grid-column: 1; grid-row: 2; }
+.chatgpt-composer.stack .chatgpt-crow .sp { display: none; }
+.chatgpt-composer.stack .chatgpt-mic { grid-column: 3; grid-row: 2; }
+.chatgpt-composer.stack .chatgpt-send { grid-column: 4; grid-row: 2; }
+.chatgpt-note { position: absolute; left: 0; right: 0; text-align: center; font-size: 13.5px; color: #8f8f8f; letter-spacing: 0; }

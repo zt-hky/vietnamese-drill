@@ -1,0 +1,105 @@
+/* UI.grokbuild - Grok Build desktop app (ex Cursor), new Agents Window, light theme, macOS 27 frame. 1000x620 CSS px */
+@font-face{font-family:"codicon";src:url(fonts/codicon.ttf) format("truetype");font-display:block}
+@font-face{font-family:"seti";src:url(fonts/seti.woff) format("woff");font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono-Regular.subset.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"DejaVu Sans Mono";src:url(fonts/DejaVuSansMono.ttf) format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"DejaVu Sans Mono";src:url(fonts/DejaVuSansMono-Oblique.ttf) format("truetype");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/Inter.ttf) format("truetype");font-weight:100 900;font-display:block}
+
+.grokbuild-root{position:relative;width:1000px;height:620px;overflow:hidden;background:#f3f3f0;color:#1c1c1c;
+  --fg:#1c1c1c;--fg2:rgba(28,28,28,.74);--fg3:rgba(28,28,28,.6);--fg4:rgba(28,28,28,.36);--line:rgba(28,28,28,.08);--line2:rgba(28,28,28,.13);
+  font-family:Inter,-apple-system,"Segoe UI","Noto Sans",sans-serif;font-size:16.5px;line-height:24px;-webkit-font-smoothing:antialiased;user-select:none;font-synthesis:none}
+.grokbuild-root *{box-sizing:border-box;margin:0;padding:0}
+.grokbuild-root .gi{font-family:codicon;font-style:normal;font-weight:400;font-size:18px;line-height:1;display:inline-block;flex:none;text-rendering:auto}
+
+/* chat column */
+.grokbuild-chatcol{position:absolute;left:0;top:0;bottom:0;width:316px;background:linear-gradient(180deg,#f6f6f3 0%,#f1f1ee 100%)}
+.grokbuild-bar{position:absolute;left:0;right:0;top:0;height:50px}
+.grokbuild-bar .frame-lights{position:absolute;left:20px;top:18px}
+.grokbuild-bar .ic{position:absolute;top:13px;width:28px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--fg2)}
+.grokbuild-bar .ic .gi{font-size:19px}
+.grokbuild-title{position:absolute;left:0;right:0;top:54px;height:36px;padding:0 18px;display:flex;align-items:center;gap:8px;font-size:16.5px;color:var(--fg);font-weight:500;white-space:nowrap}
+.grokbuild-title .t{flex:1;overflow:hidden;text-overflow:ellipsis}
+.grokbuild-title .gi{color:var(--fg3);font-size:17px}
+.grokbuild-chat{position:absolute;left:0;right:0;top:94px;bottom:0;overflow:hidden}
+.grokbuild-flow{position:absolute;left:0;right:0;top:0;padding:6px 16px 0}
+.grokbuild-user{border:1px solid var(--line2);background:#fff;border-radius:14px;padding:11px 14px;font-size:16.5px;line-height:24px;color:var(--fg);white-space:pre-wrap;box-shadow:0 1px 2px rgba(28,28,28,.05)}
+.grokbuild-rows{margin-top:12px}
+.grokbuild-row{display:flex;align-items:center;min-height:34px;font-size:16.5px;color:var(--fg3);gap:7px;white-space:nowrap}
+.grokbuild-row .vb{color:var(--fg3)}
+.grokbuild-row .ob{color:rgba(28,28,28,.78)}
+.grokbuild-row .ob.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:14.5px}
+.grokbuild-row .ob.srv{color:var(--fg4)}
+.grokbuild-row.hide{display:none}
+.grokbuild-row .run{background:linear-gradient(100deg,rgba(28,28,28,.42) 40%,#1c1c1c 50%,rgba(28,28,28,.42) 60%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.grokbuild-msg{margin-top:14px;font-size:16.5px;line-height:25px;color:var(--fg)}
+.grokbuild-msg p{margin-bottom:10px}
+.grokbuild-msg ul{list-style:none;margin:0 0 10px}
+.grokbuild-msg li{position:relative;padding-left:16px;margin-bottom:8px}
+.grokbuild-msg li:before{content:"";position:absolute;left:3px;top:11px;width:5px;height:5px;border-radius:3px;background:var(--fg3)}
+.grokbuild-msg b{font-weight:600}
+.grokbuild-msg code{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:14px;background:rgba(28,28,28,.07);border-radius:5px;padding:1px 5px}
+
+.grokbuild-stack{position:absolute;left:12px;right:12px;bottom:14px}
+.grokbuild-pills{display:flex;gap:8px;margin:0 0 9px 4px}
+.grokbuild-pills span{height:32px;padding:0 13px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.7);display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--fg2);white-space:nowrap}
+.grokbuild-pills .a{color:#10874f}.grokbuild-pills .d{color:#ad1f2a}
+.grokbuild-composer{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:12px 14px 10px;box-shadow:0 2px 6px rgba(28,28,28,.06)}
+.grokbuild-input{min-height:26px;font-size:16.5px;line-height:25px;color:var(--fg);white-space:pre-wrap}
+.grokbuild-input .ph{color:var(--fg4)}
+.grokbuild-caret{display:inline-block;width:2px;height:19px;background:#1c1c1c;vertical-align:-4px}
+.grokbuild-ctools{display:flex;align-items:center;gap:8px;margin-top:8px;height:30px;font-size:14px;color:var(--fg3)}
+.grokbuild-ctools .plus{width:26px;height:26px;border-radius:13px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--fg3)}
+.grokbuild-ctools .plus .gi{font-size:15px}
+.grokbuild-ctools .sp{flex:1}
+.grokbuild-ctools .mdl{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.grokbuild-ctools .mdl .gi{font-size:13px}
+.grokbuild-send{width:30px;height:30px;border-radius:15px;background:rgba(28,28,28,.2);color:#fff;display:flex;align-items:center;justify-content:center}
+.grokbuild-send.on{background:#1c1c1c}
+.grokbuild-send .gi{font-size:16px}
+
+/* diff panel */
+.grokbuild-panel{position:absolute;left:316px;top:0;bottom:0;right:0;background:#fff;box-shadow:-1px 0 0 var(--line2),-12px 0 30px -18px rgba(28,28,28,.18)}
+.grokbuild-tabs{position:absolute;left:0;right:0;top:0;height:50px;display:flex;align-items:center;padding:0 14px;gap:6px;color:var(--fg2)}
+.grokbuild-tabs .tb{width:36px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.grokbuild-tabs .tb.on{background:rgba(28,28,28,.08);color:var(--fg)}
+.grokbuild-tabs .tb .gi{font-size:19px}
+.grokbuild-tabs .sicon{font-family:seti;font-size:20px;color:#2b7ab5;line-height:1}
+.grokbuild-tabs .sp{flex:1}
+.grokbuild-tool{position:absolute;left:0;right:0;top:50px;height:46px;display:flex;align-items:center;gap:10px;padding:0 16px 0 18px;font-size:15px;color:var(--fg2)}
+.grokbuild-tool .loc{display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:9px;background:rgba(28,28,28,.06);color:var(--fg2)}
+.grokbuild-tool .loc .gi{font-size:15px}
+.grokbuild-tool .br{display:flex;align-items:center;gap:5px;white-space:nowrap;color:var(--fg2)}
+.grokbuild-tool .br .gi{font-size:13px;color:var(--fg4)}
+.grokbuild-tool .sp{flex:1}
+.grokbuild-tool .btn{height:32px;padding:0 13px;border-radius:9px;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;color:var(--fg);font-size:14.5px;white-space:nowrap}
+.grokbuild-tool .btn.split{padding:0;gap:0}
+.grokbuild-tool .btn.split span{padding:0 12px;height:100%;display:flex;align-items:center}
+.grokbuild-tool .btn.split span+span{border-left:1px solid var(--line2);padding:0 8px}
+.grokbuild-tool .btn.split .gi{font-size:13px}
+.grokbuild-sum{position:absolute;left:0;right:0;top:98px;height:38px;padding:0 18px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--fg2);border-bottom:1px solid var(--line)}
+.grokbuild-sum .gi{font-size:15px;color:var(--fg3)}
+.grokbuild-sum .a{color:#10874f}.grokbuild-sum .d{color:#ad1f2a}
+.grokbuild-file{position:absolute;left:0;right:0;top:136px;height:40px;padding:0 16px 0 14px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--fg);background:#fcfcfc;border-bottom:1px solid var(--line)}
+.grokbuild-file .gi{font-size:16px;color:var(--fg3)}
+.grokbuild-file .a{color:#10874f;margin-left:4px}.grokbuild-file .d{color:#ad1f2a}
+.grokbuild-file .sp{flex:1}
+.grokbuild-file .undo{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.grokbuild-file .chk{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(28,28,28,.3);display:flex;align-items:center;justify-content:center;color:#fff}
+.grokbuild-file .chk .gi{font-size:14px;color:transparent}
+.grokbuild-file.kept .chk{background:#1680f3;border-color:#1680f3}
+.grokbuild-file.kept .chk .gi{color:#fff}
+.grokbuild-code{position:absolute;left:0;right:0;top:177px;bottom:0;font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:13.5px;line-height:28px;color:#1c1c1c}
+.grokbuild-ln{position:relative;height:28px;display:flex;white-space:pre}
+.grokbuild-ln .no{width:48px;padding-right:16px;text-align:right;color:rgba(28,28,28,.36);flex:none}
+.grokbuild-ln .tx{flex:1;position:relative}
+.grokbuild-ln.rm,.grokbuild-ln.add{width:100%}
+.grokbuild-ln.rm{background:rgba(251,43,62,.14)}
+.grokbuild-ln.add{background:rgba(20,193,111,.14)}
+.grokbuild-ln.rm:before,.grokbuild-ln.add:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+.grokbuild-ln.rm:before{background:#ad1f2a}
+.grokbuild-ln.add:before{background:#10ab61}
+.grokbuild-ln.rm .no{color:#ad1f2a}.grokbuild-ln.add .no{color:#0f8a4e}
+.grokbuild-ln .hl-r{background:rgba(251,43,62,.28);border-radius:3px}
+.grokbuild-ln .hl-a{background:rgba(0,176,104,.26);border-radius:3px}
+.grokbuild-root .k{color:#8e1921;font-style:italic}.grokbuild-root .v{color:#054991}.grokbuild-root .o{color:#1c1c1c}.grokbuild-root .p{color:#1c1c1c}.grokbuild-root .s{color:#7547d0}

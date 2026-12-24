@@ -1,0 +1,329 @@
+<template>
+  <style>
+    #c2-apply-root { position: absolute; inset: 0; overflow: hidden; background: #eef0fb; font-family: "Mona Sans"; color: #12103a; }
+    #c2-apply-root .c2-abs { position: absolute; left: 0; top: 0; }
+    #c2-world, #c2-veil { position: absolute; inset: 0; }
+    #c2-veil { opacity: 0; }
+    #c2-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c2-pins { position: absolute; inset: 0; overflow: hidden; }
+    #c2-win { width: 1000px; height: 620px; border-radius: 22px; }
+    #c2-shade { width: 1000px; height: 620px; border-radius: 22px; box-shadow: 0 2px 5px rgba(24, 28, 70, .10), 0 18px 40px -12px rgba(24, 28, 70, .20), 0 60px 110px -30px rgba(24, 28, 70, .30); }
+    #c2-over { position: absolute; inset: 0; pointer-events: none; }
+    #c2-lifts { position: absolute; inset: 0; }
+    #c2-band { position: absolute; left: 0; top: 0; width: 1920px; height: 280px; opacity: 0; background: linear-gradient(180deg, #eef0fb 0, #eef0fb 160px, rgba(238,240,251,0) 280px); }
+    .c2-cap { position: absolute; left: 0; width: 1920px; text-align: center; white-space: nowrap; font-weight: 750; letter-spacing: -.035em; line-height: 1.24; visibility: hidden; color: #12103a; }
+    .c2-cap b { display: inline-block; font-weight: inherit; }
+    #c2-thread { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    .c2-tile { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; white-space: nowrap; background: #fff; border-radius: 24px; padding: 14px 26px 16px 22px;
+      box-shadow: 0 2px 6px rgba(20, 26, 70, .10), 0 22px 44px -14px rgba(20, 26, 70, .34), inset 0 0 0 1.5px rgba(43, 63, 242, .22); font: 600 30px/1.45 "CABeVietnam", sans-serif; color: #0b7a5e; }
+    .c2-tile .f { display: flex; align-items: center; gap: 10px; font: 700 17px/1.4 "CABeVietnam", sans-serif; letter-spacing: .02em; color: #2b3ff2; margin-bottom: 2px; }
+    .c2-tile .f i { width: 10px; height: 10px; border-radius: 50%; background: #2b3ff2; }
+    .c2-tile .n em { font-style: normal; font-weight: 800; margin-right: 12px; }
+    .c2-ring { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 4px solid #2b3ff2; visibility: hidden; }
+    /* the pieces lifted out of the page (same look as a3-copy in claude-shared.js) */
+    .c2-lift { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; white-space: nowrap; font-family: "CABeVietnam", sans-serif; }
+    .c2-sh { box-shadow: inset 0 2px 0 #fff, 0 3px 0 #f1f3fd, 0 8px 0 #dde2f8, 0 14px 0 #c3cbf0, 0 22px 26px rgba(24, 30, 120, .20), 0 70px 90px -30px rgba(24, 30, 120, .42); }
+    .c2-shg { box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 3px 0 #0e9582, 0 8px 0 #0b7a6b, 0 14px 0 #08604f, 0 22px 26px rgba(6, 60, 70, .26), 0 70px 90px -30px rgba(24, 30, 120, .42); }
+    .c2-toast { display: flex; align-items: center; background: #fff; color: #0f2a2e; font: 600 58px/80px "CABeVietnam"; letter-spacing: -.01em; border-radius: 34px; padding: 44px 64px 44px 70px; }
+    .c2-toast .dot { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #19b58f; box-shadow: 0 0 0 10px #d9f5ec; margin-right: 40px; }
+    .c2-empty { background: #fff8ec; color: #8a5a0c; font: 600 58px/80px "CABeVietnam"; border-radius: 34px; padding: 50px 72px; border: 3px solid #f2dcae; }
+    .c2-tipp { background: #f7f8f8; color: #1c1f20; font: 600 58px/80px "CABeVietnam"; border-radius: 34px; padding: 36px 64px; border: 3px solid #cfd5d6; }
+    .c2-btns { display: flex; align-items: center; gap: 30px; padding: 40px; border-radius: 44px; background: linear-gradient(145deg, #14b39b, #0a6f62); font: 600 58px/80px "CABeVietnam"; }
+    .c2-btns::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 42%); }
+    .c2-b { display: block; border-radius: 999px; padding: 18px 54px; }
+    .c2-b.ck { background: #fff; color: #0b8574; opacity: .88; }
+    .c2-b.cn { color: #fff; box-shadow: inset 0 0 0 4px rgba(255,255,255,.6); }
+    [data-rt] { display: block; }
+    .c2-rt { box-sizing: border-box; position: relative; display: block; overflow: hidden; padding: 14px 0; margin: -14px 0; text-align: left; }
+    .c2-rt > span { position: absolute; left: 0; top: 14px; white-space: normal; }
+    .c2-rtm { position: absolute; left: 0; top: 0; visibility: hidden; display: inline-block; width: max-content; white-space: normal; }
+    #c2-exit { position: absolute; inset: 0; visibility: hidden; }
+    #c2-exit .bg { position: absolute; inset: 0;
+      background: radial-gradient(70% 75% at 50% 46%, rgba(70, 92, 255, .55) 0%, rgba(43, 63, 242, 0) 60%), radial-gradient(95% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(14, 12, 90, .36) 100%), #2b3ff2; }
+    #c2-exit .g { position: absolute; inset: 0; background: #0f9d8a; }
+    #c2-exit .lb { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); color: #fff; font: 600 17px/1 "CABeVietnam"; white-space: nowrap; }
+  </style>
+  <div id="c2-apply-root" data-composition-id="c2-apply" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap></div>
+  <script>
+    let built;
+    ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})["c2-apply-build"] = new Promise((r) => (built = r));
+    (async () => {
+      const ID = "c2-apply", START = (window.FILM_START || {})[ID] ?? 100, DUR = 40;
+      const root = document.getElementById(ID + "-root");
+      const load = (src, css) => {
+        window.__CS = window.__CS || {};
+        return (window.__CS[src] = window.__CS[src] || new Promise((ok, no) => {
+          const e = document.createElement(css ? "link" : "script"); if (css) { e.rel = "stylesheet"; e.href = src; } else e.src = src;
+          e.onload = ok; e.onerror = () => no(new Error("load " + src)); document.head.appendChild(e);
+        }));
+      };
+      await (window.__CLAUDE_LOAD = window.__CLAUDE_LOAD || new Promise((ok) => { const s = document.createElement("script"); s.src = "compositions/claude-shared.js"; s.onload = ok; document.head.appendChild(s); }));
+      await Promise.all([load("ui/frame/frame.css", 1), load("ui/claudeapp/claudeapp.css", 1), load("ui/clinicapp/clinicapp.css", 1)]);
+      await load("ui/frame/frame.js"); await load("ui/claudeapp/claudeapp.js"); await load("ui/claudeapp/open-shot.js"); await load("ui/clinicapp/clinicapp.js");
+
+      const { clamp, mix, track } = KIT, O = window.OPEN, CL = window.CLAUDE;
+      const io = (k) => { k = clamp(k); return k * k * k * (k * (6 * k - 15) + 10); };
+      const seg = (t, a, b) => io((t - a) / (b - a));
+      const lin = (t, a, b) => clamp((t - a) / (b - a));
+      const tap = (t, at) => clamp(1 - Math.abs(t - at) / 0.13);
+
+      root.insertAdjacentHTML("beforeend", `<div id="c2-world"></div><canvas id="c2-gl" width="1920" height="1080"></canvas>
+        <div id="c2-pins" data-layout-allow-overflow data-layout-allow-overlap><div id="c2-shade"></div><div id="c2-win"></div></div>
+        <div id="c2-veil"></div>
+        <div id="c2-over" data-layout-allow-overflow data-layout-allow-overlap><div id="c2-band"></div><div id="c2-lifts"></div><svg id="c2-thread" viewBox="0 0 1920 1080"></svg></div>
+        <div id="c2-exit"><div class="bg"></div><div class="g"></div><div class="lb">Đặt lịch khám</div></div>`);
+      const $ = (s) => root.querySelector("#c2-" + s);
+      await Promise.all(["400 17px 'CA Inter'", "500 17px 'CA Inter'", "600 34px 'CA Serif'", "400 38px 'CA Serif'", "14px 'CA Mono'", "750 90px 'Mona Sans'", "500 44px 'Mona Sans'", "600 30px 'CABeVietnam'", "700 17px 'CABeVietnam'", "600 58px 'CABeVietnam'"].map((f) => document.fonts.load(f, "Đặt lịch khám cho Phòng khám ệ ữ")));
+      await UI.clinicapp.fonts();
+
+      // ---- world: the shared colour world far behind the page (as c1-skill), and the same colours in front of it while a piece is lifted
+      await load("compositions/world.js");
+      const far = WORLD.mount($("world"), WORLD.CLAUDE), veil = $("veil"), near = WORLD.mount(veil, WORLD.CLAUDE);
+
+      // ---- windows
+      const win = $("win"), w = UI.claudeapp.mount(win, CL.OPTS);
+      const app = UI.clinicapp.mount(w.browserEl, { width: w.browserW, height: w.browserH, layout: "narrow" });
+      w.set(CL.stateAt(START));
+
+      // ---- probes: where things are (component px of the window), measured now, before anything is projected
+      const FORM = { doctor: "minh-anh", name: "Trần Thu Hà", phone: "0901 234 567", insurance: "DN 4 79 1234567890" };
+      const D0 = "28/12/2026", D1 = "29/12/2026", D2 = "30/12/2026";
+      const pg = w.rect("page");
+      const toWin = (r) => ({ x: pg.x + r.x, y: pg.y + r.y, w: r.w, h: r.h });
+      const ctr = (r) => [r.x + r.w / 2, r.y + r.h / 2];
+      const fs = (slots, date, slot) => ({ view: "form", form: Object.assign({}, FORM, { slots, date, slot }) });
+      app.set(fs("grid", D0, null));
+      const S_DATE = app.scrollFor("date", 215), S_SUBMIT = app.scrollFor("submit", 400);
+      app.set(Object.assign(fs("grid", D0, null), { scroll: 0 })); const R_TAG = toWin(app.rect("tagline"));
+      app.set(Object.assign(fs("grid", D0, null), { scroll: S_DATE })); const R_DATE = toWin(app.rect("date")), R_SLOT = toWin(app.rect("slot:09:30"));
+      app.set(Object.assign(fs("none", D1, null), { scroll: S_DATE })); const R_NOSLOT = toWin(app.rect("no_slots"));
+      app.set(Object.assign(fs("grid", D2, "09:30"), { scroll: S_SUBMIT })); const R_SUBMIT = toWin(app.rect("submit"));
+      app.set({ view: "booked" });
+      const S_CARD = app.scrollFor("appt:0", 84);
+      app.set({ view: "booked", scroll: S_CARD, toast: { key: "booking_saved", amount: 1 }, tip: 1 });
+      const R_TOAST = toWin(app.rect("booking_saved")), R_CHK = toWin(app.rect("checkin")), R_CAN = toWin(app.rect("cancel")), R_TIP = toWin(app.rect("check_in_hint"));
+      app.set({ view: "form" });
+
+      // ---- schedule (seconds from the start of the scene)
+      const TILE = 0.8, ROLL = 0.95, LROLL = 0.75;
+      // roll: seconds the old string takes to roll out; lift: the piece that is lifted out of the page for this visit (sub: which part of it)
+      const VISIT = [
+        { key: "tagline", at: 1.4, rect: R_TAG, roll: ROLL },
+        { key: "no_slots", at: 9.6, roll: LROLL, lift: "empty", sub: 0 },
+        { key: "booking_saved", at: 19.0, roll: LROLL, lift: "toast", sub: 0 },
+        { key: "check_in", at: 24.5, roll: LROLL, lift: "btns", sub: 0 },
+        { key: "cancel_appointment", at: 24.9, roll: LROLL, lift: "btns", sub: 1 },
+        { key: "check_in_hint", at: 28.0, roll: LROLL, lift: "tip", sub: 0 },
+      ];
+      const WAVE = [["checked_in", 32.4], ["results_ready", 32.5], ["no_appointments", 32.6], ["cancel_confirm", 32.7], ["fill_required", 32.8], ["booking_failed", 32.9],
+        ["closed_sunday", 33.0], ["referral_hint", 33.1], ["pick_time", 33.2], ["hero_text", 33.9], ["upcoming_appointment", 34.2], ["appointments", 34.5]];
+      const T_SUB = 17.1;
+      const landings = VISIT.map((v) => v.at + TILE).concat(WAVE.map((x) => x[1]));
+
+      // ---- camera: [τ, cx, cy, scale, yaw, pitch, sx, sy]
+      const hx = Math.min(ctr(R_TAG)[0], 583), mx = Math.min(ctr(R_NOSLOT)[0], 600);
+      const CAM = [
+        [0, 500, 310, 1.76, 0, 0, 960, 540], [0.5, 500, 310, 1.76, 0, 0, 960, 540],
+        [1.4, 500, 310, 1.36, 1.2, 0.5, 960, 625], [3.15, 500, 310, 1.36, 0.6, 0.3, 960, 625],
+        [4.3, hx, ctr(R_TAG)[1], 2.3, -0.8, 0.4, 960, 660], [6.6, hx, ctr(R_TAG)[1], 2.3, -0.4, 0.3, 960, 660],
+        [7.9, mx, ctr(R_NOSLOT)[1], 2.4, 0.8, 0.3, 960, 660], [15.3, mx, ctr(R_NOSLOT)[1], 2.4, 0.4, 0.2, 960, 660],
+        [16.6, 520, 330, 2.0, -1.0, 0.5, 960, 540], [17.3, 520, 330, 2.0, -1.0, 0.5, 960, 540],
+        [18.6, 630, 571, 2.6, -1.2, 0.3, 960, 950], [23.0, 630, 571, 2.6, -0.8, 0.2, 960, 950],
+        [24.2, 554, 321, 2.15, 1.0, 0.3, 960, 540], [32.2, 554, 321, 2.15, 0.4, 0.2, 960, 540],
+        [33.9, 500, 310, 1.36, 0, 0, 960, 625], [39.4, 500, 310, 1.36, 0, 0, 960, 625], [40, 500, 310, 1.6, 0, 0, 960, 625],
+      ].map((k) => [k[0], [k[1], k[2], Math.log(k[3]), k[4], k[5], k[6], k[7]], k[0] === 40 ? "power2.in" : "power3.inOut"]);
+      const cam = track(CAM);
+
+      // ---- three: slab behind the page
+      const S = KIT.stage($("gl"), { start: START, end: START + DUR, fov: O.FOV, env: {}, shadows: false, render: frame });
+      const TH = S.THREE, g = new TH.Group(); S.scene.add(g);
+      const slab = new TH.Mesh(KIT.card(O.W, O.H, { r: 0.22, depth: 0.12, bevel: 0.012 }), new TH.MeshPhysicalMaterial({ color: "#f3f4fa", roughness: 0.25, metalness: 0, clearcoat: 1, envMapIntensity: 0.9 }));
+      slab.position.z = -0.085; g.add(slab); S.scene.add(KIT.key({ intensity: 1.4 }));
+      S.pin($("shade"), g, O.W, O.H, { offset: [0, 0, -0.05] }); S.pin(win, g, O.W, O.H);
+      const pageXY = (x, y) => S.project([x / 100 - 5, 3.1 - y / 100, 0]);
+      const camAt = (t) => { const c = cam(t); return { cx: c[0], cy: c[1], sc: Math.exp(c[2]), yaw: c[3], pitch: c[4], sx: c[5], sy: c[6] }; };
+      function look(t) { // the page leans into every move and is square again when it stops (as claude-shared.js)
+        const c = cam(t), sc = Math.exp(c[2]), f = O.frame(c[0], c[1], sc, c[5], c[6]), e = 0.03, a = cam(t - e), b = cam(t + e);
+        f.yaw = c[3] - ((b[0] - a[0]) / (2 * e)) * 0.016; f.pitch = c[4] + ((b[2] - a[2]) / (2 * e)) * 4.5; S.look(f);
+      }
+
+      // ---- overlay parts: captions, tiles, rings
+      const over = $("over"), svg = $("thread"), band = $("band");
+      const caps = [];
+      function caption(text, a, b, { y = 88, size = 76, inn = 0.7, out = 0.45 } = {}) {
+        const e = document.createElement("div"); e.className = "c2-cap"; e.style.top = y + "px"; e.style.fontSize = size + "px";
+        e.innerHTML = text.split(" ").map((x) => `<b>${x}</b>`).join(" "); over.appendChild(e); caps.push({ e, b: [...e.children], a, z: b, inn, out });
+      }
+      caption("Sửa tới đâu, app đổi tới đó", 0.7, 5.0);
+      caption("Báo lỗi kèm cách xử lý", 11.2, 14.9);
+      caption("Nói như người Việt", 20.2, 23.7);
+      caption("Đọc là hiểu", 29.2, 32.2);
+      caption("18 câu dễ đọc hơn", 34.0, 38.6);
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const tiles = VISIT.map((v) => {
+        const e = document.createElement("div"); e.className = "c2-tile";
+        e.innerHTML = `<div class="f"><i></i>vi.json</div><div class="n"><em>+</em>${esc(UI.clinicapp.after[v.key])}</div>`; over.appendChild(e);
+        const r = document.createElement("div"); r.className = "c2-ring"; over.appendChild(r);
+        const th = document.createElementNS("http://www.w3.org/2000/svg", "path"); th.setAttribute("fill", "none"); th.setAttribute("stroke", "#2b3ff2"); th.setAttribute("stroke-width", "5"); th.setAttribute("stroke-linecap", "round");
+        th.style.filter = "drop-shadow(0 0 8px rgba(43,63,242,.45))"; th.style.opacity = 0; svg.appendChild(th);
+        return { v, e, r, th, W: e.offsetWidth, H: e.offsetHeight };
+      });
+
+      // ---- lifted pieces: a string's piece of the page is lifted out as a chunky glossy object, old text then new text roll on it, then it drops back
+      const lifts = $("lifts"), BF = UI.clinicapp.before, AF = UI.clinicapp.after;
+      const rollK = (τ, key) => { const v = VISIT.find((x) => x.key === key); return lin(τ, v.at + TILE, v.at + TILE + v.roll); };
+      function rt(parent, key, maxW) { // rolling text box: the old line rolls up and out, the new one in from below, the box eases between the two sizes
+        const el = document.createElement("span"); el.className = "c2-rt";
+        el.innerHTML = `<span>${esc(BF[key])}</span><span>${esc(AF[key])}</span>`; parent.appendChild(el);
+        const meas = (t) => { const m = document.createElement("span"); m.className = "c2-rtm"; m.style.maxWidth = maxW + "px"; m.textContent = t; parent.appendChild(m); const b = m.getBoundingClientRect(), r = [Math.ceil(b.width) + 3, Math.ceil(b.height)]; m.remove(); return r; };
+        const [wo, ho] = meas(BF[key]), [wn, hn] = meas(AF[key]), o = el.children[0], n = el.children[1];
+        o.style.width = wo + "px"; n.style.width = wn + "px";
+        return { el, set(k) { const e = io(k); el.style.width = mix(wo, wn, e).toFixed(1) + "px"; el.style.height = (mix(ho, hn, e) + 28).toFixed(1) + "px";
+          o.style.transform = `translateY(${(-e * (ho + 16)).toFixed(1)}px)`; n.style.transform = `translateY(${((1 - e) * (hn + 16)).toFixed(1)}px)`; } };
+      }
+      const LF = {};
+      function lift(id, cls, html, keys, { a, z, inn, out, y, dir = 1, rect, maxW = 1400 }) {
+        const e = document.createElement("div"); e.className = "c2-lift " + cls; e.innerHTML = html; lifts.appendChild(e);
+        const slots = [...e.querySelectorAll("[data-rt]")], rts = keys.map((k, i) => ({ key: k, rt: rt(slots[i], k, maxW) }));
+        const L = LF[id] = { id, e, a, z, inn, out, y, dir, rect, rts, W: 0, H: 0, slots };
+        L.anchor = (i, τ) => { const s = L.slots[i].closest(".c2-b") || e; return [960 - L.W / 2 + s.offsetLeft + s.offsetWidth / 2, L.yAt(τ) - L.H / 2 + s.offsetTop + s.offsetHeight / 2]; };
+        L.yAt = typeof y === "function" ? y : () => y;
+        return L;
+      }
+      const unionRect = (names) => { const rs = names.map((n) => app.rect(n)).filter(Boolean); if (!rs.length) return null; const x0 = Math.min(...rs.map((r) => r.x)), y0 = Math.min(...rs.map((r) => r.y)), x1 = Math.max(...rs.map((r) => r.x + r.w)), y1 = Math.max(...rs.map((r) => r.y + r.h)); return toWin({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }); };
+      lift("empty", "c2-empty c2-sh", '<span data-rt></span>', ["no_slots"], { a: 8.3, z: 14.25, inn: 0.85, out: 0.8, y: 590, dir: -1, rect: () => unionRect(["no_slots"]) });
+      lift("toast", "c2-toast c2-sh", '<i class="dot"></i><span data-rt></span>', ["booking_saved"], { a: 17.7, z: 23.5, inn: 0.85, out: 0.75, y: 600, dir: 1, rect: () => unionRect(["booking_saved"]) });
+      lift("btns", "c2-btns c2-shg", '<span class="c2-b ck"><span data-rt></span></span><span class="c2-b cn"><span data-rt></span></span>', ["check_in", "cancel_appointment"], { a: 23.4, z: 29.3, inn: 0.7, out: 0.65, y: 470, dir: -1, rect: () => unionRect(["checkin", "cancel"]) });
+      lift("tip", "c2-tipp c2-sh", '<span data-rt></span>', ["check_in_hint"], { a: 26.65, z: 32.35, inn: 0.9, out: 0.6, y: (τ) => mix(740, 560, seg(τ, 29.0, 29.8)), dir: 1, rect: () => unionRect(["check_in_hint"]) });
+
+      // ---- app / window state
+      function copyAt(τ) {
+        const c = {};
+        VISIT.forEach((v) => { c[v.key] = lin(τ, v.at + TILE, v.at + TILE + v.roll); });
+        WAVE.forEach(([k, a]) => { c[k] = lin(τ, a, a + ROLL); });
+        return c;
+      }
+      function appState(τ) {
+        const s = { build: 1, t: 96 + τ, copy: copyAt(τ), listIn: seg(τ, T_SUB, T_SUB + 0.5) };
+        if (τ < T_SUB) {
+          const f = { doctor: FORM.doctor, name: FORM.name, phone: FORM.phone, insurance: FORM.insurance };
+          if (τ < 8.0) { f.slots = "grid"; f.date = D0; f.slot = null; }
+          else if (τ < 14.3) { f.slots = "none"; f.date = D1; f.slot = null; }
+          else { f.slots = "grid"; f.date = D2; f.slot = τ >= 14.9 ? "09:30" : null; f.slotAmt = seg(τ, 14.9, 15.2); }
+          s.view = "form"; s.form = f;
+        } else s.view = "booked";
+        s.scroll = τ < 6.6 ? 0 : τ < 15.3 ? mix(0, S_DATE, seg(τ, 6.6, 7.9)) : τ < 17.3 ? mix(S_DATE, S_SUBMIT, seg(τ, 15.3, 16.6)) : τ < 32.2 ? mix(S_SUBMIT, S_CARD, seg(τ, 17.3, 18.6)) : mix(S_CARD, 0, seg(τ, 32.2, 33.6));
+        const ta = seg(τ, T_SUB, T_SUB + 0.4) - seg(τ, 23.9, 24.3);
+        if (ta > 0) s.toast = { key: "booking_saved", amount: ta };
+        s.tip = seg(τ, 26.4, 26.7) - seg(τ, 32.4, 32.7);
+        const hv = [], pr = [];
+        const sub = seg(τ, 16.4, 16.7) - seg(τ, 17.3, 17.6); if (sub > 0) hv.push({ k: "submit", a: sub });
+        const chk = seg(τ, 23.6, 24.0) - seg(τ, 32.3, 32.7); if (chk > 0) hv.push({ k: "checkin", a: chk });
+        const sl = tap(τ, 14.9); if (sl > 0) pr.push({ k: "slot:09:30", a: sl });
+        const p = tap(τ, 17.0); if (p > 0) pr.push({ k: "submit", a: p });
+        s.hover = hv; s.press = pr;
+        if ((τ > 7.9 && τ < 8.6) || (τ > 14.2 && τ < 14.9)) s.focus = "date";
+        return s;
+      }
+      const count = (τ) => landings.reduce((n, a) => n + (τ >= a ? 1 : 0), 0);
+      function winState(τ) {
+        const s = CL.stateAt(START + τ), n = count(τ);
+        s.items.e1 = seg(τ, 0.5, 1.0); s.add = { e1: n }; s.del = { e1: n }; s.done.e1 = τ >= 35.4 ? 1 : 0;
+        s.items.s3 = seg(τ, 32.8, 33.3); s.done.s3 = τ >= 34.2 ? 1 : 0;
+        s.items.w = 1 - seg(τ, 35.4, 35.7);
+        s.items.g2 = seg(τ, 35.5, 35.9); s.items.t2 = lin(τ, 35.7, 36.9); s.items.c1 = seg(τ, 36.9, 37.4);
+        const pt = (r, dx = 0, dy = 0) => { const c = ctr(r); return [c[0] + dx, c[1] + dy]; };
+        const d = pt(R_DATE, 120, 4), dr = pt(R_DATE, 235, -6), sl = pt(R_SLOT, 6, 4), sb = pt(R_SUBMIT, 40, 6), ck = [R_CHK.x + 22, R_CHK.y + R_CHK.h * 0.4];
+        const keys = [[0, [1000, 600]], [7.0, [1000, 600]], [7.8, d, "power3.inOut"], [8.5, d], [9.2, dr, "power2.inOut"], [13.4, dr], [14.0, d, "power2.inOut"], [14.3, d], [14.8, sl, "power3.inOut"],
+          [15.2, sl], [16.3, sb, "power3.inOut"], [17.4, sb], [18.4, [940, 540], "power2.inOut"], [23.0, [940, 540]], [23.9, ck, "power3.inOut"], [32.2, ck], [33.3, [900, 590], "power2.inOut"]];
+        const c = track(keys)(τ);
+        s.cursor = τ > 7.0 ? [c[0], c[1], Math.max(tap(τ, 8.0), tap(τ, 14.3), tap(τ, 14.9), tap(τ, 17.0))] : null;
+        return s;
+      }
+
+      // ---- thread + tile flight
+      const bez = (P, u) => { const m = 1 - u; return [m * m * m * P[0][0] + 3 * m * m * u * P[1][0] + 3 * m * u * u * P[2][0] + u * u * u * P[3][0], m * m * m * P[0][1] + 3 * m * m * u * P[1][1] + 3 * m * u * u * P[2][1] + u * u * u * P[3][1]]; };
+      function flight(τ, cm) {
+        tiles.forEach((T) => {
+          const v = T.v, u = (τ - v.at) / TILE, land = v.at + TILE;
+          const vis = u > 0 && τ < land + 0.55;
+          T.e.style.visibility = vis && u < 1.0 ? "inherit" : "hidden"; T.r.style.visibility = τ >= land && τ < land + 0.55 ? "inherit" : "hidden";
+          if (!vis) { T.th.style.opacity = 0; return; }
+          const row = w.rect("row:e1"), A = pageXY(row.x + 110, row.y + row.h / 2), E = v.lift ? LF[v.lift].anchor(v.sub, τ) : pageXY(...ctr(v.rect));
+          const dx = E[0] - A[0], dy = E[1] - A[1];
+          const P = [A, [A[0] + dx * 0.28, A[1] - 150 - Math.abs(dy) * 0.2], [A[0] + dx * 0.72, E[1] - 190], E];
+          const k = 1 - Math.pow(1 - clamp(u), 2.6), head = clamp(k), tail = u < 1 ? clamp(head - 0.38) : clamp((τ - land) / 0.35);
+          const sc = cm.sc;
+          if (τ < land + 0.35) {
+            const hh = u < 1 ? head : 1, N = 40; let d = "";
+            for (let j = 0; j <= N; j++) { const q = bez(P, tail + (hh - tail) * (j / N)); d += (j ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }
+            T.th.setAttribute("d", d);
+            T.th.style.opacity = u < 1 ? clamp(u * 8) : 1 - clamp((τ - land) / 0.35);
+          } else T.th.style.opacity = 0;
+          if (u < 1) {
+            const H = bez(P, head), s = (0.62 + 0.2 * sc) * (0.55 + 0.45 * Math.sin(Math.min(1, u * 1.15) * Math.PI / 2)) * (1 - 0.18 * seg(u, 0.8, 1));
+            T.e.style.transform = `translate(${(H[0] - (T.W * s) / 2).toFixed(2)}px,${(H[1] - (T.H * s) / 2).toFixed(2)}px) scale(${s.toFixed(4)})`;
+            T.e.style.opacity = clamp(u * 6) * (1 - seg(u, 0.86, 1));
+          }
+          if (τ >= land) {
+            const q = (τ - land) / 0.55, s = (0.5 + 1.2 * io(q)) * (0.6 + 0.4 * sc / 1.4);
+            T.r.style.transform = `translate(${E[0].toFixed(1)}px,${E[1].toFixed(1)}px) scale(${s.toFixed(3)})`; T.r.style.opacity = (0.55 * (1 - q)).toFixed(3);
+          }
+        });
+      }
+
+      // one frame of the lifted pieces; returns how far the colour world has come forward (0..1)
+      function liftFrame(τ) {
+        let v = 0;
+        for (const L of Object.values(LF)) {
+          const k = Math.max(0, seg(τ, L.a, L.a + L.inn) - seg(τ, L.z - L.out, L.z)); v = Math.max(v, k);
+          const on = τ >= L.a && τ < L.z; L.e.style.visibility = on ? "inherit" : "hidden"; if (!on) continue;
+          L.rts.forEach((x) => x.rt.set(rollK(τ, x.key)));
+          L.W = L.e.offsetWidth; L.H = L.e.offsetHeight;
+          const r = L.rect() || { x: 480, y: 300, w: 200, h: 40 }, p0 = pageXY(r.x, r.y), p1 = pageXY(r.x + r.w, r.y + r.h);
+          const s0 = Math.max(0.1, (p1[0] - p0[0]) / L.W), y = L.yAt(τ);
+          const s = Math.exp(mix(Math.log(s0), 0, k)) * (1 + 0.012 * lin(τ, L.a + L.inn, L.z));
+          const cx = mix((p0[0] + p1[0]) / 2, 960, k), cy = mix((p0[1] + p1[1]) / 2, y, k) - Math.sin(Math.PI * k) * 40, sw = Math.sin(Math.PI * k); // it tumbles a little on the way and stands square
+          L.e.style.transform = `translate(${(cx - (L.W * s) / 2).toFixed(2)}px,${(cy - (L.H * s) / 2).toFixed(2)}px) scale(${s.toFixed(4)}) translate(${L.W / 2}px,${L.H / 2}px) perspective(1600px) rotateY(${(sw * -24 * L.dir).toFixed(2)}deg) rotateX(${(sw * 14).toFixed(2)}deg) translate(${-L.W / 2}px,${-L.H / 2}px)`;
+          L.e.style.opacity = clamp(k * 5).toFixed(3);
+        }
+        veil.style.opacity = v.toFixed(3); const bl = v > 0.002 ? `blur(${(v * 16).toFixed(1)}px)` : ""; $("pins").style.filter = $("gl").style.filter = bl;
+        return v;
+      }
+
+      function frame(rel) {
+        const τ = rel;
+        look(τ); far.set(START + τ, S.camera); near.set(START + τ, S.camera);
+        app.set(appState(τ)); w.set(winState(τ));
+        const cm = camAt(τ), vv = liftFrame(τ);
+        flight(τ, cm);
+        let env = 0;
+        for (const c of caps) {
+          const on = τ >= c.a && τ < c.z; c.e.style.visibility = on ? "inherit" : "hidden"; if (!on) continue;
+          env = Math.max(env, seg(τ, c.a, c.a + 0.5) - seg(τ, c.z - 0.45, c.z));
+          const n = c.b.length;
+          c.b.forEach((b, i) => {
+            const k = seg(τ, c.a + (i * 0.32) / n, c.a + (i * 0.32) / n + c.inn), q = seg(τ, c.z - c.out, c.z);
+            b.style.transform = `translateY(${(1 - k) * 46 - q * 40}px)`; b.style.opacity = clamp(k * 1.3) * (1 - q); b.style.filter = k < 1 || q > 0 ? `blur(${(1 - k) * 9 + q * 8}px)` : "";
+          });
+        }
+        band.style.opacity = (env * clamp((cm.sc - 1.5) / 0.4) * (1 - seg(vv, 0.6, 1))).toFixed(3);
+        // exit: match cut through a shape. The page's main button (green pill) grows to the whole frame and turns cobalt
+        const ex = $("exit"), e = clamp((τ - 39.35) / 0.65);
+        if (e <= 0) ex.style.visibility = "hidden";
+        else {
+          const R = toWin(app.rect("hero:book")), k = io(e), a0 = pageXY(R.x, R.y), a1 = pageXY(R.x + R.w, R.y + R.h), h = a1[1] - a0[1]; // the page is at rest here: read the button where it really is
+          const T = mix(a0[1], -80, k), B = mix(a1[1], 1160, k), Lf = mix(a0[0], -80, k), Rt = mix(a1[0], 2000, k);
+          ex.style.visibility = "inherit"; ex.style.clipPath = `inset(${T.toFixed(1)}px ${(1920 - Rt).toFixed(1)}px ${(1080 - B).toFixed(1)}px ${Lf.toFixed(1)}px round ${mix(h / 2, 0, seg(e, 0.55, 1)).toFixed(1)}px)`;
+          ex.children[1].style.opacity = (1 - seg(e, 0.12, 0.72)).toFixed(3);
+          const lb = ex.children[2], fs0 = h / 3.2; lb.style.fontSize = fs0.toFixed(1) + "px"; lb.style.left = ((a0[0] + a1[0]) / 2).toFixed(1) + "px"; lb.style.top = ((a0[1] + a1[1]) / 2).toFixed(1) + "px"; lb.style.opacity = (1 - seg(e, 0, 0.3)).toFixed(3);
+        }
+      }
+      S.ready();
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: DUR });
+      (window.__timelines = window.__timelines || {})[ID] = tl;
+      built();
+    })();
+  </script>
+</template>

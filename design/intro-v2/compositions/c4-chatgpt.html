@@ -1,0 +1,275 @@
+<template>
+  <style>
+    #c4-chatgpt-root { position: absolute; inset: 0; overflow: hidden; background: #eef0fb; color: #12103a; font-family: "Mona Sans"; }
+    #c4-sky { position: absolute; inset: 0; background: #eef0fb; }
+    #c4-sky2 { position: absolute; inset: 0; background: radial-gradient(70% 80% at 30% 18%, #ffffff 0%, rgba(255, 255, 255, 0) 60%), radial-gradient(60% 70% at 86% 92%, #e3e6fb 0%, rgba(227, 230, 251, 0) 70%); }
+    #c4-fields { position: absolute; inset: 0; overflow: hidden; }
+    #c4-fields i, #c4v-fields i { position: absolute; left: 0; top: 0; width: 100px; height: 100px; border-radius: 50%; transform-origin: 0 0; background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 42%, color-mix(in srgb, var(--c) 18%, transparent) 72%, transparent 100%); }
+    #c4v-sky { position: absolute; inset: 0; background: #eef0fb; }
+    #c4v-fields { position: absolute; inset: 0; overflow: hidden; }
+    #c4-gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c4-pins { position: absolute; inset: 0; overflow: hidden; }
+    #c4-namepin { width: 1600px; height: 400px; z-index: 1; display: flex; align-items: center; justify-content: center; }
+    #c4-name { display: flex; align-items: center; gap: 36px; font-size: 310px; line-height: 400px; font-weight: 780; letter-spacing: -.055em; color: #12103a; white-space: nowrap; }
+    #c4-mark { display: block; width: 300px; height: 300px; margin-top: -8px; } #c4-mark svg { width: 100%; height: 100%; display: block; }
+    #c4-winpin { width: 1000px; height: 620px; z-index: 5; }
+    #c4-win { position: absolute; left: 0; top: 0; width: 1000px; height: 620px; border-radius: 8px; overflow: hidden; background: #fff; }
+    #c4-winhost { position: absolute; inset: 0; }
+    #c4-ov { position: absolute; inset: 0; pointer-events: none; z-index: 100; }
+    .c4-ul { position: absolute; height: 6px; border-radius: 3px; background: #ff7aa8; box-shadow: 0 1px 6px rgba(255, 122, 168, .45); transform-origin: 0 50%; }
+    .c4-sheetpin { z-index: 6; }
+    #c4-sheetpin { width: 688px; z-index: 6; }
+    #c4-sheet { position: absolute; left: 0; top: 0; width: 688px; background: #fff; border-radius: 6px; background: linear-gradient(100deg, #fff 0%, #fdfdff 55%, #f3f4fc 100%); box-shadow: 1px 1px 0 #e6e8f4, 2px 2px 0 #dfe1f0, 3px 3px 0 #d7daec, 4px 5px 0 #cfd2e8, 0 46px 90px -18px rgba(20, 24, 90, .55), 0 10px 22px rgba(20, 24, 90, .2); }
+    #c4-curl { position: absolute; right: 0; top: 0; width: 84px; height: 84px; clip-path: polygon(0 0, 100% 100%, 0 100%); background: linear-gradient(135deg, #bfc3df 0%, #e9ebf7 45%, #fbfbff 100%); }
+    #c4-page { position: absolute; left: 44px; top: 44px; }
+    .c4-bandpin { width: 688px; z-index: 6; }
+    .c4-band { position: absolute; left: 0; top: 0; width: 688px; overflow: hidden; background: linear-gradient(#fff, #f1f2fa); box-shadow: 0 2px 0 #d3d6ea, 0 14px 22px -8px rgba(20, 24, 90, .45); }
+    .c4-band > div { position: absolute; left: 0; width: 688px; }
+    #c4-seg { position: absolute; left: 96px; top: 916px; display: flex; height: 68px; border-radius: 34px; background: rgba(18, 16, 58, .06); padding: 0; z-index: 20; font-size: 33px; font-weight: 650; letter-spacing: -.02em; color: #5b587f; opacity: 0; }
+    #c4-seg span { position: relative; z-index: 1; display: flex; align-items: center; height: 68px; padding: 0 30px; white-space: nowrap; }
+    #c4-seg .on { color: #12103a; }
+    #c4-seg #c4-segB { padding-left: 64px; }
+    #c4-pill { position: absolute; top: 4px; height: 60px; border-radius: 30px; background: #fff; box-shadow: 0 2px 10px rgba(20, 24, 90, .14), 0 0 0 1px rgba(20, 24, 90, .05); }
+    #c4-bead { position: absolute; left: 24px; top: 21px; width: 26px; height: 26px; border-radius: 50%; z-index: 2; background: radial-gradient(circle at 32% 26%, #ffe3ee 0 10%, #ff9fc0 30%, #ff7aa8 52%, #e8497f 100%); box-shadow: inset -2px -3px 5px rgba(170, 20, 70, .35), 0 3px 8px rgba(255, 90, 150, .38); opacity: 0; }
+    .c4-cap { position: absolute; font-weight: 760; letter-spacing: -.035em; line-height: 1.22; white-space: nowrap; z-index: 20; visibility: hidden; color: #12103a; }
+    .c4-cap b { display: inline-block; font-weight: inherit; }
+    #c4-cap1 { left: 96px; top: 400px; font-size: 88px; }
+    #c4-cap2 { left: 0; width: 1920px; text-align: center; top: 872px; font-size: 88px; }
+    #c4-veil { position: absolute; inset: 0; opacity: 0; z-index: 15; display: none; overflow: hidden; }
+    #c4-lifts { position: absolute; inset: 0; z-index: 18; pointer-events: none; }
+    .c4-lp { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; border-radius: 26px; background: #fff; color: #0d0d0d; font: 400 18px/1.45 ChatGPTSans, Inter, sans-serif; overflow: visible; }
+    .c4-lp .one { white-space: nowrap; }
+    .c4-lp .two { box-sizing: border-box; width: 480px; padding: 14px 24px; white-space: normal; text-wrap: balance; }
+    .c4-lp em { position: relative; display: inline-block; font-style: normal; }
+    .c4-lp em::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 5px; border-radius: 3px; background: #ff7aa8; box-shadow: 0 1px 6px rgba(255, 122, 168, .5); transform-origin: 0 50%; transform: scaleX(var(--u, 0)); }
+    #c4-lpA { width: 600px; box-sizing: border-box; padding: 16px 12px 8px; border: 1px solid #e3e3e3; border-radius: 30px; }
+    #c4-lpA .tx { font: 400 18px/27px ChatGPTSans, Inter, sans-serif; padding: 0 8px 6px; }
+    #c4-lpA .rest { opacity: 0; }
+    #c4-lpA .car { display: inline-block; width: 2px; height: 21px; background: #0d0d0d; vertical-align: -4px; margin-left: 1px; }
+    #c4-lpA .row { display: flex; justify-content: space-between; align-items: center; height: 48px; padding: 0 8px; }
+    #c4-lpA .snd { width: 32px; height: 32px; border-radius: 50%; background: #0d0d0d; display: flex; align-items: center; justify-content: center; }
+    #c4-white { position: absolute; inset: 0; background: #fff; z-index: 30; }
+  </style>
+  <div id="c4-chatgpt-root" data-composition-id="c4-chatgpt" data-width="1920" data-height="1080">
+    <div id="c4-sky"></div><div id="c4-sky2"></div>
+    <div id="c4-fields"><i style="--c: rgba(18,181,160,.6)"></i><i style="--c: rgba(88,168,255,.62)"></i><i style="--c: rgba(255,210,63,.5)"></i><i style="--c: rgba(88,168,255,.56)"></i><i style="--c: rgba(18,181,160,.5)"></i><i style="--c: rgba(255,210,63,.46)"></i><i style="--c: rgba(88,168,255,.5)"></i><i style="--c: rgba(255,122,168,.34)"></i></div>
+    <canvas id="c4-gl" width="1920" height="1080"></canvas>
+    <div id="c4-pins" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c4-namepin"><div id="c4-name"><span id="c4-mark"></span><span>ChatGPT</span></div></div>
+      <div id="c4-winpin"><div id="c4-win"><div id="c4-winhost"></div><div id="c4-ov"></div></div></div>
+      <div id="c4-sheetpin"><div id="c4-sheet"><div id="c4-page"></div><i id="c4-curl"></i></div></div>
+    </div>
+    <div id="c4-veil"></div><div id="c4-lifts" data-layout-allow-overflow data-layout-allow-overlap></div>
+    <div id="c4-seg"><i id="c4-pill"></i><i id="c4-bead"></i><span id="c4-segA" class="on">Không có skill</span><span id="c4-segB">Có skill</span></div>
+    <div class="c4-cap" id="c4-cap1"><b>Hỏi</b> <b>hai</b> <b>ý,</b><br /><b>nhận</b> <b>cả</b> <b>trang</b></div>
+    <div class="c4-cap" id="c4-cap2"><b>221</b> <b>chữ</b> <b>còn</b> <b>27,</b> <b>đủ</b> <b>hai</b> <b>ý</b></div>
+    <div id="c4-white"></div>
+  </div>
+  <script>
+    (() => {
+      let built; window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["c4-chatgpt-build"] = new Promise((r) => (built = r));
+      (async () => {
+        const ID = "c4-chatgpt", T0 = (window.FILM_START || {})[ID] ?? 234;
+        const { clamp, mix, spring } = KIT, THREE = window.THREE;
+        const $ = (s) => document.querySelector(s);
+        const ss = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+        const loadCss = (href) => new Promise((r) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = r; l.onerror = r; document.head.appendChild(l); });
+        const loadJs = (src) => new Promise((r) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = r; document.head.appendChild(s); });
+        if (!(window.UI && UI.frame)) { await loadCss("ui/frame/frame.css"); await loadJs("ui/frame/frame.js"); }
+        if (!(window.UI && UI.chatgpt)) { await loadCss("ui/chatgpt/chatgpt.css"); await loadJs("ui/chatgpt/chatgpt.js"); }
+        await Promise.all(["400 18px ChatGPTSans", "500 18px ChatGPTSans", "600 18px ChatGPTSans", "650 18px ChatGPTSans", "760 100px Mona Sans", "650 33px Mona Sans"].map((f) => document.fonts.load(f, "Viết thông báo ắằẳẵặ ChatGPT 0123456789")));
+
+        // ================= scene clock (scene seconds) =================
+        const T = { type0: 1.9, type1: 4.3, send: 7.2, pour0: 7.7, pour1: 10.7, fold0: 15.2, fold1: 16.2, tools0: 16.0, tools1: 16.9, worked0: 16.9, short0: 17.0, short1: 18.0, ul1: 19.6, ul2: 20.9, card0: 18.2, spin: 23.1 };
+        const rng = KIT.rng(41), PROMPT = UI.chatgpt.prompt, NP = PROMPT.length;
+        const TY = [0]; { let acc = 0; const w = []; for (let i = 0; i < NP; i++) { const ch = PROMPT[i]; w.push((ch === " " ? 1.25 : ch === "," || ch === ":" ? 2.1 : 1) * (0.7 + 0.6 * rng())); } const tot = w.reduce((a, b) => a + b, 0); w.forEach((x) => { acc += x / tot; TY.push(T.type0 + acc * (T.type1 - T.type0)); }); }
+        const nchAt = (t) => { let lo = 0, hi = NP; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (TY[m] <= t) lo = m; else hi = m - 1; } return lo; };
+        function stateAt(t) {
+          const n = nchAt(t), withSkill = t >= T.fold0;
+          const st = { typed: n / NP, sent: clamp((t - T.send) / 0.5), t, caret: t >= T.type0 - 0.2 && t < T.send ? (n > 0 && n < NP ? 1 : Math.floor(t * 2) % 2 === 0 ? 1 : 0) : null };
+          if (!withSkill) { st.variant = "without"; st.answer = clamp((t - T.pour0) / (T.pour1 - T.pour0)); st.tools = 0; st.worked = 0; }
+          else { st.variant = "with"; st.tools = 3 * clamp((t - T.tools0) / (T.tools1 - T.tools0)); st.worked = clamp((t - T.worked0) / 0.25); st.answer = clamp((t - T.short0) / (T.short1 - T.short0)); }
+          return st;
+        }
+
+        // ================= UI =================
+        $("#c4-mark").innerHTML = UI.chatgpt.logo;
+        const win = UI.chatgpt.mount($("#c4-winhost"), { width: 1000, height: 620, tileSrc: "ui/chatgpt/tile.svg" });
+        const pageHost = UI.chatgpt.page($("#c4-page"), { variant: "without", width: 600 });
+        pageHost.set({ answer: 1, sent: 1 });
+        const SHEET_H = pageHost.height() + 88; $("#c4-sheet").style.height = SHEET_H + "px"; $("#c4-sheetpin").style.height = SHEET_H + "px";
+        const SH_X = ((318 - 44 + 344) - 500) * 0.01; // sheet centre x in world
+        // the page as it is when the stream has ended: its top edge (window css px) and the strip that folds
+        win.set({ typed: 1, sent: 1, variant: "without", answer: 1, t: 0 });
+        const TOP_END = win.metrics().colTop - 44, FOLD_BOT = 500, NB = 12, BH = (FOLD_BOT - TOP_END) / NB;
+        const bands = [];
+        for (let k = 0; k < NB; k++) {
+          const pin = document.createElement("div"); pin.className = "c4-bandpin"; pin.style.height = BH + "px"; pin.id = "c4-bp" + k;
+          const band = document.createElement("div"); band.className = "c4-band"; band.style.height = BH + "px";
+          const inner = document.createElement("div"); inner.style.top = -(k * BH) + "px"; inner.style.height = SHEET_H + "px";
+          inner.appendChild($("#c4-page").cloneNode(true)).removeAttribute("id"); inner.firstChild.style.cssText = "position:absolute;left:44px;top:44px";
+          band.appendChild(inner); pin.appendChild(band); $("#c4-pins").appendChild(pin); bands.push(pin);
+        }
+        const sheetPage = $("#c4-sheetpin");
+
+        // ================= stage =================
+        const S = KIT.stage($("#c4-gl"), { start: T0, end: T0 + 24, fov: 28, env: { ground: "#ffffff", floor: "#b9bfe6" }, exposure: 1.02, render });
+        const { scene, camera, renderer } = S;
+        scene.add(new THREE.HemisphereLight("#ffffff", "#c9cdf0", 1.1));
+        const rimC = new THREE.DirectionalLight("#7f8dff", 1.2); rimC.position.set(-8, -3, -6); scene.add(rimC);
+        const rimP = new THREE.DirectionalLight("#ff8fb6", 1.0); rimP.position.set(8, 4, -6); scene.add(rimP);
+        renderer.shadowMap.type = THREE.VSMShadowMap;
+        const key = KIT.key({ pos: [-2.5, 3.5, 16], intensity: 2.0, size: 16, soft: 40 }); key.shadow.blurSamples = 25; scene.add(key, key.target);
+        const wall = KIT.shadowPlane(200, 0.12); wall.position.z = -0.8; wall.material.color.set("#3b22c9"); scene.add(wall);
+        const BEV = 0.02;
+        function slab(w, h, r, depth) {
+          const geo = KIT.card(w - 2 * BEV, h - 2 * BEV, { r: r - BEV, depth, bevel: BEV, segments: 32 });
+          const cap = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+          const side = new THREE.MeshPhysicalMaterial({ color: "#f2f4ff", roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.9, iridescence: 0.35, iridescenceIOR: 1.3 });
+          const m = new THREE.Mesh(geo, [cap, side]); m.castShadow = true; return m;
+        }
+        const winObj = new THREE.Group(), winSlab = slab(10, 6.2, 0.08, 0.5); winSlab.position.z = 0.25; winObj.add(winSlab); scene.add(winObj);
+        S.pin($("#c4-winpin"), winObj, 10, 6.2, { offset: [0, 0, 0.254] });
+        const nameObj = new THREE.Group(); nameObj.position.set(0, 5.7, -3); scene.add(nameObj); S.pin($("#c4-namepin"), nameObj, 16, 4, { cull: false });
+        const sheetObj = new THREE.Group(); scene.add(sheetObj); S.pin($("#c4-sheetpin"), sheetObj, 6.88, SHEET_H * 0.01, { offset: [0, 0, 0], cull: false });
+        const bandObjs = bands.map((pin) => { const g = new THREE.Group(); scene.add(g); S.pin(pin, g, 6.88, BH * 0.01, { offset: [0, -BH * 0.005, 0], cull: true }); return g; });
+
+        const hides = [0, 1].map(() => { const e = document.createElement("i"); e.style.cssText = "position:absolute;display:none;background:#fff"; $("#c4-ov").appendChild(e); return e; });
+        // veil: the same colour world in front of the page while one piece is lifted out of it
+        const veil = $("#c4-veil");
+        for (const id of ["#c4-sky", "#c4-fields"]) { const c = $(id).cloneNode(true); c.id = "c4v-" + id.slice(4); veil.appendChild(c); }
+        const vf = veil.lastChild.children, fl = $("#c4-fields").children;
+        const lifts = $("#c4-lifts"), PROMPT_T = UI.chatgpt.prompt;
+        const SENT = ['Từ ngày <em>01/08</em>, anh chị có thể tự đổi giờ khám ngay trên ứng dụng.', 'Vui lòng đổi chậm nhất <em>2 tiếng</em> trước giờ khám đã hẹn.'];
+        const mkEl = (id, html) => { const e = document.createElement("div"); e.className = "c4-lp"; if (id) e.id = id; e.innerHTML = html; lifts.appendChild(e); return e; };
+        const pA = mkEl("c4-lpA", '<div class="tx"><span class="ty"></span><i class="car"></i><span class="rest"></span></div><div class="row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="snd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>');
+        pA.style.visibility = "hidden"; const pAH = pA.offsetHeight;
+        const pB = SENT.map((h) => { const e = mkEl("", '<div class="one">' + h + '</div><div class="two" style="display:none">' + h + '</div>'); e.querySelector(".two").style.display = "block"; e.querySelector(".one").style.display = "none"; const h2 = e.offsetHeight, w2 = e.offsetWidth; e.querySelector(".two").style.display = "none"; e.querySelector(".one").style.display = "block"; return { e, one: e.querySelector(".one"), two: e.querySelector(".two"), em: e.querySelectorAll("em"), h2, w2 }; });
+        const camMap = (t) => { const [cx, cy, ls] = camTrack(t), sc = Math.exp(ls), d = 21.66 / sc; return { cx, cy, s: sc, f: d / (d - 0.254) }; };
+        const place = (e, W, H, k, c0, s0, S1, tx, ty, tumble) => {
+          const sc = Math.exp(mix(Math.log(s0), Math.log(S1), k)), sw = Math.sin(Math.PI * k) * tumble, cx = mix(c0[0], tx, k), cy = mix(c0[1], ty, k) - Math.sin(Math.PI * k) * 36;
+          e.style.transform = `translate(${(cx - (W * sc) / 2).toFixed(2)}px,${(cy - (H * sc) / 2).toFixed(2)}px) scale(${sc.toFixed(4)}) translate(${W / 2}px,${H / 2}px) perspective(1600px) rotateY(${(sw * -22).toFixed(2)}deg) rotateX(${(sw * 12).toFixed(2)}deg) translate(${-W / 2}px,${-H / 2}px)`;
+        };
+        const lShadow = (e, k) => { const q = Math.min(1, k * 1.4); e.style.boxShadow = `inset 0 2px 0 rgba(255,255,255,${q}), 0 ${(3 * q).toFixed(1)}px 0 rgba(241,243,253,${q}), 0 ${(8 * q).toFixed(1)}px 0 rgba(221,226,248,${q}), 0 ${(14 * q).toFixed(1)}px 0 rgba(195,203,240,${q}), 0 ${(22 * q).toFixed(1)}px 26px rgba(24,30,120,${(0.2 * q).toFixed(3)}), 0 ${(70 * q).toFixed(1)}px 90px -30px rgba(24,30,120,${(0.42 * q).toFixed(3)})`; };
+
+        // ================= camera =================
+        const D2R = Math.PI / 180, LS = Math.log;
+        const camTrack = KIT.track([
+          [0, [640, 300, LS(7.0), 0, 0]],
+          [1.4, [500, 96, LS(0.92), 3, 1], "power2.out"],
+          [3.4, [618, 330, LS(2.5), 0, 0], "power2.inOut"],
+          [7.0, [618, 330, LS(2.5), 0, 0], "none"],
+          [11.6, [205, -20, LS(0.95), -2.5, 1], "power2.inOut"],
+          [15.2, [207, -16, LS(0.95), -3, 1], "none"],
+          [17.4, [618, 508, LS(2.6), 0, 0], "power2.inOut"],
+          [21.0, [618, 502, LS(2.6), 0, 0], "none"],
+          [24, [500, 310, LS(1.12), 0, 0], "power2.inOut"]
+        ]);
+
+        const tmp = new THREE.Vector3(), FOC = 540 / Math.tan((28 / 2) * D2R);
+        const VS = [[300, 260, 760], [1600, 280, 700], [980, 90, 520], [330, 880, 640], [1650, 870, 680], [1820, 540, 440], [760, 560, 520], [140, 560, 420]];
+        const FIELDS = [[-16, 7, -30, 13], [17, -6, -32, 14], [3, 11, -28, 9], [-6, -11, -30, 11], [-26, -4, -32, 10], [26, 8, -30, 9], [10, 3, -36, 10], [-1, -3, -34, 8]];
+        function render(t) {
+          // --- window state
+          const st = stateAt(t), pk = (a, z, inn, out) => (t >= a && t < z ? Math.max(0, ss(a, a + inn, t) - ss(z - out, z, t)) : 0);
+          const kA = pk(2.1, T.send, 0.8, 0.45), kB = pk(T.card0, 23.0, 0.9, 0.9);
+          win.set(kA > 0.1 ? { ...st, typed: 0, caret: null } : st); const m = win.metrics();
+          const ansP = clamp(st.answer);
+          // --- camera
+          const [cx, cy, ls, yaw, pitch] = camTrack(t), s = Math.exp(ls);
+          S.look({ target: [(cx - 500) * 0.01, (310 - cy) * 0.01, 0], yaw, pitch, dist: 21.66 / s });
+          // --- window spin hand-off: edge-on at 20.0 with 300 deg/s
+          const sp = Math.max(0, t - T.spin); winObj.rotation.y = 123.4568 * sp * sp * sp * D2R;
+          // --- the page that pours out of the window
+          const pouring = t < T.fold0;
+          pageHost.set({ answer: ansP, sent: 1 });
+          const topCss = m.colTop - 44, scrollIn = ss(18, 90, m.scroll);
+          sheetObj.position.set(SH_X, (310 - (topCss + SHEET_H / 2)) * 0.01, 0.285);
+          const sh = $("#c4-sheetpin");
+          sh.style.opacity = pouring ? scrollIn : 0; sh.style.display = pouring && scrollIn > 0.002 ? "block" : "none";
+          const clipB = 92 - topCss; $("#c4-sheet").style.clipPath = `polygon(-120px 0px, 604px 0px, 688px 84px, 808px 84px, 808px ${Math.max(84, clipB).toFixed(1)}px, -120px ${Math.max(84, clipB).toFixed(1)}px)`;
+          // --- fold: accordion collapsing down onto the thread bottom
+          const f = ss(T.fold0, T.fold1, t), th = Math.pow(f, 0.8) * 88.5 * D2R, folding = t >= T.fold0 && t < T.fold1;
+          const ch = Math.cos(th), sn = Math.sin(th);
+          const yj = (j) => FOLD_BOT - (NB - j) * BH * ch, zj = (j) => ((NB - j) % 2) * BH * sn;
+          bands.forEach((pin, k) => {
+            pin.style.display = folding ? "block" : "none";
+            const y0 = yj(k), y1 = yj(k + 1), z0 = zj(k), z1 = zj(k + 1), a = Math.atan2(z0 - z1, y1 - y0);
+            bandObjs[k].position.set(SH_X, (310 - y0) * 0.01, 0.285 + z0 * 0.01); bandObjs[k].rotation.x = a;
+            pin.style.filter = `brightness(${(1 - 0.3 * Math.sin(a)).toFixed(3)}) drop-shadow(0 ${(6 + 16 * Math.sin(a)).toFixed(1)}px 12px rgba(20, 24, 90, ${(0.18 + 0.2 * Math.sin(a)).toFixed(3)}))`;
+            pin.style.opacity = (1 - ss(0.86, 1, f)).toFixed(3); pin.firstChild.firstChild.style.opacity = (1 - ss(0.3, 0.7, f)).toFixed(3);
+          });
+          // --- name in the world, quiet behind the page
+          { const k = clamp((t - 0.5) / 1.9), u = 1 - Math.pow(1 - k, 3), r = 1 - u, r2 = r * r;
+            nameObj.position.set(5 * r2, 5.7 + 0.35 * ss(0, 10, t) - 1.2 * r2, -3 + 6 * r2);
+            nameObj.rotation.set(0.3 * r2, -0.75 * r2, 0.08 * r2);
+            const np = $("#c4-namepin"); np.style.zIndex = nameObj.position.z > 0.3 ? 7 : 1;
+            np.style.opacity = (ss(0.5, 0.9, t) * (1 - ss(7.4, 9.2, t))).toFixed(3); np.style.display = t > 0.45 && t < 9.3 ? "block" : "none"; }
+          // --- world
+          const fa = 1 - ss(21.6, 23.4, t);
+          $("#c4-fields").style.opacity = fa.toFixed(3); veil.children[1].style.opacity = fa.toFixed(3); $("#c4-sky2").style.opacity = fa.toFixed(3); wall.material.opacity = 0.12 * fa;
+          VS.forEach((v, i) => { const rad = v[2], x = v[0] + Math.sin(t * 0.31 + i * 1.9) * 70, y = v[1] + Math.cos(t * 0.27 + i * 1.3) * 55; vf[i].style.transform = `translate(${(x - rad).toFixed(1)}px, ${(y - rad).toFixed(1)}px) scale(${((2 * rad) / 100).toFixed(4)})`; });
+          camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+          FIELDS.forEach((f, i) => {
+            tmp.set(f[0] + Math.sin(t * 0.23 + i * 1.7) * 1.3, f[1] + Math.cos(t * 0.19 + i * 2.1) * 1.0, f[2]).applyMatrix4(camera.matrixWorldInverse);
+            if (tmp.z > -1) { fl[i].style.visibility = "hidden"; return; }
+            const d = -tmp.z, rad = (f[3] * FOC) / d, x = 960 + (tmp.x * FOC) / d, y = 540 - (tmp.y * FOC) / d, tr = `translate(${(x - rad).toFixed(1)}px, ${(y - rad).toFixed(1)}px) scale(${((2 * rad) / 100).toFixed(4)})`;
+            fl[i].style.visibility = "inherit"; fl[i].style.transform = tr;
+          });
+          $("#c4-white").style.opacity = (1 - ss(0.05, 0.7, t)).toFixed(3); $("#c4-white").style.display = t < 1 ? "block" : "none";
+          // --- skill switch chip + bead
+          const seg = $("#c4-seg"), A = $("#c4-segA"), B = $("#c4-segB"), pill = $("#c4-pill"), bead = $("#c4-bead");
+          const w1 = ss(1.4, 2.0, t) * (1 - ss(2.1, 2.45, t)), w2 = ss(10.8, 11.3, t) * (1 - ss(16.0, 16.5, t)), sa = Math.max(w1, w2); seg.style.opacity = sa.toFixed(3); seg.style.visibility = sa > 0.002 ? "visible" : "hidden"; seg.style.transform = `translateY(${((1 - Math.max(ss(1.4, 2.0, t) * (t < 5 ? 1 : 0), ss(10.8, 11.3, t) * (t > 5 ? 1 : 0))) * 14).toFixed(2)}px)`;
+          const sw = ss(T.fold0, T.fold0 + 0.6, t), ax = A.offsetLeft, aw = A.offsetWidth, bx = B.offsetLeft, bw = B.offsetWidth;
+          pill.style.left = mix(ax + 4, bx + 4, sw) + "px"; pill.style.width = mix(aw - 8, bw - 8, sw) + "px";
+          A.classList.toggle("on", sw < 0.5); B.classList.toggle("on", sw >= 0.5);
+          const bt = t - (T.fold0 + 0.35), bs = bt > 0 ? spring(bt, { zeta: 0.5, freq: 1.6 }) : 0;
+          bead.style.opacity = bt > 0 ? 1 : 0; bead.style.left = bx + 24 + "px"; bead.style.transform = `translateY(${((1 - bs) * -90).toFixed(2)}px) scale(${(0.6 + 0.4 * Math.min(1, bs * 1.2)).toFixed(3)})`;
+          // --- captions
+          cap($("#c4-cap1"), t, 11.0, 15.15);
+          const c2 = $("#c4-cap2"), up = ss(T.card0, T.card0 + 0.9, t); c2.style.top = (up < 0.5 ? 872 + up * 80 : 118 + (1 - up) * 80).toFixed(1) + "px"; // it lets go below the window and returns above the cards
+          cap(c2, t, 17.2, 21.8); c2.style.opacity = (+c2.style.opacity * clamp(Math.abs(2 * up - 1) * 2 - 1)).toFixed(3);
+          // --- lifted pieces: the composer while the prompt is typed, then the two sentences
+          if (st.variant === "with" && ansP >= 1 && !render.R) render.R = [win.find("Từ ngày 01/08, anh chị có thể tự đổi giờ khám ngay trên ứng dụng."), win.find("Vui lòng đổi chậm nhất 2 tiếng trước giờ khám đã hẹn.")];
+          const cm = camMap(t), toF = (x, y) => [960 + (x - cm.cx) * cm.s * cm.f, 540 + (y - cm.cy) * cm.s * cm.f];
+          const aA = Math.min(1, Math.max(0, (kA - 0.02) / 0.08)), aB = Math.min(1, Math.max(0, (kB - 0.02) / 0.08));
+          pA.style.visibility = aA > 0 ? "inherit" : "hidden";
+          if (aA > 0) {
+            const r = win.rect("composer"), nT = Math.round(st.typed * NP);
+            pA.querySelector(".ty").textContent = PROMPT_T.slice(0, nT); pA.querySelector(".rest").textContent = PROMPT_T.slice(nT);
+            pA.querySelector(".car").style.opacity = (st.caret == null ? Math.floor(t * 2) % 2 === 0 : st.caret) ? 1 : 0;
+            pA.style.height = ""; const W = pA.offsetWidth, H = pA.offsetHeight || pAH;
+            const c0 = toF(r.x + r.w / 2, r.y + r.h / 2); pA.style.opacity = aA.toFixed(3); lShadow(pA, kA);
+            place(pA, W, H, kA, c0, cm.s * cm.f, 2.6, 960, 560, 1);
+          }
+          pB.forEach((c, i) => {
+            const r = render.R && render.R[i], e = c.e, on = r && aB > 0;
+            const hd = hides[i]; hd.style.display = r && kB > 0.1 ? "block" : "none";
+            if (r) { hd.style.left = r.x - 6 + "px"; hd.style.top = r.y - 2 + "px"; hd.style.width = r.w + 12 + "px"; hd.style.height = r.h + 4 + "px"; }
+            e.style.visibility = on ? "inherit" : "hidden"; if (!on) return;
+            const two = ss(0.3, 0.7, kB); for (const [x, o] of [[c.one, 1 - clamp(two * 2)], [c.two, clamp(two * 2 - 1)]]) { x.style.position = "absolute"; x.style.left = x.style.top = 0; x.style.display = o > 0 ? "block" : "none"; x.style.opacity = o.toFixed(3); }
+            const W = mix(r.w, c.w2, two), H = mix(r.h, c.h2, two); e.style.width = W + "px"; e.style.height = H + "px";
+            const c0 = toF(r.x + r.w / 2, r.y + r.h / 2); e.style.opacity = aB.toFixed(3); lShadow(e, kB);
+            c.em.forEach((m2) => m2.style.setProperty("--u", ss(i ? T.ul2 : T.ul1, (i ? T.ul2 : T.ul1) + 0.55, t).toFixed(4)));
+            place(e, W, H, kB, c0, cm.s * cm.f, 3.22, 960, i ? 800 : 500, 1);
+          });
+          const vk = Math.max(kA, kB), vo = Math.min(1, vk * 1.25) * 0.93;
+          veil.style.display = vo > 0.002 ? "block" : "none"; veil.style.opacity = vo.toFixed(3);
+          const bl = vo > 0.002 ? `blur(${(vo * 15).toFixed(1)}px)` : ""; $("#c4-pins").style.filter = $("#c4-gl").style.filter = bl;
+        }
+        function cap(el, t, tin, tout) {
+          const bs = el.querySelectorAll("b"); let any = false;
+          bs.forEach((b, i) => { const u = ss(tin + i * 0.07, tin + i * 0.07 + 0.5, t); b.style.opacity = u.toFixed(3); b.style.transform = `translateY(${((1 - u) * 28).toFixed(2)}px)`; });
+          const o = 1 - ss(tout, tout + 0.4, t); el.style.opacity = o.toFixed(3); el.style.visibility = t >= tin && o > 0.001 ? "visible" : "hidden";
+        }
+
+        window.__c4 = { S, render, win, pageHost, T, stateAt, bands };
+        S.ready(); S.draw(0);
+        await window.__hf.buildReady["kit" + T0 + S.renderer.domElement.id];
+        const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 24 });
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+        built();
+      })();
+    })();
+  </script>
+</template>

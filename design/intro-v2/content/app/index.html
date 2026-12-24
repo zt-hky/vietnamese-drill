@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phòng khám An Bình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+        </span>
+        <span data-i18n="clinic_name"></span>
+      </a>
+      <nav class="nav">
+        <a href="#appointments" class="nav-link">
+          <span data-i18n="appointments"></span>
+          <span class="count" id="appointment-count">0</span>
+        </a>
+        <a href="#booking" class="btn btn--primary btn--sm" data-i18n="book_appointment"></a>
+        <button type="button" class="lang" id="lang-toggle" aria-label="Language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="clinic_name"></span>
+        <h1 data-i18n="tagline"></h1>
+        <p data-i18n="hero_text"></p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn--primary btn--lg" data-i18n="book_appointment"></a>
+          <a href="#appointments" class="btn btn--light btn--lg" data-i18n="upcoming_appointment"></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob"></div>
+        <div class="art-card">
+          <svg viewBox="0 0 120 120" class="art-cal">
+            <rect x="12" y="22" width="96" height="86" rx="18" fill="#fff"/>
+            <rect x="12" y="22" width="96" height="26" rx="18" fill="#0f9d8a"/>
+            <rect x="12" y="36" width="96" height="12" fill="#0f9d8a"/>
+            <rect x="34" y="12" width="8" height="20" rx="4" fill="#0b6f63"/>
+            <rect x="78" y="12" width="8" height="20" rx="4" fill="#0b6f63"/>
+            <g fill="#d7ece8">
+              <rect x="26" y="58" width="16" height="12" rx="4"/><rect x="52" y="58" width="16" height="12" rx="4"/>
+              <rect x="78" y="58" width="16" height="12" rx="4"/><rect x="26" y="80" width="16" height="12" rx="4"/>
+              <rect x="78" y="80" width="16" height="12" rx="4"/>
+            </g>
+            <rect x="52" y="80" width="16" height="12" rx="4" fill="#ffb547"/>
+          </svg>
+        </div>
+        <div class="chip chip--a"><span class="chip-dot"></span><span data-i18n="insurance_card"></span></div>
+        <div class="chip chip--b"><span class="chip-dot chip-dot--warm"></span><span data-i18n="check_in"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <form class="card booking" id="booking" novalidate>
+      <h2 class="card-title" data-i18n="book_appointment"></h2>
+
+      <fieldset class="step">
+        <legend><span class="step-num">1</span><span data-i18n="choose_doctor"></span></legend>
+        <div class="doctor-grid" id="doctor-grid"></div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-num">2</span><span data-i18n="pick_time"></span></legend>
+        <label class="field field--date">
+          <span class="field-label" data-i18n="date"></span>
+          <input type="date" id="date" required>
+        </label>
+        <div class="slots" id="slots"></div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-num">3</span><span data-i18n="your_info"></span></legend>
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label" data-i18n="full_name"></span>
+            <input type="text" id="full-name" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field-label" data-i18n="phone"></span>
+            <input type="tel" id="phone" autocomplete="tel" inputmode="tel" required placeholder="0901 234 567">
+          </label>
+          <label class="field field--wide">
+            <span class="field-label"><span data-i18n="insurance_card"></span> <em data-i18n="optional"></em></span>
+            <input type="text" id="insurance" placeholder="DN 4 79 1234567890">
+          </label>
+        </div>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="referral" accept=".pdf,.jpg,.jpeg,.png">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <span class="dropzone-text">
+            <strong><span data-i18n="upload_referral"></span> <em data-i18n="optional"></em></strong>
+            <small id="file-name"></small>
+          </span>
+        </label>
+      </fieldset>
+
+      <button type="submit" class="btn btn--primary btn--lg btn--block" data-i18n="book_appointment"></button>
+    </form>
+
+    <aside class="side" id="appointments">
+      <div class="card">
+        <h2 class="card-title" data-i18n="appointments"></h2>
+        <div class="banner" id="results-banner" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/></svg>
+          <span data-i18n="results_ready"></span>
+        </div>
+        <div id="appointment-list" class="appt-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> <span data-i18n="clinic_name"></span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
