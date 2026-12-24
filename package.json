@@ -1,6 +1,6 @@
 {
   "name": "vietnamese-drill",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "description": "One Vietnamese skill: UI/UX copy with surface/length limits, 70 document formats in 5 sizes, voices by product, industry and audience, industry glossary (21 packs), offline checker, reviewer subagent, MCP tools. Loads only what a task needs.",
   "license": "MIT",
   "type": "module",

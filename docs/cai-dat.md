@@ -20,7 +20,8 @@ npx skills add zt-hky/vietnamese-drill
 |---|---|
 | **Claude Code** | `claude plugin marketplace add zt-hky/vietnamese-drill` rồi `claude plugin install vietnamese-drill@vietnamese-drill`. Có skill, subagent và 3 công cụ MCP (`vi_lookup`, `vi_brief`, `vi_check`) |
 | **oh-my-pi** | `omp plugin install github:zt-hky/vietnamese-drill`. Có skill, rule, subagent và 3 công cụ MCP |
-| **Codex** | cài skill như bảng dưới, copy [`codex/vietnamese_reviewer.toml`](../codex/vietnamese_reviewer.toml) vào `~/.codex/agents/`, rồi thêm MCP bên dưới |
+| **Codex** | `codex plugin marketplace add zt-hky/vietnamese-drill` rồi `codex plugin add vietnamese-drill@vietnamese-drill`. Có skill và 3 công cụ MCP. Muốn có thêm subagent thì copy [`codex/vietnamese_reviewer.toml`](../codex/vietnamese_reviewer.toml) vào `~/.codex/agents/` |
+| **Antigravity** | `agy plugin install https://github.com/zt-hky/vietnamese-drill`. Có skill, rule, subagent và 3 công cụ MCP |
 
 ## Công cụ MCP cho agent khác
 

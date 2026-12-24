@@ -9,6 +9,7 @@ import { domainIds } from '../skills/vietnamese/scripts/glossary.mjs';
 import { surfaceIds } from '../skills/vietnamese/scripts/surfaces.mjs';
 
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+const ICONS = [{ src: `data:image/png;base64,${readFileSync(new URL('./icon.png', import.meta.url), 'base64')}`, mimeType: 'image/png', sizes: ['96x96'] }];
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_FILE = 2_000_000;
 
@@ -125,10 +126,12 @@ function handle(msg) {
   switch (method) {
     case 'initialize': {
       const want = params?.protocolVersion;
+      const protocolVersion = PROTOCOLS.includes(want) ? want : PROTOCOLS[0];
       return {
-        protocolVersion: PROTOCOLS.includes(want) ? want : PROTOCOLS[0],
+        protocolVersion,
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'vietnamese-drill', title: 'Vietnamese Drill', version: VERSION },
+        // icons joined the spec in 2025-11-25; older clients get the fields they know
+        serverInfo: { name: 'vietnamese-drill', title: 'Vietnamese Drill', version: VERSION, ...(protocolVersion === '2025-11-25' && { icons: ICONS }) },
         instructions: INSTRUCTIONS,
       };
     }

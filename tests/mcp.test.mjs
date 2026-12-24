@@ -37,8 +37,12 @@ test('handshake echoes a supported protocol version, falls back for unknown', as
     assert.equal(ok.result.protocolVersion, '2025-06-18');
     assert.equal(ok.result.serverInfo.name, 'vietnamese-drill');
     assert.ok(ok.result.capabilities.tools);
+    assert.equal(ok.result.serverInfo.icons, undefined);
     const odd = await c.request('initialize', { protocolVersion: '1999-01-01' });
     assert.equal(odd.result.protocolVersion, '2025-11-25');
+    const [icon] = odd.result.serverInfo.icons;
+    const png = Buffer.from(icon.src.replace('data:image/png;base64,', ''), 'base64');
+    assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.sizes[0]);
   } finally { c.close(); }
 });
 

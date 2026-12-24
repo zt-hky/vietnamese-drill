@@ -8,7 +8,7 @@ npx skills add zt-hky/vietnamese-drill
 
 Cần Node.js 18 trở lên, không cần API key. [Cách cài cho từng agent](docs/cai-dat.md)
 
-<p align="center"><a href="https://youtu.be/GVfKTLPSSrc"><img src="assets/youtube.webp" alt="Phát phim giới thiệu vietnamese-drill trên YouTube, 64 giây" width="100%"></a></p>
+<p align="center"><a href="https://youtu.be/4I6QwUgHEqQ"><img src="assets/youtube.webp" alt="Phát phim vietnamese-drill trên YouTube: Claude làm web đặt lịch khám rồi sửa từng câu tiếng Việt, 5 phút 32 giây" width="100%"></a></p>
 
 ## Dịch đúng từ, chưa chắc đúng chỗ
 

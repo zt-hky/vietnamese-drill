@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "vietnamese-drill",
+  "displayName": "Vietnamese Drill",
+  "version": "2.1.4",
+  "description": "One Vietnamese skill: UI/UX copy with surface/length limits, 70 document formats in 5 sizes, voices by product, industry and audience, industry glossary (21 packs), offline checker, reviewer subagent, MCP tools. Loads only what a task needs.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Chuẩn hóa chữ tiếng Việt trong app này",
+    "Viết tin nhắc tái khám cho người lớn tuổi",
+    "Quét tệp vi.json và sửa những câu sai"
+  ],
+  "author": {
+    "name": "zt-hky",
+    "url": "https://github.com/zt-hky"
+  },
+  "homepage": "https://github.com/zt-hky/vietnamese-drill",
+  "repository": "https://github.com/zt-hky/vietnamese-drill",
+  "license": "MIT",
+  "keywords": [
+    "vietnamese",
+    "tieng-viet",
+    "i18n",
+    "ux-writing",
+    "localization",
+    "glossary"
+  ]
+}

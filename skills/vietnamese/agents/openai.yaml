@@ -1,6 +1,9 @@
 interface:
   display_name: "Vietnamese (vietnamese-drill)"
-  short_description: "Tiếng Việt cho UI/UX, i18n, docs và phản hồi: 7.800 thuật ngữ, 21 gói ngành, checker offline"
+  short_description: "Viết và dịch tiếng Việt đúng chỗ, đúng cỡ, đúng người đọc"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#2B3FF2"
   default_prompt: "Dùng $vietnamese để viết, dịch hoặc review chuỗi giao diện tiếng Việt của dự án này."
 policy:
   allow_implicit_invocation: true

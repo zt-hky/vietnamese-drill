@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vietnamese-drill": {
+      "command": "node",
+      "args": [
+        "./mcp/server.mjs"
+      ],
+      "cwd": "."
+    }
+  }
+}
