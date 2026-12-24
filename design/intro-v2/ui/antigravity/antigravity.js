@@ -176,11 +176,14 @@
       if (s.answer > 0 || s.step > 0) {
         var viewH = top - 18, tail, r0 = relRect(E.surface).y;
         if (s.answer > 0) {
-          var k = Math.round(clamp(s.answer, 0, 1) * total), li = 0;
-          for (var i = 0; i < leaves.length; i++) { if (leaves[i].start < k) li = i; }
-          var node = leaves[li] ? (leaves[li].h.textContent ? leaves[li].h : leaves[li].v) : null;
-          tail = node ? relRect(node).y + relRect(node).h - r0 : 0;
-          if (s.answer >= 1) tail = relRect(E.answer).y + relRect(E.answer).h - r0 + 14;
+          // glide from the line being written to the next one, so the text never jumps a whole line
+          var k = clamp(s.answer, 0, 1) * total, li = 0;
+          for (var i = 0; i < leaves.length; i++) { if (leaves[i].start <= k) li = i; }
+          var bottom = function (j) {
+            var L = leaves[j], r = relRect(!L ? E.answer : L.h.textContent ? L.h : L.v);
+            return r.y + r.h - r0 + (L ? 0 : 14);
+          };
+          tail = lerp(bottom(li), bottom(li + 1), clamp((k - leaves[li].start) / Math.max(1, leaves[li].chars.length), 0, 1));
         } else tail = relRect(E.list).y + relRect(E.list).h - r0;
         scrollY = Math.max(0, tail - viewH);
       }
